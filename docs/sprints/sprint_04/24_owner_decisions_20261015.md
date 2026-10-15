@@ -1,0 +1,17 @@
+# 24. Quyết định của chủ dự án ngày 15/10/2026 (phiên điều phối Nhóm 2–3)
+
+Ghi từ tin nhắn của chủ dự án trong phiên điều phối. Không thay decision log v2 ([04](04_step1_decision_and_protocol_amendment.md)); bổ sung cho Amendment A3 ([18](18_amendment_a3_schedule_shift.md)).
+
+| # | Quyết định | Trạng thái |
+|---|---|---|
+| 1 | **Phạm vi sử dụng:** đồ án chỉ dùng nội bộ trường, không phát hành, không upload công khai. Quyền `local_research` và `annotation` (đã APPROVED) là đủ; `cloud_upload` và `redistribution` không dùng, giữ `PENDING`. Muốn đưa TB243 lên Kaggle private cần quyết định riêng và decision log v3. | Xác nhận bằng chữ của chủ dự án |
+| 2 | **Kết quả âm được chấp nhận** (H5, H1 không kiểm được, H4 không kết luận, E2, T2 loại A/C). Ghi là chủ dự án chấp nhận; chưa có ghi nhận GVHD xác nhận riêng. | Chủ dự án xác nhận |
+| 3 | **Kiểm 298 dòng OSM "tên phường mới không nhận ra"** trước khi xin nguồn mới cho E2: CÓ. Gói G2-7a ([17c](17c_agent_prompts_batch2.md)). | Chủ dự án xác nhận |
+| 4 | **Deepparse mở lại.** Upstream trả lời (GRAAL-Research/deepparse#327, bình luận của MAYAS3, collaborator, 06/10/2026): trọng số chia sẻ theo giấy phép MIT, được dùng cho đánh giá; model card đã được cập nhật. Đã kiểm trang issue công khai: issue do tài khoản QuangHuy-05 mở ngày 05/10/2026, bình luận có nội dung trên. **Chưa kiểm** model card (trang issue không hiển thị). | Bằng chứng điều kiện sử dụng đã có (AGENTS.md mục 9); chưa hiện thực |
+| 5 | **VQA/E4:** chủ dự án trích lại phương án `NOT_RUN` khi trả lời; ghi `NOT_RUN`. | Hiểu từ tin nhắn; chủ dự án nên báo nếu hiểu sai |
+| 6 | **G2-1 thu gọn:** việc C (câu xác nhận phạm vi) đã xong (mục 1). Việc A (xác nhận TB729 là Thông báo 729/TB-UBND ngày 25/06/2025) và việc B (hai dòng điều khoản chỉ yêu cầu ghi nguồn) **chưa được chủ dự án xác nhận đã làm**; gói pilot chưa dựng cho đến khi có xác nhận. Phiên điều phối đã xem ảnh trang 1 TB729 (khớp) và hai dòng điều khoản (hanoi_notice_page.txt dòng 167, qhkt_current.txt dòng 198). | PARTIAL |
+
+## Điều mở lại do quyết định 4 (chưa làm, cần chủ dự án cho phép từng bước)
+
+- Hiện thực Deepparse (`DP-ZS-FT` và `DP-FT-FT`, [model_matrix](../sprint_03/model_matrix.md)) cần cài thư viện Deepparse (mới), tải trọng số/embedding qua mạng và dung lượng ổ D. Dung lượng ổ D hiện 14,3 GiB; kích thước tải **chưa đo** (cần kiểm trước khi hứa). `requirements.txt` hiện không có Deepparse và AGENTS.md không cho cài mới nếu chưa có phép.
+- Kết quả Deepparse trên test Sprint 3 là hậu nghiệm (test đã bị quan sát); hàng này báo riêng, không dùng để chọn gì.
