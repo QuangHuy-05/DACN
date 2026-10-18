@@ -1,0 +1,407 @@
+% Chương "Kết quả thực nghiệm và phân tích" — bản nháp phần 1 (G3-1): T2, T1/H5, phân tích lỗi, evaluation card, giới hạn.
+% Mọi con số có một dòng trong docs/report/number_sources.csv; kiểm bằng: python -m scripts.79_check_report_numbers
+% Không viết số trong tiêu đề mục. Định danh, đường dẫn, ngày, địa chỉ ví dụ đặt trong \data, \bc, \src, \ngay, \rel,
+% \lbl, \idm, \file, \addr, \texttt để script không coi là số kết quả.
+
+\chapter{Kết quả thực nghiệm và phân tích}
+\label{chap:results}
+
+Chương này trình bày kết quả của ba bài toán T0, T1, T2 và các giả thuyết của đề cương. Bản nháp này là \emph{\phan{1}}:
+thiết lập đánh giá, kết quả T2, kết quả T1 và giả thuyết H5, phân tích lỗi của T1 và T2, evaluation card, giới hạn.
+Kết quả T0, các giả thuyết H2--H4, thí nghiệm E1 và kết quả của \nhom{2} thuộc \emph{\phan{2}}; các mục tương ứng được để trống.
+
+Mọi con số trong chương được đọc từ file kết quả đã commit của \sprint{4} (thư mục \file{data/processed/evaluation/sprint04/})
+hoặc từ các báo cáo \sprint{4} đã review: \bc{09}, \bc{10}, \bc{14} và \bc{19}. Nguồn của từng số nằm ở \file{docs/report/number_sources.csv} và
+được kiểm tự động bằng \file{scripts/79_check_report_numbers.py}. Kết quả âm được giữ nguyên; trạng thái giả thuyết lấy đúng
+theo \bc{14}, không nâng hạng.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Thiết lập đánh giá}
+\label{sec:setup}
+
+\subsection{Nguyên tắc chung}
+
+\begin{itemize}
+  \item \textbf{Test \sprint{3} đã bị quan sát.} Tập test gồm 100 mẫu đã được dùng và xem kết quả ở \sprint{3}. Mọi số trên
+        test vì vậy là \emph{hậu nghiệm} và mang nhãn \lbl{POST_HOC_SECONDARY}. Không hệ thống, luật, seed hay ngưỡng nào
+        được chọn bằng test.
+  \item \textbf{Khai báo trước khi chấm.} Danh sách hệ thống, luật mặc định và seed được ghi vào \file{run_manifest.json}
+        của từng run trước bước chấm điểm.
+  \item \textbf{Abstain và lỗi im lặng.} Abstain luôn tính là không đúng. \emph{Lỗi im lặng} là câu trả lời sai mà hệ thống
+        không kèm cảnh báo. \lbl{NO_MATCH} là thất bại \emph{có} cảnh báo và vẫn nằm trong mẫu số.
+  \item \textbf{Khoảng tin cậy.} \cinf{} là bootstrap percentile theo cụm, B = 10.000 lần lấy mẫu lại; seed của T2 là
+        20261014, của T1 \tang{1} là 20261015, của T1 huấn luyện lại cục bộ là 20261016. Số cụm \(k\) được ghi cạnh CI.
+        Lát cắt không có mẫu ghi \lbl{NOT_EVALUABLE_NO_SUPPORT}; CI khi mọi mẫu cho cùng kết quả ghi \lbl{DEGENERATE}.
+\end{itemize}
+
+\subsection{Dữ liệu cho T2}
+
+\textbf{\data{07}} gồm 600 cặp địa chỉ cũ--mới quan sát trực tiếp từ OSM diff, đã đối chiếu với cạnh tương ứng của bảng
+\file{vietnam-sap-nhap-phuong-xa.csv}. \data{07} chỉ có hai loại ánh xạ: \rel{B/N-1} (244 cặp) và \rel{M/M-N} (356 cặp);
+loại \rel{A/1-N} và \rel{C/1-1} là \lbl{NOT_EVALUABLE_NO_SUPPORT}. Tập này hẹp: 23 mã phường mới; 69 chuỗi đơn vị cũ thô,
+sau chuẩn hóa còn 49 đơn vị cũ; 441 trên 600 cặp ở Hà Nội; một đơn vị cũ chiếm 299 cặp.
+
+\textbf{Bảng tra} là gazetteer có 10.597 cạnh nguyên tử, 10.035 đơn vị cũ và 3.316 đơn vị mới. Phân theo quan hệ:
+\rel{B} 9.432 cạnh, \rel{M} 1.030, \rel{C} 132, \rel{A} 3. T2 tra bằng tên đơn vị, không dùng mã cũ.
+
+\textbf{\data{06}} gồm 600 chuỗi lai sinh tổng hợp (kiểu C1 420, C2 120, C3 60), dùng cho phần T2 của H5; 599 chuỗi có gold.
+
+Đầu vào được khớp với bảng ở ba mức chuẩn hóa tên: \lbl{N0} (chuỗi thô), \lbl{N1} (chuẩn hóa của
+\file{administrative_mapping.py}) và \lbl{N2} (thêm alias đã kiểm chứng trong \file{administrative_alias.py}).
+Điều kiện chính là \emph{oracle-segmentation}: hệ thống nhận span hành chính đúng, nên số đo chỉ phản ánh bước tra bảng.
+
+\subsection{Dữ liệu cho T1}
+
+\begin{itemize}
+  \item \textbf{Test \sprint{3}:} 64 mẫu đủ điều kiện chấm T1, 33 cụm, lớp \lbl{Lai} chỉ có 5 mẫu (\lbl{LOW_SUPPORT}).
+  \item \textbf{Stress track} (tổng hợp, không thay thế test): \lbl{t1_synth_eval} gồm 2.195 mẫu (cu 987, moi 329,
+        \lbl{Lai} 879), 365 cụm; \lbl{t1_data06_heldout} gồm 580 mẫu chỉ có lớp \lbl{Lai}, 48 cụm.
+  \item \textbf{Huấn luyện bộ phân loại T1 tổng hợp:} 105 dòng, 35 dòng mỗi lớp.
+\end{itemize}
+
+Cụm của T1 là \lbl{admin_group_key} (tỉnh, huyện, phường của địa chỉ); các tập tổng hợp được chia theo nhóm rời nhau.
+
+\subsection{Hệ thống}
+
+Bảng~\ref{tab:systems} liệt kê các hệ thống được đánh giá; luật tra bảng của T2 khác nhau ở cách xử lý khóa có nhiều đích.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Hệ thống được đánh giá ở T2 và T1 (định nghĩa đầy đủ trong \texttt{run\_manifest.json} của từng run).}
+\label{tab:systems}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Hệ thống & Bài toán & Mô tả \\
+\midrule
+\lbl{STRICT} & T2 & Chỉ trả lời khi khóa nguồn có đúng một đích; nhiều đích thì abstain có cảnh báo. \\
+\lbl{DEFAULT-MAIN} & T2 & Luôn trả một đích: chọn đích ``nhập chủ yếu''; không cảnh báo. \\
+\lbl{DEFAULT-FIRST} & T2 & Luôn trả một đích: chọn đích đầu tiên trong bảng; không cảnh báo. \\
+\lbl{SINGLE-VERSION} & T2 & Không biết phiên bản: khớp tên phường có loại đơn vị trong tỉnh đích. \\
+\lbl{T2-VNADMIN} & T2 & Nhánh mặc định của thư viện \texttt{vietnamadminunits}, geocoder bị tắt; chỉ chiều cũ→mới. \\
+\lbl{T2-STREET} & T2 (E2) & Dùng chỉ mục tên đường để chọn đích; khi không có bằng chứng thì rơi về luật mặc định. \\
+\lbl{HEUR-JW} & T0, T1 & Baseline luật Jaro--Winkler với gazetteer hai thời điểm. \\
+\lbl{PROPOSED-DYN} & T0, T1 & Mô hình đề xuất: PhoBERT + CRF, đầu T1 có ngưỡng và margin cố định. \\
+\lbl{T1-PIPE-*} & T1 & Span hành chính của một mô hình T0 (CRF, PCRF, DYN) rồi tra gazetteer theo luật của HEUR-JW. \\
+\lbl{T1-FEAT} & T1 & Hồi quy logistic trên đặc trưng văn bản và gazetteer, huấn luyện trên tập tổng hợp. \\
+\lbl{T1-HEAD-PROBE} & T1 & Đầu tuyến tính trên vector CLS đóng băng của checkpoint DYN huấn luyện lại. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Kết quả T2: ánh xạ đơn vị hành chính hai chiều}
+\label{sec:t2}
+
+\subsection{Kết quả chính}
+
+Bảng~\ref{tab:t2main} cho accuracy theo cặp ở điều kiện oracle, mức \lbl{N2}, trên toàn bộ \data{07}. Chiều cũ→mới dùng
+cụm là đơn vị cũ chuẩn hóa (\(k = 49\)); chiều mới→cũ dùng cụm là phường mới (\(k = 23\)).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{T2 trên \data{07}, oracle, \texttt{N2}. Lỗi im lặng tính trên 600 cặp.}
+\label{tab:t2main}
+\begin{tabular}{@{}l c r c r@{}}
+\toprule
+ & \multicolumn{2}{c}{cũ → mới} & \multicolumn{2}{c}{mới → cũ} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Hệ thống & Accuracy [\cinf{}] & Im lặng & Accuracy [\cinf{}] & Im lặng \\
+\midrule
+\lbl{STRICT} & 0,407 [0,158; 0,927] & 0 & 0,000 (\lbl{DEGENERATE}) & 0 \\
+\lbl{DEFAULT-MAIN} & 0,965 [0,831; 1,000] & 21 & 0,077 [0,040; 0,224] & 554 \\
+\lbl{DEFAULT-FIRST} & 0,955 [0,812; 0,997] & 27 & 0,037 [0,013; 0,196] & 578 \\
+\lbl{SINGLE-VERSION} & 0,087 [0,016; 0,297] & 8 & 0,087 [0,017; 0,419] & 89 \\
+\lbl{T2-VNADMIN} & 0,962 [0,823; 1,000] & 21 & \lbl{NOT_SUPPORTED} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Bất đối xứng hai chiều (E3, \lbl{SUPPORTED}).} Với \lbl{DEFAULT-MAIN}, accuracy giảm từ 0,965 (cũ→mới) xuống
+0,077 (mới→cũ). Hiệu là 0,888, CI theo cụm phường mới [0,776; 0,930] (\(k = 23\)); có 533 cặp đúng ở chiều xuôi và sai ở
+chiều ngược, không có cặp nào theo hướng ngược lại. Lỗi im lặng tăng từ 21 lên 554 trên 600 cặp (92,3\%).
+
+Nguyên nhân là cấu trúc của cuộc cải cách, không phải độ khó của mô hình. Trên toàn bộ bảng tra, 95,3\% khóa cũ có đúng một
+đích, trong khi chỉ 4,1\% khóa mới có đúng một nguồn. Mỗi phường mới nhận đất từ trung bình 3,20 phường cũ, tối đa 15. Trần
+accuracy của mọi luật chọn một đích cố định cho mỗi khóa là 94,7\% ở chiều cũ→mới và 31,3\% ở chiều mới→cũ. Từ tên phường
+mới không thể suy ra phường cũ nếu thiếu bằng chứng thêm (số nhà, tên đường, tọa độ). Vì vậy ở chiều mới→cũ, thiết kế đúng là
+trả danh sách ứng viên hoặc abstain: \lbl{STRICT} abstain ở 600/600 cặp và không có lỗi im lặng nào. Kết luận ``do cấu trúc''
+là suy luận từ các số đo trên; đóng góp riêng của từng yếu tố không được tách bằng thí nghiệm riêng \src{\bc{09} §9}.
+
+\textbf{Con số 0,965 phải đọc kèm cách lấy mẫu.} \lbl{DEFAULT-MAIN} đúng 335/335 cặp thuộc dạng ``tách --- nhập chủ yếu''
+và sai 21/21 cặp thuộc dạng ``tách --- một phần''. Mức 0,965 vì vậy phản ánh tỷ lệ hai dạng này trong \data{07}, không phải
+chất lượng chung của luật. Thêm nữa, \data{07} được xác minh bằng chính CSV nguồn của bảng tra, nên ở mức \lbl{N2}
+candidate-recall bằng 1,000 \emph{do cấu trúc} (tính vòng lặp bảng--benchmark): accuracy chỉ đo việc chọn đúng ứng viên, không
+đo độ phủ của bảng trên địa chỉ ngoài \data{07} \src{\bc{09} §10}.
+
+\subsection{Chuẩn hóa tên và điều kiện pipeline}
+
+Chuẩn hóa tên ảnh hưởng mạnh hơn mọi khác biệt giữa các luật chọn (Bảng~\ref{tab:t2norm}). Chuỗi OSM thô gần như không khớp
+bảng; 65 dòng chỉ khớp được sau khi áp alias đã kiểm chứng.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Độ nhạy theo mức chuẩn hóa, \texttt{DEFAULT-MAIN}, cũ→mới, 600 cặp.}
+\label{tab:t2norm}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Mức & Khớp khóa & Accuracy & \lbl{NO_MATCH} & Im lặng \\
+\midrule
+\lbl{N0} & 5 & 0,008 & 595 & 0 \\
+\lbl{N1} & 535 & 0,860 & 65 & 19 \\
+\lbl{N2} & 600 & 0,965 & 0 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi span lấy từ mô hình thay cho span gold (điều kiện pipeline, cũ→mới, \lbl{DEFAULT-MAIN}), accuracy là 0,950 với
+\lbl{HEUR-JW} (coverage 0,988) và 0,935 với \lbl{CRF-INDEP} (coverage 0,970). Lỗi tách span chủ yếu làm giảm độ phủ; chiều
+mới→cũ không đổi (0,077) vì chuỗi hai cấp của hệ mới luôn được tách đúng. Pipeline với span neural chưa chạy.
+
+\subsection{E2: tên đường có giúp chọn đích không}
+
+\lbl{T2-STREET} với bộ lọc rò rỉ nghiêm ngặt \lbl{L2} đạt 0,993 so với 0,965 của luật mặc định cùng dự phòng; hiệu +0,028,
+CI theo cụm đơn vị cũ [0,000; 0,135] (\(k = 49\)); 17 cặp chỉ \lbl{T2-STREET} đúng và 0 cặp chỉ luật mặc định đúng.
+
+\textbf{Trạng thái E2: \lbl{INCONCLUSIVE}.} Mỗi đơn vị cũ trong \data{07} chỉ có một đích quan sát, nên trần của luật ``nhớ
+một đích cho mỗi đơn vị'' là 1,000. Một chỉ mục tên đường đạt điểm cao mà không cần phân biệt các đích bên trong cùng một đơn
+vị cũ; thí nghiệm không tách được hai cơ chế này. Ngoài ra hàng xóm cùng đường vẫn nằm trong chỉ mục, nên 0,993 là cận trên
+của lợi ích \src{\bc{09} §6}.
+
+\textbf{Sau G2-6.} Kiểm khả thi dữ liệu \src{\bc{19} §2} tìm 50 đơn vị cũ có dòng OSM hợp lệ, trong đó 0 đơn vị có nhiều hơn
+một đích hợp lệ khớp cạnh gazetteer (0 dòng, 0 cụm). Trong 21 đơn vị cũ có nhiều đích ở dạng chuỗi thô, 15 đơn vị không còn dòng
+hợp lệ nào nên chưa đánh giá được. G2-6 kết luận E2 cần nguồn mới (\lbl{NEEDS_NEW_SOURCE}). Gói G2-7a đang kiểm 298 dòng OSM có
+tên phường mới không nhận ra; khi viết bản nháp này gói đó chưa có kết quả, nên chương không nêu kết luận nào về chúng.
+
+\subsection{Phần T2 của H5 và loại A, C}
+
+\textbf{Chuỗi lai (\data{06}).} Nếu coi chuỗi lai là địa chỉ cũ, \lbl{DEFAULT-MAIN} cho 415 cặp đúng, 178 \lbl{NO_MATCH} có
+cảnh báo và 6 lỗi im lặng trên 599 chuỗi. Nếu coi là địa chỉ mới, mọi hệ tra bảng đúng 540 chuỗi và thất bại có cảnh báo ở
+59 chuỗi kiểu C3, không có lỗi im lặng. Tra bảng không thất bại hoàn toàn trên chuỗi lai.
+
+\textbf{Tên trùng giữa hai hệ (tình huống D).} Với \lbl{SINGLE-VERSION} trên \data{07}, chiều mới→cũ, nhóm D có 141 cặp,
+trong đó 89 lỗi im lặng (63,1\% trong nhóm). Định nghĩa D ở đây là của \bc{09} \src{§7.2} và không so được với thẻ D của T1.
+
+\textbf{Loại A và C.} Không đo được trên \data{07}. Theo G2-6, bảng tra có 3 cạnh \rel{A} và 0 dòng OSM quan sát hợp lệ cho
+chúng (\lbl{NOT_FEASIBLE}); có 132 cạnh \rel{C} và 0 dòng quan sát hợp lệ (\lbl{NEEDS_NEW_SOURCE}). Không dựng cặp A từ
+snapshot vì thiếu hình học phân định lãnh thổ.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Kết quả T1 và giả thuyết H5}
+\label{sec:t1}
+
+\subsection{Test \sprint{3}}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{T1 trên test \sprint{3} (\texttt{POST\_HOC\_SECONDARY}), 64 mẫu, 33 cụm, \texttt{Lai} có 5 mẫu. Checkpoint \sprint{3} (Kaggle).}
+\label{tab:t1test}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Hệ thống & Accuracy [\cinf{}] & Macro-F1 & \lbl{Lai} đúng & Abstain \\
+\midrule
+Mốc đa số (cu) & 0,734 [0,590; 0,921] & 0,282 & 0/5 & 0 \\
+\lbl{HEUR-JW} & 0,922 [0,837; 0,979] & 0,925 & 5/5 & 3 \\
+\lbl{PROPOSED-DYN} & 0,719 [0,542; 0,846] & 0,563 & 0/5 & 12 \\
+\lbl{T1-PIPE-CRF} & 0,938 [0,841; 0,988] & 0,985 & 5/5 & 4 \\
+\lbl{T1-PIPE-PCRF} & 0,969 [0,906; 1,000] & 0,982 & 5/5 & 2 \\
+\lbl{T1-PIPE-DYN} & 0,969 [0,906; 1,000] & 0,982 & 5/5 & 2 \\
+\lbl{T1-FEAT} & 0,703 [0,477; 0,846] & 0,664 & 5/5 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Mô hình đề xuất kém baseline luật.} \lbl{PROPOSED-DYN} thấp hơn \lbl{HEUR-JW} 0,203 accuracy, hiệu −0,203 với CI
+ghép cặp theo cụm [−0,389; −0,058]; McNemar \(b/c\) = 3/16, \(p\) = 0,0044 (McNemar giả định các mẫu độc lập nên \(p\) chỉ
+tham khảo). Với checkpoint Kaggle này, chẩn đoán từ prediction đã freeze cho thấy lỗi nằm ở đầu T1, không ở ngưỡng: không mẫu \lbl{Lai} nào có \lbl{Lai}
+là lớp xác suất cao nhất (0/5); trung vị posterior(\lbl{Lai}) là 0,147 trên mẫu \lbl{Lai} và 0,110 trên mẫu cu, hai phân phối
+chồng nhau. Ngưỡng chỉ thêm một loại lỗi khác: 10 mẫu cu bị đẩy sang \lbl{khong_ro}; bỏ ngưỡng thì accuracy tăng từ 0,7188 lên
+0,8594. Con số argmax là chẩn đoán trên dữ liệu đã quan sát, không phải cấu hình đề xuất.
+
+\textbf{T1 tốt nhất đến từ gazetteer.} Thay span của \lbl{HEUR-JW} bằng span của PhoBERT-CRF hoặc DYN mà giữ bước tra
+gazetteer cho 0,969. So với \lbl{HEUR-JW}, hiệu là +0,047, CI [0,000; 0,103], McNemar \(p\) = 0,25: \emph{không phân biệt
+được}. Điều này không có nghĩa hai hệ tương đương; test chỉ có 64 mẫu. Lợi thế T1 trên test đến từ tri thức gazetteer, không từ
+chất lượng tách span \src{\bc{10} §8}.
+
+\subsection{Checkpoint huấn luyện lại cục bộ}
+
+Bảng~\ref{tab:t1local} dùng sáu checkpoint huấn luyện lại trên CPU cục bộ (seed 42, 1337, 2025), nhãn
+\lbl{LOCAL_CPU_RETRAINED}. Các hàng này \emph{không trộn} với hàng Kaggle ở Bảng~\ref{tab:t1test}: seed danh nghĩa trùng nhưng
+là lần huấn luyện khác. Mean ± std với \(n = 3\) là mô tả, không phải suy luận thống kê.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{T1, \texttt{LOCAL\_CPU\_RETRAINED}, mean ± std qua ba seed. Hai cột sau là stress track.}
+\label{tab:t1local}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Hệ thống & Test & \lbl{t1_synth_eval} & \lbl{t1_data06_heldout} \\
+ & accuracy & accuracy & recall \lbl{Lai} \\
+\midrule
+DYN, ngưỡng cố định & 0,740 ± 0,092 & 0,541 ± 0,090 & 0,048 ± 0,084 \\
+DYN, argmax (chẩn đoán) & 0,880 ± 0,018 & 0,609 ± 0,019 & 0,074 ± 0,126 \\
+\lbl{T1-PIPE-PCRF} & 0,969 ± 0,000 & 0,494 ± 0,005 & 0,295 ± 0,000 \\
+\lbl{T1-HEAD-PROBE} & 0,849 ± 0,018 & 0,752 ± 0,004 & 0,242 ± 0,142 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả âm lặp lại ở checkpoint cục bộ. Trên test, DYN có ngưỡng đạt 0,740 ± 0,092 và thấp hơn \lbl{HEUR-JW} ở cả ba seed:
+hiệu −0,219 / −0,078 / −0,250 (seed 42 / 1337 / 2025); CI ghép cặp của seed 1337 là [−0,253; 0,073], chứa \hang{0}. Recall
+\lbl{Lai} trên \lbl{t1_data06_heldout} là 0,000 / 0,145 / 0,000 theo cùng thứ tự seed: seed 1337 tách được một phần
+(CI [0,032; 0,281]) nhưng vẫn dưới \lbl{HEUR-JW} (0,295); hai seed còn lại không tách được. Biến thiên giữa seed nằm chủ yếu ở
+số mẫu bị từ chối dưới ngưỡng; accuracy argmax ổn định hơn.
+
+\subsection{Stress track \tang{1}}
+
+Trên tập tổng hợp, \lbl{HEUR-JW} chỉ đạt accuracy 0,498 trên \lbl{t1_synth_eval} và recall \lbl{Lai} 0,295 (171/580) trên
+\lbl{t1_data06_heldout}; \lbl{T1-FEAT} đạt 0,892 và 0,548. Lỗi của \lbl{HEUR-JW} tập trung ở tên phường trùng giữa hai hệ
+(thẻ D): trên \lbl{t1_data06_heldout}, nhóm ``C và D'' đúng 3/355, nhóm ``C không D'' đúng 168/225. 5 mẫu \lbl{Lai} của test
+đều thuộc nhóm ``C không D'', nên test \sprint{3} không đo được điểm yếu này. \lbl{T1-FEAT} lại kém \lbl{HEUR-JW} trên test (0,703
+so với 0,922): bộ phân loại có thể học dấu vết cách viết của từng nguồn dữ liệu tổng hợp. Đây là suy luận, chưa có thí nghiệm cô
+lập nguồn \src{\bc{10} §8}.
+
+\subsection{Trạng thái H5}
+
+\textbf{H5: \lbl{NOT_SUPPORTED}} (theo \bc{14}). Vế ``mô hình nhận biết phiên bản vượt trội ở lớp \lbl{Lai}'' không được ủng
+hộ. Trên test, \lbl{PROPOSED-DYN} (checkpoint Kaggle) đúng 0/5 mẫu \lbl{Lai} và kém \lbl{HEUR-JW}. Với checkpoint cục bộ,
+accuracy của DYN thấp hơn \lbl{HEUR-JW} trên test ở cả ba seed (CI ghép cặp của seed 1337 chứa \hang{0}); với lớp \lbl{Lai} trên test, DYN đúng 0/5 ở seed 42 và 2025, còn seed 1337 tách
+được một phần (2/5). Vế ``\lbl{Lai} là lớp khó nhất'' không kết luận được ở dạng tổng quát: với \lbl{HEUR-JW} trên \lbl{t1_synth_eval},
+lớp moi còn khó hơn; điều đo được là tác động của tên trùng giữa hai hệ.
+
+Hai cảnh báo áp cho mọi số về \lbl{Lai}. Thứ nhất, \lbl{Lai} của test, của \data{06} và của tập tổng hợp đều sinh bằng cùng
+một generator từ cùng nguồn OSM; kết quả trên chúng không chứng minh tổng quát sang địa chỉ lai do người thật viết. Thứ hai,
+support \lbl{Lai} trên test chỉ là 5 mẫu (\lbl{LOW_SUPPORT}).
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Kết quả T0}
+\label{sec:t0}
+
+\emph{(\Phan{2} — chưa viết.)}
+
+\section{Giả thuyết H2--H4 và thí nghiệm E1}
+\label{sec:h2h4}
+
+\emph{(\Phan{2} — chưa viết.)}
+
+\section{Kết quả của \nhom{2}}
+\label{sec:group2}
+
+\emph{(\Phan{2} — chưa viết; thêm khi các gói của \nhom{2} có kết quả.)}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Phân tích lỗi định tính}
+\label{sec:errors}
+
+Các ví dụ dưới đây lấy nguyên từ prediction đã lưu; địa chỉ thuộc \data{07} hoặc test \sprint{3} (đã có trong repository). Lời
+giải thích nguyên nhân là suy luận của người viết từ dữ liệu của từng ví dụ.
+
+\subsection{Lỗi T2}
+
+\textbf{Lỗi im lặng mới→cũ} (\idm{way:1216036378}, \file{t2_baseline_20261014_v1/predictions.jsonl}, \lbl{DEFAULT-MAIN},
+\lbl{N2}, oracle). Địa chỉ mới \addr{11, Phố Khúc Hạo, Phường Ba Đình, Thành phố Hà Nội}; gold cũ là Phường Điện Biên,
+Quận Ba Đình. Khóa mới có 10 ứng viên cũ; luật mặc định chọn Phường Quán Thánh và không cảnh báo. Không có thông tin nào trong
+khóa mới để chọn đúng: đây là dạng lỗi chiếm đa số ở chiều mới→cũ.
+
+\textbf{Ca \rel{M} ``một phần''} (\idm{way:1301699235}, cùng file, cũ→mới). Địa chỉ cũ \addr{11, Phố Ngọc Hà, Phường Đội
+Cấn, Quận Ba Đình, Hà Nội}; gold mới là Phường Ba Đình (mã \idm{00004}), dạng sáp nhập ``tách --- một phần''. Khóa cũ có 2
+ứng viên; \lbl{DEFAULT-MAIN} chọn đích ``nhập chủ yếu'' là Phường Ngọc Hà, sai và không cảnh báo. Địa chỉ này nằm ở phần lãnh
+thổ được tách sang Phường Ba Đình; luật chỉ dựa trên khóa phường cũ không thể biết điều đó, muốn đúng cần số nhà, tên đường hoặc
+tọa độ.
+
+\textbf{\lbl{NO_MATCH} do chuẩn hóa} (\idm{way:1046076451}, cùng file, cũ→mới). Địa chỉ cũ \addr{8/21, Đường 49B, Thảo
+Điền, Quận 2, Ho Chi Minh City}. Ở \lbl{N1}, tên phường thiếu tiền tố và tên tỉnh tiếng Anh nên không khớp khóa nào
+(\lbl{NO_MATCH}, có cảnh báo). Ở \lbl{N2}, alias đã kiểm chứng đưa về đúng 1 ứng viên, Phường An Khánh, Thành phố Hồ Chí Minh,
+và câu trả lời đúng. Ví dụ cho thấy lỗi kiểu này là lỗi có cảnh báo, sửa được bằng chuẩn hóa, khác hẳn lỗi im lặng ở trên.
+
+\subsection{Lỗi T1}
+
+Ba ví dụ thuộc test \sprint{3}; prediction ở \file{t1_h5_20261015_v1/predictions.jsonl}, posterior ở
+\file{t1_h5_20261015_v1/tables/dyn_diagnosis_samples.csv}.
+
+\textbf{\lbl{Lai} bị DYN đoán sai} (\idm{s3_38b0ef3084056c55}). Chuỗi \addr{18, Phố Hàng Cót, Phường Hoàn Kiếm, Quận Hoàn
+Kiếm, Hà Nội}; gold \lbl{Lai}: phường theo tên mới đi cùng quận của hệ cũ. DYN trả cu với posterior cu 0,869 và posterior
+\lbl{Lai} chỉ 0,125. \lbl{HEUR-JW} và \lbl{T1-PIPE-*} trả \lbl{Lai}: bước tra gazetteer nhận Phường Hoàn Kiếm là đơn vị của hệ
+mới và Quận Hoàn Kiếm là đơn vị của hệ cũ. Cấu trúc bề mặt của chuỗi (đủ bốn cấp, có quận) giống hệt địa chỉ cũ; nhiều khả năng đầu T1 dựa vào dạng bề mặt đó.
+
+\textbf{T1-PIPE đúng, DYN sai} (\idm{s3_224ae519b196f730}). Chuỗi \addr{31 - Núi Thành - Phường 13 - Tân Bình - Thành phố
+Hồ Chí Minh}; gold cu. DYN trả moi với posterior moi 0,860; \lbl{T1-PIPE-PCRF} và \lbl{T1-PIPE-DYN} trả cu;
+\lbl{HEUR-JW} trả \lbl{khong_ro}. Chuỗi dùng dấu gạch ngang thay dấu phẩy và không có chữ ``Quận'' trước Tân Bình; khi thiếu
+dấu hiệu cấp huyện, đầu T1 nghiêng về hệ mới, còn bước tra gazetteer vẫn nhận ra \addr{Phường 13} của Tân Bình là đơn vị cũ.
+
+\textbf{Ca \lbl{khong_ro}} (\idm{s3_e64a931f475f80a7}, thẻ D). Chuỗi \addr{114, Phố Bồ Sơn, Phường Võ Cường, Thành phố Bắc
+Ninh, Tỉnh Bắc Ninh}; gold cu. Argmax của DYN là cu nhưng độ tin cậy 0,627 dưới ngưỡng 0,7 nên kết quả là \lbl{khong_ro};
+\lbl{HEUR-JW} và \lbl{T1-PIPE-*} trả cu. Phường Võ Cường có tên ở cả hai hệ; posterior bị chia giữa cu và \lbl{Lai}. Đây là
+loại lỗi mà ngưỡng gây ra, khác với lỗi của đầu T1 ở ví dụ \lbl{Lai}.
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Evaluation card}
+\label{sec:card}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evaluation card cho phần T2 và T1 của chương.}
+\label{tab:card}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Mục & Nội dung \\
+\midrule
+Nhiệm vụ & T2: cho một đơn vị hành chính ở một hệ (cũ hoặc mới), trả đơn vị tương ứng ở hệ kia, theo hai chiều.
+  T1: phân loại hệ quy chiếu của một chuỗi địa chỉ thành cu, moi hoặc \lbl{Lai}; được phép abstain (\lbl{khong_ro}). \\
+Dữ liệu T2 & \data{07}: 600 cặp quan sát trực tiếp (OSM diff, số nhà và tên đường không đổi), đối chiếu cạnh của
+  \file{vietnam-sap-nhap-phuong-xa.csv}; chỉ có \rel{B} và \rel{M}. \data{06}: 600 chuỗi lai tổng hợp. Bảng tra: 10.597 cạnh. \\
+Dữ liệu T1 & Test \sprint{3}: 64 mẫu đủ điều kiện, gold do một người gán có AI hỗ trợ, IAA \lbl{NOT_MEASURED}. Stress track:
+  \lbl{t1_synth_eval} 2.195 mẫu và \lbl{t1_data06_heldout} 580 mẫu, sinh tổng hợp, chia nhóm rời nhau theo
+  \lbl{admin_group_key}. \\
+Metric & T2: accuracy theo cặp (abstain tính là sai), coverage, số lỗi im lặng, candidate-recall. T1: accuracy, macro-F1 ba
+  lớp, precision/recall/F1 của \lbl{Lai}, số abstain. \\
+CI & Bootstrap percentile theo cụm, B = 10.000. T2 cũ→mới: cụm đơn vị cũ, \(k = 49\); T2 mới→cũ và E3: cụm phường mới,
+  \(k = 23\). T1: cụm \lbl{admin_group_key}, test \(k = 33\), \lbl{t1_synth_eval} \(k = 365\), \lbl{t1_data06_heldout}
+  \(k = 48\). Hiệu ghép cặp trên cùng mẫu; McNemar chính xác chỉ để tham khảo. \\
+Hệ thống & Bảng~\ref{tab:systems}. Luật, seed và danh sách hệ khai báo trong \file{run_manifest.json} trước khi chấm. \\
+Phần cứng & T2 và T1 \tang{1}: CPU cục bộ, môi trường WSL; run T2 mất 41,4 giây. Checkpoint \sprint{3}: Kaggle GPU T4.
+  \lbl{LOCAL_CPU_RETRAINED}: CPU cục bộ, 6 luồng, \texttt{torch 2.8.0+cpu}. \\
+Giới hạn & Mục~\ref{sec:limits}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Giới hạn và đe dọa tính hợp lệ}
+\label{sec:limits}
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Test đã bị quan sát.} Mọi số trên test \sprint{3} là hậu nghiệm; CI chỉ phản ánh dao động do lấy mẫu, không phản
+        ánh việc test đã được nhìn thấy.
+  \item \textbf{Con số 0,965 của T2 không tổng quát.} Nó do tỷ lệ ``nhập chủ yếu'' so với ``một phần'' trong \data{07} quyết
+        định, và candidate-recall 1,000 là hệ quả của việc benchmark được xác minh bằng chính bảng tra (tính vòng lặp).
+  \item \textbf{\data{07} hẹp.} Chỉ có \rel{B} và \rel{M}; 23 phường mới; 49 đơn vị cũ; một đơn vị cũ chiếm 299 cặp. CI theo
+        cụm vì vậy rộng, và mỗi đơn vị cũ chỉ có một đích quan sát nên không đo được việc chọn đích bên trong một đơn vị (E2).
+  \item \textbf{\lbl{Lai} cùng một generator, support thấp.} \lbl{Lai} của test, \data{06} và tập tổng hợp sinh từ cùng một
+        generator; support \lbl{Lai} trên test là 5 (\lbl{LOW_SUPPORT}). Không có \lbl{Lai} do người thật viết.
+  \item \textbf{``Không phân biệt được'' không phải ``tương đương''.} Khi CI của hiệu chứa \hang{0} (ví dụ \lbl{T1-PIPE-PCRF} so với
+        \lbl{HEUR-JW}), chương chỉ kết luận rằng dữ liệu không đủ để phân biệt hai hệ.
+  \item \textbf{Hai nhóm checkpoint tách riêng.} Hàng \lbl{LOCAL_CPU_RETRAINED} (CPU cục bộ) không trộn với hàng Kaggle seed 42
+        của \sprint{3}; ba seed là ước lượng thô của biến thiên, cùng một test nên không độc lập về mẫu.
+  \item \textbf{Nhãn gold.} Gold do một người gán có AI hỗ trợ; IAA chưa đo, nên CI không phản ánh nhiễu nhãn.
+  \item \textbf{Gazetteer.} Mã cũ còn partial (2.187 mã chưa xác minh); hai bản chụp trước và sau \ngay{01/07/2025} không phải
+        lịch sử hiệu lực pháp lý. T2 tra bằng tên nên không phụ thuộc mã cũ, nhưng alias có thể che lỗi gắn nhầm tỉnh hoặc huyện.
+  \item \textbf{Giả định của kiểm định.} McNemar giả định các cặp độc lập, trong khi mẫu đến từ ít cụm; kết luận dựa vào CI cụm.
+  \item \textbf{Phạm vi hệ thống.} \lbl{T2-VNADMIN} chạy với geocoder bị tắt nên chỉ đo nhánh mặc định của thư viện;
+        pipeline T2 chỉ chạy với span của \lbl{HEUR-JW} và \lbl{CRF-INDEP}; \lbl{T1-FEAT} huấn luyện trên 105 dòng.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\section{Nối sang T3}
+\label{sec:t3}
+
+T3 (đối sánh hai địa chỉ qua mốc \ngay{01/07/2025}) chỉ được đặc tả ở ĐACN, không hiện thực \src{\bc{20}}. Đặc tả
+dùng T0, T1, T2 làm thành phần và phản ánh hai kết quả của chương này. Thứ nhất, vì chiều mới→cũ của T2 bất định do cấu trúc và
+luật mặc định gây lỗi im lặng, T3 không chọn đích mặc định: nhiều ứng viên làm cặp lãnh thổ thành ``chồng lấn chung'', và kết
+luận khi đó là \lbl{SAME_CONDITIONAL} (cùng nơi, có điều kiện) thay vì ép cùng hay khác. Thứ hai, khi T1 trả \lbl{Lai},
+\lbl{khong_ro} hoặc tên phường có ở cả hai hệ (tình huống D), T3 giữ giả thuyết của cả hai hệ thay vì tin một nhãn T1 duy nhất.

@@ -1,0 +1,56 @@
+% Khung tối thiểu để biên dịch chương kết quả (G3-1). Biên dịch bằng XeLaTeX, xem docs/report/README.md.
+% Khi trường có mẫu báo cáo, chỉ cần thay lớp tài liệu và phần mở đầu; chapter_results.tex giữ nguyên.
+\documentclass[a4paper,12pt,oneside]{report}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+
+\usepackage[a4paper,left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[section]{placeins}   % bảng không trôi qua ranh giới \section
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\setlist{itemsep=0.2em,topsep=0.3em}
+\captionsetup{font=small,labelfont=bf}
+\urlstyle{tt}
+
+% Macro dùng trong chương. scripts/79_check_report_numbers.py bỏ qua đối số của các macro này khi trích số:
+% chúng là định danh, đường dẫn, ngày, tên quan hệ hoặc tham chiếu nguồn, không phải số kết quả.
+\newcommand{\data}[1]{Data~#1}               % tên tập benchmark, ví dụ \data{07}
+\newcommand{\bc}[1]{báo cáo~#1}              % số hiệu báo cáo Sprint 4, ví dụ \bc{09}
+\newcommand{\src}[1]{{\footnotesize[#1]}}    % tham chiếu mục báo cáo nguồn
+\newcommand{\ngay}[1]{#1}                    % ngày dd/mm/yyyy
+\newcommand{\rel}[1]{\mbox{#1}}              % tên quan hệ: B/N-1, M/M-N, ...
+\newcommand{\lbl}[1]{\path{#1}}              % nhãn trạng thái, tên hệ, tên cột
+\newcommand{\idm}[1]{\path{#1}}              % ID mẫu
+\newcommand{\file}[1]{\path{#1}}             % đường dẫn file
+\newcommand{\addr}[1]{\textit{#1}}           % địa chỉ ví dụ trích nguyên văn (có số nhà)
+\newcommand{\sprint}[1]{Sprint~#1}           % tên sprint
+\newcommand{\phan}[1]{phần~#1}               % phần 1 / phần 2 của chương
+\newcommand{\Phan}[1]{Phần~#1}
+\newcommand{\tang}[1]{tầng~#1}               % tầng đánh giá của gói Nhóm 1
+\newcommand{\nhom}[1]{Nhóm~#1}               % nhóm công việc Sprint 4
+\newcommand{\hang}[1]{#1}                    % hằng số định nghĩa (ví dụ ``CI chứa 0''), không phải số đo
+\newcommand{\cinf}{CI~95\%}                  % mức tin cậy cố định của mọi CI
+
+\title{Báo cáo Đồ án chuyên ngành\\[0.5em]\large Chuẩn hóa và phân giải địa chỉ tiếng Việt qua thay đổi hành chính\\(bản nháp chương kết quả)}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\input{chapter_results}
+\end{document}
