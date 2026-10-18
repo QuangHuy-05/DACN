@@ -1,0 +1,10 @@
+﻿Field,NormalizedLabel,NewProvinceKey,ProposedWard,MatchLevel,Rows,OldUnits,RowsWithExactOldKey,RowsWithVariantOldKey,ExistingWardAliasChangesLabel,Applied
+QuanHuyen_Moi,xuân hòa,hồ chí minh,Phường Xuân Hòa,PREFIX_ADDED,103,1,101,2,True,False
+PhuongXa_Moi,hoàng liệt,hà nội,Phường Hoàng Liệt,PREFIX_ADDED,3,1,0,3,False,False
+PhuongXa_Moi,định công,hà nội,Phường Định Công,PREFIX_ADDED,2,2,0,2,False,False
+QuanHuyen_Moi,tương mai,hà nội,Phường Tương Mai,PREFIX_ADDED,2,2,0,2,False,False
+PhuongXa_Moi,phường hoà hưng,hồ chí minh,Phường Hòa Hưng,TONE_PLACEMENT,1,1,1,0,False,False
+PhuongXa_Moi,thanh liệt,hà nội,Phường Thanh Liệt,PREFIX_ADDED,1,1,0,1,False,False
+PhuongXa_Moi,tân định,hồ chí minh,Phường Tân Định,PREFIX_ADDED,1,1,0,1,False,False
+PhuongXa_Moi,từ liêm,hà nội,Phường Từ Liêm,PREFIX_ADDED,1,1,0,1,False,False
+QuanHuyen_Moi,kim liên,hà nội,Phường Kim Liên,PREFIX_ADDED,1,1,0,1,False,False

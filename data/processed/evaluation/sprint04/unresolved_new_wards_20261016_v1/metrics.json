@@ -1,0 +1,105 @@
+{
+  "class_I_old_units_resolved": 10,
+  "class_counts": {
+    "II_NOT_A_NEW_UNIT": 158,
+    "IV_UNCLASSIFIED": 25,
+    "I_MISSING_ALIAS_VERIFIED": 115
+  },
+  "e2_runnable_in_sensitivity_s3": false,
+  "e2_runnable_in_upper_estimate": false,
+  "e2_verdict": "NEEDS_NEW_SOURCE",
+  "estimate_note": "S1/S2 overlay the proposed aliases in memory; they are ESTIMATES, nothing is applied or written to a corpus",
+  "gazetteer_old_units_with_fan_out_ge2": 471,
+  "proposed_alias_rows": 115,
+  "proposed_aliases": 9,
+  "rows_classified": 298,
+  "rows_district_label_also_names_a_target_unit": 50,
+  "rows_label_repeats_own_old_district_all_classes": 147,
+  "scenarios": {
+    "S0_BASELINE": {
+      "clusters": 0,
+      "eligible_old_units": 50,
+      "eligible_rows": 773,
+      "rows_in_those_units": 0,
+      "status_counts": {
+        "ELIGIBLE": 773,
+        "NEW_TARGET_UNRESOLVED": 414,
+        "OBSERVED_TARGET_NOT_AN_EDGE": 3,
+        "OLD_KEY_NOT_IN_SOURCE": 253,
+        "STREET_OR_HOUSENUMBER_CHANGED": 188
+      },
+      "units_with_ge2_valid_targets": 0,
+      "verdict": "NEEDS_NEW_SOURCE"
+    },
+    "S1_ALIAS_EXACT_OLD_KEY": {
+      "clusters": 0,
+      "eligible_old_units": 52,
+      "eligible_rows": 875,
+      "rows_in_those_units": 0,
+      "status_counts": {
+        "ELIGIBLE": 875,
+        "NEW_TARGET_UNRESOLVED": 312,
+        "OBSERVED_TARGET_NOT_AN_EDGE": 3,
+        "OLD_KEY_NOT_IN_SOURCE": 253,
+        "STREET_OR_HOUSENUMBER_CHANGED": 188
+      },
+      "units_with_ge2_valid_targets": 0,
+      "verdict": "NEEDS_NEW_SOURCE"
+    },
+    "S2_ALIAS_PLUS_VARIANT_OLD_KEY": {
+      "clusters": 1,
+      "eligible_old_units": 60,
+      "eligible_rows": 888,
+      "rows_in_those_units": 2,
+      "status_counts": {
+        "ELIGIBLE": 888,
+        "NEW_TARGET_UNRESOLVED": 299,
+        "OBSERVED_TARGET_NOT_AN_EDGE": 3,
+        "OLD_KEY_NOT_IN_SOURCE": 253,
+        "STREET_OR_HOUSENUMBER_CHANGED": 188
+      },
+      "units_with_ge2_valid_targets": 1,
+      "verdict": "NEEDS_NEW_SOURCE"
+    },
+    "S3_SENSITIVITY_DISTRICT_LABEL_AS_WARD": {
+      "clusters": 1,
+      "eligible_old_units": 66,
+      "eligible_rows": 938,
+      "rows_in_those_units": 3,
+      "status_counts": {
+        "ELIGIBLE": 938,
+        "NEW_TARGET_UNRESOLVED": 249,
+        "OBSERVED_TARGET_NOT_AN_EDGE": 3,
+        "OLD_KEY_NOT_IN_SOURCE": 253,
+        "STREET_OR_HOUSENUMBER_CHANGED": 188
+      },
+      "units_with_ge2_valid_targets": 1,
+      "verdict": "NEEDS_NEW_SOURCE"
+    }
+  },
+  "script_version": "unresolved-new-wards-g2-7a-v1",
+  "subclass_counts": {
+    "II_NOT_A_NEW_UNIT/OLD_SYSTEM_DISTRICT_LABEL": 132,
+    "II_NOT_A_NEW_UNIT/OLD_SYSTEM_WARD_LABEL": 26,
+    "IV_UNCLASSIFIED/CANDIDATE_BUT_OLD_KEY_UNRESOLVED": 14,
+    "IV_UNCLASSIFIED/CANDIDATE_NOT_A_TARGET_OF_OLD_UNIT": 1,
+    "IV_UNCLASSIFIED/NO_MATCH": 2,
+    "IV_UNCLASSIFIED/UNIT_TYPE_MISMATCH": 8,
+    "I_MISSING_ALIAS_VERIFIED/PREFIX_ADDED_IN_PhuongXa_Moi": 8,
+    "I_MISSING_ALIAS_VERIFIED/PREFIX_ADDED_IN_QuanHuyen_Moi": 106,
+    "I_MISSING_ALIAS_VERIFIED/TONE_PLACEMENT_IN_PhuongXa_Moi": 1
+  },
+  "third_party_coverage": {
+    "in_both": 3321,
+    "mapping_new_units": 3321,
+    "only_in_mapping": 0,
+    "only_in_third_party": 0,
+    "third_party_units": 3321
+  },
+  "thresholds": {
+    "min_rows": 30,
+    "min_units": 10,
+    "rationale": "min_units = 10 old units/clusters: report 09 section 6 treated k = 10 as barely enough (M slice CI [0,000; 0,567]); min_rows = 30 rows so that an average unit contributes at least a few rows. CAVEAT: written after a preliminary look that already showed 0 units with two valid targets, so the thresholds are not blind; the E2 verdict is the same for every positive threshold.",
+    "status_rule": "RUNNABLE_NOW if observed rows >= min_rows and observed units >= min_units; else NEEDS_NEW_SOURCE if the whole gazetteer population of such units >= min_units; else NOT_FEASIBLE"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "declared_at_utc": "2026-10-18T15:44:45+00:00",
+  "finished_at_utc": "2026-10-18T15:44:48+00:00",
+  "inputs": {
+    "data07": {
+      "path": "data/processed/benchmark/07_bidirectional_pairs_verified.csv",
+      "sha256": "3f11b0d02a05922662613c460014da34f89def7da1e7e1ba6ef496aa369245fc"
+    },
+    "gazetteer_edges.csv": {
+      "path": "data/processed/gazetteer/s3_v2/edges.csv",
+      "sha256": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb"
+    },
+    "gazetteer_manifest.json": {
+      "path": "data/processed/gazetteer/s3_v2/manifest.json",
+      "sha256": "fb350c06b3a3d1dca9ceb6de65695fa533ac20ea3bda3f1abd8465951f8646d9"
+    },
+    "gazetteer_non_atomic_transitions.csv": {
+      "path": "data/processed/gazetteer/s3_v2/non_atomic_transitions.csv",
+      "sha256": "91fecdfa064e82e2dff07d5d22c64df597897bc4d4371d7fadda2fa6a12cc853"
+    },
+    "mapping": {
+      "path": "data/reference/administrative_units/vietnam-sap-nhap-phuong-xa.csv",
+      "sha256": "22bd8278cf7b3f969f255e841271f33f63f6d9db1cdf02defcaaf7360a764e53"
+    },
+    "pairs": {
+      "path": "data/processed/osm/osm_real_bidirectional_pairs.csv",
+      "sha256": "ffd2cfe34292ccd31f5025cadc785281aa6046fb779fbfbb6808cd92475df1a5"
+    },
+    "snapshot_full": {
+      "path": "data/interim/osm/osm_old_snapshot_full.csv",
+      "sha256": "f5dbea0d7315a7514a9d4259607e0c41293ca39e947b7db33f578c3843ee4a86"
+    },
+    "third_party_new_wards": {
+      "path": "third_party/vietnamadminunits/data/processed/2025_34-province-3221-ward_with_location.csv",
+      "sha256": "94962a23ba2e6c5fb2b2f3a2bf9aeb4428a450ce8f42ede270dd8c862dc17fc2"
+    }
+  },
+  "out_dir": "/mnt/d/DACN/data/processed/evaluation/sprint04/unresolved_new_wards_20261016_v1",
+  "outputs_sha256": {
+    "class_summary.csv": "816a69496eb0cb9dadef61cc6e1dc539ee1bfe285d936c3a05bb5d39184ceee1",
+    "e2_scenarios.csv": "f85c28249d0dd8b3d3bb115e4230aedc2b48f97cabaf809593be77916130a10a",
+    "e2_units_after_alias.csv": "644d575abd6ee3233bb48f9e520c16d108954061f6a20a312995c321ad32b680",
+    "metrics.json": "99b407929ae33e4f8a32f39fe7b29f1617ad3f8baf0e9f3d5ae40b55c89b9688",
+    "proposed_aliases.csv": "44b2c1eb5f77c6c9c080f8c171d70f0972e10a38514b355b849071e72fcc7c99",
+    "reproduction_check.csv": "5c26e39e3aa70686a7990f365eadb962c23bb60e74547e62d0df3a51adea68e1",
+    "row_classification.csv": "a247ff9d6835fe2e7e5e6700e4e353156a04b489ffc76be8e845afaae669a747",
+    "tag_groups.csv": "b15b675adf5bb308b1b30fa244eb3d28f560ef7d6ec8e1af4b2ed0f8945c277e"
+  },
+  "python": "3.14.4",
+  "rows_in": {
+    "classified": 298,
+    "osm_pairs": 1631
+  },
+  "rows_out": {
+    "class_summary.csv": 4,
+    "e2_scenarios.csv": 4,
+    "e2_units_after_alias.csv": 2,
+    "proposed_aliases.csv": 9,
+    "reproduction_check.csv": 6,
+    "row_classification.csv": 298,
+    "tag_groups.csv": 88
+  },
+  "rules": {
+    "class_I": "label matches ONE new unit of the new province by prefix/tone/accent AND that unit is a target of the row's old unit in the source edge table",
+    "class_II": "no new unit matches, but the label matches an old district or old ward of the same province",
+    "class_III": "no new unit in the source table, but the third-party 3221-ward list has it",
+    "class_IV": "everything else, including ambiguous names, candidates contradicted by the source edge and candidates whose old key cannot be resolved",
+    "guards": "explicit prefix never changed; bare numbers never matched; unique match required; blank old fields never filled in",
+    "population": "OSM diff rows with SubReason NEW_WARD_NOT_A_KNOWN_UNIT under script 74's Data 07 filter order",
+    "scenarios": "S1 applies class I aliases where the old key already resolves exactly; S2 also canonicalises old fields that match by variant (upper estimate of the proposal); S3 is a sensitivity run that additionally reads a district tag repeating the row's own old district as a ward when a target ward has that name (NOT part of the proposal)"
+  },
+  "script_version": "unresolved-new-wards-g2-7a-v1",
+  "seed": "NOT_USED_NO_SAMPLING",
+  "source_sha256": {
+    "scripts/74_audit_data_feasibility.py": "4c56c6c438872abb0e3120c04da7c475a99ea22c23c034a5dfa6b7e2fed98d29",
+    "scripts/78_audit_unresolved_new_wards.py": "865f4dd07f81116020228b583d9860ae99a4bbd5fa5f6819df1bd092bce9e531",
+    "src/data/administrative_alias.py": "93b5e6d374ff140ed0cb77b0712b688854b2a7b034946a97b74dee50db7c7755",
+    "src/data/administrative_mapping.py": "e69b23a4bfa2e31232d3e75c140ea1cbe1166d863058a54f09f837fd0e1e19ce",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d"
+  },
+  "thresholds": {
+    "min_rows": 30,
+    "min_units": 10,
+    "rationale": "min_units = 10 old units/clusters: report 09 section 6 treated k = 10 as barely enough (M slice CI [0,000; 0,567]); min_rows = 30 rows so that an average unit contributes at least a few rows. CAVEAT: written after a preliminary look that already showed 0 units with two valid targets, so the thresholds are not blind; the E2 verdict is the same for every positive threshold.",
+    "status_rule": "RUNNABLE_NOW if observed rows >= min_rows and observed units >= min_units; else NEEDS_NEW_SOURCE if the whole gazetteer population of such units >= min_units; else NOT_FEASIBLE"
+  }
+}

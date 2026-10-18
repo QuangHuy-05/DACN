@@ -1,0 +1,7 @@
+﻿Item,Claimed_G2_6,Observed,Status
+pairs_rows,1631,1631,MATCH
+unresolved_rows,298,298,MATCH
+excluded_rows,667,667,MATCH
+new_target_unresolved,414,414,MATCH
+old_key_not_in_source,253,253,MATCH
+eligible,773,773,MATCH
