@@ -66,15 +66,50 @@ bộ test cũ không đổi.
 
 ---
 
-## G2-4a — Nhóm site/document, kiểm trùng và đóng băng tập ứng viên (Sonnet 5.5 high; sau G2-2b)
+## G2-4a — Nhóm site/document, kiểm trùng và đóng băng tập ứng viên (Sonnet 5.5 high; sau G2-2b — đặc tả đầy đủ 19/10)
 
 ```text
-NHIỆM VỤ: từ ứng viên TB243 (data/interim/annotation/sprint04/tb243_candidates_20261016_v3/candidates.csv, 165 dòng / 161 đơn vị) và TB729 (đầu ra G2-2b), gán document group
-và site group TRƯỚC khi chia, kiểm trùng với Sprint 3 và trong nội bộ, rồi đóng băng (seed 42) ba danh sách: (a) tập gán lặp 30 mẫu phân tầng (G2-5), (b) danh sách track
-địa chỉ cơ quan theo thứ tự ưu tiên gán (G2-4; cỡ cuối chốt sau pilot, nên xuất thứ tự chứ không cắt), (c) loại trừ 14+5 mẫu pilot khỏi (a). KHÔNG gán nhãn.
+NHIỆM VỤ: từ hai danh sách ứng viên đã duyệt, gán document group và site group TRƯỚC khi chia, kiểm trùng, rồi đóng băng (seed 42):
+(a) đơn vị mẫu (chuỗi sẽ đưa người gán), (b) tập gán lặp 30 mẫu phân tầng cho G2-5, (c) thứ tự ưu tiên gán cho track G2-4 (xuất thứ tự, không cắt cỡ).
+KHÔNG gán nhãn, KHÔNG gợi ý nhãn, KHÔNG chạy mô hình trên ứng viên.
+
 File bạn sở hữu: src/data/sprint4_candidate_pool.py, scripts/82_freeze_candidate_pool.py, tests/test_candidate_pool.py,
 data/interim/annotation/sprint04/candidate_pool_20261020_v1/, docs/sprints/sprint_04/27_candidate_pool.md.
-Quy tắc (protocol §5): biến thể cũ/mới của cùng địa điểm, cùng tòa nhà, cùng đơn vị cùng site group; trùng exact/normalized/near-duplicate với corpus Sprint 3 (src/evaluation/leak_guard.py)
-và trong nội bộ; mỗi cặp mơ hồ ghi quyết định và lý do. Phân tầng tập gán lặp theo nguồn (TB729/TB243), có/không địa chỉ cũ, legibility, cờ ca khó; không chỉ chọn ca dễ.
-Sẽ được đặc tả chi tiết (SỰ THẬT ĐÃ KIỂM) sau khi G2-2b xong; KHÔNG mở phiên khi khối này chưa được cập nhật.
+
+Đầu vào (chỉ đọc; kiểm hash theo manifest của từng thư mục):
+- TB729: data/interim/annotation/sprint04/tb729_candidates_20261019_v2/candidates.csv (bản chính thức sau review; v1 là bản trước).
+- TB243: data/interim/annotation/sprint04/tb243_candidates_20261016_v3/candidates.csv (bản chính thức; v1, v2 là bản trước).
+- Pilot: data/interim/annotation/sprint04/pilot_review_20261008_v2/source_review_queue.json (14 mẫu TB729 + 5 mẫu QH-KT; đã có site_group/document_group).
+- Sprint 3: src/evaluation/leak_guard.py (build_exclusion_index, normalize_for_overlap) trên corpus_v1_release2 và test.
+- Protocol §5 (02_s4_protocol_v1.md), A3 §3 (18), đính chính ở đầu file này.
+
+SỰ THẬT ĐÃ KIỂM (đo 19/10; tái lập trước khi làm):
+- TB729 v2: 199 dòng × 31 cột, 126 đơn vị; has_old_address True 198 / False 1; legibility CLEAR 199; multi_location True 146 (đơn vị có trụ sở Đảng ủy và UBND
+  riêng); old_gazetteer_check: MATCH 188, NOT_PARSED 6, DISTRICT_MISMATCH 2, WARD_NOT_FOUND 2, NO_OLD_ADDRESS 1; 7 dòng trùng mẫu pilot (matches_pilot_sample_id).
+  Cột chính: address_block, new_address_part, old_address_part, unit_resolved, reference_ward_code, office_label.
+- TB243 v3: 165 dòng × 17 cột, 161 đơn vị; dùng address_no_phone (KHÔNG dùng address_raw: r023/r024 có token <SDT> chen giữa); ward_mismatch True 18;
+  has_old_number_note True 7; text_layer_suspect 1; restored_from_pdf 1. Chỉ có địa chỉ hệ mới.
+- Pilot đã tách một dòng TB729 thành hai mẫu: phần mới và phần cũ (ví dụ s4_pilot_hn03b là phần cũ), cùng site_group.
+
+Quyết định thiết kế (đã chốt bởi điều phối; ghi vào báo cáo 27):
+1. Đơn vị mẫu: mỗi dòng TB729 cho tối đa hai chuỗi — phần mới và phần cũ, cắt nguyên văn theo offset trong address_block (không viết lại); mỗi dòng TB243 cho một chuỗi
+   (address_no_phone). Không đưa cả khối "mới (địa chỉ cũ: …)" thành một mẫu ở vòng này (đó là ca temporal_multimention, để guideline S4 quyết sau pilot).
+   Mỗi mẫu giữ trace: row_id nguồn, offset trong khối, image_sha256 hoặc dòng text layer.
+2. Site group BẢO THỦ = đơn vị hành chính MỚI (reference_ward_code với TB729, đơn vị theo địa chỉ với TB243): mọi trụ sở, phần mới và phần cũ của cùng đơn vị cùng một group.
+   Ghi thêm building_key (địa chỉ chuẩn hóa) để báo cáo, nhưng không dùng để tách group. Document group: doc_hanoi_tb729, doc_hcm_tb243.
+3. Kiểm trùng: exact và normalized (normalize_for_overlap) giữa mọi mẫu mới với corpus Sprint 3 (train/dev/test) và trong nội bộ; near-duplicate bằng SequenceMatcher ratio ≥ 0,9
+   (giống scripts/18) — mỗi cặp near-dup ghi quyết định MERGE_GROUP / KEEP_SEPARATE kèm lý do. Trùng với test Sprint 3 → loại mẫu đó, đếm riêng.
+4. Pilot: 19 mẫu pilot và mọi mẫu cùng site group với chúng bị loại khỏi tập gán lặp; các mẫu pilot giữ trạng thái PILOT, không vào track.
+5. Tập gán lặp 30 mẫu: chọn theo site group (không quá 2 mẫu/group), phân tầng theo nguồn (TB729/TB243), loại chuỗi (mới/cũ), và cờ ca khó
+   (multi_location, old_gazetteer_check ≠ MATCH, ward_mismatch, has_old_number_note); mỗi tầng có xác suất chọn ghi rõ; không chỉ chọn ca dễ. Các site group của tập gán lặp
+   được ghi role=REPEAT_TRAIN_DEV và KHÔNG được vào phần holdout sau này (protocol §6 chọn tập gán lặp từ train/dev).
+6. Thứ tự track: xáo seed 42 theo site group, xen kẽ hai document group; xuất priority_rank cho mọi mẫu không phải pilot/repeat; không cắt cỡ (cỡ chốt sau pilot).
+7. Thống kê: số mẫu/site group/document group theo vai trò; số mẫu có QuanHuyen dự kiến (phần cũ TB729) — ghi là đặc trưng bề mặt, KHÔNG phải nhãn T1.
+
+Đầu ra: samples.csv (sample_id, document_group, site_group, building_key, source_row_id, part=NEW/OLD/SINGLE, text, start, end, flags, role, priority_rank),
+dedupe_decisions.csv, repeat_set.csv (30 dòng, display_id xáo seed 42 và mapping riêng repeat_mapping_round1.csv), pool_manifest.json (hash đầu vào/mã, seed, đếm).
+Từ chối ghi đè. Báo cáo 27 không chứa địa chỉ thật (chỉ ID và số đếm). Test chỉ dùng dữ liệu tổng hợp.
+
+XONG KHI: số mẫu theo vai trò cộng đủ, 0 trùng chưa xử lý với Sprint 3, tập gán lặp đúng 30 (hoặc ít hơn kèm lý do), scripts/82 tái lập từng byte trên thư mục mới,
+test PASS, bộ test cũ không đổi.
 ```
