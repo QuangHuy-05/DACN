@@ -1,6 +1,6 @@
-# 30. Guideline gán nhãn Sprint 4 — `s4-span-v1` (bản nháp chờ duyệt)
+# 30. Guideline gán nhãn Sprint 4 — `s4-span-v1` (ĐÃ KHÓA)
 
-**Ngày soạn:** 20/10/2026. **Trạng thái: BẢN NHÁP — CHỜ CHỦ DỰ ÁN DUYỆT.** Khi duyệt, chủ dự án ghi "ĐÃ KHÓA" và ngày; vòng 1 gán lặp (G2-5) chỉ bắt đầu sau khi khóa ([18](18_amendment_a3_schedule_shift.md) mục 3 điểm 3).
+**Ngày soạn:** 20/10/2026. **Trạng thái: ĐÃ KHÓA — chủ dự án khóa ngày 20/10/2026 ("khóa guideline S4").** Vòng 1 gán lặp (G2-5) chỉ bắt đầu sau khi khóa ([18](18_amendment_a3_schedule_shift.md) mục 3 điểm 3).
 **Bản chất:** bổ sung cho guideline Sprint 3 [`s3-span-v1.1`](../sprint_03/span_11_annotation_guideline.md); không sửa tài liệu Sprint 3. Mọi điều không nêu ở đây giữ nguyên theo `s3-span-v1.1`.
 **Căn cứ:** 7 ca khó của pilot ([29](29_pilot_results.md) §5) và câu trả lời của chủ dự án ngày 20/10/2026 (ghi nguyên ý ở cột "Căn cứ").
 
@@ -34,4 +34,4 @@ Ví dụ trong tài liệu này là chuỗi minh họa dạng (tên "Mẫu", s�
 
 ---
 
-**Phê duyệt:** ______ (chủ dự án ghi "ĐÃ KHÓA" kèm ngày)
+**Phê duyệt:** ĐÃ KHÓA, 20/10/2026. Mọi thay đổi sau ngày này phải là version mới (`s4-span-v2`), không sửa bản này.
