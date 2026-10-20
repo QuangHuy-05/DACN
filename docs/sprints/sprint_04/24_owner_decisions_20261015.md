@@ -10,6 +10,7 @@ Ghi từ tin nhắn của chủ dự án trong phiên điều phối. Không tha
 | 4 | **Deepparse mở lại.** Upstream trả lời (GRAAL-Research/deepparse#327, bình luận của MAYAS3, collaborator, 06/10/2026): trọng số chia sẻ theo giấy phép MIT, được dùng cho đánh giá; model card đã được cập nhật. Đã kiểm trang issue công khai: issue do tài khoản QuangHuy-05 mở ngày 05/10/2026, bình luận có nội dung trên. **Chưa kiểm** model card (trang issue không hiển thị). | Bằng chứng điều kiện sử dụng đã có (AGENTS.md mục 9); chưa hiện thực |
 | 5 | **VQA/E4:** chủ dự án trích lại phương án `NOT_RUN` khi trả lời; ghi `NOT_RUN`. | Hiểu từ tin nhắn; chủ dự án nên báo nếu hiểu sai |
 | 6 | **G2-1 thu gọn: XONG.** Việc C (phạm vi nội bộ) xác nhận 15/10. Việc A và B xác nhận ngày 19/10/2026 bằng chữ của chủ dự án: "TB729 đúng là Thông báo 729/TB-UBND ngày 25/06/2025 có dấu; hai trang chỉ yêu cầu ghi nguồn khi phát hành lại." Giữ decision log v2; không cần v3. | Chủ dự án xác nhận |
+| 7 | **Pilot bắt đầu 20/10/2026** (sớm hơn mốc 27/10 của A3; không cổng nào phụ thuộc ngày bắt đầu pilot, cổng 168 giờ của gán lặp không đổi). Gói dùng: `pilot_package_20261020_neutral_v1` (dẫn xuất từ `_v1`, mã hiển thị trung tính P01–P19 thay hậu tố a/b, review G2-3a N3; mapping trong `id_mapping.csv`, thư mục gitignored); thư mục làm việc `pilot_export_20261020/`. Điều phối chọn mã trung tính theo khuyến nghị; chủ dự án có thể dùng `_v1` nếu muốn. | Chủ dự án yêu cầu bắt đầu gán 20/10 |
 
 ## Điều mở lại do quyết định 4 (chưa làm, cần chủ dự án cho phép từng bước)
 
