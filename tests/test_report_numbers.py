@@ -218,6 +218,11 @@ class RepositoryChapterTests(unittest.TestCase):
         e2 = section(r"\label{sec:e2}", r"\subsection{Phần T2 của H5")
         self.assertIn(r"\lbl{NEEDS_NEW_SOURCE}", e2)
         self.assertNotIn("đang kiểm 298", e2)
+        # A2: the new-to-old subsection is present, keeps E3 at report 14 and states its limits.
+        rev = section(r"\label{sec:t2rev}", r"\subsection{Chuẩn hóa tên và điều kiện pipeline}")
+        self.assertIn(r"trạng thái E3 vẫn là \lbl{SUPPORTED} theo \bc{14}", rev)
+        self.assertIn("không được ngoại suy", rev)
+        self.assertNotIn("sẽ được bổ sung", tex)
         # The defined constant \hang may only wrap a zero ("CI chứa/loại 0").
         import re
         self.assertEqual(set(re.findall(r"\\hang\{([^}]*)\}", tex)), {"0"})

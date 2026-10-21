@@ -5,7 +5,7 @@ Chương "Kết quả thực nghiệm và phân tích", đủ hai phần:
 - **Phần 1 (G3-1):** thiết lập đánh giá, T2 (hai chiều, chuẩn hóa, lỗi im lặng, E2, E3), T1 và H5, phân tích lỗi, evaluation card, giới hạn.
 - **Phần 2 (B1):** T0 (test, đa seed `LOCAL_CPU_RETRAINED`), bảng trạng thái giả thuyết, H3 và E1 (Tầng 1 + Tầng 2 neural của báo cáo 32), H2, H4, ablation ràng buộc và H1 (báo cáo 13), T1-PIPE-CTX (báo cáo 31, kết quả âm), đoạn E2 sau G2-7a (báo cáo 23).
 
-Trạng thái giả thuyết giữ đúng báo cáo 14; đề xuất của báo cáo 32 (H3, E1) chỉ được nêu như bằng chứng bổ sung. Kết quả gói A2 (T2 mới→cũ có từ chối) **chưa** đưa vào; sẽ thêm khi A2 được review.
+Trạng thái giả thuyết giữ đúng báo cáo 14; đề xuất của báo cáo 32 (H3, E1) chỉ được nêu như bằng chứng bổ sung. Sau review, chương thêm tiểu mục T2 mới→cũ có từ chối (gói A2, báo cáo 33, run `t2_reverse_20261021_v2`; bản v1 là trước sửa, không dùng): T2-STREET-REV-MAIN/-ABSTAIN, tách phần đóng góp của bằng chứng đường và của từ chối có chọn lọc, đường risk–coverage, độ nhạy L3 và giới hạn.
 
 | File | Vai trò |
 |---|---|
@@ -46,6 +46,6 @@ Quy tắc của bộ kiểm:
 
 ## Nguồn số liệu (chỉ đọc)
 
-`data/processed/evaluation/sprint04/` — phần 1: run `t2_baseline_20261014_v1`, `t1_h5_20261015_v1`, `t1_h5_tier2_local_20261016_v1`, `data_feasibility_20261016_v3`; phần 2: `reliability_20261014_v1`, `multiseed_20261015_v1`, `cpu_hypotheses_20261016_v1`, `cpu_hypotheses_20261016_v2`, `cpu_hypotheses_tier2_20261021_v1`, `constraint_ablation_20261017_v1`, `t1_context_20261021_v1`, `unresolved_new_wards_20261016_v1`. Báo cáo `docs/sprints/sprint_04/09`–`14`, `19`, `20`, `23`, `31`, `32` (số chỉ có trong báo cáo gốc được kiểm theo mục). Trạng thái giả thuyết lấy theo `group1_summary_20261015_v2/tables/hypotheses.csv` (test kiểm bảng trạng thái của phần 2 và H5, E2, E3).
+`data/processed/evaluation/sprint04/` — phần 1: run `t2_baseline_20261014_v1`, `t1_h5_20261015_v1`, `t1_h5_tier2_local_20261016_v1`, `data_feasibility_20261016_v3`; phần 2: `reliability_20261014_v1`, `multiseed_20261015_v1`, `cpu_hypotheses_20261016_v1`, `cpu_hypotheses_20261016_v2`, `cpu_hypotheses_tier2_20261021_v1`, `constraint_ablation_20261017_v1`, `t1_context_20261021_v1`, `unresolved_new_wards_20261016_v1`, `t2_reverse_20261021_v2`. Báo cáo `docs/sprints/sprint_04/09`–`14`, `19`, `20`, `23`, `31`, `32`, `33` (số chỉ có trong báo cáo gốc được kiểm theo mục). Trạng thái giả thuyết lấy theo `group1_summary_20261015_v2/tables/hypotheses.csv` (test kiểm bảng trạng thái của phần 2 và H5, E2, E3).
 
 Chỗ chương làm tròn khác báo cáo gốc (file là nguồn; ghi ở cột `note`): T1-PIPE-CTX trên test −0,172 [−0,365; −0,029] (báo cáo 31 in −0,171 và −0,028); hiệu PHOBERT-CRF − DYN seed 2025 +0,0091 (báo cáo 11 b3 in +0,0090); AUG-MISSING − AUG-FULL cận dưới −0,013 như báo cáo 14 (file −0,0135).

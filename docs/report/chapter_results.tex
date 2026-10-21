@@ -1,6 +1,6 @@
 % Chương "Kết quả thực nghiệm và phân tích" — phần 1 (G3-1): T2, T1/H5, phân tích lỗi, evaluation card, giới hạn;
 % phần 2 (B1): T0, H1–H4, E1, ablation ràng buộc, T1-PIPE-CTX (A1), Tầng 2 neural (A3), E2 sau G2-7a.
-% Kết quả A2 (T2 mới→cũ có từ chối) chưa đưa vào; sẽ thêm khi gói A2 được review.
+% Thêm sau review: T2 mới→cũ có từ chối (A2, báo cáo 33, run t2_reverse_20261021_v2).
 % Mọi con số có một dòng trong docs/report/number_sources.csv; kiểm bằng: python -m scripts.79_check_report_numbers
 % Không viết số trong tiêu đề mục. Định danh, đường dẫn, ngày, địa chỉ ví dụ đặt trong \data, \bc, \src, \ngay, \rel,
 % \lbl, \idm, \file, \addr, \texttt để script không coi là số kết quả.
@@ -11,12 +11,13 @@
 Chương này trình bày kết quả của ba bài toán T0, T1, T2 và các giả thuyết của đề cương. \Phan{1} gồm thiết lập đánh giá,
 kết quả T2, kết quả T1 và giả thuyết H5, phân tích lỗi của T1 và T2, evaluation card, giới hạn. \Phan{2} gồm kết quả T0,
 các giả thuyết H1--H4, thí nghiệm E1, ablation ràng buộc giải mã, thí nghiệm gỡ tên trùng bằng ngữ cảnh ở T1
-(Mục~\ref{sec:t1ctx}) và kết quả kiểm dữ liệu mới cho E2 (Mục~\ref{sec:e2}).
+(Mục~\ref{sec:t1ctx}), kết quả kiểm dữ liệu mới cho E2 (Mục~\ref{sec:e2}) và chiều mới→cũ của T2 có từ chối
+(Mục~\ref{sec:t2rev}).
 
 Mọi con số trong chương được đọc từ file kết quả đã commit của \sprint{4} (thư mục \file{data/processed/evaluation/sprint04/})
-hoặc từ các báo cáo \sprint{4} đã review: \bc{09}--\bc{14}, \bc{19}, \bc{23}, \bc{31} và \bc{32}. Nguồn của từng số nằm ở
+hoặc từ các báo cáo \sprint{4} đã review: \bc{09}--\bc{14}, \bc{19}, \bc{23}, \bc{31}, \bc{32} và \bc{33}. Nguồn của từng số nằm ở
 \file{docs/report/number_sources.csv} và được kiểm tự động bằng \file{scripts/79_check_report_numbers.py}. Kết quả âm được giữ
-nguyên; trạng thái giả thuyết lấy đúng theo \bc{14}, không nâng hạng. Các báo cáo sau \bc{14} (\bc{23}, \bc{31}, \bc{32}) chỉ
+nguyên; trạng thái giả thuyết lấy đúng theo \bc{14}, không nâng hạng. Các báo cáo sau \bc{14} (\bc{23}, \bc{31}, \bc{32}, \bc{33}) chỉ
 được nêu như bằng chứng bổ sung; đề xuất đổi trạng thái của chúng không phải quyết định của \bc{14}.
 
 % ---------------------------------------------------------------------------------------------------------------------
@@ -103,6 +104,9 @@ Hệ thống & Bài toán & Mô tả \\
 \lbl{SINGLE-VERSION} & T2 & Không biết phiên bản: khớp tên phường có loại đơn vị trong tỉnh đích. \\
 \lbl{T2-VNADMIN} & T2 & Nhánh mặc định của thư viện \texttt{vietnamadminunits}, geocoder bị tắt; chỉ chiều cũ→mới. \\
 \lbl{T2-STREET} & T2 (E2) & Dùng chỉ mục tên đường để chọn đích; khi không có bằng chứng thì rơi về luật mặc định. \\
+\lbl{T2-STREET-REV-MAIN} & T2 & Chiều mới→cũ: chọn phường cũ có bằng chứng tên đường; không bao giờ từ chối. \\
+\lbl{T2-STREET-REV-ABSTAIN} & T2 & Chiều mới→cũ: chỉ trả lời khi bằng chứng đường thuần về một ứng viên; còn lại từ chối
+  có cảnh báo. \\
 \lbl{HEUR-JW} & T0, T1 & Baseline luật Jaro--Winkler với gazetteer hai thời điểm. \\
 \lbl{CRF-INDEP} & T0 & CRF tuyến tính trên đặc trưng thủ công (vị trí, ngữ cảnh lân cận); huấn luyện tất định. \\
 \lbl{PHOBERT-CRF} & T0 & PhoBERT + CRF BIO, không có đầu T1. \\
@@ -154,7 +158,8 @@ Nguyên nhân là cấu trúc của cuộc cải cách, không phải độ khó
 đích, trong khi chỉ 4,1\% khóa mới có đúng một nguồn. Mỗi phường mới nhận đất từ trung bình 3,20 phường cũ, tối đa 15. Trần
 accuracy của mọi luật chọn một đích cố định cho mỗi khóa là 94,7\% ở chiều cũ→mới và 31,3\% ở chiều mới→cũ. Từ tên phường
 mới không thể suy ra phường cũ nếu thiếu bằng chứng thêm (số nhà, tên đường, tọa độ). Vì vậy ở chiều mới→cũ, thiết kế đúng là
-trả danh sách ứng viên hoặc abstain: \lbl{STRICT} abstain ở 600/600 cặp và không có lỗi im lặng nào. Kết luận ``do cấu trúc''
+trả danh sách ứng viên hoặc abstain: \lbl{STRICT} abstain ở 600/600 cặp và không có lỗi im lặng nào (cách từ chối có chọn
+lọc ở Mục~\ref{sec:t2rev}). Kết luận ``do cấu trúc''
 là suy luận từ các số đo trên; đóng góp riêng của từng yếu tố không được tách bằng thí nghiệm riêng \src{\bc{09} §9}.
 
 \textbf{Con số 0,965 phải đọc kèm cách lấy mẫu.} \lbl{DEFAULT-MAIN} đúng 335/335 cặp thuộc dạng ``tách --- nhập chủ yếu''
@@ -162,6 +167,64 @@ và sai 21/21 cặp thuộc dạng ``tách --- một phần''. Mức 0,965 vì v
 chất lượng chung của luật. Thêm nữa, \data{07} được xác minh bằng chính CSV nguồn của bảng tra, nên ở mức \lbl{N2}
 candidate-recall bằng 1,000 \emph{do cấu trúc} (tính vòng lặp bảng--benchmark): accuracy chỉ đo việc chọn đúng ứng viên, không
 đo độ phủ của bảng trên địa chỉ ngoài \data{07} \src{\bc{09} §10}.
+
+\subsection{Chiều mới→cũ: chọn bằng tên đường và từ chối có chọn lọc}
+\label{sec:t2rev}
+
+Gói A2 \src{\bc{33}} thử giảm lỗi im lặng của chiều mới→cũ mà không huấn luyện gì. Bằng chứng lấy từ snapshot OSM trước
+\ngay{01/07/2025}, nơi mỗi phần tử mang nhãn hành chính cũ; một dòng chỉ được nhận khi nhãn đó giải về đúng một phường cũ. Bộ
+lọc rò rỉ chính (\lbl{L2}) bỏ chính các phần tử của \data{07} theo OSM ID, các chuỗi trùng và mọi dòng trùng cặp (số nhà, tên
+đường) với một địa chỉ của \data{07}; chỉ mục còn 8.706 dòng. Hệ thống chỉ nhận địa chỉ mới. Ứng viên là các phường cũ đổ vào
+phường mới, trung bình 9,07 ứng viên mỗi dòng. \lbl{T2-STREET-REV-MAIN} chọn ứng viên có bằng chứng đường và không bao giờ từ
+chối. \lbl{T2-STREET-REV-ABSTAIN} chỉ trả lời khi bằng chứng đường rơi vào đúng một ứng viên, còn lại từ chối có cảnh báo. Ngưỡng
+được chọn trước theo lý do miền và ghi vào \file{run_manifest.json}; không có tập chọn.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{T2 mới→cũ trên \data{07}, oracle, \texttt{N2}, bộ lọc \texttt{L2}. CI bootstrap theo cụm phường mới (23 cụm).
+Cột cuối của độ chính xác khi trả lời là số phường mới có ít nhất một câu trả lời.}
+\label{tab:t2rev}
+\begin{tabular}{@{}l c c c r@{}}
+\toprule
+Hệ thống & Accuracy [\cinf{}] & Coverage & Acc. khi trả lời [\cinf{}] (cụm) & Im lặng /600 \\
+\midrule
+\lbl{STRICT} & 0,000 & 0,000 & -- & 0 \\
+\lbl{DEFAULT-MAIN} & 0,077 [0,040; 0,224] & 1,000 & 0,077 (23) & 554 \\
+\lbl{T2-STREET-REV-MAIN} & 0,560 [0,487; 0,723] & 1,000 & 0,560 (23) & 264 \\
+\lbl{T2-STREET-REV-ABSTAIN} & 0,393 [0,335; 0,438] & 0,433 & 0,908 [0,829; 0,958] (14) & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hai phần đóng góp.} Thứ nhất là \emph{bằng chứng đường}. Thay luật mặc định bằng bằng chứng đường mà vẫn trả lời mọi dòng
+(\lbl{T2-STREET-REV-MAIN}) nâng accuracy từ 0,077 lên 0,560 (hiệu +0,483, CI [+0,364; +0,611], \(k = 23\)) và giảm lỗi im lặng
+từ 554 xuống 264. Nếu hệ này chỉ trả lời cùng tỷ lệ 43,3\% số dòng bằng cách từ chối \emph{ngẫu nhiên}, nó vẫn còn khoảng 114
+lỗi im lặng. Thứ hai là \emph{từ chối có chọn lọc}. Ở cùng độ phủ 0,433, \lbl{T2-STREET-REV-ABSTAIN} chỉ còn 24 trên 600 lỗi im
+lặng, vì nó từ chối đúng các dòng mà tên đường không thuần về một ứng viên. Như vậy, 554 xuống khoảng 114 là phần của bằng chứng
+đường, còn khoảng 114 xuống 24 là phần của việc chọn chỗ từ chối. Trên toàn 600 dòng, accuracy của \lbl{T2-STREET-REV-ABSTAIN}
+vẫn cao hơn \lbl{DEFAULT-MAIN}: hiệu +0,317, CI [+0,143; +0,362], \(k = 23\). Đây là điểm phân biệt nó với \lbl{STRICT}:
+\lbl{STRICT} cũng không có lỗi im lặng, nhưng accuracy giảm (hiệu −0,077, CI [−0,224; −0,040]).
+
+\textbf{Đường risk--coverage.} Khi chỉ trả lời các dòng mà bằng chứng thuần về một ứng viên, độ chính xác khi trả lời giữ khoảng
+0,90 đến 0,93. Đòi ít nhất ba dòng bằng chứng (độ phủ 0,240) không làm tăng độ chính xác khi trả lời (0,903); lỗi im lặng giảm
+xuống 14 chỉ vì trả lời ít hơn. Khi nhận thêm các dòng mà con đường đi qua nhiều phường cũ, độ chính xác tụt nhanh: ở độ phủ 0,582
+chỉ còn 0,745, với 89 lỗi im lặng. Ở dạng ``tách --- một phần'' (21 dòng, một phường mới), \lbl{T2-STREET-REV-ABSTAIN} trả lời 7
+dòng và sai 6: các nhà cùng đường thường thuộc phường cũ khác, nên tên đường dẫn sai có hệ thống.
+
+\textbf{Độ nhạy với rò rỉ hàng xóm.} Bộ lọc \lbl{L3} bỏ thêm toàn bộ tập OSM diff, nơi \data{07} được lấy mẫu và hàng xóm có
+thể được sửa cùng đợt. Khi đó accuracy của \lbl{T2-STREET-REV-MAIN} giảm từ 0,560 xuống 0,405, nhưng độ chính xác khi trả lời
+của \lbl{T2-STREET-REV-ABSTAIN} gần như giữ nguyên (0,890) và lỗi im lặng là 23. Một phần bằng chứng vì vậy đến từ hàng xóm cùng
+đợt sửa; phần còn lại vẫn đáng tin ở mức tương tự (suy luận từ hai số trên, phần rò rỉ ngoài tập diff không đo được).
+
+\textbf{Giới hạn.} Kết quả chỉ đúng trên \data{07} và không được ngoại suy ra địa chỉ khác. \data{07} được xác minh bằng chính
+CSV nguồn của bảng tra (tính vòng lặp), và ``đúng'' ở đây nghĩa là khớp nhãn phường cũ do người đóng góp OSM gắn, trong khi bằng
+chứng cũng là nhãn OSM của các phần tử khác trên cùng đường; độ chính xác khi trả lời nên đọc là cận trên. Cụm ít và lệch: chỉ 23
+phường mới; câu trả lời của \lbl{T2-STREET-REV-ABSTAIN} đến từ 14 phường mới, trong đó 151 trên 260 câu từ một phường; 441 trên
+600 cặp ở Hà Nội. \bc{33} ghi \lbl{PARTLY_SUPPORTED} cho mục tiêu của gói; đó không phải trạng thái giả thuyết của đề cương, và
+trạng thái E3 vẫn là \lbl{SUPPORTED} theo \bc{14}. Kết luận thiết kế không đổi: ở chiều mới→cũ, hệ thống nên trả danh sách ứng
+viên hoặc từ chối, và chỉ trả một phường cũ khi tên đường thuần về một ứng viên.
 
 \subsection{Chuẩn hóa tên và điều kiện pipeline}
 
@@ -673,7 +736,7 @@ một tập đánh giá mới ngoài test \sprint{3} \src{\bc{13} §9.3}.
 Chương dùng hai gói kiểm khả thi dữ liệu của \nhom{2}: G2-6 \src{\bc{19}} cho E2 và cho loại A, C của T2, và G2-7a
 \src{\bc{23}} cho E2 (Mục~\ref{sec:e2}). Cả hai chỉ đọc dữ liệu có sẵn và đều kết luận cần nguồn mới. Các gói gán nhãn của
 \nhom{2} (guideline, pilot) chưa cho số đo đánh giá mô hình nên không nằm trong chương này. Kết quả T2 mới→cũ có từ chối (gói
-A2) sẽ được bổ sung khi gói đó được review.
+A2) nằm ở Mục~\ref{sec:t2rev}.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \section{Phân tích lỗi định tính}
@@ -744,7 +807,8 @@ Dữ liệu T1 & Test \sprint{3}: 64 mẫu đủ điều kiện, gold do một n
 Dữ liệu T0 & Test \sprint{3}: 100 mẫu, 446 span, đã quan sát ở \sprint{3}. H2: 399 dòng thiếu trường của \data{04}
   (silver) so với 300 dòng đầy đủ. Ablation: thêm track năm trường 4.800 dòng (\lbl{DEVELOPMENT_TRACK}). \\
 Metric & T0: micro-F1 theo span chính xác, exact-match toàn địa chỉ; H2 thêm F1 năm trường theo hai cách chấm.
-  T2: accuracy theo cặp (abstain tính là sai), coverage, số lỗi im lặng, candidate-recall. T1: accuracy, macro-F1 ba
+  T2: accuracy theo cặp (abstain tính là sai), coverage, số lỗi im lặng, candidate-recall; với chiều mới→cũ có từ chối
+  thêm độ chính xác khi trả lời (CI theo cụm, kèm số cụm có câu trả lời) và đường risk--coverage. T1: accuracy, macro-F1 ba
   lớp, precision/recall/F1 của \lbl{Lai}, số abstain. \\
 CI & Bootstrap percentile theo cụm, B = 10.000. T2 cũ→mới: cụm đơn vị cũ, \(k = 49\); T2 mới→cũ và E3: cụm phường mới,
   \(k = 23\). T1: cụm \lbl{admin_group_key}, test \(k = 33\), \lbl{t1_synth_eval} \(k = 365\), \lbl{t1_data06_heldout}
@@ -791,6 +855,9 @@ Giới hạn & Mục~\ref{sec:limits}. \\
   \item \textbf{Cải thiện trên dữ liệu cùng generator.} Thí nghiệm \lbl{T1-PIPE-CTX} cho thấy một luật có thể thắng lớn trên
         stress track chỉ vì trùng cách generator gán nhãn, trong khi làm hại địa chỉ thật. Mọi số trên stress track cần được kiểm
         lại trên dữ liệu do người thật viết trước khi dùng để chọn hệ.
+  \item \textbf{Chiều mới→cũ có từ chối chỉ đo trên \data{07}.} Bằng chứng đường và gold cùng là nhãn OSM; hàng xóm cùng đường
+        ngoài tập OSM diff vẫn có thể nằm trong chỉ mục, nên độ chính xác khi trả lời là cận trên. Kết quả không ngoại suy được
+        sang địa chỉ ngoài \data{07}.
   \item \textbf{H1 và nhãn mốc chưa kiểm.} Không có adapter để gỡ (H1 \lbl{NOT_TESTABLE}); nhóm mốc không có support trên test
         nên H4 không kiểm được ở phần đề cương quan tâm nhất.
 \end{enumerate}

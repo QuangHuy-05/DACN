@@ -8,8 +8,9 @@ Dự án xây dựng benchmark địa chỉ tiếng Việt trước và sau thay
 - [Tái lập inference, scoring và bàn giao](docs/sprints/sprint_03/50_sprint3_reproduction_and_handoff.md)
 - [Báo cáo tổng kết Sprint 3 và định hướng Sprint 4](docs/sprints/sprint_03/53_sprint3_end_to_end_report_20261005.md)
 - [Prompt đánh giá cuối Sprint 3](docs/sprints/sprint_03/48_agent_prompt_finish_sprint3_final_evaluation.md)
-- [Protocol Sprint 4 hiện hành](docs/sprints/sprint_04/02_s4_protocol_v1.md) — một người phụ trách, nguồn mới và holdout có điều kiện; hạn 20/10/2026. Dữ liệu mới của Sprint 4 chưa thực hiện; các thực nghiệm Nhóm 1 (lấp khoảng trống khoa học) đã chạy, xem ngay dưới.
+- [Protocol Sprint 4 hiện hành](docs/sprints/sprint_04/02_s4_protocol_v1.md) — một người phụ trách, nguồn mới và holdout có điều kiện; lịch dữ liệu đã dời sang 16/11/2026 theo [Amendment A3](docs/sprints/sprint_04/18_amendment_a3_schedule_shift.md) (cổng giữ nguyên). Thực nghiệm Nhóm 1 đã chạy; dữ liệu Nhóm 2 đang gán, xem ngay dưới.
 - **Kết quả Nhóm 1 (15/10/2026):** [báo cáo tổng hợp](docs/sprints/sprint_04/14_group1_summary.md) — T2 baseline đã thực thi (tra bảng cũ→mới đúng 96,5%, mới→cũ 7,7% với 92,3% lỗi im lặng, do cấu trúc của cải cách); T1/H5 và độ tin cậy (CI, ba seed cục bộ): mô hình đề xuất không phân biệt được với PhoBERT-CRF ở T0 và kém baseline luật ở T1; ablation ràng buộc: dư địa bằng 0 trên dữ liệu sạch; H1 `NOT_TESTABLE`, H3 và E3 được ủng hộ, E4 chưa chạy. Chi tiết theo gói: [09](docs/sprints/sprint_04/09_t2_baseline_results.md), [10](docs/sprints/sprint_04/10_t1_h5_results.md), [11](docs/sprints/sprint_04/11_reliability_results.md), [12](docs/sprints/sprint_04/12_cpu_hypothesis_results.md), [13](docs/sprints/sprint_04/13_constraint_ablation_and_h1.md).
+- **Nhóm 2–3 và gói cải thiện (đến 21/10/2026):** [mục lục Sprint 4](docs/sprints/sprint_04/README.md). Dữ liệu: track địa chỉ cơ quan từ hai văn bản hành chính (TB729 Hà Nội, TB243 TP.HCM), pool 562 mẫu (track 516, tập gán lặp 30), pilot 19 mẫu đã gán; track và gán lặp đang gán, chưa phải gold, IAA `NOT_MEASURED`. Dữ liệu nguồn chỉ nằm trong `data/interim/` (repo công khai). Kết quả: T1-PIPE-CTX là kết quả âm; T2 mới→cũ có từ chối giảm lỗi im lặng 554 → 24/600 khi trả lời 43,3% (chỉ trên Data 07); Tầng 2 neural của H3/E1 đã chạy. Nhóm 3: chương kết quả LaTeX ([docs/report](docs/report/README.md)), đặc tả T3, demo CLI. Phạm vi nội bộ trường; Deepparse có bằng chứng giấy phép nhưng chưa hiện thực; VQA/E4 `NOT_RUN`. Giới hạn dữ liệu: [data_quality](docs/data_quality.md).
 
 ## Cấu trúc dự án
 
@@ -87,6 +88,9 @@ DACN/
 │   ├── 71_run_cpu_hypothesis_experiments.py  Nhóm 1: H2, H3, E1, H4
 │   ├── 72_run_constraint_ablation.py         Nhóm 1: ablation ràng buộc bằng giải mã lại
 │   ├── 73_generate_group1_report.py          Nhóm 1: kiểm chéo hash/số tiêu đề và sinh bảng báo cáo 14
+│   ├── 74–84                                 Sprint 4 Nhóm 2–3: khả thi dữ liệu, đặc tả T3, TB243/TB729, demo, kiểm số báo cáo, intra-annotator, pool, pilot
+│   ├── 85_run_t1_context.py                  Gói A1: T1-PIPE-CTX gỡ tên phường trùng (kết quả âm)
+│   ├── 86_run_t2_reverse.py                  Gói A2: T2 mới→cũ bằng tên đường và từ chối
 │   └── build_baseline_dashboard.py            Sinh dashboard theo run
 ├── src/
 │   ├── data/administrative_mapping.py       Đồ thị ánh xạ đơn vị hành chính 2025

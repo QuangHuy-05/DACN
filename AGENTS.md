@@ -90,6 +90,7 @@ data/
   interim/osm/                              Snapshot cũ, dữ liệu hiện hành, lịch sử đã trích
   interim/vqa/                              Hóa đơn thật sau lọc: chỉ profile nhiễu/kiểm tra ngoài
   interim/annotation/sprint03/              Queue, import/export Label Studio và QA tạm
+  interim/annotation/sprint04/              Nguồn TB729/TB243, ứng viên, pool, gói pilot/gán lặp/track (gitignored, chỉ cục bộ)
   processed/osm/                            OSM diff và địa chỉ sạch
   processed/benchmark/                      Tập benchmark 01-07
   processed/annotation/sprint03/            Pilot gold T0 và manifest đã duyệt
@@ -100,6 +101,8 @@ docs/
   proposal/                                 Đề cương đồ án
   sprints/sprint_02/                        Hồ sơ lưu trữ Sprint 2
   sprints/sprint_03/                        Baseline audit, guideline, pilot và kế hoạch Sprint 3
+  sprints/sprint_04/                        Protocol, amendment, báo cáo gói và review Sprint 4 (mục lục: README.md)
+  report/                                   Chương kết quả LaTeX (G3-1, B1) và bảng nguồn số
   data_quality.md                           Số lượng, nguồn và giới hạn dữ liệu hiện tại
 
 scripts/
@@ -143,6 +146,19 @@ scripts/
   71_run_cpu_hypothesis_experiments.py         Nhóm 1/WP4: H3, E1, H2, H4 bằng CRF-INDEP/HEUR-JW
   72_run_constraint_ablation.py                Nhóm 1/WP5: ablation ràng buộc BIO bằng giải mã lại emission đã lưu; H1 NOT_TESTABLE
   73_generate_group1_report.py                 Nhóm 1/WP6: kiểm hash run, đối chiếu số tiêu đề, sinh bảng báo cáo 14
+  74_audit_data_feasibility.py                 G2-6: khả thi dữ liệu cho E2, T2 loại A/C, nhãn mốc và Lai (chỉ đọc)
+  75_t3_spec_examples.py                       G3-2: số đo minh họa cho đặc tả T3 (chỉ đọc, JSON)
+  76_extract_tb243_candidates.py               G2-2: trích ứng viên Phụ lục II TB243; đầu ra chỉ ở data/interim
+  77_demo_address.py                           G3-3: demo CLI địa chỉ → T0 → T1 → T2 trên CPU
+  78_audit_unresolved_new_wards.py             G2-7a: kiểm 298 dòng OSM tên phường mới không nhận ra; alias chỉ đề xuất
+  79_check_report_numbers.py                   G3-1/B1: kiểm mọi số của chương kết quả LaTeX có dòng nguồn
+  80_check_tb729_transcription.py              G2-2b: kiểm/dựng bản chép (đọc ảnh) bảng TB729; đầu ra chỉ ở data/interim
+  81_score_intra_annotator.py                  G2-5a: chấm intra-annotator hai vòng gán lặp, cổng 168 giờ
+  82_freeze_candidate_pool.py                  G2-4a: nhóm site/document, kiểm trùng, đóng băng pool 562 mẫu và tập gán lặp 30
+  83_build_pilot_package.py                    G2-3a: gói pilot 19 mẫu cho Label Studio, không gợi ý mô hình
+  84_qa_pilot_export.py                        G2-3b: QA export pilot, phút/mẫu, kịch bản cỡ track, ca khó
+  85_run_t1_context.py                         A1: T1-PIPE-CTX gỡ tên phường trùng bằng ngữ cảnh (kết quả âm)
+  86_run_t2_reverse.py                         A2: T2 mới→cũ bằng bằng chứng tên đường và từ chối (risk–coverage)
 
 src/
   data/administrative_mapping.py            Nạp/kiểm tra đồ thị ánh xạ hành chính nguyên tử
@@ -165,6 +181,11 @@ src/
   evaluation/frozen_reliability.py          Biểu diễn theo mẫu của prediction đã freeze, CI T0/T1 và so sánh ghép cặp
   evaluation/perturbations.py               Dựng lại chuỗi (đảo/xáo thứ tự, bỏ phẩy, hạ chữ) có ánh xạ offset khả nghịch
   evaluation/constraint_ablation.py         Viterbi giải mã lại có/không cấm QuanHuyen; dư địa; ORACLE tách riêng
+  evaluation/intra_annotator.py             G2-5a: exact-span, Kappa token, T1 giữa hai vòng gán lặp; cổng 168 giờ
+  evaluation/t1_context.py                  A1: luật T1-PIPE-CTX theo ngữ cảnh cho tên phường trùng hai hệ
+  evaluation/t2_reverse.py                  A2: T2-STREET-REV mới→cũ và mức từ chối
+  data/sprint4_candidate_pool.py            G2-4a: site group, kiểm trùng, tập gán lặp phân tầng, thứ tự track
+  demo/pipeline.py                          G3-3: pipeline demo T0 → T1 → T2 (không neural)
   utils/text_normalize.py                   Chuẩn hóa văn bản và vùng miền
   modeling/                                Alignment, BIO, trainer, CRF, T1, checkpoint, protocol và resource gate
 
@@ -173,6 +194,10 @@ tests/
   test_evaluation_pipeline.py                Kiểm thử protocol, manifest và báo cáo
   test_span_evaluation.py                    Kiểm thử scorer span T0
   test_group1_*.py, test_t1_*.py, test_t2_baseline.py  Kiểm thử các gói Nhóm 1 (WP0–WP6)
+  test_group2_feasibility.py, test_tb243_extraction.py, test_tb729_transcription.py, test_unresolved_new_wards.py,
+  test_candidate_pool.py, test_pilot_package.py, test_pilot_qa.py, test_intra_annotator.py  Kiểm thử Nhóm 2
+  test_t3_spec_examples.py, test_demo_pipeline.py, test_report_numbers.py  Kiểm thử Nhóm 3
+  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py  Kiểm thử gói cải thiện A1, A3, A2
 
 third_party/
   vietnamadminunits/                        Bảng đối chiếu đơn vị hành chính cũ/mới
@@ -261,3 +286,7 @@ Không mở lại nhãn, thay split, tune trên test, hoặc xóa/sửa raw, gol
 **15/10/2026 — Nhóm 1 Sprint 4 (lấp khoảng trống khoa học, nhánh `sprint4_group1`):** WP0–WP5 đã hiện thực, review độc lập và commit; WP6 gom lại ở `docs/sprints/sprint_04/14_group1_summary.md` (bảng giả thuyết, bảng T0/T1/T2, giới hạn, phần còn thiếu). Amendment A2 (`docs/sprints/sprint_04/08_amendment_a2_group1_scope.md`) đã đưa T2 vào phạm vi của Nhóm 1, nên "T2 chưa thực thi" ở đoạn Sprint 3 phía trên là mốc 05/10; T2 baseline đã chạy. Trạng thái giả thuyết (theo báo cáo đã sửa theo review): SUPPORTED H3, E3; PARTLY_SUPPORTED H2, E1; NOT_SUPPORTED H5; INCONCLUSIVE H4, E2; NOT_TESTABLE H1 (không có adapter); NOT_RUN E4 (VQA HOLD). Kết quả chính: T2 cũ→mới 0,965 và mới→cũ 0,077 với luật mặc định, chênh là cấu trúc của cải cách (95,3% khóa cũ giải tất định so với 4,1% khóa mới); mô hình đề xuất không phân biệt được với PhoBERT-CRF ở T0 (ba seed cục bộ 0,9783 ± 0,0111 so với 0,9787 ± 0,0030) và kém HEUR-JW ở T1; ràng buộc giải mã không có dư địa trên dữ liệu sạch. Còn thiếu: Tầng 2 neural của WP4 (cần ≥ 20 GiB ổ D: trống), DYN-T1-AUG, H1, E4, loại A/C của T2. Bộ test sau WP6: 453 test, 445 PASS / 8 SKIP / 0 FAIL (đo ngày 15/10/2026 trong `~/.venv_dacn`; 438 trước WP6 cộng 15 test của `tests/test_group1_summary.py`).
 
 Hai bẫy vận hành đã gặp: (1) `git status`/`git diff` của WSL báo khoảng 90 file "bị sửa" giả (gold, gazetteer, tài liệu Sprint 3) do khác ký tự xuống dòng vì WSL không có `core.autocrlf`; dùng git của Windows và kiểm file được bảo vệ bằng SHA-256 theo manifest. (2) Ba runtime tách biệt, không runtime nào đủ thư viện: chính `~/.venv_dacn` (không có `pycrfsuite`, `torch`, scipy, sklearn), CRF `data/interim/evaluation/sprint03/runtime_py311/bin/python` (không numpy/pandas), neural `data/interim/modeling/sprint03/runtime_neural_d_v1/bin/python` (không `pycrfsuite`); bước cần CRF hoặc neural chạy thành tiến trình riêng, đặt `OMP_NUM_THREADS=6` (cùng `MKL_NUM_THREADS=6`, `PYTHONDONTWRITEBYTECODE=1`) khi chạy neural trên CPU.
+
+**21/10/2026 — Nhóm 2–3 Sprint 4 (cùng nhánh `sprint4_group1`; mục lục ở `docs/sprints/sprint_04/README.md`):** Amendment A3 (`18_amendment_a3_schedule_shift.md`) đã duyệt 15/10: dời lịch dữ liệu sang 16/11 (hạn cứng 23/11), giữ mọi cổng; có đính chính sau duyệt ở cuối file. Quyết định của chủ dự án ở `24_owner_decisions_20261015.md`: chỉ dùng nội bộ trường (quyền `local_research`/`annotation` đủ; `cloud_upload`/`redistribution` giữ PENDING); kết quả âm được chấp nhận; Deepparse có bằng chứng điều kiện sử dụng (upstream: trọng số theo MIT, GRAAL-Research/deepparse#327) nhưng **chưa hiện thực** (cần cài thư viện và tải trọng số, phải xin phép riêng); VQA/E4 `NOT_RUN`. Dữ liệu: G2-6 (`19`) không việc nào chạy được ngay, E2 `NEEDS_NEW_SOURCE`, T2 loại A `NOT_FEASIBLE`, loại C `NEEDS_NEW_SOURCE`; G2-7a (`23`) kiểm 298 dòng OSM, 9 alias chỉ đề xuất không áp dụng, E2 vẫn `NEEDS_NEW_SOURCE`; G2-2 (`21`) TB243 161 đơn vị / 165 dòng (bản PDF thiếu 6 xã cũ Bà Rịa-Vũng Tàu); G2-2b (`25`) TB729 chép bằng đọc ảnh 126/126 đơn vị, 199 dòng; G2-4a (`27`) pool 562 mẫu (pilot 14, gán lặp 30, track 516, loại trùng 2), 0 trùng với corpus Sprint 3. Gán nhãn (chủ dự án, một người): pilot 19 mẫu gán 20/10, QA 0 lỗi toàn vẹn (`29`); guideline `s4-span-v1` → `v2` → `v3` khóa 20/10 (`30`, `30b`, `30c`; track dùng v3, vòng 2 gán lặp giữ v2); vòng 1 gán lặp 30 mẫu bắt đầu 20/10, vòng 2 sớm nhất khoảng 27/10 (cổng 168 giờ); track 516 mẫu đang gán theo thứ tự ưu tiên đến 16/11. Track, pool và gán lặp **chưa phải gold đã phát hành**; IAA `NOT_MEASURED`; intra-annotator chờ vòng 2. Nhóm 3: G3-1 + B1 chương kết quả LaTeX ở `docs/report/` (số có nguồn kiểm bằng script 79); G3-2 đặc tả T3 (`20`, chỉ đặc tả, hiện thực dành cho ĐATN); G3-3 demo CLI (`22`). Gói cải thiện: A1 T1-PIPE-CTX là **kết quả âm** (`31`: đổi sai 11/11 mẫu cu tên trùng trên test); gói A3 Tầng 2 neural (`32`, `LOCAL_CPU_RETRAINED`, hậu nghiệm): H3 phủ cả PhoBERT-CRF và DYN, E1 giữ PARTLY_SUPPORTED; A2 T2 mới→cũ **PARTLY_SUPPORTED** (`33`: lỗi im lặng 554 → 24/600 khi trả lời 43,3%, chỉ trên Data 07). Repo GitHub đang **PUBLIC**: địa chỉ trích từ TB729/TB243 và mọi gói gán nhãn chỉ nằm trong `data/interim/` (gitignored); không đưa địa chỉ hay số điện thoại thật vào mã, test hay tài liệu commit. Bộ test (đo 21/10/2026 trong `~/.venv_dacn`): 713 test, 705 PASS / 8 SKIP / 0 FAIL.
+
+Bẫy vận hành thứ ba: **không mở file CSV nguồn hành chính (`data/reference/`, `edges.csv`, CSV ứng viên) bằng Excel**; Excel đổi mã phường thành số và làm mất số 0 đầu mã. Đọc bằng pandas với `dtype=str` hoặc trình soạn văn bản.

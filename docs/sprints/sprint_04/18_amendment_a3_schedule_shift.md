@@ -40,3 +40,12 @@ Không sửa `s4-protocol-v1`, gold, split, raw, gazetteer, checkpoint, evidence
 ---
 
 **Phê duyệt:** ĐÃ DUYỆT, 15/10/2026.
+
+## Đính chính sau duyệt (21/10/2026)
+
+Nội dung đã duyệt ở trên giữ nguyên; mục này chỉ ghi hai điểm sai lệch với thực tế, không nới cổng nào.
+
+1. **Mục 3 điểm 2 sai ở câu "Nguồn (TB729 Hà Nội, TB243 TP.HCM) chỉ có địa chỉ hệ mới, nên mọi mẫu T1 là `moi`".** TB729 có khối "(địa chỉ cũ: …)" kèm quận/huyện ở 198/199 dòng ([17e](17e_agent_prompts_batch3.md), đính chính 18/10; [25](25_tb729_transcription.md); [27](27_candidate_pool.md) §3). Pool tách mỗi dòng như vậy thành phần mới và phần cũ cùng site group, nên track có mẫu hệ cũ: T1 trên track không còn là một lớp, và `QuanHuyen` có thể có trong phần cũ. Phần còn lại của điểm 2 giữ nguyên: track là địa chỉ cơ quan, không phải holdout đại diện, và chỉ gọi là holdout khi qua cổng ở điểm 1. Việc T1 trên track có đánh giá được hay không (support từng lớp) đo khi QA track, không cam kết trước.
+2. **Lịch pilot và vòng 1 gán lặp bắt đầu sớm hơn bảng mục 2.** Theo [24](24_owner_decisions_20261015.md) mục 7–8, pilot bắt đầu 20/10/2026 (thay 27/10–2/11) và vòng 1 gán lặp bắt đầu 20/10/2026 (thay "từ 3/11"), sau khi guideline `s4-span-v1` khóa cùng ngày, nên điểm 3 mục 3 vẫn được tuân thủ.
+
+**Cổng không đổi:** ≥ 168 giờ giữa hai vòng cho từng mẫu (vòng 2 sớm nhất khoảng 27/10, mã hiển thị xáo mới); vòng 2 chỉ mở khi export vòng 1 đã đóng băng bằng hash; các điều kiện holdout của mục 3 điểm 1; quyết định cổng holdout 16/11/2026.

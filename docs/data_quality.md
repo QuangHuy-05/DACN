@@ -1,4 +1,4 @@
-# Chất lượng dữ liệu và giới hạn — 06/10/2026 (cập nhật 15/10/2026: Nhóm 1 Sprint 4)
+# Chất lượng dữ liệu và giới hạn — 06/10/2026 (cập nhật 15/10/2026: Nhóm 1 Sprint 4; 21/10/2026: Nhóm 2–3 Sprint 4)
 
 ## Kết quả Sprint 3
 
@@ -19,6 +19,28 @@ Giới hạn dữ liệu mới của các run này, cần đọc cùng mọi s�
 - Track 5 trường là `DEVELOPMENT_TRACK`; nhãn Data 04 là silver từ generator; E4 chưa chạy (VQA HOLD); Tầng 2 neural của H3/E1 `NOT_RUN` (cần ≥ 20 GiB ổ D: trống); H1 `NOT_TESTABLE` vì chưa có adapter.
 
 Bộ kiểm tra hiện tại: 453 test, 445 PASS / 8 SKIP / 0 FAIL (đo ngày 15/10/2026 trong `~/.venv_dacn`; 438 trước WP6 cộng 15 test của `tests/test_group1_summary.py`) (mốc Sprint 3: 266 PASS / 8 SKIP / 0 FAIL).
+
+## Dữ liệu Sprint 4 Nhóm 2–3: track địa chỉ cơ quan (21/10/2026)
+
+Nguồn mới là hai văn bản hành chính có số hiệu (document group riêng), lưu và xử lý chỉ trong `data/interim/annotation/sprint04/` (gitignored, vì repo GitHub đang công khai); tài liệu commit chỉ chứa ID và số đếm, không chứa địa chỉ.
+
+| Nguồn | Quyền (decision log v2 [04](sprints/sprint_04/04_step1_decision_and_protocol_amendment.md) §3; [24](sprints/sprint_04/24_owner_decisions_20261015.md) mục 1, 6) | Ứng viên |
+|---|---|---|
+| TB729 Hà Nội (`doc_hanoi_tb729`) | local, annotation, cloud, phân phối lại đều APPROVED; chủ dự án xác nhận nguồn 19/10. Theo quyết định phạm vi nội bộ, cloud/phân phối lại **không dùng** | 126/126 đơn vị, 199 dòng ([25](sprints/sprint_04/25_tb729_transcription.md)) |
+| TB243 TP.HCM, Phụ lục II (`doc_hcm_tb243`) | local, annotation APPROVED; cloud, phân phối lại PENDING | 161 đơn vị / 165 dòng, không phải 168 ([21](sprints/sprint_04/21_tb243_extraction.md)) |
+
+Pool ứng viên ([27](sprints/sprint_04/27_candidate_pool.md)): 562 mẫu = pilot 14 + tập gán lặp 30 + track 516 + loại trùng nội bộ 2. Mỗi dòng TB729 có khối "(địa chỉ cũ: …)" được tách thành phần mới và phần cũ, cùng site group, nên track có mẫu hệ cũ. Site group bảo thủ theo phường mới: 284 sau nối. Trùng với corpus Sprint 3 (train/dev/test): 0. Mọi quyết định kiểm trùng là luật khai báo trước, chủ dự án chưa duyệt.
+
+Trạng thái gán (một người, chủ dự án): pilot 19 mẫu (TB729 14, QH-KT 5) gán 20/10, QA 0 lỗi toàn vẹn ([29](sprints/sprint_04/29_pilot_results.md)); vòng 1 gán lặp 30 mẫu (15 TB729 + 15 TB243) bắt đầu 20/10 sau khi khóa guideline `s4-span-v1`, vòng 2 sớm nhất khoảng 27/10 (cổng 168 giờ); track 516 mẫu đang gán theo thứ tự ưu tiên đã đóng băng, khoảng 3 giờ/ngày, dừng ở hạn 16/11 ([24](sprints/sprint_04/24_owner_decisions_20261015.md) mục 7–9). Pool, track và tập gán lặp **chưa phải gold đã phát hành**; holdout vẫn `HOLDOUT_NOT_COMMITTED` (quyết định cổng 16/11). IAA giữa hai người `NOT_MEASURED` (một người gán); intra-annotator đang đo, chỉ có số khi vòng 2 xong ([26](sprints/sprint_04/26_intra_annotator_scorer.md)).
+
+Giới hạn:
+- TB729 là ảnh scan, không có văn bản OCR dùng được; bản chép do agent đọc ảnh, không phải OCR, và giữ cờ `HUMAN_REVIEW_REQUIRED` tới khi chủ dự án đối chiếu ([25](sprints/sprint_04/25_tb729_transcription.md)). Người gán phải so với ảnh.
+- Bản PDF TB243 đã tải chỉ có 162 đơn vị; 6 xã cũ Bà Rịa-Vũng Tàu vắng mặt và **chưa đối chiếu bản gốc** của văn bản.
+- Track là địa chỉ trụ sở cơ quan, không phải holdout đại diện; tên luôn ghi "địa chỉ cơ quan" ([18](sprints/sprint_04/18_amendment_a3_schedule_shift.md) mục 3 và đính chính cuối file).
+- Tập T1 tổng hợp (lai) và Data 06 cùng một generator: gói A1 cho thấy luật tăng mạnh trên stress track chỉ vì khớp cách generator gán nhãn, nhưng đổi sai 11/11 mẫu cu tên trùng trên test ([31](sprints/sprint_04/31_t1_context_results.md)). Không dùng tập này để kết luận về văn bản thật.
+- G2-6 và G2-7a ([19](sprints/sprint_04/19_data_feasibility_g2_6.md), [23](sprints/sprint_04/23_unresolved_new_wards.md)): E2 `NEEDS_NEW_SOURCE`; T2 loại A `NOT_FEASIBLE` (3 cạnh), loại C `NEEDS_NEW_SOURCE` (132 cạnh, 0 quan sát); nhãn MocDinhVi/HuongDi/ToaNha-CanHo và `Lai` do người viết chưa có nguồn đã duyệt. 9 alias do G2-7a đề xuất chưa áp dụng.
+- Không mở CSV nguồn hành chính hay CSV ứng viên bằng Excel (mất số 0 đầu mã phường).
+- Cập nhật cho mục Nhóm 1 ở trên: Tầng 2 neural của H3/E1 đã chạy ngày 21/10 trên 6 checkpoint `LOCAL_CPU_RETRAINED` (hậu nghiệm, [32](sprints/sprint_04/32_tier2_h3_e1_results.md)); ghi chú `NOT_RUN` ở mục đó là mốc 15/10.
 
 ## Benchmark và nguồn dữ liệu
 
