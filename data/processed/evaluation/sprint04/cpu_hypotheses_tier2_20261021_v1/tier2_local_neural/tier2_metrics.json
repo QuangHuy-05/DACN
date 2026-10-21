@@ -1,0 +1,44 @@
+{
+  "blockers_seen_in_worker_logs": [],
+  "checkpoints_scored": [
+    "pcrf_seed42",
+    "pcrf_seed1337",
+    "pcrf_seed2025",
+    "dyn_seed42",
+    "dyn_seed1337",
+    "dyn_seed2025"
+  ],
+  "smoke": {
+    "dyn_seed1337": {
+      "n": 100,
+      "spans_equal": true,
+      "t1_equal": true
+    },
+    "dyn_seed2025": {
+      "n": 100,
+      "spans_equal": true,
+      "t1_equal": true
+    },
+    "dyn_seed42": {
+      "n": 100,
+      "spans_equal": true,
+      "t1_equal": true
+    },
+    "pcrf_seed1337": {
+      "n": 100,
+      "spans_equal": true,
+      "t1_equal": true
+    },
+    "pcrf_seed2025": {
+      "n": 100,
+      "spans_equal": true,
+      "t1_equal": true
+    },
+    "pcrf_seed42": {
+      "n": 100,
+      "spans_equal": true,
+      "t1_equal": true
+    }
+  },
+  "status": "COMPLETE"
+}

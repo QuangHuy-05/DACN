@@ -1,0 +1,328 @@
+{
+  "script_version": "t1-context-run-v1",
+  "status": "COMPLETE",
+  "declared_at": "2026-10-21T01:43:10+00:00",
+  "work_package": "A1 (17h_agent_prompts_improve_batch1.md)",
+  "seeds": {
+    "ci_bootstrap": 20261021,
+    "t1_sets": 20261015
+  },
+  "n_resamples": 10000,
+  "rule_versions": {
+    "t1_context": "t1-context-v1",
+    "t1_pipeline": "t1-pipeline-v1",
+    "t1_situations": "t1-situations-v1",
+    "heur_jw": "heur_jw_compact_prefix_dual_snapshot_v4"
+  },
+  "rules": {
+    "R_PROV": "old district (span or free district-prefixed segment, every reading) outside the old province named by the rightmost province span but inside the new province of that name (gazetteer edges) -> province moi, district cu",
+    "R_SHAPE": "ward span with cu and moi contenders and no district evidence in the string -> ward moi",
+    "R_HOMONYM": "ward span with cu and moi contenders next to a resolved old district, and an edge links an old ward of that district to a moi contender -> ward moi",
+    "combination": "after the rules, the T1-PIPE system rule: cu+moi -> Lai, one system -> it, none -> khong_ro"
+  },
+  "candidate_variants": {
+    "CTX-V1": [
+      "R_PROV"
+    ],
+    "CTX-V2": [
+      "R_PROV",
+      "R_SHAPE"
+    ],
+    "CTX-V3": [
+      "R_PROV",
+      "R_SHAPE",
+      "R_HOMONYM"
+    ],
+    "CTX-V4": [
+      "R_HOMONYM"
+    ]
+  },
+  "selection_set": "t1_synth_dev (273 rows: cu 8 / moi 29 / Lai 236), HEUR-JW spans",
+  "selection_rule": "on t1_synth_dev with HEUR-JW spans: a variant is admissible only if its cu recall and moi recall are both >= those of T1-PIPE on the same spans; among admissible variants take the highest Lai recall, then the highest macro-F1, then the fewest rules, then the variant name; no admissible variant -> NONE (T1-PIPE kept)",
+  "selection_trials": [
+    {
+      "variant": "CTX-V1",
+      "rules": [
+        "R_PROV"
+      ],
+      "admissible": true,
+      "dev_accuracy": 0.46153846153846156,
+      "dev_macro_f1": 0.34924533316976425,
+      "dev_recall_cu": 0.875,
+      "dev_recall_moi": 0.1724137931034483,
+      "dev_recall_lai": 0.4830508474576271
+    },
+    {
+      "variant": "CTX-V2",
+      "rules": [
+        "R_PROV",
+        "R_SHAPE"
+      ],
+      "admissible": true,
+      "dev_accuracy": 0.5494505494505495,
+      "dev_macro_f1": 0.5788897333026989,
+      "dev_recall_cu": 0.875,
+      "dev_recall_moi": 1.0,
+      "dev_recall_lai": 0.4830508474576271
+    },
+    {
+      "variant": "CTX-V3",
+      "rules": [
+        "R_PROV",
+        "R_SHAPE",
+        "R_HOMONYM"
+      ],
+      "admissible": true,
+      "dev_accuracy": 0.7948717948717948,
+      "dev_macro_f1": 0.6837187876817191,
+      "dev_recall_cu": 0.875,
+      "dev_recall_moi": 1.0,
+      "dev_recall_lai": 0.7669491525423728
+    },
+    {
+      "variant": "CTX-V4",
+      "rules": [
+        "R_HOMONYM"
+      ],
+      "admissible": true,
+      "dev_accuracy": 0.6007326007326007,
+      "dev_macro_f1": 0.38074510445644466,
+      "dev_recall_cu": 0.875,
+      "dev_recall_moi": 0.1724137931034483,
+      "dev_recall_lai": 0.6440677966101694
+    }
+  ],
+  "selected_variant": "CTX-V3",
+  "selected_rules": [
+    "R_PROV",
+    "R_SHAPE",
+    "R_HOMONYM"
+  ],
+  "selection_reason": "CTX-V3 is admissible (dev cu recall 0.8750, moi recall 1.0000, not below T1-PIPE) and has the highest dev Lai recall (0.7669) among admissible variants; dev has only 8 cu rows, so the cu guard is weak",
+  "span_sources": {
+    "HEUR-JW": "spans of the locked HEUR-JW (parse_spans) on the synthetic sets; frozen Sprint 3 HEUR-JW predictions on the test split",
+    "CRF-INDEP": "WP2 run work/crf_indep_spans.jsonl (synth_eval, data06) and frozen Sprint 3 CRF-INDEP predictions (test); not run again; no dev spans, the HEUR-JW dev choice is applied",
+    "ORACLE": "gold ward/district/province fields located in the text (synthetic) and gold T0 spans (test); upper bound only, never part of the system comparison"
+  },
+  "systems": {
+    "T1-PIPE": "t1_pipeline.pipe_predict on the span source (WP2 rule, unchanged)",
+    "T1-PIPE-CTX": "t1_context.ctx_predict with the selected rules on the same spans"
+  },
+  "columns": {
+    "t1_synth_eval": {
+      "dataset": "synth_eval",
+      "subset": null,
+      "label": "STRESS_TRACK"
+    },
+    "t1_data06_heldout": {
+      "dataset": "data06",
+      "subset": null,
+      "label": "STRESS_TRACK"
+    },
+    "t1_data06_heldout_unseen_groups": {
+      "dataset": "data06",
+      "subset": "unseen_group",
+      "label": "STRESS_TRACK"
+    },
+    "s3_test_eligible": {
+      "dataset": "s3_test",
+      "subset": null,
+      "label": "POST_HOC_SECONDARY"
+    }
+  },
+  "statistics": {
+    "ci": "percentile cluster bootstrap over WP2 clusters (admin_group_key), per-cluster count matrices, B = 10000, seed 20261021",
+    "paired": "T1-PIPE-CTX vs T1-PIPE on the same spans: cluster paired bootstrap of the accuracy (and macro-F1) difference, exact McNemar on correct/wrong",
+    "abstention": "khong_ro counts as wrong"
+  },
+  "inference_contract": "rules read the text, the span offsets/labels and the locked gazetteer; gold_*, KieuLai and tags are read only for scoring and for ORACLE spans",
+  "test_usage": "Sprint 3 test is POST_HOC_SECONDARY; nothing is selected on it",
+  "inputs_sha256": {
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/all_test_predictions_frozen.json": "16f5315d635f9d6ebbd2e7f933a435d88d7509a1617b5458b1e0cb6243e3ec21",
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/crf-indep/predictions.jsonl": "72f893156d56555c2ca753ce25aaa896f3ec722c119939b056dd75511073e9f6",
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/heur-jw/model_config.json": "236d4f69a788b0f8a525ea9a1712d0f7006cefe730bfca2c0ec02299c3f2da92",
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/heur-jw/predictions.jsonl": "a88e04bd6fc10c734fee0dcbb632640376e2c158deabc52e38441494fb537063",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/run_manifest.json": "5d813a1a6e304422efe43741d9972bb9643dbc2cfa8cf9c523f78e456f6bffea",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/t1_data06_heldout.csv": "86ad90a797896028dd911970c4b36b502bd97c731e8ccb9d9aa72554ed7d703c",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/t1_synth_dev.csv": "6709b117e930ebf6ec0da3ba23e1833ec59ccbe922c88de63dae9c642f09af60",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/t1_synth_eval.csv": "c5c377326690b8835522f6968e5b2cd7d6968784df8ff8a8c862a661465aa71b",
+    "data/processed/annotation/sprint03/corpus_v1_release2/dev.jsonl": "c16e1f6ec81df2203cb9236a558785277beb424aba8f94f6aa00e0d9426eee5b",
+    "data/processed/annotation/sprint03/corpus_v1_release2/identity_registry.jsonl": "906df2ac8fd5121d8edc41a833feec6576421e1042a8f7c9947946c2631e879a",
+    "data/processed/annotation/sprint03/corpus_v1_release2/manifest.json": "0abd9f01ae0b298d0ef44161e65426f9769302ebb89b8c9aa45097722b09aea8",
+    "data/processed/annotation/sprint03/corpus_v1_release2/test_benchmark_t0.jsonl": "9418642ca5acf15a6b7e44cc816cf3986fc2832e469dedfa50c68c06f275ff5c",
+    "data/processed/annotation/sprint03/corpus_v1_release2/test_input.jsonl": "79a64e56db9a8511106a0d296863ab26e421dd8b8a10929bdd5a3539b0dc3ae9",
+    "data/processed/annotation/sprint03/corpus_v1_release2/train.jsonl": "283b494713bc68fa55961c809631df3db28fef39564187845215e507a201802c",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/metrics.json": "312dfea7edde87eca6ab06f71e6d342cd2619276d210e888fb48155fc519f68e",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/predictions.jsonl": "a1dae726a7909d908d42734c1b81c28261670b96ba472cd1363dfeca0069dc12",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/run_manifest.json": "89f22168f5e40d924feb830d1e3d4ddfd612720bbaa4d91ad7ad2012553dc38d",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/tables/scoring_gold.csv": "ab8bafd274bd1aeff73c527c071b7566ca71238ecb9a4ab1038a225cbdb75f39",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/work/crf_indep_spans.jsonl": "53c175c63a2cc63cc86501f568944783894eedb5adb399f820aa33705c47eab4",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot/edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/aliases.csv": "0147a68673990da0233586e11e2a423348eb1fc4f6140fbe68ef6219a79e6c06",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/entities.csv": "90676aa996b760cce243f3032796a32febbb6ed7534fd3a93ef2a1dac070a666",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/manifest.json": "35e42cff0d220121d0e6c8c815451ff6081369a74ca8dbca5cbb84ef61159d5e",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/non_atomic_transitions.csv": "91fecdfa064e82e2dff07d5d22c64df597897bc4d4371d7fadda2fa6a12cc853"
+  },
+  "code_sha256": {
+    "scripts/85_run_t1_context.py": "72395b16c0c225082e3f35b23b3ef8bcb6ee9e4622cfa7087d4f1dc90c08afff",
+    "src/evaluation/t1_context.py": "f3fece4fbc674a9bf2412cf3bfbfd50b431f5c02b4e55712e5bdb4ba86c250f3",
+    "src/evaluation/t1_pipeline.py": "101f0f6d0986f296128e7d0c6b7c325db093554c9dd943c55e2b1700f909e5d7",
+    "src/evaluation/t1_situations.py": "4c97366f455bf3a3fdc5f3b1a195e7eb17adbf604f9a39e6bc1966626df6a5b1",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/leak_guard.py": "8dea9bf36261014a0a660e9784ebca4743b4f81606bfb56229098b197542ad33",
+    "src/evaluation/adapters/heur_jw_adapter.py": "d2cdbf8906e59de8c6026963fec3579f9feb54ffdbdc07eaced480108b4ed680",
+    "src/evaluation/adapters/heur_jw_followup.py": "f2b65233b7aa3516e2c990897646114cc2c332a7ef722ca45f05d2669b63ac5e",
+    "scripts/68_run_t1_evaluation.py": "934315b5eb29fd2f3f22577c7d592433d4bfeb9c02b866a4d0d853c4296b572e"
+  },
+  "python": "3.14.4",
+  "reproduction_checks": {
+    "oracle_fields_located_synth_dev": {
+      "located": 790,
+      "non_empty_gold_fields": 790
+    },
+    "oracle_fields_located_synth_eval": {
+      "located": 6256,
+      "non_empty_gold_fields": 6256
+    },
+    "oracle_fields_located_data06": {
+      "located": 1740,
+      "non_empty_gold_fields": 1740
+    },
+    "heur_t1_vs_wp2_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "pipe_crf_vs_wp2_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "heur_t1_vs_wp2_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "pipe_crf_vs_wp2_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "pipe_HEUR-JW_spans_vs_wp2_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "pipe_CRF-INDEP_spans_vs_wp2_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_synth_dev": {
+      "agree": 273,
+      "n": 273
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_synth_dev": {
+      "agree": 273,
+      "n": 273
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "resolve_items_equals_pipe_predict_CRF-INDEP_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "resolve_items_equals_pipe_predict_CRF-INDEP_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "resolve_items_equals_pipe_predict_CRF-INDEP_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "situation_tags_vs_wp2_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "situation_tags_vs_wp2_data06": {
+      "agree": 580,
+      "n": 580
+    }
+  },
+  "rows_in": {
+    "synth_dev": 273,
+    "synth_eval": 2195,
+    "data06": 580,
+    "s3_test": 100
+  },
+  "finished_at": "2026-10-21T01:43:36+00:00",
+  "outputs": {
+    "tables/main.csv": {
+      "rows": 24,
+      "columns": 43,
+      "duplicate_rows": 0,
+      "sha256": "23f549bdd27704dfe733f77adf03bb1a9eb96fc1c3d1a1425498dd922197a6f9"
+    },
+    "tables/by_situation.csv": {
+      "rows": 144,
+      "columns": 13,
+      "duplicate_rows": 0,
+      "sha256": "1ad737cd312d8274b54bedf57087e2e2c301ee43d9d736eb559e3c03653c057f"
+    },
+    "tables/harm_transitions.csv": {
+      "rows": 38,
+      "columns": 9,
+      "duplicate_rows": 0,
+      "sha256": "1d9050a1e0092d621be314509c565c51225c6665f8e912bb94011162aefd8152"
+    },
+    "tables/harm_summary.csv": {
+      "rows": 27,
+      "columns": 14,
+      "duplicate_rows": 0,
+      "sha256": "8c36ffd04a1016700ace41501914b990b44e271034a94b85e16070c321bab9e9"
+    },
+    "tables/dev_selection.csv": {
+      "rows": 5,
+      "columns": 18,
+      "duplicate_rows": 0,
+      "sha256": "15c0cf13286cbf84ea07f0da0ec968882ec0a60ec7f07c1a4cde7b6ea2981ea8"
+    },
+    "tables/variants_diagnostic.csv": {
+      "rows": 15,
+      "columns": 21,
+      "duplicate_rows": 0,
+      "sha256": "03e97c09930d74ff1d66947d3a46e4ae80a0cd4810fb3fdedb6ded7b93cb4377"
+    },
+    "predictions.jsonl": {
+      "rows": 17250,
+      "sha256": "3379389c4c9a21be8b4641b1b7b835323c6aba6fadea23bee31ab6876c00680f"
+    },
+    "metrics.json": {
+      "sha256": "6f8783382df93f39c1287c6bce9fd55655bf09fb0e74000b02126509bd1a4a53"
+    }
+  },
+  "rows_scored": {
+    "t1_synth_eval": 2195,
+    "t1_data06_heldout": 580,
+    "t1_data06_heldout_unseen_groups": 553,
+    "s3_test_eligible": 64
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "checkpoint_sha256": {
+    "dyn_seed1337": "b70d0f7dd5091ddc9e7fd09b631f092f6c7b07b54b79c36d7a01639dcb41f034",
+    "dyn_seed2025": "fc41f40702951dd13ddb906fb5b499eb78b185cd69a0e8eb4c481d50201f4695",
+    "dyn_seed42": "6210547365cad2b93674dcd007ed388a707bbc453e6b9b6824b96150953a14e4",
+    "pcrf_seed1337": "54f1136b5e843626a0cbc58069fbb72d47d251e88a4c159706d0bc6acdb8c350",
+    "pcrf_seed2025": "bb4ee1b587a6adb36c1bc0f7612ecee3b9438b88406227c4a75bfda993032d54",
+    "pcrf_seed42": "5306980e10328c82241492da8503ed97feaf5ae472a9118958653b6688084abd"
+  },
+  "code_sha256": {
+    "scripts/71_run_cpu_hypothesis_experiments.py": "16e5d5b2424d6fedf69d294e59945077d8c0c7fac08ed1c859e829ee88ef3f00",
+    "src/data/span_trace.py": "2508cfb524ba5bfcf1708b18de0a5b89e44636f46fe0ca7cbe6192bd1931e13b",
+    "src/evaluation/adapters/crf_adapter.py": "e00258c9f5e602649534e743bb12ba7b7365d0f6c070192a5c0e7c9c627b388a",
+    "src/evaluation/frozen_reliability.py": "3d2a679b82cb5e69eb531916aa621986550d95c9abdac07f58020c8c25b2302b",
+    "src/evaluation/leak_guard.py": "8dea9bf36261014a0a660e9784ebca4743b4f81606bfb56229098b197542ad33",
+    "src/evaluation/perturbations.py": "af800c501e263997757ef16e8a1bfd50f43ea7f6511756ee12cdce5c4b68099d",
+    "src/evaluation/scorer.py": "ea439c543bc29212e1824a2620aa9895c883cdfdc73802df3dcbbe5d170b2cdb",
+    "src/evaluation/span_features.py": "85d2f3b764d63f704b0f0037285ef58b1e1c9235384b08bdc09796a48b849a3a",
+    "src/evaluation/span_scorer.py": "5d8677ccb89d411eb9943811460f0300bdbdefdb8aba9e8568da223ef2664058",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093"
+  },
+  "conditions": [
+    "original_text",
+    "recomposed_original_order",
+    "reverse",
+    "shuffle_seed42",
+    "shuffle_seed1337",
+    "shuffle_seed2025",
+    "commas_drop|case_keep",
+    "commas_keep|case_lower",
+    "commas_drop|case_lower"
+  ],
+  "controls": {
+    "E1": "commas_keep|case_keep",
+    "H3": "recomposed_original_order"
+  },
+  "created_at_utc": "2026-10-21T01:30:15.397129+00:00",
+  "decoder_policy": "locked WP3b inference_config (threshold 0.7, margin 0.2); no tuning",
+  "finished_at_utc": "2026-10-21T02:06:32.918760+00:00",
+  "input_sha256": {
+    "commas_drop|case_keep": "c993991ae72d97acbbe627b00731e1d601ee532ec6837e40515ec61c6e569e99",
+    "commas_drop|case_lower": "eef200497119441909a8efc0e7eac1efb50c63d3182389c2d79b3c03d1ba72eb",
+    "commas_keep|case_lower": "bef1ce757e2779912d3b227bcc3fafbc97bbfa3aae34aca493ae4e357d165f72",
+    "original_text": "5d1f0309e9c5f2a3b4db0375449bd5d8606f8b8449aca29523fc2db60a339f7b",
+    "recomposed_original_order": "4799e5fd4af4e0846463a78321707f06307fcf126ebd517a59ddacaae597182e",
+    "reverse": "d2df607978bc5bdd7acabf9e57d1d2d580055a4d169836bd6fe90c879f7a436d",
+    "shuffle_seed1337": "39e4be095bb395b6adbeba42e935c326a5efd1d2222d6c210fcdd86aa997ca21",
+    "shuffle_seed2025": "5e5131dccf4be659b2e4ae4e72041723eb5b8a1b0ced0f634c758830f9c5d082",
+    "shuffle_seed42": "5a181a1653bcb952b2df315b98b999fc28dff6c04b72f21d173b5ff99e1dfe30"
+  },
+  "label": "LOCAL_CPU_RETRAINED",
+  "models": {
+    "dyn": {
+      "system": "PROPOSED-DYN",
+      "variant": "dyn"
+    },
+    "pcrf": {
+      "system": "PHOBERT-CRF",
+      "variant": "pcrf"
+    }
+  },
+  "outputs_sha256": {
+    "tier2_mean_std.csv": "16fcaeab37dfa4c04daced3cf091e813b6ea0d9eb6934f45f6c45a734831f3a5",
+    "tier2_metrics.json": "360bc568a104bc46596a912d330e675c971ce6a218775104fe272e177d51118b",
+    "tier2_per_checkpoint.csv": "4e2b68221221a66d9faf0b68aad64f57e6dce2d6f267b820fea9d6f9a0da7ef6",
+    "tier2_per_checkpoint_per_label.csv": "6acbf8e82e303d82b56ec0f07a262d66b31e1c2d0740046ddeb467a9c33ddcc2"
+  },
+  "prediction_sha256": {
+    "dyn_seed1337/commas_drop|case_keep.jsonl": "ccdf6c36be8473e829d29a3fc2c86ef3edf1ba12417fc3862b7c86c93bf421e3",
+    "dyn_seed1337/commas_drop|case_lower.jsonl": "8f6ff470567a8954379df5fe807e902338437f62bcecc169c782a327caaa5413",
+    "dyn_seed1337/commas_keep|case_lower.jsonl": "25a74dbca4e045479440ffd17371e16e71f36f8a815f52a3eaf8b5ea4632b657",
+    "dyn_seed1337/original_text.jsonl": "4c7c4e3a242d7e359f0ff0e9be8fad117b388f47e33dd91e36b7870948ce2419",
+    "dyn_seed1337/recomposed_original_order.jsonl": "8708ff42cfb27416885adafddd00a9c854c89039443e7da93869fc99531d6555",
+    "dyn_seed1337/reverse.jsonl": "5b2eff272efb936b784de5322a30b39e2bb0578461cf02b31e75fe0a354e4f24",
+    "dyn_seed1337/shuffle_seed1337.jsonl": "3279291d5f2880f15436271d9f81f4e34bcc6a3e7d556d4471b103d7ba837d9a",
+    "dyn_seed1337/shuffle_seed2025.jsonl": "2403c376fcff53a53a8a9bb108067aeefde8146d2454e5ba7a7315181afa76ac",
+    "dyn_seed1337/shuffle_seed42.jsonl": "78b1683306d24cda4fa034a5460c0d3db637b90f158d0a96dd21f051f57f3370",
+    "dyn_seed2025/commas_drop|case_keep.jsonl": "b7cc3b74296d28d80edced0259f656fe1b6a94c056d73cfe93c51d61d58e89d2",
+    "dyn_seed2025/commas_drop|case_lower.jsonl": "d59b1db73ec7e8a688b94857fcc3748affb640a46f8f49dbcd962e33d76dca1b",
+    "dyn_seed2025/commas_keep|case_lower.jsonl": "060f027d9d221e52540142b31012cd05ad67a1c1ea0f39c2da45fb151368f52a",
+    "dyn_seed2025/original_text.jsonl": "0184aa6499e1b8f14141932d1f00a05f2c794ee27d6283706e063dfe90bc5719",
+    "dyn_seed2025/recomposed_original_order.jsonl": "49fdb4c035bf5122d2d8e6e2af556b4f98532a4a4c24673543e8e79705600083",
+    "dyn_seed2025/reverse.jsonl": "8a456ad287852052a9aa8deee93e5cea48fca2cb306fa5744d38788eb74cd4ca",
+    "dyn_seed2025/shuffle_seed1337.jsonl": "b5c79b376188f6ba8fa9f77d0bc7e2a42b8b58e23e341de0242104c9d164cce6",
+    "dyn_seed2025/shuffle_seed2025.jsonl": "8051ae04f4db3e75a8c0f8f5b1fa7640d5696cdc762ccb96bd494ac4fbcda106",
+    "dyn_seed2025/shuffle_seed42.jsonl": "1bdcb029df525198acd53a03c5fbcaf6e6bb0afcab05e4a361c67101ee300dde",
+    "dyn_seed42/commas_drop|case_keep.jsonl": "60efb0426d90aa0dc0d89e94e64eead740ea3ed2a11d6d7163ec95a5b2642421",
+    "dyn_seed42/commas_drop|case_lower.jsonl": "b64a455c611c509c8e5d085430cf100f3cf5ade6573efa0b0dc24545a7f51f05",
+    "dyn_seed42/commas_keep|case_lower.jsonl": "d4694e1fcc5e8f705b05d9a17b08d2458150ccffcca4fa735f8e8a957cd752e6",
+    "dyn_seed42/original_text.jsonl": "adceb2ac542b188c2f7d3d87a923674b5b98c8edd4f97c3b4e8c63be5c38a838",
+    "dyn_seed42/recomposed_original_order.jsonl": "56c2aa16d566588909d804129f95dd9a2c83af71b189f2c5d5c3bf243d2e7464",
+    "dyn_seed42/reverse.jsonl": "a71137c5f5ae4feb5f58cd14feeb6ae8f9e94731351ffb96667bc08e9b1509e7",
+    "dyn_seed42/shuffle_seed1337.jsonl": "f4927bbdf83ae026eeded0eeaaeccf042adcd5bf090615cb9b084ce37a2ceee4",
+    "dyn_seed42/shuffle_seed2025.jsonl": "4d44a34ae1e9f8ff5a1eec53b522dd34be006e546e973e58fb6e2ca73f831154",
+    "dyn_seed42/shuffle_seed42.jsonl": "5786fe4fd7a9e89981c1b3f9164a2d6d74758326e32c86b6afa83ec71a1dd9cd",
+    "pcrf_seed1337/commas_drop|case_keep.jsonl": "da504ff6d47b2d77f7b955608fa0baaebf05ac297aa9a16e782225aa04a83547",
+    "pcrf_seed1337/commas_drop|case_lower.jsonl": "62effc068f3828ac3bec28248b13773bd0561b975a017038e24fbad79b7600cc",
+    "pcrf_seed1337/commas_keep|case_lower.jsonl": "1609d56831e3ae2fd26d89d6939c5d79963e229659f4500b69295e6fa7c570a1",
+    "pcrf_seed1337/original_text.jsonl": "f4e4f4eaf8e17f255474f77d699861e331542bd17e1311b3517770028cc1f87a",
+    "pcrf_seed1337/recomposed_original_order.jsonl": "e0b5acaaa94f500bc597ab4d1a89aa6a8ea80323ffbe5b6a411a011b81c9a820",
+    "pcrf_seed1337/reverse.jsonl": "ba4610eb9c4089e17ba386e487f338b4959121cbc51f4be50b1a6be1f2fe78fb",
+    "pcrf_seed1337/shuffle_seed1337.jsonl": "bdd8bda6ed177261c4488869b645b88ce260c426f3328ed2854a372252b67d77",
+    "pcrf_seed1337/shuffle_seed2025.jsonl": "29c74207a03c52b50155a827ee6cd06a13e35803c1440fb6e274e1d98121b2eb",
+    "pcrf_seed1337/shuffle_seed42.jsonl": "8a6e347536823f437605c9618ff77d58d55a72f48a37514539114afa0999ee66",
+    "pcrf_seed2025/commas_drop|case_keep.jsonl": "d0541d10f2fc981bca2da603e2a167894aa5e5764bf864ba1dba50de404e51d9",
+    "pcrf_seed2025/commas_drop|case_lower.jsonl": "8d116710f5a2b23ff73a16837a3988d0f3118f0d717e9692de9aaad427fab740",
+    "pcrf_seed2025/commas_keep|case_lower.jsonl": "c007004315ee8e3dea9ea4004a28983cb3e404317890c3b965f6774abd464a07",
+    "pcrf_seed2025/original_text.jsonl": "e06347087a5fa4ed6b1dfde2feeef0f967d1b3d460895e3bd3fb4c2ddce6f43a",
+    "pcrf_seed2025/recomposed_original_order.jsonl": "24671a4c4b4f73d5b7fdeee2bd4931f0377f6f961e6bf787ab450524cad65f51",
+    "pcrf_seed2025/reverse.jsonl": "6781d9257b20b646518e57e08393a4fecc363b4825f599881e7905e467030a0b",
+    "pcrf_seed2025/shuffle_seed1337.jsonl": "32f484666961d4520d1cc6db63f2014a5e6953cb92a71f107e08807ba9f8a65d",
+    "pcrf_seed2025/shuffle_seed2025.jsonl": "41d1f334bd834bea749b2904060a9e68a920c6802aff905152796e05486c5b4e",
+    "pcrf_seed2025/shuffle_seed42.jsonl": "6fa28ef6777038f8ee4bb95cb4c777ce70add63cbd37be1383fb5f3fc8b7d929",
+    "pcrf_seed42/commas_drop|case_keep.jsonl": "963bfc7c5d0352ecd662b8c4ff56e9ee3a45d3b4c2461a1f697f4625a25aa342",
+    "pcrf_seed42/commas_drop|case_lower.jsonl": "8314eb8f844d747841b6e284e2599112c2ed57aa7400572ef05d6053b9cb0328",
+    "pcrf_seed42/commas_keep|case_lower.jsonl": "d86dda94ea70faad4e08e9cf915de47ef525e119c276899a01a8f45a29405682",
+    "pcrf_seed42/original_text.jsonl": "89927a9afd4ed51d4ee6e83adab82fa1a87a99fcc524f768ddfc49e88c5d3813",
+    "pcrf_seed42/recomposed_original_order.jsonl": "9872d4b3461eca4a6f658593fb9fc6699a9639d202587f26ed317e7a0cc2a957",
+    "pcrf_seed42/reverse.jsonl": "e2316bf101fa41cb63e8e9bb2b451a831c56abc99919453ca2178258b973e759",
+    "pcrf_seed42/shuffle_seed1337.jsonl": "0a61f6cd975910b73512de8903a2a541df8f7d1c7e20ce3263882862b924f851",
+    "pcrf_seed42/shuffle_seed2025.jsonl": "af8ea6c2d20757af57449a4df6d5d5bb12d55be99f5cdeaa34a570f9bd396b63",
+    "pcrf_seed42/shuffle_seed42.jsonl": "cf543e52fa386ab69a375743a9bb04649fea7231a9ba14ec1ba4adcb9a1b91d6"
+  },
+  "run_id": "tier2_local_neural",
+  "seeds": [
+    42,
+    1337,
+    2025
+  ],
+  "smoke_rule": "original_text predictions must equal the WP3b test prediction of the same checkpoint (spans and T1)",
+  "status": "COMPLETE",
+  "test_status": "Sprint 3 test already observed: post-hoc robustness analysis only"
+}
