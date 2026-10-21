@@ -1,0 +1,211 @@
+{
+  "confidence": "tuple (tier, purity, support): tier 2 unique candidate, 1 street support, 0 none; purity = support on answer / support on all candidates; lexicographic order",
+  "created_at": "2026-10-21T07:20:17.834005+00:00",
+  "direction": "moi_to_cu (new -> old), oracle segmentation, N2",
+  "elapsed_seconds": 36.5,
+  "finished_at": "2026-10-21T07:20:52.804393+00:00",
+  "input_sha256": {
+    "data/interim/osm/osm_latest_clean.csv": "2e17fc1acdbb5e5157759f23cd63629391de194c631b6cf1ae5d0958b75e426d",
+    "data/interim/osm/osm_old_snapshot_full.csv": "f5dbea0d7315a7514a9d4259607e0c41293ca39e947b7db33f578c3843ee4a86",
+    "data/processed/benchmark/01_full_address_new_verified.csv": "7e2afd47828d04d108c67d29f45cb50b6a5321ae8feef595cf2b67229796a60d",
+    "data/processed/benchmark/07_bidirectional_pairs_verified.csv": "3f11b0d02a05922662613c460014da34f89def7da1e7e1ba6ef496aa369245fc",
+    "data/processed/evaluation/sprint04/t2_baseline_20261014_v1/tables/t2_main_oracle_n2.csv": "95e45878dda6ee8791a4f7342600ff920626d4126df3bfd73b568d05ebfdf821",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/aliases.csv": "0147a68673990da0233586e11e2a423348eb1fc4f6140fbe68ef6219a79e6c06",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/entities.csv": "90676aa996b760cce243f3032796a32febbb6ed7534fd3a93ef2a1dac070a666",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/manifest.json": "35e42cff0d220121d0e6c8c815451ff6081369a74ca8dbca5cbb84ef61159d5e",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/non_atomic_transitions.csv": "91fecdfa064e82e2dff07d5d22c64df597897bc4d4371d7fadda2fa6a12cc853",
+    "data/processed/osm/osm_real_bidirectional_pairs.csv": "ffd2cfe34292ccd31f5025cadc785281aa6046fb779fbfbb6808cd92475df1a5"
+  },
+  "operating_points_declared": {
+    "ABSTAIN": "purity == 1 and support >= 1",
+    "STRONG": "purity == 1 and support >= 3",
+    "choice": "fixed a priori (domain rule, not tuned); the curve reports every observed threshold"
+  },
+  "output_sha256": {
+    "metrics.json": "4e0217e77536893b8171e877d6b0e6804b92eb65054b6d971ca95158812b18e4",
+    "predictions.jsonl": "9d3ed2af55274f123a5384037017ebf15f15505eaad2b4ec372f8d45ae5abfab",
+    "tables/t2r_index.csv": "559874dd4eab681b4617192861f7f68b115b17d0b362dcb67247e76041e9723d",
+    "tables/t2r_main.csv": "b8cf2fa4b0b729582d4843da60e40b9642dd4689c9e2de012c2dea5d6f170944",
+    "tables/t2r_metrics.csv": "8f7e6d39cd50c470b708c1b63f4534265420a9d3393878b9cd5bd114c34feccb",
+    "tables/t2r_paired_vs_default_main.csv": "0f50385877744d53985f081d8d2e6aa165559b274ab8b740eedf691635334072",
+    "tables/t2r_risk_coverage.csv": "b3c73b3b91e23d349db655c8c0174c5d568d7e628625435dc8005368538389ae"
+  },
+  "preflight_checks": {
+    "data07_codes": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "data07_loai": {
+      "expected": {
+        "B": 244,
+        "M": 356
+      },
+      "observed": {
+        "B": 244,
+        "M": 356
+      },
+      "ok": true
+    },
+    "data07_rows": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "default_main_moi_to_cu_accuracy": {
+      "expected": 0.077,
+      "observed": 0.077,
+      "ok": true
+    },
+    "default_main_moi_to_cu_ci": {
+      "expected": [
+        0.04,
+        0.224
+      ],
+      "observed": [
+        0.04,
+        0.224
+      ],
+      "ok": true
+    },
+    "default_main_moi_to_cu_clusters": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "default_main_moi_to_cu_correct": {
+      "expected": 46,
+      "observed": 46,
+      "ok": true
+    },
+    "default_main_moi_to_cu_silent": {
+      "expected": 554,
+      "observed": 554,
+      "ok": true
+    },
+    "fan_in_mean": {
+      "expected": 3.2,
+      "observed": 3.2,
+      "ok": true
+    },
+    "new_keys_deterministic_pct": {
+      "expected": 4.1,
+      "observed": 4.1,
+      "ok": true
+    },
+    "stored_wp1_default_main_moi_to_cu": {
+      "expected": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "observed": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "ok": true
+    },
+    "strict_moi_to_cu_abstain": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "strict_moi_to_cu_answered": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "wp1_default_main_cu_to_moi_accuracy": {
+      "expected": 0.965,
+      "observed": 0.965,
+      "ok": true
+    },
+    "wp1_street_l1_evidence_rate": {
+      "expected": 0.89,
+      "observed": 0.89,
+      "ok": true
+    },
+    "wp1_street_l2_evidence_rate": {
+      "expected": 0.421,
+      "observed": 0.421,
+      "ok": true
+    },
+    "wp1_street_l2_main_accuracy": {
+      "expected": 0.993,
+      "observed": 0.993,
+      "ok": true
+    },
+    "wp1_street_l2_rows_without_street_in_index": {
+      "expected": 162,
+      "observed": 162,
+      "ok": true
+    }
+  },
+  "python": "3.14.4",
+  "rows_in": {
+    "data07": 600,
+    "osm_diff_ids": 1631,
+    "osm_old_snapshot": 26961
+  },
+  "rows_out": {
+    "predictions": 8400,
+    "table:t2r_index": 3,
+    "table:t2r_main": 14,
+    "table:t2r_metrics": 112,
+    "table:t2r_paired_vs_default_main": 182,
+    "table:t2r_risk_coverage": 99
+  },
+  "rule_versions": {
+    "t2_lookup": "t2-lookup-v1",
+    "t2_reverse": "t2-reverse-v1"
+  },
+  "rules": {
+    "accepted_accuracy_ci": "v2: cluster bootstrap (new ward, all clusters of the slice) of sum(correct)/sum(answered); resamples without any answer are NaN and dropped (count recorded)",
+    "clusters": "new ward code MaPhuongXaMoi (23); cluster bootstrap percentile",
+    "gold": "old unit of DiaChi_Cu resolved at N2 (t2_scorer.build_pair_gold); abstain = not correct",
+    "house_number": "leading integer; same parity only; nearest distance; ties abstain",
+    "index_source": "data/interim/osm/osm_old_snapshot_full.csv (old labels, 30/06/2025); row kept only if (TinhThanh, QuanHuyen, PhuongXa) resolves at N2 to exactly one old unit of edges.csv",
+    "leak_filters": {
+      "L1": "drop snapshot elements whose OSM id is a Data 07 ID_Node (600) and rows whose normalised ChuoiDiaChi equals a Data 07 DiaChi_Cu or DiaChi_Moi",
+      "L2": "L1 plus drop rows sharing (house number, street_key) with any Data 07 address (as WP1 L2; empty house number counts as a value) -- MAIN",
+      "L3": "L2 plus drop every element of the OSM diff set osm_real_bidirectional_pairs (1,631 ids; Data 07 was drawn from it, co-edited neighbours) -- sensitivity"
+    },
+    "main_leak_filter": "L2",
+    "paired": "each system vs DEFAULT-MAIN on the same 600 rows: accuracy and silent-error rate, McNemar exact + paired cluster bootstrap",
+    "query": "house number and street of DiaChi_Moi (unchanged between the two versions in Data 07)",
+    "random_abstention_reference": "expected silent errors if the same coverage were reached by abstaining uniformly at random from the full-coverage answer = silent(full) x coverage; three full-coverage bases: DEFAULT-MAIN, SCORE (plurality), T2-STREET-REV-MAIN of the same leak filter (strongest, added in v2)",
+    "silent_error": "answered AND wrong AND no warning, over all 600 rows",
+    "street_key": "t2_lookup.street_key (normalize_for_overlap, leading 'đường'/'phố' removed)",
+    "v2_change": "after independent review A2 (reviews/review_a2_20261021.md): only reporting columns added; systems, thresholds, filters and seeds unchanged from v1"
+  },
+  "script_version": "86_run_t2_reverse v2 (review A2: accepted-accuracy CI, MAIN random-abstention reference)",
+  "seeds": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261014,
+    "sampling": "none (full Data 07, no sampling, no selection split)"
+  },
+  "source_sha256": {
+    "scripts/86_run_t2_reverse.py": "1fe971d67f8d86a3754bad998bc4aa76a4df67921beb4e6fed2fb443ed205cac",
+    "src/data/administrative_alias.py": "93b5e6d374ff140ed0cb77b0712b688854b2a7b034946a97b74dee50db7c7755",
+    "src/data/administrative_mapping.py": "e69b23a4bfa2e31232d3e75c140ea1cbe1166d863058a54f09f837fd0e1e19ce",
+    "src/evaluation/leak_guard.py": "8dea9bf36261014a0a660e9784ebca4743b4f81606bfb56229098b197542ad33",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_reverse.py": "9ae9bd05b848ae3dad1ccd02486d3e15fbc3eb63f1fa4ed8dea27f28e1da7f68",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80"
+  },
+  "stage": "completed",
+  "systems": {
+    "T2-LOOKUP-DEFAULT-MAIN": "WP1 baseline: always pick by merge-form priority then source row",
+    "T2-LOOKUP-STRICT": "WP1 baseline: abstain unless one old candidate",
+    "T2-STREET-REV-ABSTAIN": "answer only on a unique candidate or when street support falls on exactly one candidate (purity 1, support >= 1); else abstain with warning",
+    "T2-STREET-REV-HN-ABSTAIN": "as ABSTAIN; when the street leaves >= 2 candidates, answer the old unit of the nearest same-parity house number on the same street (ties -> abstain)",
+    "T2-STREET-REV-MAIN": "street decisive -> that old unit; else DEFAULT-MAIN over the narrowed pool or all candidates; never abstains (analogue of WP1 T2-STREET-*-MAIN)",
+    "T2-STREET-REV-SCORE": "risk-coverage curve: answer = plurality of street support (ties DEFAULT-MAIN), no support -> DEFAULT-MAIN at confidence 0; answer iff confidence >= threshold",
+    "T2-STREET-REV-STRONG": "as ABSTAIN with support >= 3 index rows on the answer"
+  }
+}

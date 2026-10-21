@@ -1,4 +1,6 @@
-% Chương "Kết quả thực nghiệm và phân tích" — bản nháp phần 1 (G3-1): T2, T1/H5, phân tích lỗi, evaluation card, giới hạn.
+% Chương "Kết quả thực nghiệm và phân tích" — phần 1 (G3-1): T2, T1/H5, phân tích lỗi, evaluation card, giới hạn;
+% phần 2 (B1): T0, H1–H4, E1, ablation ràng buộc, T1-PIPE-CTX (A1), Tầng 2 neural (A3), E2 sau G2-7a.
+% Kết quả A2 (T2 mới→cũ có từ chối) chưa đưa vào; sẽ thêm khi gói A2 được review.
 % Mọi con số có một dòng trong docs/report/number_sources.csv; kiểm bằng: python -m scripts.79_check_report_numbers
 % Không viết số trong tiêu đề mục. Định danh, đường dẫn, ngày, địa chỉ ví dụ đặt trong \data, \bc, \src, \ngay, \rel,
 % \lbl, \idm, \file, \addr, \texttt để script không coi là số kết quả.
@@ -6,14 +8,16 @@
 \chapter{Kết quả thực nghiệm và phân tích}
 \label{chap:results}
 
-Chương này trình bày kết quả của ba bài toán T0, T1, T2 và các giả thuyết của đề cương. Bản nháp này là \emph{\phan{1}}:
-thiết lập đánh giá, kết quả T2, kết quả T1 và giả thuyết H5, phân tích lỗi của T1 và T2, evaluation card, giới hạn.
-Kết quả T0, các giả thuyết H2--H4, thí nghiệm E1 và kết quả của \nhom{2} thuộc \emph{\phan{2}}; các mục tương ứng được để trống.
+Chương này trình bày kết quả của ba bài toán T0, T1, T2 và các giả thuyết của đề cương. \Phan{1} gồm thiết lập đánh giá,
+kết quả T2, kết quả T1 và giả thuyết H5, phân tích lỗi của T1 và T2, evaluation card, giới hạn. \Phan{2} gồm kết quả T0,
+các giả thuyết H1--H4, thí nghiệm E1, ablation ràng buộc giải mã, thí nghiệm gỡ tên trùng bằng ngữ cảnh ở T1
+(Mục~\ref{sec:t1ctx}) và kết quả kiểm dữ liệu mới cho E2 (Mục~\ref{sec:e2}).
 
 Mọi con số trong chương được đọc từ file kết quả đã commit của \sprint{4} (thư mục \file{data/processed/evaluation/sprint04/})
-hoặc từ các báo cáo \sprint{4} đã review: \bc{09}, \bc{10}, \bc{14} và \bc{19}. Nguồn của từng số nằm ở \file{docs/report/number_sources.csv} và
-được kiểm tự động bằng \file{scripts/79_check_report_numbers.py}. Kết quả âm được giữ nguyên; trạng thái giả thuyết lấy đúng
-theo \bc{14}, không nâng hạng.
+hoặc từ các báo cáo \sprint{4} đã review: \bc{09}--\bc{14}, \bc{19}, \bc{23}, \bc{31} và \bc{32}. Nguồn của từng số nằm ở
+\file{docs/report/number_sources.csv} và được kiểm tự động bằng \file{scripts/79_check_report_numbers.py}. Kết quả âm được giữ
+nguyên; trạng thái giả thuyết lấy đúng theo \bc{14}, không nâng hạng. Các báo cáo sau \bc{14} (\bc{23}, \bc{31}, \bc{32}) chỉ
+được nêu như bằng chứng bổ sung; đề xuất đổi trạng thái của chúng không phải quyết định của \bc{14}.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \section{Thiết lập đánh giá}
@@ -61,6 +65,25 @@ sau chuẩn hóa còn 49 đơn vị cũ; 441 trên 600 cặp ở Hà Nội; mộ
 
 Cụm của T1 là \lbl{admin_group_key} (tỉnh, huyện, phường của địa chỉ); các tập tổng hợp được chia theo nhóm rời nhau.
 
+\subsection{Dữ liệu cho T0 và các giả thuyết H2--H4, E1}
+
+\begin{itemize}
+  \item \textbf{Test \sprint{3}:} 100 mẫu, 446 span gold, lấy đều 20 mẫu từ mỗi nguồn (\lbl{01_new}, \lbl{02_noisy},
+        \lbl{03_old}, \lbl{04_missing}, \lbl{06_hybrid}). Bốn nhãn \lbl{ToaNha/CanHo}, \lbl{MocDinhVi}, \lbl{HuongDi},
+        \lbl{GhiChu} có support 0 (\lbl{NOT_EVALUABLE_NO_GOLD_SUPPORT}); \lbl{Khac} có support 2 (\lbl{LOW_SUPPORT}).
+        CI của T0 là bootstrap theo mẫu (mỗi mẫu test là một nhóm nguồn riêng), B = 10.000, seed 20261014; F1 là micro-F1
+        tính lại từ tổng (tp, fp, fn) của mỗi lần lấy mẫu lại.
+  \item \textbf{H2:} địa chỉ thiếu trường lấy từ \data{04} (nhãn silver từ generator) sau lọc rò rỉ; tập giữ lại
+        \lbl{heldout_missing} gồm 399 dòng trong 108 nhóm lãnh thổ, so với 300 địa chỉ đầy đủ của \data{01} và \data{03}.
+        CI theo nhóm lãnh thổ, seed 20261016.
+  \item \textbf{Track năm trường} (4.800 dòng, \lbl{DEVELOPMENT_TRACK}): chỉ dùng cho ablation ràng buộc; các dòng không độc lập
+        nên CI theo dòng quá hẹp, chỉ nên đọc dấu và độ lớn.
+\end{itemize}
+
+H3, E1 và H4 chạy trên test \sprint{3}, nên mọi số của chúng là phân tích độ bền \emph{hậu nghiệm}. Các thí nghiệm này có hai
+tầng. \Tang{1} dùng CRF-INDEP và HEUR-JW. \Tang{2} chỉ suy luận lại sáu checkpoint neural huấn luyện lại trên CPU cục bộ
+(\lbl{LOCAL_CPU_RETRAINED}) \src{\bc{32}}.
+
 \subsection{Hệ thống}
 
 Bảng~\ref{tab:systems} liệt kê các hệ thống được đánh giá; luật tra bảng của T2 khác nhau ở cách xử lý khóa có nhiều đích.
@@ -68,7 +91,7 @@ Bảng~\ref{tab:systems} liệt kê các hệ thống được đánh giá; lu�
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Hệ thống được đánh giá ở T2 và T1 (định nghĩa đầy đủ trong \texttt{run\_manifest.json} của từng run).}
+\caption{Hệ thống được đánh giá ở T0, T1 và T2 (định nghĩa đầy đủ trong \texttt{run\_manifest.json} của từng run).}
 \label{tab:systems}
 \begin{tabularx}{\textwidth}{@{}l l X@{}}
 \toprule
@@ -81,8 +104,13 @@ Hệ thống & Bài toán & Mô tả \\
 \lbl{T2-VNADMIN} & T2 & Nhánh mặc định của thư viện \texttt{vietnamadminunits}, geocoder bị tắt; chỉ chiều cũ→mới. \\
 \lbl{T2-STREET} & T2 (E2) & Dùng chỉ mục tên đường để chọn đích; khi không có bằng chứng thì rơi về luật mặc định. \\
 \lbl{HEUR-JW} & T0, T1 & Baseline luật Jaro--Winkler với gazetteer hai thời điểm. \\
-\lbl{PROPOSED-DYN} & T0, T1 & Mô hình đề xuất: PhoBERT + CRF, đầu T1 có ngưỡng và margin cố định. \\
+\lbl{CRF-INDEP} & T0 & CRF tuyến tính trên đặc trưng thủ công (vị trí, ngữ cảnh lân cận); huấn luyện tất định. \\
+\lbl{PHOBERT-CRF} & T0 & PhoBERT + CRF BIO, không có đầu T1. \\
+\lbl{PROPOSED-DYN} & T0, T1 & Mô hình đề xuất: PhoBERT + CRF, đầu T1 có ngưỡng và margin cố định; cấm \lbl{QuanHuyen} khi
+  giải mã nếu T1 đoán moi. \\
+\lbl{PROPOSED-NO-CONSTRAINT} & T0, T1 & Cùng checkpoint với \lbl{PROPOSED-DYN}, tắt ràng buộc giải mã. \\
 \lbl{T1-PIPE-*} & T1 & Span hành chính của một mô hình T0 (CRF, PCRF, DYN) rồi tra gazetteer theo luật của HEUR-JW. \\
+\lbl{T1-PIPE-CTX} & T1 & \lbl{T1-PIPE} thêm ba luật ngữ cảnh để gỡ tên phường trùng giữa hai hệ (Mục~\ref{sec:t1ctx}). \\
 \lbl{T1-FEAT} & T1 & Hồi quy logistic trên đặc trưng văn bản và gazetteer, huấn luyện trên tập tổng hợp. \\
 \lbl{T1-HEAD-PROBE} & T1 & Đầu tuyến tính trên vector CLS đóng băng của checkpoint DYN huấn luyện lại. \\
 \bottomrule
@@ -161,6 +189,7 @@ Khi span lấy từ mô hình thay cho span gold (điều kiện pipeline, cũ�
 mới→cũ không đổi (0,077) vì chuỗi hai cấp của hệ mới luôn được tách đúng. Pipeline với span neural chưa chạy.
 
 \subsection{E2: tên đường có giúp chọn đích không}
+\label{sec:e2}
 
 \lbl{T2-STREET} với bộ lọc rò rỉ nghiêm ngặt \lbl{L2} đạt 0,993 so với 0,965 của luật mặc định cùng dự phòng; hiệu +0,028,
 CI theo cụm đơn vị cũ [0,000; 0,135] (\(k = 49\)); 17 cặp chỉ \lbl{T2-STREET} đúng và 0 cặp chỉ luật mặc định đúng.
@@ -172,8 +201,17 @@ của lợi ích \src{\bc{09} §6}.
 
 \textbf{Sau G2-6.} Kiểm khả thi dữ liệu \src{\bc{19} §2} tìm 50 đơn vị cũ có dòng OSM hợp lệ, trong đó 0 đơn vị có nhiều hơn
 một đích hợp lệ khớp cạnh gazetteer (0 dòng, 0 cụm). Trong 21 đơn vị cũ có nhiều đích ở dạng chuỗi thô, 15 đơn vị không còn dòng
-hợp lệ nào nên chưa đánh giá được. G2-6 kết luận E2 cần nguồn mới (\lbl{NEEDS_NEW_SOURCE}). Gói G2-7a đang kiểm 298 dòng OSM có
-tên phường mới không nhận ra; khi viết bản nháp này gói đó chưa có kết quả, nên chương không nêu kết luận nào về chúng.
+hợp lệ nào nên chưa đánh giá được. G2-6 kết luận E2 cần nguồn mới (\lbl{NEEDS_NEW_SOURCE}).
+
+\textbf{Sau G2-7a (kết quả âm).} Gói G2-7a \src{\bc{23}} kiểm 298 dòng OSM có tên phường mới không nhận ra, chỉ đọc dữ liệu có
+sẵn và chỉ \emph{đề xuất} alias, không áp dụng. Phân loại: 115 dòng thiếu alias mà bảng nguồn tự kiểm chứng được; 158 dòng mang
+nhãn không phải đơn vị mới (còn tên quận hoặc phường cũ); 0 dòng là đơn vị hợp lệ mà bảng nguồn thiếu; 25 dòng chưa phân loại
+được. Áp thử trong bộ nhớ 9 alias đề xuất (115 dòng) và chuẩn hóa tiền tố khóa cũ, số đơn vị cũ có ít nhất hai đích hợp lệ chỉ
+tăng từ 0 lên 1, với 2 dòng; kịch bản độ nhạy đọc nhãn quận như phường đích cho 1 đơn vị, 3 dòng. Ngưỡng kế thừa từ G2-6 là
+10 đơn vị và 30 dòng; ngưỡng này được đặt sau khi G2-6 đã thấy kết quả, nhưng kịch bản không alias vẫn âm với mọi ngưỡng
+dương. Phần lớn dòng được alias giải thuộc một đơn vị cũ chỉ có một đích, nên không tạo đa đích. Kết luận của
+G2-7a vẫn là \lbl{NEEDS_NEW_SOURCE}: E2 cần nguồn quan sát nhiều đích mới, không thể thoát bằng alias. Trạng thái E2 giữ
+\lbl{INCONCLUSIVE} như \bc{14}.
 
 \subsection{Phần T2 của H5 và loại A, C}
 
@@ -265,6 +303,49 @@ Trên tập tổng hợp, \lbl{HEUR-JW} chỉ đạt accuracy 0,498 trên \lbl{t
 so với 0,922): bộ phân loại có thể học dấu vết cách viết của từng nguồn dữ liệu tổng hợp. Đây là suy luận, chưa có thí nghiệm cô
 lập nguồn \src{\bc{10} §8}.
 
+\subsection{Gỡ tên phường trùng bằng ngữ cảnh: T1-PIPE-CTX (kết quả âm)}
+\label{sec:t1ctx}
+
+Điểm yếu đo được của \lbl{T1-PIPE} là tên phường có ở cả hai hệ (thẻ D). Gói A1 \src{\bc{31}} thử gỡ bằng ba luật chỉ đọc văn
+bản, span và gazetteer đã khóa: \lbl{R_PROV} (quận cũ chỉ khớp tỉnh mới cùng tên), \lbl{R_SHAPE} (chuỗi hai cấp, không có dấu
+vết cấp huyện thì phường đọc theo hệ mới) và \lbl{R_HOMONYM} (phường trùng tên đứng cạnh một quận cũ đã giải, có cạnh nối sang
+phường mới cùng tên thì đọc theo hệ mới). Mục tiêu khai báo trước: tăng recall \lbl{Lai} ở nhóm ``C và D'' mà không giảm
+accuracy của cu và moi. Bốn biến thể được chấm trên \lbl{t1_synth_dev} (273 mẫu, chỉ 8 mẫu cu) và biến thể dùng cả ba luật
+(\lbl{CTX-V3}) được chọn, ghi vào \file{run_manifest.json} trước khi chấm tập khác.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{So sánh T1-PIPE với T1-PIPE-CTX trên cùng span của HEUR-JW. CI bootstrap theo cụm
+\texttt{admin\_group\_key}; McNemar \(b\) = chỉ CTX đúng, \(c\) = chỉ PIPE đúng.}
+\label{tab:t1ctx}
+\begin{tabular}{@{}l l c c c c@{}}
+\toprule
+Tập & Chỉ số & \lbl{T1-PIPE} & \lbl{T1-PIPE-CTX} & Hiệu [\cinf{}] & \(b/c\) \\
+\midrule
+Stress track: \lbl{t1_synth_eval} (\(k = 365\)) & accuracy & 0,498 & 0,853 & +0,355 [+0,104; +0,529] & 814/34 \\
+Stress track: \lbl{t1_data06_heldout} (\(k = 48\)) & recall \lbl{Lai} & 0,295 & 0,903 & +0,609 [+0,292; +0,769] & 353/0 \\
+Test, \lbl{POST_HOC_SECONDARY} (\(k = 33\)) & accuracy & 0,922 & 0,750 & −0,172 [−0,365; −0,029] & 0/11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trên stress track, phần tăng rất lớn: nhóm ``C và D'' đúng 10/520 lên 491/520 ở \lbl{t1_synth_eval} và 3/355 lên 354/355 ở
+\lbl{t1_data06_heldout}. Trên test \sprint{3}, luật đổi sai cả 11/11 mẫu cu có tên phường trùng thành \lbl{Lai}; recall cu giảm
+từ 0,936 xuống 0,702, và macro-F1 từ 0,925 xuống 0,710. Tác hại lặp lại trên \lbl{t1_synth_eval}: 18 trên 53 mẫu cu có thẻ D bị
+đổi sai. Với span gold (cận trên, không thuộc bảng so sánh) accuracy test vẫn giảm từ 0,969 xuống 0,813, nên tác hại không do
+lỗi tách span. McNemar \(p\) = 0,00098 coi 11 mẫu là độc lập, trong khi chúng chỉ thuộc bốn cụm phường của một tỉnh; thước đo
+chính là CI theo cụm ở Bảng~\ref{tab:t1ctx}.
+
+\textbf{Kết luận: \lbl{NEGATIVE_RESULT}, không cải thiện.} Phần tăng đến từ \lbl{R_HOMONYM}, vốn là một ưu tiên khai báo trước
+chứ không phải bằng chứng: trong tình huống này cách đọc ``toàn cũ'' cũng nhất quán với gazetteer. Cùng một đuôi hành chính
+xuất hiện trong \lbl{t1_data06_heldout} với nhãn \lbl{Lai} và trong test với nhãn cu. Vì \lbl{Lai} của stress track sinh bằng
+cùng một generator, luật thắng ở đó chỉ vì nó trùng cách generator gán nhãn; nó không cho thấy văn bản phân biệt được hai cách
+đọc. Đây không phải một ``đánh đổi chấp nhận được'': tác hại đo được trên địa chỉ cu thật của test. Kết quả này cũng là một
+cảnh báo về phương pháp: cải thiện trên dữ liệu cùng generator không đủ để nhận một luật T1. Dev dùng để chọn chỉ có 8 mẫu cu và
+gần như không có cu trùng tên, nên rào chắn ``không giảm recall cu'' không phát hiện được tác hại. Trạng thái H5 không đổi.
+
 \subsection{Trạng thái H5}
 
 \textbf{H5: \lbl{NOT_SUPPORTED}} (theo \bc{14}). Vế ``mô hình nhận biết phiên bản vượt trội ở lớp \lbl{Lai}'' không được ủng
@@ -281,17 +362,318 @@ support \lbl{Lai} trên test chỉ là 5 mẫu (\lbl{LOW_SUPPORT}).
 \section{Kết quả T0}
 \label{sec:t0}
 
-\emph{(\Phan{2} — chưa viết.)}
+\subsection{Kết quả chính trên test}
 
-\section{Giả thuyết H2--H4 và thí nghiệm E1}
+\begin{table}[htbp]
+\centering
+\small
+\caption{T0 trên test \sprint{3} (\texttt{POST\_HOC\_SECONDARY}), 100 mẫu, 446 span gold, checkpoint \sprint{3} (Kaggle).
+F1 là micro-F1 theo span chính xác; exact-match là tỷ lệ mẫu đúng toàn bộ span. CI bootstrap theo mẫu.}
+\label{tab:t0test}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+Hệ thống & F1 [\cinf{}] & Exact-match [\cinf{}] \\
+\midrule
+\lbl{HEUR-JW} & 0,9112 [0,8773; 0,9415] & 0,63 [0,54; 0,72] \\
+\lbl{CRF-INDEP} & 0,9076 [0,8675; 0,9436] & 0,77 [0,68; 0,85] \\
+\lbl{PHOBERT-CRF} & 0,9843 [0,9720; 0,9936] & 0,93 [0,88; 0,97] \\
+\lbl{PROPOSED-DYN} & 0,9821 [0,9691; 0,9933] & 0,92 [0,86; 0,97] \\
+\lbl{PROPOSED-NO-CONSTRAINT} & 0,9843 [0,9724; 0,9935] & 0,93 [0,88; 0,97] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Mô hình neural hơn hai baseline.} \lbl{PHOBERT-CRF} hơn \lbl{CRF-INDEP} +0,0767 F1 (CI ghép cặp [+0,0425; +0,1154]) và
+hơn \lbl{HEUR-JW} +0,0731 ([+0,0429; +0,1066]); McNemar trên exact-match sau hiệu chỉnh Holm cho \(p\) bằng 0,0007 (so với \lbl{CRF-INDEP}) và nhỏ hơn nữa (so với
+\lbl{HEUR-JW}). Mỗi lát nguồn chỉ có 20 mẫu. Chênh lớn nhất ở lát \lbl{02_noisy} (nhiễu OCR tổng hợp): F1 của \lbl{HEUR-JW}
+0,717, \lbl{CRF-INDEP} 0,655, \lbl{PHOBERT-CRF} 0,966, \lbl{PROPOSED-DYN} 0,944. Ở lát \lbl{03_old} (địa chỉ hệ cũ),
+\lbl{HEUR-JW} cũng thấp hơn: 0,910 [0,857; 0,955] so với 0,990 [0,971; 1,000] của cả hai mô hình neural, hai CI rời nhau.
+Ở lát \lbl{06_hybrid}, \lbl{HEUR-JW} đạt 0,975 [0,954; 0,995] so với 1,000 của hai mô hình neural, CI cũng rời nhau. Chỉ ở
+\lbl{01_new} và \lbl{04_missing} CI của các hệ chồng nhau. So CI của từng hệ không phải kiểm định ghép cặp, nên ``CI rời
+nhau'' ở đây chỉ mô tả, không phải khẳng định khác biệt có ý nghĩa.
+
+\textbf{Hai baseline: kết luận phụ thuộc thước đo.} \lbl{CRF-INDEP} và \lbl{HEUR-JW} không phân biệt được trên micro-F1 (hiệu
+−0,0036, CI [−0,0294; +0,0206]). Trên exact-match, \lbl{CRF-INDEP} đúng nhiều hơn: 19 so với 5 mẫu bất đồng, \(p\) Holm 0,0198.
+Hai thước đo trả lời hai câu hỏi khác nhau nên không gộp.
+
+\textbf{Mô hình đề xuất so với \lbl{PHOBERT-CRF}: không phân biệt được.} Hiệu \lbl{PHOBERT-CRF} − \lbl{PROPOSED-DYN} là +0,0022,
+CI ghép cặp [−0,0091; +0,0137], McNemar 4/3. Độ rộng CI cho thấy với 100 mẫu và 446 span, hiệu nhỏ hơn khoảng ±0,011 F1 không
+phân biệt được \src{\bc{11} §4}. Đây không phải bằng chứng hai hệ tương đương.
+
+\subsection{Đa seed trên CPU cục bộ}
+
+Bảng~\ref{tab:t0seed} dùng sáu lần huấn luyện lại trên CPU cục bộ (\lbl{LOCAL_CPU_RETRAINED}), cấu hình đã khóa, seed 42, 1337,
+2025. Hàng Kaggle ở Bảng~\ref{tab:t0test} không vào trung bình: hai lượt cùng seed danh nghĩa 42 nhưng khác nền tảng.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{T0 trên test \sprint{3} (\texttt{POST\_HOC\_SECONDARY}), \texttt{LOCAL\_CPU\_RETRAINED}; mean ± std với \(n = 3\) (ddof = 1) chỉ để mô tả.}
+\label{tab:t0seed}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+ & \multicolumn{3}{c}{F1 theo seed} & & \\
+\cmidrule(lr){2-4}
+Hệ thống & 42 & 1337 & 2025 & F1 mean ± std & Exact-match mean ± std \\
+\midrule
+\lbl{PHOBERT-CRF} & 0,9764 & 0,9775 & 0,9821 & 0,9787 ± 0,0030 & 91,3 ± 1,2 \\
+\lbl{PROPOSED-DYN} & 0,9708 & 0,9910 & 0,9730 & 0,9783 ± 0,0111 & 91,0 ± 4,4 \\
+Hiệu & +0,0056 & −0,0135 & +0,0091 & +0,0004 ± 0,0122 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hiệu \lbl{PHOBERT-CRF} − \lbl{PROPOSED-DYN} đổi dấu theo seed. CI ghép cặp của seed 1337 là [−0,0276; −0,0011] và loại
+\hang{0}, nhưng hai seed còn lại ngược chiều với CI chứa \hang{0} ([−0,0034; +0,0167] và [−0,0044; +0,0231]). Hiệu Kaggle
++0,0022 nằm trong biến thiên giữa seed. Kết luận vẫn là \emph{không phân biệt được}, không phải ``tương đương''.
+\lbl{PHOBERT-CRF} có std giữa seed nhỏ hơn, nhưng với ba seed độ lệch chuẩn là ước lượng rất thô.
+
+So với Kaggle cùng seed danh nghĩa 42, lượt cục bộ chênh −0,0079 (\lbl{PHOBERT-CRF}) và −0,0113 (\lbl{PROPOSED-DYN}).
+Nguyên nhân là nền tảng (CPU cục bộ so với GPU T4), không phải seed, và chưa tách được thành phần nào của nền tảng. Huấn luyện
+lại \lbl{PHOBERT-CRF} seed 42 lần thứ hai trên CPU cho 0/100 mẫu khác span \src{\bc{11} b4}; tính tất định này chưa kiểm cho DYN.
+
+
+\section{Giả thuyết H1--H4, thí nghiệm E1 và ablation ràng buộc}
 \label{sec:h2h4}
 
-\emph{(\Phan{2} — chưa viết.)}
+Bảng~\ref{tab:hyp} tóm tắt trạng thái mọi giả thuyết theo \bc{14}. H5, E2, E3 đã trình bày ở \phan{1}; mục này trình bày H1--H4
+và E1. Nhãn chung của H2 và E1 là quy đổi của \bc{14} từ nhãn từng ý của \bc{12}.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Trạng thái giả thuyết theo \bc{14} (không nâng hạng). Cột cuối là bằng chứng bổ sung sau \bc{14}, chỉ là đề xuất.}
+\label{tab:hyp}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+Mã & Trạng thái (\bc{14}) & Mục & Bổ sung sau \bc{14} \\
+\midrule
+H1 & \lbl{NOT_TESTABLE} & \ref{sec:ablation} & -- \\
+H2 & \lbl{PARTLY_SUPPORTED} & \ref{sec:h2} & -- \\
+H3 & \lbl{SUPPORTED} & \ref{sec:h3} & \bc{32}: \tang{2} neural cùng chiều; đề xuất giữ trạng thái, mở rộng phạm vi \\
+H4 & \lbl{INCONCLUSIVE} & \ref{sec:h4} & -- \\
+H5 & \lbl{NOT_SUPPORTED} & \ref{sec:t1} & \bc{31}: \lbl{T1-PIPE-CTX} là kết quả âm \\
+E1 & \lbl{PARTLY_SUPPORTED} & \ref{sec:e1} & \bc{32}: hạ chữ có hại với neural; đề xuất giữ trạng thái \\
+E2 & \lbl{INCONCLUSIVE} & \ref{sec:e2} & \bc{23}: \lbl{NEEDS_NEW_SOURCE} \\
+E3 & \lbl{SUPPORTED} & \ref{sec:t2} & -- \\
+E4 & \lbl{NOT_RUN} & -- & VQA đang HOLD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{H3: phụ thuộc thứ tự trường}
+\label{sec:h3}
+
+Chuỗi đầu vào được dựng lại từ span gold, nối bằng dấu phẩy, rồi đảo ngược hoặc hoán vị thứ tự trường với ba seed. Mốc ghép cặp
+là chuỗi dựng lại theo thứ tự gốc, không phải chuỗi gốc: việc dựng lại đã làm đổi chữ ở 30/100 mẫu (mẫu có văn bản ngoài span).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{H3 trên test \sprint{3} (\texttt{POST\_HOC\_SECONDARY}), 100 mẫu. \Tang{1}: một mô hình, Δ kèm CI ghép cặp. \Tang{2}:
+\texttt{LOCAL\_CPU\_RETRAINED}, mean ± std qua ba checkpoint (cột hoán vị chỉ ghi mean).}
+\label{tab:h3}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Hệ thống, tầng & F1 mốc & Δ đảo ngược & Δ hoán vị (ba seed hoán vị) \\
+\midrule
+\lbl{CRF-INDEP}, \tang{1} & 0,9329 & −0,716 [−0,742; −0,689] & −0,478 / −0,506 / −0,468 \\
+\lbl{HEUR-JW}, \tang{1} & 0,9308 & −0,159 [−0,176; −0,142] & −0,122 / −0,111 / −0,106 \\
+\lbl{PHOBERT-CRF}, \tang{2} & 0,9843 ± 0,0039 & −0,455 ± 0,058 & −0,299 / −0,330 / −0,292 \\
+\lbl{PROPOSED-DYN}, \tang{2} & 0,9858 ± 0,0046 & −0,382 ± 0,064 & −0,258 / −0,276 / −0,245 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{\Tang{1} (cơ sở của trạng thái \lbl{SUPPORTED}).} \lbl{CRF-INDEP} phụ thuộc rất mạnh vào thứ tự: đảo ngược còn F1
+0,2171. \lbl{HEUR-JW} phụ thuộc vừa phải, tập trung ở số nhà. Mọi CI ghép cặp đều loại \hang{0}. Chiều giảm giống nhau ở nhóm 30
+mẫu có văn bản ngoài span và nhóm 70 mẫu còn lại, nên sụt giảm không do việc dựng lại bỏ chữ.
+
+\textbf{\Tang{2} (bằng chứng bổ sung, \lbl{LOCAL_CPU_RETRAINED}, hậu nghiệm).} Hai mô hình neural cũng phụ thuộc mạnh vào thứ
+tự: đảo ngược còn F1 trung bình 0,530 (\lbl{PHOBERT-CRF}) và 0,604 (\lbl{PROPOSED-DYN}), và CI ghép cặp loại \hang{0} ở mọi cặp
+checkpoint và điều kiện. Mức sụt nằm giữa \lbl{CRF-INDEP} và \lbl{HEUR-JW}; như ở \tang{1}, mất nặng nhất ở hai đầu chuỗi (số
+nhà, tỉnh). \lbl{PROPOSED-DYN} sụt ít hơn \lbl{PHOBERT-CRF} khoảng 0,04 đến 0,07, nhưng không có kiểm định ghép cặp giữa hai hệ nên
+chương không kết luận DYN bền hơn. Trạng thái H3 vẫn là \lbl{SUPPORTED} theo \bc{14}; \bc{32} đề xuất mở rộng phạm vi của trạng
+thái này sang hai mô hình neural chính. Đó là đề xuất của \bc{32}, chưa phải quyết định của \bc{14}. Giới hạn: chuỗi dựng lại
+không còn nguyên văn, nên H3 chỉ đo độ bền với thứ tự trên chuỗi tổng hợp từ gold.
+
+\subsection{E1: dấu phẩy và chữ hoa}
+\label{sec:e1}
+
+E1 bỏ dấu phẩy, hạ chữ, hoặc cả hai. Chế độ (a) chỉ nhiễu lúc test trên mô hình gốc; chế độ (b) huấn luyện và test cùng điều
+kiện, chỉ làm cho \lbl{CRF-INDEP}. Mốc là chuỗi gốc.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\caption{E1 trên test \sprint{3} (\texttt{POST\_HOC\_SECONDARY}), Δ F1 so với chuỗi gốc. \Tang{1} kèm CI ghép cặp; \tang{2} là
+\texttt{LOCAL\_CPU\_RETRAINED}, mean ± std qua ba checkpoint, chỉ chế độ (a).}
+\label{tab:e1}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Hệ, chế độ & F1 gốc & Bỏ phẩy & Hạ chữ & Cả hai \\
+\midrule
+\lbl{CRF-INDEP}, (a) & 0,9076 & −0,317 [−0,368; −0,264] & −0,019 [−0,038; −0,001] & −0,251 [−0,305; −0,198] \\
+\lbl{CRF-INDEP}, (b) & 0,9076 & −0,058 [−0,088; −0,030] & −0,004 [−0,013; +0,005] & −0,058 [−0,090; −0,029] \\
+\lbl{HEUR-JW}, (a) & 0,9112 & −0,134 [−0,172; −0,098] & 0,000 & −0,134 [−0,172; −0,098] \\
+\lbl{PHOBERT-CRF}, (a) & 0,9787 ± 0,0030 & −0,241 ± 0,017 & −0,063 ± 0,011 & −0,536 ± 0,082 \\
+\lbl{PROPOSED-DYN}, (a) & 0,9783 ± 0,0111 & −0,257 ± 0,014 & −0,066 ± 0,008 & −0,440 ± 0,055 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{\Tang{1}.} Dấu phẩy là tín hiệu chính: bỏ phẩy lúc test làm \lbl{CRF-INDEP} mất 0,317 F1 và \lbl{HEUR-JW} mất 0,134.
+Huấn luyện cùng điều kiện lấy lại phần lớn, nhưng còn −0,058 với CI vẫn loại \hang{0}. Hạ chữ làm \lbl{CRF-INDEP} mất 0,019 ở chế
+độ (a) với CI sát \hang{0}, và không tách được ở chế độ (b); \lbl{HEUR-JW} không đổi vì luật không phân biệt hoa thường (dự đoán
+trùng hoàn toàn). Theo ba ý của \bc{12}: bỏ phẩy gây suy giảm --- ủng hộ; huấn luyện cùng điều kiện lấy lại phần lớn --- ủng hộ
+một phần; hạ chữ gây suy giảm --- không ủng hộ hoặc không kết luận được. Nhãn chung \lbl{PARTLY_SUPPORTED} là quy đổi của
+\bc{14}.
+
+\textbf{\Tang{2} (bằng chứng bổ sung, \lbl{LOCAL_CPU_RETRAINED}, hậu nghiệm).} Với hai mô hình neural, bỏ phẩy mất 0,24 đến 0,26 F1,
+cùng bậc với \lbl{CRF-INDEP}. Khác \tang{1}, hạ chữ \emph{có hại} với neural: −0,063 và −0,066, CI loại \hang{0} ở cả sáu
+checkpoint, khoảng ba lần mức của \lbl{CRF-INDEP}. Bỏ phẩy cùng hạ chữ làm mất nhiều hơn tổng hai tác động riêng; đây chỉ là
+so sánh điểm trung bình, không có kiểm định tương tác.
+
+Phần đã đo ở trên là mức suy giảm khi hạ chữ với hai mô hình neural. Phần sau đây là \emph{đề xuất} của \bc{32}, chưa phải
+quyết định của \bc{14}: giữ \lbl{PARTLY_SUPPORTED} cho E1 (ý thứ hai vẫn chỉ có \lbl{CRF-INDEP}, chế độ (b) của neural
+\lbl{NOT_RUN}), coi ý ``hạ chữ gây suy giảm'' là phụ thuộc mô hình, và đính chính khuyến nghị ``chuẩn hóa chữ hoa ở đầu vào là
+an toàn'' của \bc{12}: khuyến nghị đó chỉ đúng với \lbl{CRF-INDEP} và \lbl{HEUR-JW}; với mô hình neural, không nên hạ chữ đầu vào
+nếu chưa huấn luyện kèm dữ liệu chữ thường.
+
+\subsection{H2: địa chỉ thiếu trường}
+\label{sec:h2}
+
+H2 có hai vế: mô hình tụt hiệu năng trên địa chỉ thiếu trường, và huấn luyện kèm địa chỉ thiếu trường phục hồi phần tụt đó.
+Mô hình là \lbl{CRF-INDEP} huấn luyện lại ở cấu hình đã khóa. \lbl{BASE} chỉ dùng tập huấn luyện gốc; \lbl{AUG-MISSING} thêm dòng
+thiếu trường, \lbl{AUG-FULL} thêm cùng số dòng địa chỉ đầy đủ; số chính dùng cỡ 240 dòng. Hai cách chấm: \lbl{gt} so với mọi trường silver, kể
+cả trường đã bị bỏ khỏi chuỗi; \lbl{surface} chỉ chấm các trường thực sự có trong chuỗi.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{H2: \texttt{BASE} trên 399 dòng thiếu trường so với 300 dòng đầy đủ. CI theo nhóm lãnh thổ ở phía thiếu trường.}
+\label{tab:h2}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Cách chấm & F1 thiếu trường & F1 đầy đủ & Δ [\cinf{}] & Giảm tương đối \\
+\midrule
+\lbl{gt} & 0,6407 & 0,948 & −0,307 [−0,343; −0,279] & 32,4\% \\
+\lbl{surface} & 0,8837 & 0,948 & −0,064 [−0,123; −0,028] & 6,8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Vế tụt: ủng hộ, nhưng độ lớn phụ thuộc thước đo.} Mức tụt theo \lbl{gt} chủ yếu do cấu trúc dữ liệu: 461/1.822 trường
+silver (25,3\%) vắng khỏi chuỗi, nên recall tối đa dưới \lbl{gt} chỉ là 0,747 với mọi mô hình. Theo \lbl{surface}, phần tụt
+thật nằm ở mẫu thiếu số nhà: F1 0,853 khi thiếu số nhà và 0,720 khi thiếu cả số nhà và phường, trong khi thiếu quận (0,950) hoặc
+thiếu phường (0,963) ngang mức đầy đủ.
+
+\textbf{Vế phục hồi đặc thù: không ủng hộ.} Với 240 dòng tăng cường, cách chấm \lbl{gt} và seed lấy mẫu chính 20261016,
+\lbl{AUG-MISSING} − \lbl{BASE} = +0,013 [+0,005; +0,027]
+và \lbl{AUG-FULL} − \lbl{BASE} = +0,014 [+0,003; +0,031]: thêm dữ liệu nói chung có giúp. Nhưng \lbl{AUG-MISSING} −
+\lbl{AUG-FULL} = −0,001 [−0,013; +0,011]: dữ liệu thiếu trường không tốt hơn dữ liệu đầy đủ cùng số lượng. CI của hiệu này chứa
+\hang{0} ở cả ba seed lấy mẫu, hai cỡ tăng cường và hai cách chấm. Vế ``thêm dữ liệu nói chung có giúp'' thì không bền như vậy:
+ở cỡ tăng cường nhỏ hơn và các seed lấy mẫu khác, nhiều CI của hiệu so với \lbl{BASE} chứa \hang{0}. Một phần địa chỉ giữ lại có bản đầy đủ nằm trong tập
+\lbl{AUG-FULL} (thiên lệch có lợi cho \lbl{AUG-FULL}); bỏ các dòng đó thì hiệu đổi tối đa 0,0014 và kết luận đứng. Trạng thái
+H2: \lbl{PARTLY_SUPPORTED} (\bc{14}).
+
+\subsection{H4: hiệu năng theo nhóm nhãn}
+\label{sec:h4}
+
+Nhóm hành chính gồm \lbl{PhuongXa}, \lbl{QuanHuyen}, \lbl{TinhThanh} (244 span gold trên test); nhóm đường sá gồm
+\lbl{SoNha}, \lbl{TenDuong}, \lbl{Ngo/Hem} (200 span). Nhóm mốc (\lbl{MocDinhVi}, \lbl{HuongDi}) có support 0 nên
+\lbl{NOT_EVALUABLE_NO_GOLD_SUPPORT}; nhóm khác có support 2 (\lbl{LOW_SUPPORT}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{H4 trên test \sprint{3} (\texttt{POST\_HOC\_SECONDARY}; prediction đã freeze, checkpoint Kaggle). Δ = F1 hành chính − F1 đường sá, CI ghép cặp.}
+\label{tab:h4}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Hệ thống & F1 hành chính & F1 đường sá & Δ [\cinf{}] \\
+\midrule
+\lbl{HEUR-JW} & 0,8953 & 0,9333 & −0,0380 [−0,0683; −0,0078] \\
+\lbl{CRF-INDEP} & 0,9079 & 0,9118 & −0,0039 [−0,0479; +0,0419] \\
+\lbl{PHOBERT-CRF} & 0,9795 & 0,9950 & −0,0155 [−0,0354; +0,0020] \\
+\lbl{PROPOSED-DYN} & 0,9754 & 0,9950 & −0,0196 [−0,0419; −0,0004] \\
+\lbl{PROPOSED-NO-CONSTRAINT} & 0,9795 & 0,9950 & −0,0155 [−0,0364; +0,0022] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hành chính thấp hơn đường sá với CI loại \hang{0} ở hai trong năm hệ (\lbl{HEUR-JW}, và \lbl{PROPOSED-DYN} sát biên); ba hệ còn
+lại không tách được. Nhóm mốc, nơi đề cương kỳ vọng khác biệt, không kiểm được bằng dữ liệu hiện có. Trạng thái H4:
+\lbl{INCONCLUSIVE} (\bc{14}).
+
+\subsection{Ablation ràng buộc giải mã và H1}
+\label{sec:ablation}
+
+Ràng buộc của \lbl{PROPOSED-DYN} cấm nhãn \lbl{QuanHuyen} trong Viterbi khi một nguồn T1 dự đoán moi. Ablation giải mã lại trên
+CPU từ emission đã lưu trong prediction đã freeze, không suy luận lại mô hình \src{\bc{13}}. \emph{Dư địa} là số mẫu gold-new mà
+đường giải mã không ràng buộc vẫn sinh \lbl{QuanHuyen}, tức số lỗi tối đa ràng buộc có thể sửa.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Ràng buộc bật so với tắt, nguồn T1 là đầu T1 của DYN. Dòng track năm trường chấm bằng F1 năm trường, các dòng khác bằng
+micro-F1 span.}
+\label{tab:ablation}
+\begin{tabular}{@{}l l r r r c@{}}
+\toprule
+Tập & Nhãn & Kích hoạt & Dòng đổi & Dư địa & Δ F1 [\cinf{}] \\
+\midrule
+Test, Kaggle & \lbl{POST_HOC_SECONDARY} & 20 & 1 & 0 & −0,0022 [−0,0068; 0,0000] \\
+Test, seed 42 & \lbl{LOCAL_CPU_RETRAINED} & 28 & 0 & 0 & 0,0000 \\
+Test, seed 1337 & \lbl{LOCAL_CPU_RETRAINED} & 31 & 0 & 1 & 0,0000 \\
+Test, seed 2025 & \lbl{LOCAL_CPU_RETRAINED} & 3 & 0 & 0 & 0,0000 \\
+Track năm trường & \lbl{DEVELOPMENT_TRACK} & 959 & 5 & 168 & −0,00007 [−0,00022; 0,00000] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ràng buộc không có tác dụng quan sát được trên dữ liệu sạch, vì dư địa bằng 0.} Trên test có 25 mẫu gold-new và đường
+không ràng buộc không sinh \lbl{QuanHuyen} cho mẫu nào (ngoại lệ một mẫu ở seed 1337, nơi T1 của DYN đoán cu). Ràng buộc kích
+hoạt ở nhiều mẫu nhưng chỉ đổi đúng một mẫu của checkpoint Kaggle, và làm hại: T1 đoán moi cho một mẫu cu, ràng buộc xóa một
+\lbl{QuanHuyen} đúng. CI của hiệu chạm \hang{0} ở biên vì chỉ có một mẫu bất đồng; kết luận hợp lệ là ``không có lợi ích đo
+được'', không phải ``gây hại có ý nghĩa''. Ngay cả T1 gold (\lbl{ORACLE_UPPER_BOUND}, cận trên, không thuộc bảng so sánh) cũng
+cho Δ 0,0000 trên test Kaggle và +0,0022 [0,0000; +0,0069] ở seed 1337.
+
+\textbf{Dư địa chỉ có ở dữ liệu nhiễu và thiếu trường.} Trên track năm trường, 168 trong 1.861 mẫu gold-new còn bị gán
+\lbl{QuanHuyen}. T1 gold sửa được +0,0019 [+0,0013; +0,0025] F1 năm trường (50 dòng sửa đúng, 4 làm hại, 114 trung tính). Con
+số này đánh giá thấp tác dụng gán nhãn, vì phần lớn dòng ``trung tính'' là span đã sang đúng trường nhưng scorer năm trường so văn
+bản bề mặt chưa chuẩn hóa với giá trị chuẩn hóa; nó cũng không so được với std giữa seed vì khác thước đo và khác tập. T1 của
+DYN chỉ nói moi ở 4/168 mẫu dư địa, nên ràng buộc thật gần như không khai thác được phần dư địa này.
+
+\textbf{Lớp CRF gần như không được dùng (suy luận).} Ở cả tám checkpoint, tham số chuyển trạng thái của CRF có độ lớn tối đa 0,092, trong
+khi khoảng cách giữa emission lớn nhất và lớn thứ hai của DYN Kaggle trên test có trung vị 3,29 \src{\bc{14} c3}. Vì vậy giải mã gần như là argmax
+của emission dưới mặt nạ BIO; dư địa 0 là đặc tính của emission, không phải của transitions. Kết luận này chưa có thí nghiệm cô
+lập.
+
+\textbf{Bảng chéo đầu T1 khi huấn luyện × ràng buộc khi giải mã.} Trên test Kaggle, ba ô cho F1 0,9843 và ô DYN cho 0,9821.
+Ở ba seed cục bộ, hàng ``có đầu T1'' so với hàng ``không đầu T1'' lệch −0,0056 / +0,0135 / −0,0090: dấu đổi theo seed, dù CI
+của seed 1337 ([+0,0011; +0,0276]) loại \hang{0}. Hiệu ở đây lấy DYN trừ \lbl{PHOBERT-CRF}, nên ngược dấu với dòng ``Hiệu''
+của Bảng~\ref{tab:t0seed}; ở seed 2025, giá trị tuyệt đối khác ở chữ số cuối vì bảng đó trừ hai F1 đã làm tròn bốn chữ số,
+còn ở đây trừ hai F1 chưa làm tròn. Hai hàng là hai lần huấn luyện khác nhau, nên không kết luận được đầu T1 giúp
+hay hại T0.
+
+\textbf{H1: \lbl{NOT_TESTABLE}} (\bc{14}). H1 nói rằng gỡ từng adapter (type adapter, gazetteer adapter) làm giảm kết quả.
+Repository không hiện thực adapter nào: mô hình đề xuất là PhoBERT + CRF BIO + đầu T1 tuyến tính ba lớp, cộng ràng buộc giải
+mã. Ablation ở trên kiểm đầu T1 và ràng buộc, không phải adapter, nên không ủng hộ cũng không bác bỏ H1. \lbl{T1-PIPE} đưa
+gazetteer vào T1 nhưng chạy ngoài mạng, sau khi đã có span, nên cũng không phải adapter của H1. Để H1 kiểm được ở ĐATN cần ít
+nhất: một adapter thật bật/tắt được trên cùng lần huấn luyện cơ sở, ablation nhiều ô với nhiều seed, đủ support \lbl{Lai} và
+một tập đánh giá mới ngoài test \sprint{3} \src{\bc{13} §9.3}.
+
 
 \section{Kết quả của \nhom{2}}
 \label{sec:group2}
 
-\emph{(\Phan{2} — chưa viết; thêm khi các gói của \nhom{2} có kết quả.)}
+Chương dùng hai gói kiểm khả thi dữ liệu của \nhom{2}: G2-6 \src{\bc{19}} cho E2 và cho loại A, C của T2, và G2-7a
+\src{\bc{23}} cho E2 (Mục~\ref{sec:e2}). Cả hai chỉ đọc dữ liệu có sẵn và đều kết luận cần nguồn mới. Các gói gán nhãn của
+\nhom{2} (guideline, pilot) chưa cho số đo đánh giá mô hình nên không nằm trong chương này. Kết quả T2 mới→cũ có từ chối (gói
+A2) sẽ được bổ sung khi gói đó được review.
 
 % ---------------------------------------------------------------------------------------------------------------------
 \section{Phân tích lỗi định tính}
@@ -345,27 +727,33 @@ loại lỗi mà ngưỡng gây ra, khác với lỗi của đầu T1 ở ví d�
 \begin{table}[htbp]
 \centering
 \small
-\caption{Evaluation card cho phần T2 và T1 của chương.}
+\caption{Evaluation card của chương.}
 \label{tab:card}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
 Mục & Nội dung \\
 \midrule
-Nhiệm vụ & T2: cho một đơn vị hành chính ở một hệ (cũ hoặc mới), trả đơn vị tương ứng ở hệ kia, theo hai chiều.
+Nhiệm vụ & T0: tách span địa chỉ theo schema nhãn của đề cương.
+  T2: cho một đơn vị hành chính ở một hệ (cũ hoặc mới), trả đơn vị tương ứng ở hệ kia, theo hai chiều.
   T1: phân loại hệ quy chiếu của một chuỗi địa chỉ thành cu, moi hoặc \lbl{Lai}; được phép abstain (\lbl{khong_ro}). \\
 Dữ liệu T2 & \data{07}: 600 cặp quan sát trực tiếp (OSM diff, số nhà và tên đường không đổi), đối chiếu cạnh của
   \file{vietnam-sap-nhap-phuong-xa.csv}; chỉ có \rel{B} và \rel{M}. \data{06}: 600 chuỗi lai tổng hợp. Bảng tra: 10.597 cạnh. \\
 Dữ liệu T1 & Test \sprint{3}: 64 mẫu đủ điều kiện, gold do một người gán có AI hỗ trợ, IAA \lbl{NOT_MEASURED}. Stress track:
   \lbl{t1_synth_eval} 2.195 mẫu và \lbl{t1_data06_heldout} 580 mẫu, sinh tổng hợp, chia nhóm rời nhau theo
   \lbl{admin_group_key}. \\
-Metric & T2: accuracy theo cặp (abstain tính là sai), coverage, số lỗi im lặng, candidate-recall. T1: accuracy, macro-F1 ba
+Dữ liệu T0 & Test \sprint{3}: 100 mẫu, 446 span, đã quan sát ở \sprint{3}. H2: 399 dòng thiếu trường của \data{04}
+  (silver) so với 300 dòng đầy đủ. Ablation: thêm track năm trường 4.800 dòng (\lbl{DEVELOPMENT_TRACK}). \\
+Metric & T0: micro-F1 theo span chính xác, exact-match toàn địa chỉ; H2 thêm F1 năm trường theo hai cách chấm.
+  T2: accuracy theo cặp (abstain tính là sai), coverage, số lỗi im lặng, candidate-recall. T1: accuracy, macro-F1 ba
   lớp, precision/recall/F1 của \lbl{Lai}, số abstain. \\
 CI & Bootstrap percentile theo cụm, B = 10.000. T2 cũ→mới: cụm đơn vị cũ, \(k = 49\); T2 mới→cũ và E3: cụm phường mới,
   \(k = 23\). T1: cụm \lbl{admin_group_key}, test \(k = 33\), \lbl{t1_synth_eval} \(k = 365\), \lbl{t1_data06_heldout}
-  \(k = 48\). Hiệu ghép cặp trên cùng mẫu; McNemar chính xác chỉ để tham khảo. \\
+  \(k = 48\). T0, H3, H4, E1: theo mẫu (100 mẫu). H2: theo nhóm lãnh thổ (108 nhóm). Hiệu ghép cặp trên cùng mẫu;
+  McNemar chính xác chỉ để tham khảo. Ba seed huấn luyện: mean ± std mô tả, không kiểm định. \\
 Hệ thống & Bảng~\ref{tab:systems}. Luật, seed và danh sách hệ khai báo trong \file{run_manifest.json} trước khi chấm. \\
 Phần cứng & T2 và T1 \tang{1}: CPU cục bộ, môi trường WSL; run T2 mất 41,4 giây. Checkpoint \sprint{3}: Kaggle GPU T4.
-  \lbl{LOCAL_CPU_RETRAINED}: CPU cục bộ, 6 luồng, \texttt{torch 2.8.0+cpu}. \\
+  \lbl{LOCAL_CPU_RETRAINED}: CPU cục bộ, 6 luồng, \texttt{torch 2.8.0+cpu}; \tang{2} của H3, E1 chỉ suy luận lại sáu
+  checkpoint này. CRF-INDEP và HEUR-JW: CPU cục bộ. \\
 Giới hạn & Mục~\ref{sec:limits}. \\
 \bottomrule
 \end{tabularx}
@@ -394,6 +782,17 @@ Giới hạn & Mục~\ref{sec:limits}. \\
   \item \textbf{Giả định của kiểm định.} McNemar giả định các cặp độc lập, trong khi mẫu đến từ ít cụm; kết luận dựa vào CI cụm.
   \item \textbf{Phạm vi hệ thống.} \lbl{T2-VNADMIN} chạy với geocoder bị tắt nên chỉ đo nhánh mặc định của thư viện;
         pipeline T2 chỉ chạy với span của \lbl{HEUR-JW} và \lbl{CRF-INDEP}; \lbl{T1-FEAT} huấn luyện trên 105 dòng.
+  \item \textbf{\Tang{2} neural là checkpoint cục bộ.} Số H3, E1 của neural đến từ sáu checkpoint \lbl{LOCAL_CPU_RETRAINED},
+        không phải checkpoint Kaggle đã khóa; chỉ chấm span T0, chỉ có chế độ (a) của E1, và độ lệch giữa seed chỉ có ba điểm.
+  \item \textbf{Đầu vào nhân tạo của H3 và E1.} Chuỗi dựng lại ở H3 không còn nguyên văn; các phép nhiễu của E1 là nhiễu tổng
+        hợp. Kết quả nói về độ bền với từng phép biến đổi, không phải về phân phối địa chỉ thật.
+  \item \textbf{Silver và track phát triển.} Nhãn \data{04} của H2 là silver từ generator, và thước đo \lbl{gt} bị chặn trên vì
+        nhiều trường vắng khỏi chuỗi. Track năm trường là \lbl{DEVELOPMENT_TRACK} với các dòng không độc lập.
+  \item \textbf{Cải thiện trên dữ liệu cùng generator.} Thí nghiệm \lbl{T1-PIPE-CTX} cho thấy một luật có thể thắng lớn trên
+        stress track chỉ vì trùng cách generator gán nhãn, trong khi làm hại địa chỉ thật. Mọi số trên stress track cần được kiểm
+        lại trên dữ liệu do người thật viết trước khi dùng để chọn hệ.
+  \item \textbf{H1 và nhãn mốc chưa kiểm.} Không có adapter để gỡ (H1 \lbl{NOT_TESTABLE}); nhóm mốc không có support trên test
+        nên H4 không kiểm được ở phần đề cương quan tâm nhất.
 \end{enumerate}
 
 % ---------------------------------------------------------------------------------------------------------------------

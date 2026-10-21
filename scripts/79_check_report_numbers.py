@@ -9,6 +9,7 @@ No experiment is run and nothing is written. The script
 
 Locator syntax (column `locator`):
   CSV / JSONL : "col=value&col=value -> target"   exactly one row must match; JSONL keys may be dotted (a.b)
+                "%26" in a value stands for a literal "&"
   JSON        : "a.b.0.c"                         dotted path, integer parts index lists
   Markdown    : "section=<heading text>"          the printed text must appear verbatim in that section
 Column `scale` multiplies the source value before comparing (100 for a percentage printed from a share).
@@ -38,7 +39,7 @@ REQUIRED_COLUMNS = ("key", "printed", "source", "locator", "scale", "note")
 # result number: their content is removed before numbers are extracted.
 SKIP_ARG_MACROS = (
     "texttt", "path", "lbl", "url", "href", "label", "ref", "eqref", "cite", "src", "data", "bc", "ngay", "rel",
-    "idm", "addr", "sprint", "phan", "Phan", "tang", "nhom", "hang", "hypersetup", "begin", "end", "cmidrule", "multicolumn", "input", "include", "file",
+    "idm", "addr", "sprint", "phan", "Phan", "tang", "Tang", "nhom", "hang", "hypersetup", "begin", "end", "cmidrule", "multicolumn", "input", "include", "file",
 )
 # Unicode minus, plus or ASCII hyphen directly before a digit is part of the number.
 NUMBER_RE = re.compile(
@@ -94,7 +95,8 @@ def _parse_filter(locator: str) -> tuple[list[tuple[str, str]], str]:
         part = part.strip()
         if part:
             name, _, value = part.partition("=")
-            conditions.append((name.strip(), value.strip()))
+            # "%26" stands for a literal "&" inside a filter value (e.g. group=gold=cu%26D)
+            conditions.append((name.strip(), value.strip().replace("%26", "&")))
     return conditions, target.strip()
 
 

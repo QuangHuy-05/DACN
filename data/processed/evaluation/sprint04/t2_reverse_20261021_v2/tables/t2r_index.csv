@@ -1,0 +1,4 @@
+﻿leak_filter,rows_in,no_street,no_ward,no_unique_old_unit,dropped_id_overlap,dropped_text_overlap,dropped_pair_overlap,kept,distinct_streets,distinct_street_unit_pairs,strict_pair_filter,excluded_ids,data07_rows,multi_candidate_rows,rows_with_street_in_index,rows_with_support_on_a_candidate,decisive_rows,plurality_rows,house_decisive_rows,evidence_rate_decisive_over_multi,gold_among_supported_candidates
+L1,26961,0,4546,12776,600,279,0,8760,4125,4571,False,600,600,600,381,352,261,91,86,0.435000,327
+L2,26961,0,4546,12776,600,279,54,8706,4123,4557,True,600,600,600,377,349,260,89,84,0.433333,325
+L3,26961,0,4546,12776,1070,117,49,8403,3959,4364,True,1631,600,600,314,255,210,45,40,0.350000,232

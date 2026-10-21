@@ -1,4 +1,4 @@
-"""G3-1: number traceability checker of the results chapter (scripts/79_check_report_numbers.py)."""
+"""G3-1 / B1: number traceability checker of the results chapter (scripts/79_check_report_numbers.py) and part-2 rules."""
 
 import csv
 import importlib
@@ -76,6 +76,11 @@ class CheckRowTests(unittest.TestCase):
         self.assertIsNone(self.check("−0,058", "t.csv", "system=A -> delta"))
         self.assertIn("VALUE_MISMATCH", self.check("0,388", "t.csv", "system=A -> accuracy"))
         self.assertIn("VALUE_MISMATCH", self.check("−0,057", "t.csv", "system=A -> delta"))
+
+    def test_escaped_ampersand_in_filter_value(self):
+        (self.root / "g.csv").write_text("group,n\ngold=cu&D,11\ngold=cu,47\n", encoding="utf-8-sig")
+        self.assertIsNone(self.check("11", "g.csv", "group=gold=cu%26D -> n"))
+        self.assertIn("LOCATOR_ERROR", self.check("11", "g.csv", "group=gold=cu&D -> n"))
 
     def test_scale_and_sign(self):
         self.assertIsNone(self.check("95,3", "m.json", "a.b.0", "100"))
@@ -179,6 +184,43 @@ class RepositoryChapterTests(unittest.TestCase):
         self.assertIn(r"\textbf{Trạng thái E2: \lbl{INCONCLUSIVE}.}", tex)
         self.assertEqual(statuses["E3"], "SUPPORTED")
         self.assertIn(r"(E3, \lbl{SUPPORTED})", tex)
+
+    def test_part2_hypothesis_table_matches_report_14(self):
+        # B1: the summary table of part 2 lists every hypothesis with the status of report 14, never an upgraded one.
+        path = ROOT / "data/processed/evaluation/sprint04/group1_summary_20261015_v2/tables/hypotheses.csv"
+        tex = (ROOT / "docs/report/chapter_results.tex").read_text(encoding="utf-8")
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            statuses = {row["Ma"]: row["TrangThai"] for row in csv.DictReader(handle)}
+        table = tex[tex.index(r"\label{tab:hyp}"):]
+        table = table[:table.index(r"\end{tabularx}")]
+        for code, status in statuses.items():
+            self.assertIn(f"{code} & \\lbl{{{status}}} &", table, code)
+        self.assertIn(r"\textbf{H1: \lbl{NOT_TESTABLE}}", tex)
+
+    def test_part2_sections_written_with_required_labels(self):
+        tex = (ROOT / "docs/report/chapter_results.tex").read_text(encoding="utf-8")
+        self.assertNotIn("chưa viết", tex)
+
+        def section(start, end):
+            # whitespace-normalised so that a phrase broken across source lines still matches
+            return " ".join(tex[tex.index(start):tex.index(end)].split())
+
+        # Tier-2 neural evidence is labelled LOCAL_CPU_RETRAINED and kept as a proposal of report 32.
+        h3 = section(r"\label{sec:h3}", r"\label{sec:e1}")
+        e1 = section(r"\label{sec:e1}", r"\label{sec:h2}")
+        for part in (h3, e1):
+            self.assertIn(r"\lbl{LOCAL_CPU_RETRAINED}", part)
+            self.assertIn(r"chưa phải quyết định của \bc{14}", part)
+        # A1 is reported as a negative result.
+        ctx = section(r"\label{sec:t1ctx}", r"\subsection{Trạng thái H5}")
+        self.assertIn(r"\lbl{NEGATIVE_RESULT}", ctx)
+        # E2 after G2-7a keeps the status of report 14.
+        e2 = section(r"\label{sec:e2}", r"\subsection{Phần T2 của H5")
+        self.assertIn(r"\lbl{NEEDS_NEW_SOURCE}", e2)
+        self.assertNotIn("đang kiểm 298", e2)
+        # The defined constant \hang may only wrap a zero ("CI chứa/loại 0").
+        import re
+        self.assertEqual(set(re.findall(r"\\hang\{([^}]*)\}", tex)), {"0"})
 
 
 if __name__ == "__main__":

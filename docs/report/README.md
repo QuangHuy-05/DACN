@@ -1,6 +1,11 @@
-# Báo cáo ĐACN — chương kết quả (G3-1)
+# Báo cáo ĐACN — chương kết quả (G3-1, B1)
 
-Bản nháp **phần 1** của chương "Kết quả thực nghiệm và phân tích": thiết lập đánh giá, T2 (hai chiều, chuẩn hóa, lỗi im lặng, E2, E3), T1 và H5, phân tích lỗi, evaluation card, giới hạn. T0, H2–H4, E1 và kết quả Nhóm 2 thuộc phần 2 (mục để trống trong chương).
+Chương "Kết quả thực nghiệm và phân tích", đủ hai phần:
+
+- **Phần 1 (G3-1):** thiết lập đánh giá, T2 (hai chiều, chuẩn hóa, lỗi im lặng, E2, E3), T1 và H5, phân tích lỗi, evaluation card, giới hạn.
+- **Phần 2 (B1):** T0 (test, đa seed `LOCAL_CPU_RETRAINED`), bảng trạng thái giả thuyết, H3 và E1 (Tầng 1 + Tầng 2 neural của báo cáo 32), H2, H4, ablation ràng buộc và H1 (báo cáo 13), T1-PIPE-CTX (báo cáo 31, kết quả âm), đoạn E2 sau G2-7a (báo cáo 23).
+
+Trạng thái giả thuyết giữ đúng báo cáo 14; đề xuất của báo cáo 32 (H3, E1) chỉ được nêu như bằng chứng bổ sung. Kết quả gói A2 (T2 mới→cũ có từ chối) **chưa** đưa vào; sẽ thêm khi A2 được review.
 
 | File | Vai trò |
 |---|---|
@@ -32,8 +37,8 @@ Script chỉ dùng thư viện chuẩn và không ghi file. Trên Python Windows
 Quy tắc của bộ kiểm:
 
 - Số được nhận dạng theo kiểu Việt: `0,965`, `10.597`, `−0,203`, `+0,028`, `92,3\%`. Giá trị in được so với giá trị nguồn nhân `scale`, chỉ cho phép sai lệch do làm tròn tới số chữ số thập phân đã in (ví dụ file `−0,388889` in `−0,389`, như báo cáo 14).
-- `locator`: CSV/JSONL dùng `cột=giá trị&cột=giá trị -> cột đích` (đúng một dòng phải khớp; dấu `->` cuối cùng tách cột đích); JSON dùng đường dẫn chấm `a.b.0`; báo cáo `.md` dùng `section=<tiêu đề mục>` và kiểm giá trị in xuất hiện nguyên văn trong mục đó (dùng cho vài số chỉ có trong báo cáo gốc).
-- Số trong đối số của các macro sau **không** được coi là số kết quả: `\data` (tên tập), `\bc` (số hiệu báo cáo), `\src` (tham chiếu mục), `\ngay` (ngày), `\rel` (tên quan hệ như B/N-1), `\lbl`, `\idm`, `\file`, `\texttt`, `\path` (nhãn, ID, đường dẫn), `\addr` (địa chỉ ví dụ trích nguyên văn), `\sprint`, `\phan`, `\Phan`, `\tang`, `\nhom` (tên sprint/phần/tầng/nhóm), `\hang` (hằng số định nghĩa, hiện chỉ dùng cho câu "CI chứa 0", hai chỗ; không dùng cho số đo), cùng các macro bố cục (`\cmidrule`, `\multicolumn`, `\label`, `\ref`, …). Số dính chữ cái (T2, H5, N2, C3, G2-6) là định danh. Khi thêm nội dung, **không** dùng các macro này để giấu một số đo.
+- `locator`: CSV/JSONL dùng `cột=giá trị&cột=giá trị -> cột đích` (đúng một dòng phải khớp; dấu `->` cuối cùng tách cột đích; `%26` trong giá trị thay cho ký tự `&`, ví dụ `group=gold=cu%26D`); JSON dùng đường dẫn chấm `a.b.0`; báo cáo `.md` dùng `section=<tiêu đề mục>` và kiểm giá trị in xuất hiện nguyên văn trong mục đó (dùng cho vài số chỉ có trong báo cáo gốc).
+- Số trong đối số của các macro sau **không** được coi là số kết quả: `\data` (tên tập), `\bc` (số hiệu báo cáo), `\src` (tham chiếu mục), `\ngay` (ngày), `\rel` (tên quan hệ như B/N-1), `\lbl`, `\idm`, `\file`, `\texttt`, `\path` (nhãn, ID, đường dẫn), `\addr` (địa chỉ ví dụ trích nguyên văn), `\sprint`, `\phan`, `\Phan`, `\tang`, `\Tang`, `\nhom` (tên sprint/phần/tầng/nhóm), `\hang` (hằng số định nghĩa: chỉ bọc số 0 trong các cụm "CI chứa 0", "CI loại 0", "CI sát/chạm 0"; test kiểm `\hang` không bọc giá trị nào khác), cùng các macro bố cục (`\cmidrule`, `\multicolumn`, `\label`, `\ref`, …). Số dính chữ cái (T2, H5, N2, C3, G2-6) là định danh. Khi thêm nội dung, **không** dùng các macro này để giấu một số đo.
 - Mỗi lần xuất hiện cần một dòng riêng: nếu chương in `0,965` năm lần thì CSV phải có năm dòng có `printed = 0,965` (khóa khác nhau). Dòng không còn được dùng cũng là lỗi.
 - Với nguồn `.md`, giá trị in phải xuất hiện như một token số trọn vẹn trong mục (`10` không khớp bên trong `105` hay `0,10`).
 
@@ -41,4 +46,6 @@ Quy tắc của bộ kiểm:
 
 ## Nguồn số liệu (chỉ đọc)
 
-`data/processed/evaluation/sprint04/` — run `t2_baseline_20261014_v1`, `t1_h5_20261015_v1`, `t1_h5_tier2_local_20261016_v1`, `data_feasibility_20261016_v3`; báo cáo `docs/sprints/sprint_04/09`, `10`, `14`, `19`, `20`. Trạng thái giả thuyết lấy theo `group1_summary_20261015_v2/tables/hypotheses.csv` (test kiểm H5, E2, E3).
+`data/processed/evaluation/sprint04/` — phần 1: run `t2_baseline_20261014_v1`, `t1_h5_20261015_v1`, `t1_h5_tier2_local_20261016_v1`, `data_feasibility_20261016_v3`; phần 2: `reliability_20261014_v1`, `multiseed_20261015_v1`, `cpu_hypotheses_20261016_v1`, `cpu_hypotheses_20261016_v2`, `cpu_hypotheses_tier2_20261021_v1`, `constraint_ablation_20261017_v1`, `t1_context_20261021_v1`, `unresolved_new_wards_20261016_v1`. Báo cáo `docs/sprints/sprint_04/09`–`14`, `19`, `20`, `23`, `31`, `32` (số chỉ có trong báo cáo gốc được kiểm theo mục). Trạng thái giả thuyết lấy theo `group1_summary_20261015_v2/tables/hypotheses.csv` (test kiểm bảng trạng thái của phần 2 và H5, E2, E3).
+
+Chỗ chương làm tròn khác báo cáo gốc (file là nguồn; ghi ở cột `note`): T1-PIPE-CTX trên test −0,172 [−0,365; −0,029] (báo cáo 31 in −0,171 và −0,028); hiệu PHOBERT-CRF − DYN seed 2025 +0,0091 (báo cáo 11 b3 in +0,0090); AUG-MISSING − AUG-FULL cận dưới −0,013 như báo cáo 14 (file −0,0135).
