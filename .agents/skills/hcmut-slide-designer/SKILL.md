@@ -4,8 +4,11 @@ description: >-
   Standardize, style, structure, and verify academic LaTeX Beamer presentations
   following Ho Chi Minh City University of Technology (HCMUT) design guidelines.
   Enforces Open Sans 14.3pt unbolded titles, Montserrat 9pt content, Montserrat
-  6pt unbolded footers, deep navy palettes, 6-part academic progression with
-  active TOC highlights, XeLaTeX 2-pass compilation, and zero-overfull-vbox visual QA.
+  6pt unbolded footers, deep navy palettes, XeLaTeX 2-pass compilation and
+  zero-overfull-vbox visual QA. Two modes: progress report (default for sprint
+  reports: non-technical story of progress, completed work, results, difficulties,
+  next sprint, with diagrams and examples) and academic defense (6-part structure
+  with active TOC highlights).
 ---
 
 # HCMUT Slide Designer
@@ -16,7 +19,7 @@ Skill chuyên biệt cho việc thiết kế, chuẩn hóa typography, tái cấ
 Skill đảm bảo:
 1. **Typography chuẩn xác:** Title banner `Open Sans Regular 14.3pt` (không in đậm), nội dung `Montserrat 9pt` (line spacing 11.5pt), footer `Montserrat Regular 6pt` (không in đậm).
 2. **Bộ nhận diện thương hiệu:** Tông màu Deep Navy Bách Khoa (`#0B3B60`, `#072844`), logo khối lập phương 3D HCMUT ở góc dưới bên phải.
-3. **Cấu trúc 6 phần học thuật:** Tự động điều hướng và chèn slide Table of Contents chuyển tiếp với hiệu ứng highlight phần hiện tại (`\color{bkblue}`) và làm mờ phần khác (`\color{gray}`).
+3. **Hai chế độ nội dung:** *báo cáo tiến độ* (mặc định cho báo cáo Sprint: ít kỹ thuật, kể theo tiến độ → việc đã xong → kết quả → khó khăn → kế hoạch, có hình minh họa) và *bảo vệ học thuật* (6 phần, có slide Table of Contents chuyển tiếp với highlight `\color{bkblue}` và làm mờ `\color{gray}`).
 4. **Quy tắc làm sạch giữa các Sprint:** Độc lập hóa nội dung, xóa bỏ slide cũ dư thừa và các câu tham chiếu chéo không cần thiết (như *"ở Slide 8"*).
 5. **Zero-Overfull QA:** Biên dịch 2 lần với `xelatex` và tự động phân tích `.log` nhằm triệt tiêu hoàn toàn lỗi tràn khung dọc (`Overfull \vbox`).
 
@@ -24,7 +27,7 @@ Skill đảm bảo:
 
 ## Dependencies
 - **TeX Engine:** `xelatex` (hỗ trợ `fontspec` và nạp font TTF).
-- **Fonts:** File font tĩnh đặt tại `docs/fonts/` (hoặc cài sẵn trong hệ thống):
+- **Fonts và assets:** dùng lại bộ có sẵn tại `docs/sprints/sprint_03/presentation_v1/fonts/` và `.../assets/` (logo, nền bìa, nền nội dung, footer). Không sao chép thêm nếu trỏ đường dẫn tương đối được:
   - `OpenSans-Regular.ttf`, `OpenSans-Bold.ttf`, `OpenSans-Italic.ttf`
   - `Montserrat-Regular.ttf`, `Montserrat-Bold.ttf`, `Montserrat-Italic.ttf`
 - **Python libraries (QA):** `pymupdf` (`fitz`) để kết xuất ảnh slide PNG kiểm tra trực quan.
@@ -34,6 +37,15 @@ Skill đảm bảo:
 ## Quick Start
 
 Khi người dùng yêu cầu chuẩn hóa hoặc rà soát một bài thuyết trình Beamer (ví dụ: `docs/slides_hcmut.tex`), thực hiện theo quy trình tương tác 4 bước dưới đây.
+
+## Chọn chế độ trước khi làm
+
+| Chế độ | Khi nào dùng | Cấu trúc | Số slide |
+|---|---|---|---|
+| **Báo cáo tiến độ** (mặc định) | Báo cáo Sprint, báo cáo định kỳ với giảng viên | `references/progress_report_structure.md` | 12–15 |
+| **Bảo vệ học thuật** | Bảo vệ cuối kỳ, bài trình bày nghiên cứu | `references/toc_structure_guidelines.md` | 20–24 |
+
+Người dùng không nói rõ thì hỏi một câu. Ở chế độ báo cáo tiến độ, **bỏ** toàn bộ tiêu chí "Cấu trúc 6 phần" và "Slide chuyển tiếp TOC" trong checklist dưới đây; typography, màu, footer và QA giữ nguyên.
 
 ---
 
@@ -47,17 +59,17 @@ Rà soát các tiêu chí cốt lõi:
 - [ ] **Title Banner:** Đã tắt `\textbf` chưa? Cỡ chữ có đúng `\fontsize{14.3pt}{17pt}` font `Open Sans` không?
 - [ ] **Content Body:** Font chính có phải `Montserrat` cỡ `9pt/11.5pt` không? Bullets có chuẩn tròn đen không?
 - [ ] **Footer:** Đã tắt `\textbf` chưa? Cỡ chữ có đúng `\fontsize{6pt}{7.5pt}` font `Montserrat` không? Cấu trúc 3 cột có chừa khoảng trống `3.8em` cho logo BK ở góc phải không?
-- [ ] **Cấu trúc 6 phần:** Đã đồng bộ Table of Contents với tiến trình:
+- [ ] **Cấu trúc 6 phần (chỉ chế độ bảo vệ học thuật):** Đã đồng bộ Table of Contents với tiến trình:
   1. *Introduction* $\to$ 2. *Preliminaries and Problem Statement* $\to$ 3. *Related Works* $\to$ 4. *Proposed Method* $\to$ 5. *Experiments and Results* $\to$ 6. *Conclusion*.
-- [ ] **Slide chuyển tiếp TOC:** Các phân đoạn lớn có slide TOC làm nổi bật phần đang nói (`\color{bkblue}`) và làm mờ các phần còn lại (`\color{gray}`) không?
+- [ ] **Chế độ báo cáo tiến độ:** Theo đúng năm câu hỏi của `references/progress_report_structure.md` chưa? Mỗi slide có một thông điệp ở tiêu đề không? Có hình minh họa thay cho bảng dài không?
+- [ ] **Slide chuyển tiếp TOC (chỉ chế độ bảo vệ học thuật):** Các phân đoạn lớn có slide TOC làm nổi bật phần đang nói (`\color{bkblue}`) và làm mờ các phần còn lại (`\color{gray}`) không?
 - [ ] **Tham chiếu Sprint cũ:** Có còn các câu phụ thuộc như *"ở Slide 8"*, *"như Sprint 1"* không?
 
 ### Bước 2: Áp dụng Chuẩn hóa Preamble & Slide Code
 Sau khi người dùng đồng ý:
 1. Cập nhật preamble dựa theo mẫu tại:
    `references/beamer_preamble_template.tex`
-2. Cập nhật slide Table of Contents và các slide chuyển tiếp theo hướng dẫn tại:
-   `references/toc_structure_guidelines.md`
+2. Áp cấu trúc theo chế độ đã chọn: `references/progress_report_structure.md` (báo cáo tiến độ) hoặc `references/toc_structure_guidelines.md` (bảo vệ học thuật).
 3. Định dạng bảng biểu:
    - Dùng `\rowcolor{tableheader}` cho hàng tiêu đề.
    - Bao bọc bảng bằng `\resizebox{0.95\textwidth}{!}{...}` để tránh tràn lề ngang (`Overfull \hbox`).
@@ -78,7 +90,7 @@ Sử dụng script tiện ích có sẵn trong skill:
 # 1. Quét file log kiểm tra cảnh báo tràn khung
 python .agents/skills/hcmut-slide-designer/scripts/verify_slides.py check-log --log docs/slides_hcmut.log
 
-# 2. Render các slide trọng điểm sang PNG để kiểm tra lề thị giác
+# 2. Render slide sang PNG để kiểm tra lề thị giác (báo cáo tiến độ: xem hết mọi trang)
 python .agents/skills/hcmut-slide-designer/scripts/verify_slides.py render --pdf docs/slides_hcmut.pdf --out-dir /tmp/slide_previews --pages 2 3 14 18 20
 ```
 
@@ -120,6 +132,9 @@ Script hỗ trợ: `.agents/skills/hcmut-slide-designer/scripts/verify_slides.py
 3. **Quên biên dịch lần 2:**
    - *Lỗi:* Chỉ chạy `xelatex` 1 lần khiến bộ đếm trang hiển thị sai (ví dụ: `3 / ??` hoặc `3 / 29` thay vì `3 / 22`).
    - *Khắc phục:* Luôn chạy 2 lần hoặc dùng lệnh `verify_slides.py compile`.
-4. **Giữ lại các slide tham chiếu cũ:**
+4. **Biến báo cáo tiến độ thành báo cáo kỹ thuật:**
+   - *Lỗi:* Bảng CI, mã băm, tên script, mã gói nội bộ (WP3a, G2-4a), thuật ngữ chưa giải thích.
+   - *Khắc phục:* Giữ một con số chính cho mỗi ý, nói "nghĩa là gì", chuyển chi tiết vào ghi chú người nói. Nhưng không được bỏ cảnh báo làm đổi ý nghĩa kết quả.
+5. **Giữ lại các slide tham chiếu cũ:**
    - *Lỗi:* Nhắc lại câu *"như đã cam kết ở Slide 8"* khi Slide 8 đã bị xóa hoặc thuộc Sprint trước.
    - *Khắc phục:* Viết các câu khẳng định độc lập: *"Mục tiêu đặt ra:"*, *"Kết quả thực hiện trong Sprint:"*.
