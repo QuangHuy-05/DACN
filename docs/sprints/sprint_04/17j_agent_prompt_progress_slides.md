@@ -21,8 +21,12 @@ TRẠNG THÁI PHẢI KIỂM TRƯỚC KHI VIẾT (số có thể đã đổi so v
 - Bộ test hiện tại: chỉ đọc số trong AGENTS.md mục 9 (713 test, đo 21/10), ghi kèm ngày đo.
 - Ngày báo cáo: để macro \reportdate ở đầu file, mặc định "Tháng 11/2026", để chủ dự án sửa.
 
-CẤU TRÚC 14 SLIDE (tiêu đề là câu nói lên thông điệp; có thể đổi lời, không đổi ý)
+CẤU TRÚC 15 SLIDE (tiêu đề là câu nói lên thông điệp; có thể đổi lời, không đổi ý)
  1. Bìa: giữ như Sprint 3, đổi tên báo cáo thành báo cáo tiến độ Sprint 4.
+1b. Phân công (bảng 2 cột, đặt ngay sau bìa, cùng kiểu slide phân công của Sprint 3):
+    Nguyễn Quang Tùng (2313817), Dữ liệu & Gán nhãn: nguồn văn bản hành chính TB729, TB243; tập ứng viên 562 mẫu; pilot và guideline Sprint 4; gán lặp đo độ ổn định; track địa chỉ cơ quan.
+    Nguyễn Quang Huy (2311202), Mô hình & Thực nghiệm: ánh xạ hai chiều; nhận biết hệ; đo độ tin cậy nhiều seed; các thí nghiệm giả thuyết; cải thiện kết quả; demo; đặc tả so hai địa chỉ; chương kết quả.
+    Phân công này do phiên điều phối đề xuất theo cách chia của Sprint 3, chờ chủ dự án xác nhận.
  2. "Đề tài trong một ví dụ": hình trước/sau. Dùng địa chỉ thật của Data 07 dòng 3 (node:11675985421, cột DiaChi_Cu và DiaChi_Moi), tô màu số nhà, đường, phường, quận, tỉnh; chỉ rõ quận biến mất, phường đổi tên.
     Dưới hình: luồng bốn bước Tách thành phần → Nhận biết hệ cũ/mới/lai → Ánh xạ cũ↔mới → So hai địa chỉ (bước cuối ghi "đặc tả, làm ở đồ án tốt nghiệp").
  3. "Tiến độ: yêu cầu đề cương đã đạt phần lớn, còn hoàn tất dữ liệu và báo cáo": bảng hoặc thanh trạng thái 8 hạng mục (dữ liệu, tách thành phần, nhận biết hệ, ánh xạ, đặc tả so địa chỉ, thực nghiệm, demo, báo cáo) với xong / đang làm / chưa làm; kèm trục thời gian tuần 8–15, đánh dấu tuần hiện tại.
@@ -54,5 +58,5 @@ KỸ THUẬT
 
 KHÔNG commit, KHÔNG push, không sửa báo cáo gốc hay skill, không chạy thí nghiệm, không cài gói. Báo cáo cuối bằng tiếng Việt: số trang, lỗi còn lại, điểm cần chủ dự án quyết.
 
-XONG KHI: PDF 14 trang (± 1), log không Overfull, đã xem hết trang, có speaker_notes.md và slide_source_map.md.
+XONG KHI: PDF 15 trang (± 1), log không Overfull, đã xem hết trang, có speaker_notes.md và slide_source_map.md.
 ```
