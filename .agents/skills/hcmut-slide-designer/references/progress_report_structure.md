@@ -18,13 +18,17 @@ Tổng 12–15 slide, thời lượng 10–15 phút.
 
 ## 2. Quy tắc nội dung
 
-1. **Tiêu đề là một câu nói lên thông điệp**, không phải tên mục. Sai: "Kết quả T2". Đúng: "Tra từ cũ sang mới gần đúng hết, chiều ngược lại gần như luôn sai".
+1. **Tiêu đề là tên chủ đề ngắn, tự nhiên trong tiếng Việt**, ví dụ "Các công việc đã hoàn thành", "Kết quả ánh xạ đơn vị hành chính". Không viết tiêu đề thành câu kết luận dài; thông điệp nằm ở dòng "Kết luận".
 2. **Mỗi slide một ý.** Tối đa 5 gạch đầu dòng, mỗi dòng tối đa khoảng 12 từ.
 3. **Mỗi ý một con số chính.** Không đưa khoảng tin cậy, p-value, mã băm vào thân slide trừ khi con số đó là điểm chính. Chi tiết để trong ghi chú người nói.
 4. **Dùng từ thường, giải thích thuật ngữ lần đầu gặp.** Ví dụ: "lỗi im lặng" = trả lời sai mà không cảnh báo. Không dùng mã gói nội bộ (WP3a, G2-4a, A1…), tên script, tên file.
-5. **Dòng "Nghĩa là":** mỗi slide kết quả kết thúc bằng một câu nói kết quả có ý nghĩa gì với bài toán.
+5. **Dòng "Kết luận":** mỗi slide kết quả kết thúc bằng một câu nêu ý nghĩa của kết quả với bài toán.
 6. **Đơn giản hóa không được làm sai.** Giữ các cảnh báo làm đổi ý nghĩa: kết quả chỉ trên một tập cụ thể, số đo trên tập đã xem trước, số ước lượng, "không phân biệt được" khác "tương đương". Đặt thành chú thích nhỏ cuối slide.
 7. **Việc chưa xong ghi là chưa xong.** Không trình bày kế hoạch hoặc ước lượng như kết quả.
+8. **Văn phong nghiên cứu khoa học:** câu đầy đủ, trang trọng, dùng thuật ngữ chính xác; tránh khẩu ngữ như "dám trả lời", "hỏng", "biết từ chối".
+9. **Không nhắc tới việc AI hay agent hiện thực** trong slide và ghi chú người nói (không có "AI chép", "AI đọc lại"...). Nội dung trình bày theo công việc của nhóm.
+10. **Kế hoạch chỉ gồm một Sprint kế tiếp**, liệt kê nhiều đầu việc cụ thể theo mảng và sản phẩm dự kiến.
+11. **Có 1–2 slide kỹ thuật:** nêu phương pháp đã áp dụng cho các nhiệm vụ chính, kèm sơ đồ kiến trúc; các slide còn lại vẫn ít kỹ thuật.
 
 ## 3. Hình minh họa (mỗi bài ít nhất 4 hình)
 

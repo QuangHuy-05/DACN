@@ -88,3 +88,13 @@ Tài liệu trong `docs/sprints/sprint_04/` ghi tắt theo số đầu tên file
 Độ ổn định người gán, kết quả trên track, holdout, Deepparse, E4, H1 (34 §6).
 
 **Cập nhật 02/11:** chủ dự án bỏ slide Tiến độ; số slide từ 5 trở đi lùi một. Nhãn "Gần xong" của Tách thành phần (Deepparse) nằm trên slide đã bỏ, nên hiện chỉ còn dòng Deepparse ở slide kế hoạch.
+
+**Cập nhật lần 2 (chủ dự án góp ý):** bỏ slide Tổng hợp giả thuyết và slide Dữ liệu mới; thêm hai slide kỹ thuật ở vị trí 5 và 6; số slide ở các bảng trên là của bản trước. Thứ tự hiện tại: 1 bìa, 2 phân công, 3 bài toán, 4 công việc, 5–6 kỹ thuật, 7 T0, 8 T1, 9 T2, 10 cải thiện, 11 độ bền, 12 sản phẩm, 13 khó khăn, 14 kế hoạch.
+
+| Slide | Số | Nguồn |
+|---|---|---|
+| 5 | Ngưỡng 0,7, biên 0,2; cấm QuanHuyen khi hệ mới | 13 §2, §9; `src/modeling/proposed_dynamic.py` |
+| 5 | Jaro-Winkler 0,86 | slide Sprint 3, `model_matrix.md` |
+| 6 | 10.597 cạnh; 9,07 ứng viên; 8.706 dòng; 4.123 tên đường; 30/06/2025 | 14 b3; 33 §2 |
+| 6 | 0,008 → 0,965 | 14 c1 |
+| 14 | 30 mẫu; 516 mẫu; 6 xã | 27; 21 |

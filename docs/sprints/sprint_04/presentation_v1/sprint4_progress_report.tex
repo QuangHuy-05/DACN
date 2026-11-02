@@ -299,6 +299,109 @@
 \end{frame}
 
 % ==============================================================================
+% SLIDE KỸ THUẬT: TÁCH THÀNH PHẦN VÀ NHẬN BIẾT HỆ
+% ==============================================================================
+\begin{frame}[t]{Kỹ thuật tách thành phần và nhận biết hệ quy chiếu}
+  \vspace{0.05cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style={rounded corners=2pt,fill=bkblue,text=white,minimum height=0.86cm,align=center,
+        font=\fontsize{7.6pt}{9.2pt}\selectfont,inner xsep=3pt},
+      soft/.style={rounded corners=2pt,draw=bkblue,fill=tableheader,text=black,minimum height=0.86cm,align=center,
+        font=\fontsize{7.6pt}{9.2pt}\selectfont,inner xsep=3pt},
+      go/.style={-{Latex[length=1.8mm]},thick,bkblue}]
+    \node[soft,text width=1.75cm] (in) at (0,0) {Chuỗi\\địa chỉ};
+    \node[box,text width=2.05cm] (enc) at (2.75,0) {\textbf{PhoBERT}\\mã hóa ngữ cảnh};
+    \node[box,text width=2.75cm] (crf) at (6.25,1.0) {\textbf{Lớp tuyến tính + CRF}\\gán nhãn BIO 11 thành phần};
+    \node[box,text width=2.75cm] (t1) at (6.25,-1.0) {\textbf{Đầu phân loại T1}\\cũ / mới / lai};
+    \node[soft,text width=2.5cm] (out1) at (10.15,1.0) {Các thành phần\\địa chỉ};
+    \node[soft,text width=2.5cm] (out2) at (10.15,-1.0) {Hệ quy chiếu\\ngưỡng 0,7, biên 0,2};
+    \draw[go] (in) -- (enc);
+    \draw[go] (enc.east) -- (crf.west);
+    \draw[go] (enc.east) -- (t1.west);
+    \draw[go] (crf) -- (out1);
+    \draw[go] (t1) -- (out2);
+    \draw[go,dashed,alertred] (t1.north) -- node[right,font=\fontsize{6.8pt}{8pt}\selectfont,text=alertred] {hệ mới: cấm nhãn QuanHuyen} (crf.south);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Hệ so sánh}\par\vspace{0.03cm}
+      {\fontsize{8.2pt}{10.2pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item Luật: tra bảng hành chính, so khớp Jaro-Winkler (ngưỡng 0,86)
+        \item CRF: đặc trưng thủ công, không dùng mạng sâu
+        \item PhoBERT-CRF: như sơ đồ, không có đầu phân loại T1
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Nhận biết hệ bằng bảng hành chính}\par\vspace{0.03cm}
+      {\fontsize{8.2pt}{10.2pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item Lấy các thành phần hành chính do mô hình tách
+        \item Tra từng thành phần trong bảng hai bản chụp 30/06 và 01/07/2025
+        \item Có cả tên cũ và tên mới thì kết luận địa chỉ lai
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE KỸ THUẬT: ÁNH XẠ
+% ==============================================================================
+\begin{frame}[t]{Kỹ thuật ánh xạ đơn vị hành chính}
+  \vspace{0.05cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style={rounded corners=2pt,fill=bkblue,text=white,minimum height=1.0cm,text width=2.1cm,align=center,
+        font=\fontsize{7.6pt}{9.2pt}\selectfont,inner xsep=2pt},
+      soft/.style={rounded corners=2pt,draw=bkblue,fill=tableheader,text=black,minimum height=1.0cm,text width=2.1cm,align=center,
+        font=\fontsize{7.6pt}{9.2pt}\selectfont,inner xsep=2pt},
+      go/.style={-{Latex[length=1.8mm]},thick,bkblue}]
+    \node[soft] (a) at (0,0) {Địa chỉ hệ mới};
+    \node[box] (b) at (2.72,0) {\textbf{Chuẩn hóa tên}\\tiền tố, dấu, bí danh};
+    \node[box] (c) at (5.44,0) {\textbf{Tra đồ thị}\\phường cũ ứng viên};
+    \node[box] (d) at (8.16,0) {\textbf{Tra tên đường}\\trong OSM trước cải cách};
+    \node[soft,text width=2.1cm] (yes) at (10.95,0.62) {Một ứng viên:\\trả lời};
+    \node[soft,text width=2.1cm,draw=alertred] (no) at (10.95,-0.62) {Còn lại:\\từ chối, cảnh báo};
+    \draw[go] (a) -- (b); \draw[go] (b) -- (c); \draw[go] (c) -- (d);
+    \draw[go] (d.east) -- (yes.west); \draw[go] (d.east) -- (no.west);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.06cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Đồ thị ánh xạ}\par\vspace{0.03cm}
+      {\fontsize{8.2pt}{10.2pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item 10.597 cạnh từ bảng sáp nhập chính thức
+        \item Khóa cũ gồm tỉnh, quận/huyện và phường/xã để tránh trùng tên
+        \item Phân loại quan hệ theo bậc: 1-1, 1-N, N-1, M-N
+        \item Trung bình 9,07 ứng viên cho mỗi dòng của Data 07
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Bằng chứng tên đường}\par\vspace{0.03cm}
+      {\fontsize{8.2pt}{10.2pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item Chỉ mục 8.706 dòng, 4.123 tên đường từ bản chụp OSM 30/06/2025
+        \item Loại khỏi chỉ mục các địa chỉ đang được đánh giá để tránh rò rỉ
+        \item Chuẩn hóa tên nâng độ chính xác cũ\ra mới từ 0,008 lên 0,965
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
 % SLIDE 06: KẾT QUẢ TÁCH THÀNH PHẦN
 % ==============================================================================
 \begin{frame}[t]{Kết quả tách thành phần địa chỉ}
@@ -495,85 +598,6 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 11: TỔNG KẾT GIẢ THUYẾT
-% ==============================================================================
-\begin{frame}[t]{Tổng hợp giả thuyết và thí nghiệm}
-  \vspace{0.02cm}
-  {\fontsize{7.9pt}{9.7pt}\selectfont
-  \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X r}
-    \rowcolor{tableheader}
-    \textbf{Mã} & \textbf{Câu hỏi} & \textbf{Trạng thái} \\
-    \midrule
-    H3 & Mô hình học thuộc thứ tự trường thay vì cấu trúc? & \statuschip{accentgreen}{Ủng hộ} \\
-    E3 & Hai chiều ánh xạ có bất đối xứng? & \statuschip{accentgreen}{Ủng hộ} \\
-    H2 & Huấn luyện kèm địa chỉ thiếu trường có phục hồi hiệu năng? & \statuschip{statusamber}{Một phần} \\
-    E1 & Bỏ dấu phẩy, hạ chữ có làm giảm hiệu năng? & \statuschip{statusamber}{Một phần} \\
-    H5 & Địa chỉ lai khó nhất và mô hình đề xuất vượt trội ở đó? & \statuschip{alertred}{Không ủng hộ} \\
-    H4 & Nhóm mốc, đường sá có kém hơn đơn vị hành chính? & \statuschip{bkgray}{Chưa kết luận} \\
-    E2 & Dùng tên đường có giảm lỗi ánh xạ một-nhiều? & \statuschip{bkgray}{Chưa kết luận} \\
-    H1 & Thành phần thích ứng theo loại đơn vị có đáng giá với tiếng Việt? & \statuschip{noteink}{Chưa kiểm} \\
-    E4 & Khoảng cách giữa nhiễu tổng hợp và hóa đơn thật lớn đến đâu? & \statuschip{noteink}{Chưa kiểm} \\
-    \bottomrule
-  \end{tabularx}
-  }
-  \vspace{0.1cm}
-  \nghiala{Năm mục đề cương giao cho học kỳ này đều đã có kết luận, gồm cả kết quả âm ở H5.}
-  \vspace{0.05cm}
-  \chuthich{H1, H4, E2 được đề cương giao cho đồ án tốt nghiệp. H1 chưa kiểm vì chưa hiện thực thành phần đó; E4 chưa chạy vì dữ liệu hóa đơn chưa có nhãn đầy đủ. E2 chưa kết luận ở chiều cũ\ra mới vì Data 07 mỗi đơn vị cũ chỉ có một đích; kết quả chiều mới\ra cũ ở slide 8 là bổ sung, ủng hộ một phần, chỉ trên Data 07.}
-\end{frame}
-
-% ==============================================================================
-% SLIDE 12: DỮ LIỆU MỚI VÀ GÁN NHÃN
-% ==============================================================================
-\begin{frame}[t]{Dữ liệu mới và quy trình gán nhãn}
-  \vspace{0.08cm}
-  \begin{center}
-  \begin{tikzpicture}[
-      done/.style={rounded corners=2pt,fill=bkblue,text=white,align=center,
-        font=\fontsize{8pt}{9.8pt}\selectfont},
-      part/.style={rounded corners=2pt,fill=barmid,text=white,align=center,
-        font=\fontsize{8pt}{9.8pt}\selectfont},
-      todo/.style={rounded corners=2pt,draw=bkblue,dashed,fill=white,text=bkblue,align=center,
-        font=\fontsize{8pt}{9.8pt}\selectfont},
-      go/.style={-{Latex[length=2mm]},thick,bkblue}]
-    \node[done,minimum width=2.7cm,minimum height=1.3cm] (src) at (0,0) {\textbf{2 văn bản}\\hành chính};
-    \node[done,minimum width=2.7cm,minimum height=1.3cm] (pool) at (3.7,0) {\textbf{562 mẫu}\\ứng viên};
-    \node[done,minimum width=6.2cm,minimum height=0.56cm] (pilot) at (9.2,0.68) {\textbf{Pilot 19 mẫu:} xong};
-    \node[part,minimum width=6.2cm,minimum height=0.56cm] (rep) at (9.2,0) {\textbf{Gán lặp 30 mẫu:} vòng 1 xong, vòng 2 chưa};
-    \node[todo,minimum width=6.2cm,minimum height=0.56cm] (track) at (9.2,-0.68) {\textbf{Track 516 mẫu:} chưa xong};
-    \draw[go] (src) -- (pool);
-    \draw[go] (pool.east) -- (pilot.west);
-    \draw[go] (pool.east) -- (rep.west);
-    \draw[go] (pool.east) -- (track.west);
-  \end{tikzpicture}
-  \end{center}
-  \vspace{0.12cm}
-  \begin{columns}[T]
-    \begin{column}{0.6\textwidth}
-      \centering
-      \begin{tikzpicture}[
-          r/.style={rounded corners=2pt,minimum width=2.25cm,minimum height=0.86cm,align=center,
-            font=\fontsize{7.8pt}{9.6pt}\selectfont},
-          go/.style={-{Latex[length=2mm]},thick,bkblue}]
-        \node[r,fill=bkblue,text=white] (v1) at (0,0) {\textbf{Vòng 1}\\xong 20/10};
-        \node[r,fill=tableheader,text=bkblue] (w) at (2.8,0) {\textbf{Chờ 7 ngày}\\đã đủ từ 27/10};
-        \node[r,draw=bkblue,dashed,text=bkblue] (v2) at (5.6,0) {\textbf{Vòng 2}\\chưa xong};
-        \draw[go] (v1) -- (w); \draw[go] (w) -- (v2);
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.37\textwidth}
-      {\fontsize{8.2pt}{10.2pt}\selectfont
-      \textbf{Vì sao phải chờ:} để người gán không nhớ bài, độ ổn định đo được mới đáng tin.}
-    \end{column}
-  \end{columns}
-  \vspace{0.16cm}
-  \nghiala{Quy trình dữ liệu mới đã sẵn sàng; độ ổn định người gán và kết quả trên track chưa đo.}
-  \vspace{0.05cm}
-  \chuthich{Pilot 19 mẫu gồm 14 mẫu từ tập 562 và 5 mẫu từ nguồn khác; 562 mẫu gồm cả 2 mẫu loại trùng. Tô đặc: đã xong; viền nét đứt: chưa xong. Track là tập kiểm mới gồm địa chỉ cơ quan, chưa phải dữ liệu vàng đã phát hành.}
-\end{frame}
-
-% ==============================================================================
 % SLIDE 13: SẢN PHẨM CHẠY ĐƯỢC
 % ==============================================================================
 \begin{frame}[t]{Sản phẩm minh họa}
@@ -597,7 +621,6 @@
     \setlength{\itemsep}{2.5pt}
     \item Đáp án quan sát được (Phường Hàng Mã) nằm trong danh sách
     \item Đặc tả so hai địa chỉ có bốn kết luận: SAME / CONDITIONAL / DIFFERENT / UNDETERMINED
-    \item Chương kết quả 22 trang đã có, mọi số đều truy được nguồn
   \end{itemize}
   }
   \vspace{0.08cm}
@@ -617,8 +640,6 @@
     \midrule
     \textbf{Dữ liệu tổng hợp đánh lừa:} luật tốt trên tập sinh nhưng sai 11/11 mẫu hệ cũ có tên trùng trên test & Giữ kết quả âm; dựng dữ liệu thật & \statuschip{statusamber}{Đang làm} \\
     \textbf{Thiếu dữ liệu} cho một số nhãn và trường hợp & Ghi rõ giới hạn; chuyển đồ án tốt nghiệp & \statuschip{bkgray}{Đã ghi nhận} \\
-    \textbf{Một văn bản nguồn là bản scan} & AI chép từ ảnh; AI khác đọc lại 63/199 dòng, không lỗi; người gán đối chiếu ảnh khi gán & \statuschip{statusamber}{Đang kiểm} \\
-    \textbf{Chỉ một người gán nhãn} & Gán lặp hai vòng để đo độ ổn định & \statuschip{statusamber}{Chờ vòng 2} \\
     \textbf{Thiếu chỗ đĩa} từng chặn thí nghiệm & Đã xử lý; thí nghiệm đã chạy xong & \statuschip{accentgreen}{Xong} \\
     \bottomrule
   \end{tabularx}
@@ -630,35 +651,42 @@
 % ==============================================================================
 % SLIDE 15: KẾ HOẠCH SPRINT TỚI
 % ==============================================================================
-\newcommand{\plancard}[4]{%
-  \begin{column}{0.32\textwidth}
-    \blockhead{#1}{#2}\par\vspace{0.03cm}
-    {\fontsize{8.1pt}{10.1pt}\selectfont
-    \begin{itemize}
-      \setlength{\itemsep}{2pt}
-      #3
-    \end{itemize}
-    \vspace{0.03cm}
-    \textbf{\color{bkblue}Sản phẩm:} #4\par}
-  \end{column}}
-\begin{frame}[t]{Kế hoạch giai đoạn tới}
-  \vspace{0.1cm}
-  \begin{columns}[T]
-    \plancard{bkblue}{Đến 16/11 (tuần 11--12)}{%
-      \item Tùng: vòng 2 gán lặp, gán track
-      \item Huy: chấm độ ổn định, chạy 5 hệ trên track}{số độ ổn định người gán, bảng kết quả 5 hệ trên track}
-    \plancard{barmid}{Tuần 13--14 (17--30/11)}{%
-      \item Viết các chương còn lại, ghép báo cáo
-      \item Dựng slide bảo vệ, ghi chú người nói}{báo cáo đầy đủ, bộ slide bảo vệ}
-    \plancard{noteink}{Tuần 15 (1--7/12)}{%
-      \item Rà soát cuối
-      \item Tập trình bày}{bản nộp cuối}
-  \end{columns}
-  \vspace{0.22cm}
-  \chuthich{Track gán theo thứ tự ưu tiên đã đóng băng, dừng khi hết hạn 16/11; nếu không qua cổng chất lượng thì báo là chưa chốt, không gọi là tập độc lập.}
+\begin{frame}[t]{Kế hoạch Sprint tới (03/11--16/11)}
   \vspace{0.08cm}
-  {\fontsize{8.1pt}{10.1pt}\selectfont\textbf{\color{bkblue}Deepparse:} giấy phép đã rõ, chờ quyết định chạy.\par}
-  \vspace{0.22cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Dữ liệu và gán nhãn}\par\vspace{0.03cm}
+      {\fontsize{8.3pt}{10.4pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Hoàn tất vòng 2 gán lặp (30 mẫu)
+        \item Gán nhãn track địa chỉ cơ quan (tối đa 516 mẫu)
+        \item Kiểm tra chất lượng nhãn theo từng đợt
+        \item Phân xử các mẫu bất đồng giữa hai vòng
+        \item Tìm bản gốc văn bản TP.HCM để bổ sung 6 xã còn thiếu
+        \item Chốt phiên bản dữ liệu và kiểm tra điều kiện tập đánh giá độc lập
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Mô hình, thực nghiệm và báo cáo}\par\vspace{0.03cm}
+      {\fontsize{8.3pt}{10.4pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Đo độ ổn định của người gán: F1 theo span, Cohen Kappa
+        \item Đánh giá các hệ trên track, kèm khoảng tin cậy
+        \item Phân tích lỗi trên địa chỉ thật, nhất là đơn vị dưới cấp xã
+        \item Chạy baseline Deepparse (đã rõ giấy phép)
+        \item Bổ sung kết quả track vào chương kết quả
+        \item Viết các chương phương pháp, dữ liệu và kết luận
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.14cm}
+  \par\noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{8.8pt}{11pt}\selectfont\textbf{\color{bkblue}Sản phẩm dự kiến:} chỉ số độ ổn định người gán, bảng kết quả trên dữ liệu thật và bản nháp báo cáo đầy đủ.}}\par
+  \vspace{0.16cm}
   \begin{center}
     {\titlefont\fontsize{12pt}{15pt}\selectfont\color{bkblue}Nhóm em xin cảm ơn thầy đã lắng nghe và góp ý.}
   \end{center}
