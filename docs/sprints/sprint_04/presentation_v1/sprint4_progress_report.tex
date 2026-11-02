@@ -110,7 +110,7 @@
 \newcommand{\lr}{\ensuremath{\leftrightarrow}}
 \newcommand{\nghiala}[1]{%
   \par\noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-    \fontsize{8.8pt}{11pt}\selectfont\textbf{\color{bkblue}Nghĩa là:} #1}}\par}
+    \fontsize{8.8pt}{11pt}\selectfont\textbf{\color{bkblue}Kết luận:} #1}}\par}
 \newcommand{\chuthich}[1]{%
   \par\noindent{\fontsize{7.2pt}{9pt}\selectfont\color{noteink}#1\par}}
 \newcommand{\statuschip}[2]{%
@@ -176,7 +176,7 @@
 % ==============================================================================
 % SLIDE 02: PHÂN CÔNG
 % ==============================================================================
-\begin{frame}{Sprint 4 --- Phân công nhiệm vụ hai thành viên}
+\begin{frame}{Phân công nhiệm vụ Sprint 4}
   \vspace{-0.1cm}
   {\fontsize{8.6pt}{11.2pt}\selectfont
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
@@ -200,7 +200,7 @@
 % ==============================================================================
 % SLIDE 03: ĐỀ TÀI TRONG MỘT VÍ DỤ
 % ==============================================================================
-\begin{frame}[t]{Đề tài trong một ví dụ: cùng một nhà, hai cách viết địa chỉ}
+\begin{frame}[t]{Bài toán nghiên cứu}
   \vspace{0.05cm}
   {\fontsize{8.6pt}{11pt}\selectfont Từ 01/07/2025: bỏ cấp huyện, sáp nhập tỉnh và xã; địa chỉ cũ và mới cùng tồn tại.}
   \par\vspace{0.14cm}
@@ -251,67 +251,20 @@
 \end{frame}
 
 % ==============================================================================
-% SLIDE 04: TIẾN ĐỘ
-% ==============================================================================
-\newcommand{\tile}[6]{% x, y, tên, màu, trạng thái, ghi chú
-  \node[draw=barmuted,fill=white,rounded corners=2pt,minimum width=3.36cm,minimum height=1.62cm,anchor=north west] (t) at (#1,#2) {};
-  \node[anchor=north west,fill=#4,text=white,rounded corners=1.5pt,inner xsep=3pt,inner ysep=1.4pt,font=\fontsize{6.4pt}{7pt}\selectfont\bfseries] at ($(t.north west)+(0.09,-0.08)$) {#5};
-  \node[anchor=north west,font=\fontsize{8pt}{9.6pt}\selectfont\bfseries,text=bkblue] at ($(t.north west)+(0.03,-0.33)$) {#3};
-  \node[anchor=north west,text width=3.2cm,inner sep=2pt,font=\fontsize{6.8pt}{8.2pt}\selectfont] at ($(t.north west)+(0.05,-0.68)$) {#6};
-}
-\begin{frame}[t]{Tiến độ: đạt phần lớn đề cương, còn dữ liệu và báo cáo}
-  \vspace{0.05cm}
-  \begin{center}
-  \begin{tikzpicture}
-    \def\dx{3.48}
-    \tile{0}{0}{Dữ liệu}{statusamber}{Đang làm}{Benchmark, bảng hành chính có; track địa chỉ cơ quan, gán lặp chưa xong}
-    \tile{\dx}{0}{Tách thành phần}{statusamber}{Gần xong}{4 hệ đã đo; Deepparse chưa chạy}
-    \tile{2*\dx}{0}{Nhận biết hệ}{accentgreen}{Xong}{Đã đo, gồm cả tập lai tổng hợp}
-    \tile{3*\dx}{0}{Ánh xạ cũ\lr mới}{accentgreen}{Xong}{Tra bảng hai chiều; hai loại quan hệ chưa có dữ liệu}
-    \tile{0}{-1.7}{Đặc tả so địa chỉ}{accentgreen}{Xong}{Chỉ đặc tả; hiện thực ở đồ án tốt nghiệp}
-    \tile{\dx}{-1.7}{Thực nghiệm}{accentgreen}{Xong}{Đủ 5 thí nghiệm đề cương giao cho học kỳ này}
-    \tile{2*\dx}{-1.7}{Demo}{accentgreen}{Xong}{Dòng lệnh, chạy trên CPU}
-    \tile{3*\dx}{-1.7}{Báo cáo}{statusamber}{Đang làm}{Chương kết quả xong; còn các chương khác}
-  \end{tikzpicture}
-  \end{center}
-  \vspace{-0.08cm}
-  \begin{center}
-  \begin{tikzpicture}[lab/.style={font=\fontsize{6.8pt}{8.2pt}\selectfont,align=center}]
-    \def\w{1.72}
-    \fill[bkblue] (0,0) rectangle (3*\w,0.2);
-    \fill[barmuted] (3*\w,0) rectangle (8*\w,0.2);
-    \foreach \i/\n in {0/8,1/9,2/10,3/11,4/12,5/13,6/14,7/15}{
-      \draw[white,line width=0.9pt] (\i*\w,0) -- (\i*\w,0.2);
-      \node[font=\fontsize{6.8pt}{8pt}\selectfont,text=noteink] at (\i*\w+0.5*\w,0.33) {Tuần \n};
-    }
-    \draw[alertred,line width=1.2pt] (3*\w,-0.08) -- (3*\w,0.52);
-    \node[font=\fontsize{6.8pt}{8pt}\selectfont\bfseries,text=alertred,anchor=south] at (3*\w,0.5) {Hiện tại (02/11)};
-    \node[lab,anchor=north] at (0.5*\w,-0.04) {Thí nghiệm\\nền xong 15/10};
-    \node[lab,anchor=north] at (1.5*\w,-0.04) {Pilot, cải thiện\\20--21/10};
-    \node[lab,anchor=north] at (4.5*\w,-0.04) {Chốt dữ liệu\\16/11};
-    \node[lab,anchor=north] at (6*\w,-0.04) {Báo cáo, slide bảo vệ};
-    \node[lab,anchor=north] at (7.5*\w,-0.04) {Rà soát, tập\\trình bày};
-  \end{tikzpicture}
-  \end{center}
-  \vspace{-0.08cm}
-  \chuthich{Trạng thái chốt ngày 02/11: 5 hạng mục xong, 1 gần xong, 2 đang làm, không còn hạng mục chưa bắt đầu.}
-\end{frame}
-
-% ==============================================================================
 % SLIDE 05: VIỆC ĐÃ HOÀN THÀNH
 % ==============================================================================
-\begin{frame}[t]{Sprint này hoàn thành ba nhóm việc}
+\begin{frame}[t]{Các công việc đã hoàn thành}
   \vspace{0.1cm}
   \begin{columns}[T]
     \begin{column}{0.32\textwidth}
-      \blockhead{bkblue}{Khoa học}\par\vspace{0.04cm}
+      \blockhead{bkblue}{Thực nghiệm và đánh giá}\par\vspace{0.04cm}
       {\fontsize{8.4pt}{10.6pt}\selectfont
       \begin{itemize}
         \setlength{\itemsep}{3pt}
-        \item Lần đầu đo ánh xạ cũ\lr mới cả hai chiều
-        \item So luật, mô hình và ghép bảng ở nhận biết hệ
-        \item Huấn luyện lại ba lần để đo độ tin cậy
-        \item Kiểm 7 trong 9 giả thuyết và thí nghiệm
+        \item Đánh giá ánh xạ cũ\lr mới theo cả hai chiều
+        \item So sánh phương pháp luật, mô hình và tra cứu bảng hành chính
+        \item Huấn luyện lại ba lần để ước lượng độ ổn định
+        \item Kiểm định 7 trong 9 giả thuyết và thí nghiệm
       \end{itemize}
       }
     \end{column}
@@ -320,10 +273,10 @@
       {\fontsize{8.4pt}{10.6pt}\selectfont
       \begin{itemize}
         \setlength{\itemsep}{3pt}
-        \item Trích hai văn bản hành chính Hà Nội, TP.HCM
-        \item Tập ứng viên 562 mẫu, không trùng dữ liệu cũ
-        \item Pilot 19 mẫu, chốt hướng dẫn gán nhãn
-        \item Gán lặp vòng 1: 30 mẫu
+        \item Trích xuất hai văn bản hành chính (Hà Nội, TP.HCM)
+        \item Xây dựng tập ứng viên 562 mẫu, không trùng dữ liệu cũ
+        \item Gán nhãn thử nghiệm 19 mẫu, ban hành hướng dẫn gán nhãn
+        \item Hoàn tất vòng 1 gán lặp (30 mẫu)
       \end{itemize}
       }
     \end{column}
@@ -332,9 +285,8 @@
       {\fontsize{8.4pt}{10.6pt}\selectfont
       \begin{itemize}
         \setlength{\itemsep}{3pt}
-        \item Demo dòng lệnh: địa chỉ \ra{} thành phần \ra{} hệ \ra{} ánh xạ
-        \item Đặc tả bài toán so hai địa chỉ
-        \item Chương kết quả 22 trang, mọi số có nguồn
+        \item Công cụ dòng lệnh minh họa quy trình: địa chỉ \ra{} thành phần \ra{} hệ quy chiếu \ra{} ánh xạ
+        \item Đặc tả bài toán đối sánh hai địa chỉ
       \end{itemize}
       }
     \end{column}
@@ -342,14 +294,14 @@
   \vspace{0.22cm}
   {\fontsize{8.4pt}{10.6pt}\selectfont
   \noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-    \textbf{\color{bkblue}Cải thiện thêm trên dữ liệu có sẵn:} giảm mạnh lỗi chiều mới\ra cũ; kiểm độ bền của mô hình neural; thử luật gỡ tên phường trùng (kết quả âm, xem phần khó khăn).}}
+    \textbf{\color{bkblue}Cải thiện trên dữ liệu sẵn có:} giảm đáng kể lỗi ánh xạ chiều mới\ra cũ; đánh giá độ bền của mô hình học sâu; thử nghiệm luật phân giải tên phường trùng (kết quả âm, trình bày ở phần khó khăn).}}
   }
 \end{frame}
 
 % ==============================================================================
 % SLIDE 06: KẾT QUẢ TÁCH THÀNH PHẦN
 % ==============================================================================
-\begin{frame}[t]{Tách thành phần: mô hình học sâu hơn hẳn luật và CRF}
+\begin{frame}[t]{Kết quả tách thành phần địa chỉ}
   \vspace{0.02cm}
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
@@ -365,27 +317,27 @@
     \begin{column}{0.45\textwidth}
       \vspace{0.05cm}
       {\fontsize{8.4pt}{10.6pt}\selectfont
-      \textbf{\color{bkblue}F1 trên tập test} (càng gần 1 càng tốt)
+      \textbf{\color{bkblue}F1 trên tập test}
       \begin{itemize}
         \setlength{\itemsep}{3pt}
-        \item F1: mức tách đúng từng thành phần
-        \item Học sâu hơn luật và CRF rõ rệt
-        \item Mô hình đề xuất và PhoBERT-CRF không phân biệt được
-        \item 4 nhãn hiếm chưa có mẫu trên test
+        \item F1 đo mức độ tách đúng từng thành phần địa chỉ
+        \item Mô hình học sâu vượt trội so với luật và CRF
+        \item Chênh lệch giữa mô hình đề xuất và PhoBERT-CRF nằm trong sai số đo, chưa đủ căn cứ để khẳng định mô hình nào tốt hơn
+        \item Bốn nhãn hiếm chưa có mẫu trên tập test
       \end{itemize}
       }
     \end{column}
   \end{columns}
   \vspace{0.14cm}
-  \nghiala{Mô hình học sâu là lựa chọn tốt cho bước tách; phần đề xuất thêm chưa cho lợi ích đo được ở bước này.}
+  \nghiala{Mô hình học sâu phù hợp cho bước tách thành phần; phần mở rộng của mô hình đề xuất chưa tạo khác biệt đo được ở bước này.}
   \vspace{0.05cm}
-  \chuthich{Tập test 100 mẫu đã xem trước từ Sprint 3, nên số đo là hậu nghiệm. ``Không phân biệt được'' không có nghĩa là ``tương đương''. Ba lần huấn luyện lại trên CPU (khác khởi tạo), ghi riêng: PhoBERT-CRF 0,9787 ± 0,0030; mô hình đề xuất 0,9783 ± 0,0111.}
+  \chuthich{Tập test 100 mẫu đã xem trước từ Sprint 3, nên số đo là hậu nghiệm. Chưa đủ căn cứ phân biệt không đồng nghĩa với hai mô hình tương đương. Ba lần huấn luyện lại trên CPU (khác khởi tạo), ghi riêng: PhoBERT-CRF 0,9787 ± 0,0030; mô hình đề xuất 0,9783 ± 0,0111.}
 \end{frame}
 
 % ==============================================================================
 % SLIDE 07: KẾT QUẢ NHẬN BIẾT HỆ
 % ==============================================================================
-\begin{frame}[t]{Nhận biết hệ: trên test, tra bảng tốt hơn đầu phân loại học}
+\begin{frame}[t]{Kết quả nhận biết hệ quy chiếu}
   \vspace{0.02cm}
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
@@ -405,15 +357,15 @@
       \textbf{\color{bkblue}Accuracy trên tập test} (64 mẫu)
       \begin{itemize}
         \setlength{\itemsep}{3pt}
-        \item Chỉ có 5 mẫu lai trên tập test
-        \item Mô hình đề xuất không nhận ra mẫu lai nào
-        \item Điểm yếu của tra bảng: tên phường trùng giữa hai hệ
+        \item Tập test chỉ có 5 mẫu địa chỉ lai
+        \item Mô hình đề xuất không nhận diện đúng mẫu lai nào
+        \item Hạn chế của tra bảng: tên phường trùng giữa hai hệ
       \end{itemize}
       }
     \end{column}
   \end{columns}
   \vspace{0.14cm}
-  \nghiala{Trên tập test, tri thức hành chính có cấu trúc đang tốt hơn đầu phân loại học được.}
+  \nghiala{Trên tập test, phương pháp dựa trên tri thức hành chính có cấu trúc đạt kết quả cao hơn đầu phân loại của mô hình.}
   \vspace{0.05cm}
   \chuthich{Số đo hậu nghiệm trên tập test đã xem trước; ít mẫu nên chênh giữa 0,97 và 0,92 chưa đủ chắc. Trên tập tổng hợp, hai bên đều kém, accuracy khoảng 0,49 (tra bảng) và 0,54 (mô hình đề xuất). Ba lần huấn luyện lại trên CPU (khác khởi tạo), ghi riêng: mô hình đề xuất 0,740 ± 0,092.}
 \end{frame}
@@ -421,7 +373,7 @@
 % ==============================================================================
 % SLIDE 08: KẾT QUẢ ÁNH XẠ
 % ==============================================================================
-\begin{frame}[t]{Tra bảng mặc định: cũ\ra mới gần đúng, mới\ra cũ hầu như sai}
+\begin{frame}[t]{Kết quả ánh xạ đơn vị hành chính}
   \vspace{0.04cm}
   \begin{columns}[T]
     \begin{column}{0.5\textwidth}
@@ -443,39 +395,39 @@
         \foreach \x in {a,b,c,d,e}{\draw[-{Latex[length=1.6mm]},bkgray] (\x.east) -- (n.west);}
       \end{tikzpicture}
       \par\vspace{0.02cm}
-      {\fontsize{7.8pt}{9.8pt}\selectfont Từ cũ đi tới mới dễ; từ mới quay lại có 14 phường cũ để chọn.}
+      {\fontsize{7.8pt}{9.8pt}\selectfont Chiều cũ\ra mới thường có một đích; chiều mới\ra cũ phải chọn giữa 14 phường cũ trong ví dụ này.}
     \end{column}
     \begin{column}{0.47\textwidth}
       \begin{tikzpicture}[
           big/.style={font=\fontsize{19pt}{22pt}\selectfont\bfseries,anchor=west},
           sub/.style={font=\fontsize{7.8pt}{9.6pt}\selectfont,anchor=west,text width=4.3cm}]
         \node[big,text=bkblue] at (0,3.1) {0,965};
-        \node[sub] at (0,2.6) {đúng ở chiều cũ\ra mới};
+        \node[sub] at (0,2.6) {độ chính xác chiều cũ\ra mới};
         \node[big,text=alertred] at (0,1.9) {0,077};
-        \node[sub,text width=5.5cm] at (0,1.2) {đúng ở chiều mới\ra cũ; 554/600 sai mà không cảnh báo (lỗi im lặng)};
+        \node[sub,text width=5.5cm] at (0,1.2) {độ chính xác chiều mới\ra cũ; 554/600 trường hợp sai nhưng không kèm cảnh báo (lỗi im lặng)};
       \end{tikzpicture}
       \par\vspace{0.1cm}
       {\fontsize{8.2pt}{10.2pt}\selectfont
-      \textbf{Tra được một đích duy nhất:} 95,3\% khóa cũ, chỉ 4,1\% khóa mới.}
+      \textbf{Tỷ lệ khóa ánh xạ tới đúng một đích:} 95,3\% khóa cũ, 4,1\% khóa mới.}
     \end{column}
   \end{columns}
   \vspace{0.08cm}
-  \nghiala{Chênh lệch đến từ cấu trúc cải cách: một phường mới có nhiều phường cũ để chọn, luật mặc định không đủ thông tin.}
+  \nghiala{Bất đối xứng giữa hai chiều bắt nguồn từ cấu trúc sáp nhập: một phường mới ứng với nhiều phường cũ, nên luật mặc định không đủ thông tin để chọn đúng.}
   \vspace{0.05cm}
-  \chuthich{0,965 là trên Data 07 (600 cặp địa chỉ từ OSM, chỉ quan hệ nhiều-một và nhiều-nhiều, tên đơn vị đã tách sẵn), không phải chất lượng chung. Hình: phường cũ có phần lãnh thổ vào Phường Hoàn Kiếm.}
+  \chuthich{Kết quả dùng tra bảng với luật mặc định trên Data 07 (600 cặp địa chỉ từ OSM, chỉ gồm quan hệ nhiều-một và nhiều-nhiều, tên đơn vị đã tách sẵn), không đại diện cho chất lượng chung. Hình: phường cũ có phần lãnh thổ vào Phường Hoàn Kiếm.}
 \end{frame}
 
 % ==============================================================================
 % SLIDE 09: CẢI THIỆN CHIỀU MỚI->CŨ
 % ==============================================================================
-\begin{frame}[t]{Mới\ra cũ: dùng tên đường, biết từ chối, lỗi im lặng còn 24/600}
+\begin{frame}[t]{Cải thiện ánh xạ chiều mới sang cũ}
   \vspace{0.02cm}
   \begin{columns}[T]
     \begin{column}{0.53\textwidth}
       \begin{tikzpicture}
         \begin{axis}[bkbars, width=7.7cm, height=4.75cm, bar width=1.25cm, ymax=680,
             enlarge x limits=0.24, xtick={1,2,3},
-            xticklabels={{Luật\\mặc định\\độ phủ 100\%},{Thêm\\tên đường\\độ phủ 100\%},{Thêm\\từ chối\\độ phủ 43\%}}]
+            xticklabels={{Luật\\mặc định\\độ phủ 100\%},{Bổ sung\\tên đường\\độ phủ 100\%},{Bổ sung\\cơ chế từ chối\\độ phủ 43\%}}]
           \addplot[fill=alertred,draw=none,bar shift=0pt] coordinates {(1,554)[554]};
           \addplot[fill=barmuted,draw=none,bar shift=0pt] coordinates {(2,264)[264]};
           \addplot[fill=bkblue,draw=none,bar shift=0pt] coordinates {(3,24)[24]};
@@ -488,24 +440,24 @@
       \textbf{\color{bkblue}Số lỗi im lặng trên 600 cặp}
       \begin{itemize}
         \setlength{\itemsep}{3pt}
-        \item Lỗi im lặng: trả lời sai, không cảnh báo
-        \item Độ phủ: tỷ lệ địa chỉ dám trả lời
-        \item Khi trả lời, đúng 90,8\%
-        \item Phần lớn mức giảm nhờ bằng chứng tên đường
+        \item Lỗi im lặng: câu trả lời sai không kèm cảnh báo
+        \item Độ phủ: tỷ lệ địa chỉ được hệ thống đưa ra câu trả lời
+        \item Độ chính xác trên phần có trả lời: 90,8\%
+        \item Mức giảm chủ yếu đến từ bằng chứng tên đường; cơ chế từ chối giảm tiếp phần còn lại
       \end{itemize}
       }
     \end{column}
   \end{columns}
   \vspace{0.14cm}
-  \nghiala{Dùng tên đường và biết từ chối khi không chắc giảm mạnh lỗi nguy hiểm, đổi lại trả lời ít hơn.}
+  \nghiala{Kết hợp bằng chứng tên đường với cơ chế từ chối khi không đủ căn cứ giúp giảm đáng kể lỗi im lặng, đánh đổi bằng độ phủ còn 43\%.}
   \vspace{0.05cm}
-  \chuthich{Chỉ đo trên Data 07, không ngoại suy sang địa chỉ khác. Câu trả lời đến từ 14/23 cụm phường; phương pháp hỏng ở nhóm phường bị tách một phần. 90,8\% nên đọc là cận trên.}
+  \chuthich{Kết quả chỉ đo trên Data 07, chưa thể khái quát sang địa chỉ khác. Các câu trả lời đến từ 14/23 cụm phường; phương pháp không hiệu quả với nhóm phường bị tách một phần. Giá trị 90,8\% cần được xem là cận trên.}
 \end{frame}
 
 % ==============================================================================
 % SLIDE 10: ĐỘ BỀN
 % ==============================================================================
-\begin{frame}[t]{Độ bền: mô hình học sâu phụ thuộc thứ tự và dấu phẩy}
+\begin{frame}[t]{Đánh giá độ bền của mô hình}
   \vspace{0.02cm}
   \begin{columns}[T]
     \begin{column}{0.6\textwidth}
@@ -545,7 +497,7 @@
 % ==============================================================================
 % SLIDE 11: TỔNG KẾT GIẢ THUYẾT
 % ==============================================================================
-\begin{frame}[t]{Tổng kết: 7/9 giả thuyết và thí nghiệm đã kiểm, có kết quả âm}
+\begin{frame}[t]{Tổng hợp giả thuyết và thí nghiệm}
   \vspace{0.02cm}
   {\fontsize{7.9pt}{9.7pt}\selectfont
   \renewcommand{\arraystretch}{1.28}
@@ -568,13 +520,13 @@
   \vspace{0.1cm}
   \nghiala{Năm mục đề cương giao cho học kỳ này đều đã có kết luận, gồm cả kết quả âm ở H5.}
   \vspace{0.05cm}
-  \chuthich{H1, H4, E2 được đề cương giao cho đồ án tốt nghiệp. H1 chưa kiểm vì chưa hiện thực thành phần đó; E4 chưa chạy vì dữ liệu hóa đơn chưa có nhãn đầy đủ. E2 chưa kết luận ở chiều cũ\ra mới vì Data 07 mỗi đơn vị cũ chỉ có một đích; kết quả chiều mới\ra cũ ở slide 9 là bổ sung, ủng hộ một phần, chỉ trên Data 07.}
+  \chuthich{H1, H4, E2 được đề cương giao cho đồ án tốt nghiệp. H1 chưa kiểm vì chưa hiện thực thành phần đó; E4 chưa chạy vì dữ liệu hóa đơn chưa có nhãn đầy đủ. E2 chưa kết luận ở chiều cũ\ra mới vì Data 07 mỗi đơn vị cũ chỉ có một đích; kết quả chiều mới\ra cũ ở slide 8 là bổ sung, ủng hộ một phần, chỉ trên Data 07.}
 \end{frame}
 
 % ==============================================================================
 % SLIDE 12: DỮ LIỆU MỚI VÀ GÁN NHÃN
 % ==============================================================================
-\begin{frame}[t]{Dữ liệu mới: 562 mẫu sẵn sàng, pilot xong, track chưa xong}
+\begin{frame}[t]{Dữ liệu mới và quy trình gán nhãn}
   \vspace{0.08cm}
   \begin{center}
   \begin{tikzpicture}[
@@ -624,7 +576,7 @@
 % ==============================================================================
 % SLIDE 13: SẢN PHẨM CHẠY ĐƯỢC
 % ==============================================================================
-\begin{frame}[t]{Demo trả đủ ứng viên, không chọn im lặng}
+\begin{frame}[t]{Sản phẩm minh họa}
   \vspace{0.05cm}
   \noindent\begin{tikzpicture}
     \node[fill=bkdarkblue,text=white,rounded corners=2pt,inner sep=5pt,text width=\dimexpr\linewidth-10pt\relax,align=left,
@@ -655,7 +607,7 @@
 % ==============================================================================
 % SLIDE 14: KHÓ KHĂN
 % ==============================================================================
-\begin{frame}[t]{Khó khăn và cách xử lý: nói thẳng cả kết quả âm}
+\begin{frame}[t]{Khó khăn và hướng xử lý}
   \vspace{0.05cm}
   {\fontsize{7.9pt}{9.8pt}\selectfont
   \renewcommand{\arraystretch}{1.42}
@@ -689,7 +641,7 @@
     \vspace{0.03cm}
     \textbf{\color{bkblue}Sản phẩm:} #4\par}
   \end{column}}
-\begin{frame}[t]{Kế hoạch sprint tới: chốt dữ liệu 16/11, rồi hoàn tất báo cáo}
+\begin{frame}[t]{Kế hoạch giai đoạn tới}
   \vspace{0.1cm}
   \begin{columns}[T]
     \plancard{bkblue}{Đến 16/11 (tuần 11--12)}{%
