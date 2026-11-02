@@ -1,0 +1,2 @@
+﻿n_samples,aligned_samples,rejected_samples,raw_tokens,aligned_tokens,mapped_tokens,token_alignment_coverage,token_mapped_share,abstained_samples
+100,94,6,1206,1137,477,0.9427860696517413,0.39552238805970147,11

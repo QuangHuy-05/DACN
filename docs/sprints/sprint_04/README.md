@@ -84,6 +84,7 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [31](31_t1_context_results.md) | A1: T1-PIPE-CTX gỡ tên phường trùng hai hệ bằng ngữ cảnh. | NEGATIVE_RESULT (đổi sai 11/11 mẫu cu tên trùng trên test) |
 | [32](32_tier2_h3_e1_results.md) | A3: Tầng 2 neural của H3/E1 trên 6 checkpoint `LOCAL_CPU_RETRAINED`. | Xong, review; H3 phủ cả neural, E1 giữ PARTLY_SUPPORTED |
 | [33](33_t2_reverse_results.md) | A2: T2 mới→cũ bằng tên đường và từ chối (risk–coverage). | PARTLY_SUPPORTED: lỗi im lặng 554 → 24/600 khi trả lời 43,3%, chỉ trên Data 07 |
+| [35](35_deepparse_zs_results.md) | A5: Deepparse không huấn luyện (DP-ZS-FT); prompt [17k](17k_agent_prompt_deepparse_zs.md), [review](reviews/review_a5_deepparse_20261102.md). | Xong, review; F1 0,3051 (5 nhãn), 0,2984 (11 nhãn), `POST_HOC_SECONDARY` |
 
 ### Khác
 

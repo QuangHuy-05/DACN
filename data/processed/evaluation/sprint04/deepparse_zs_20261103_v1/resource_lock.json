@@ -1,0 +1,74 @@
+{
+  "model_family": "DP-FT-FT",
+  "status": "ACTIVE_ZERO_SHOT_LOCK_FROM_REAL_FILES",
+  "approval": "Chủ dự án chọn tạo lock mới với license_status CLEARED trong phiên A5, 02/11/2026",
+  "supersedes_nothing": "configs/modeling/sprint03 template and evidence files stay unchanged",
+  "components": {
+    "base_checkpoint": {
+      "path": "data/interim/modeling/sprint04/deepparse_cache_v1",
+      "files": {
+        "CACHEDIR.TAG": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d",
+        "blobs/.huggingface-shared-blobs": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "blobs/bc/bc51b319e2f6314ac653994cc15f494a7020bb018f15a9fc7cad587bd98a7ec7": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+        "blobs/bc/bc51b319e2f6314ac653994cc15f494a7020bb018f15a9fc7cad587bd98a7ec7.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "blobs/bc/bc51b319e2f6314ac653994cc15f494a7020bb018f15a9fc7cad587bd98a7ec7.refs": "88adae9e4bd4f9ee8d5ec7e5831c753187c4e035e8b89f6c6ab503e7be531525",
+        "cc.fr.300.bin": "e2c87273d7ac43adb1dc56d3b6f305aec16c850c040b824f2fc44978e3bb5d52",
+        "models--deepparse--fasttext-base/blobs/9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+        "models--deepparse--fasttext-base/blobs/a6344aac8c09253b3b630fb776ae94478aa0275b": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+        "models--deepparse--fasttext-base/blobs/c9d3a399f2671dec23fde0d2cba7ed3d87c904a2": "fde287b555fbbf355565fedead5af7d79c7af7f145dec67b8db9eb5bd6683ef1",
+        "models--deepparse--fasttext-base/blobs/da4e6ee6e90880423897dbe65368029c57a101b6": "e8734b80b981d7c02053ed1e12cf3829228af3f6b82f021c868f910ac6ecd992",
+        "models--deepparse--fasttext-base/refs/main": "9a21d67a0ebe463daf43bb501f76ededd9d578fb2a24d718d627113e1f7d45c0",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/.gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/README.md": "fde287b555fbbf355565fedead5af7d79c7af7f145dec67b8db9eb5bd6683ef1",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/config.json": "e8734b80b981d7c02053ed1e12cf3829228af3f6b82f021c868f910ac6ecd992",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/model.safetensors": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+        "models--deepparse--fasttext-base/trees/fd3d3b5c08c083992bc6246dc0d08708509ebf4d.json": "b101abd3c4f703b5058918e5d8bef04e04782159f53ec22a4b9d7d16fb1a86ab"
+      },
+      "license_status": "CLEARED",
+      "revision": "fd3d3b5c08c083992bc6246dc0d08708509ebf4d",
+      "audited_revision_same_blob": "908f403d0432a8e650da41e08d01bd33d77ac47f",
+      "weights_sha256": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+      "license_identifier": "MIT",
+      "source_url": "https://huggingface.co/deepparse/fasttext-base",
+      "license_evidence": [
+        "https://huggingface.co/deepparse/fasttext-base/raw/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/README.md",
+        "https://github.com/GRAAL-Research/deepparse/issues/327"
+      ]
+    },
+    "embedding": {
+      "path": "data/interim/modeling/sprint04/deepparse_cache_v1",
+      "files": {
+        "CACHEDIR.TAG": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d",
+        "blobs/.huggingface-shared-blobs": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "blobs/bc/bc51b319e2f6314ac653994cc15f494a7020bb018f15a9fc7cad587bd98a7ec7": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+        "blobs/bc/bc51b319e2f6314ac653994cc15f494a7020bb018f15a9fc7cad587bd98a7ec7.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "blobs/bc/bc51b319e2f6314ac653994cc15f494a7020bb018f15a9fc7cad587bd98a7ec7.refs": "88adae9e4bd4f9ee8d5ec7e5831c753187c4e035e8b89f6c6ab503e7be531525",
+        "cc.fr.300.bin": "e2c87273d7ac43adb1dc56d3b6f305aec16c850c040b824f2fc44978e3bb5d52",
+        "models--deepparse--fasttext-base/blobs/9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+        "models--deepparse--fasttext-base/blobs/a6344aac8c09253b3b630fb776ae94478aa0275b": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+        "models--deepparse--fasttext-base/blobs/c9d3a399f2671dec23fde0d2cba7ed3d87c904a2": "fde287b555fbbf355565fedead5af7d79c7af7f145dec67b8db9eb5bd6683ef1",
+        "models--deepparse--fasttext-base/blobs/da4e6ee6e90880423897dbe65368029c57a101b6": "e8734b80b981d7c02053ed1e12cf3829228af3f6b82f021c868f910ac6ecd992",
+        "models--deepparse--fasttext-base/refs/main": "9a21d67a0ebe463daf43bb501f76ededd9d578fb2a24d718d627113e1f7d45c0",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/.gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/README.md": "fde287b555fbbf355565fedead5af7d79c7af7f145dec67b8db9eb5bd6683ef1",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/config.json": "e8734b80b981d7c02053ed1e12cf3829228af3f6b82f021c868f910ac6ecd992",
+        "models--deepparse--fasttext-base/snapshots/fd3d3b5c08c083992bc6246dc0d08708509ebf4d/model.safetensors": "9cce032b1252c789ffaf7958f4d80d09c354f874095262259b397b5618c7691b",
+        "models--deepparse--fasttext-base/trees/fd3d3b5c08c083992bc6246dc0d08708509ebf4d.json": "b101abd3c4f703b5058918e5d8bef04e04782159f53ec22a4b9d7d16fb1a86ab"
+      },
+      "license_status": "CLEARED",
+      "revision": "3d752cc6822664b37bfeacc2ad0edc90-537",
+      "revision_kind": "http_etag_not_sha256",
+      "file": "cc.fr.300.bin",
+      "license_identifier": "CC-BY-SA-3.0",
+      "source_url": "https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.fr.300.bin.gz",
+      "license_evidence": [
+        "https://fasttext.cc/docs/en/crawl-vectors.html"
+      ],
+      "notices": [
+        "Credit the FastText vector publisher",
+        "Cite Grave et al. 2018",
+        "ShareAlike applies when distributing adapted embeddings; none are distributed here"
+      ]
+    }
+  }
+}

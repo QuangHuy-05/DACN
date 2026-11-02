@@ -2,7 +2,7 @@
 
 Dự án xây dựng benchmark địa chỉ tiếng Việt trước và sau thay đổi hành chính năm 2025.
 
-**Kết quả Sprint 3 (05/10/2026):** trạng thái SPRINT3_PARTIAL_DP_BLOCKED. Trên test 100 mẫu, T0 span F1: HEUR-JW 91,12%, CRF-INDEP 90,76%, PhoBERT-CRF 98,43%, PROPOSED-DYN 98,21%; ablation không constraint đạt 98,43%. DYN T1 macro-F1 56,26%, Lai F1 bằng 0; Deepparse chưa được chạy do chưa xác minh điều kiện sử dụng checkpoint. Bộ kiểm thử nghiệm thu có 266 PASS / 8 SKIP / 0 FAIL.
+**Kết quả Sprint 3 (05/10/2026):** trạng thái SPRINT3_PARTIAL_DP_BLOCKED. Trên test 100 mẫu, T0 span F1: HEUR-JW 91,12%, CRF-INDEP 90,76%, PhoBERT-CRF 98,43%, PROPOSED-DYN 98,21%; ablation không constraint đạt 98,43%. DYN T1 macro-F1 56,26%, Lai F1 bằng 0; Deepparse chưa được chạy do chưa xác minh điều kiện sử dụng checkpoint (02/11/2026: DP-ZS-FT đã chạy hậu nghiệm, F1 29,84%, xem `docs/sprints/sprint_04/35_deepparse_zs_results.md`). Bộ kiểm thử nghiệm thu có 266 PASS / 8 SKIP / 0 FAIL.
 
 - [Kết quả cuối và giới hạn](docs/sprints/sprint_03/49_sprint3_final_results.md)
 - [Tái lập inference, scoring và bàn giao](docs/sprints/sprint_03/50_sprint3_reproduction_and_handoff.md)

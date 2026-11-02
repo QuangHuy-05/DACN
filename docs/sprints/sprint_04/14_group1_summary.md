@@ -41,6 +41,7 @@ Mọi số trong bảng đọc từ file kết quả; nguồn từng ô ở `tab
 | PHOBERT-CRF | 0,9843 [0,9720; 0,9936] | 0,93 [0,88; 0,97] |
 | PROPOSED-DYN | 0,9821 [0,9691; 0,9933] | 0,92 [0,86; 0,97] |
 | PROPOSED-NO-CONSTRAINT | 0,9843 [0,9724; 0,9935] | 0,93 [0,88; 0,97] |
+| DP-ZS-FT (gói A5, thêm 02/11/2026, `POST_HOC_SECONDARY`, [35](35_deepparse_zs_results.md)) | 0,2984 [0,2577; 0,3367] | 0,00 (`DEGENERATE`) |
 
 *`LOCAL_CPU_RETRAINED`, ba seed 42 / 1337 / 2025 trên CPU cục bộ — WP3b (không trộn với hàng Kaggle ở trên)*
 

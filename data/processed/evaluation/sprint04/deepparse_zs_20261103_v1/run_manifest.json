@@ -1,0 +1,177 @@
+{
+  "script_version": "deepparse-zs-run-v1",
+  "status": "COMPLETE",
+  "declared_at": "2026-11-02T03:26:00.830044+00:00",
+  "work_package": "A5 (17k_agent_prompt_deepparse_zs.md)",
+  "label": "POST_HOC_SECONDARY",
+  "system": "DP-ZS-FT",
+  "baselines_from_frozen_predictions": [
+    "HEUR-JW",
+    "CRF-INDEP",
+    "PHOBERT-CRF"
+  ],
+  "mapping_version": "dp_native_literal_v1",
+  "supported_labels": [
+    "SoNha",
+    "TenDuong",
+    "PhuongXa",
+    "QuanHuyen",
+    "TinhThanh"
+  ],
+  "fine_tuned": false,
+  "t1_implemented": false,
+  "seed_inference": "not applicable: no sampling or training",
+  "measures": {
+    "support5": "gold and predictions restricted to the 5 supported labels",
+    "full11": "all 11 labels; gold spans of unsupported labels count as FN"
+  },
+  "statistics": {
+    "ci": "percentile sample bootstrap as WP3a",
+    "paired": "DP-ZS-FT minus each baseline, per measure",
+    "holm_family": "3 baselines within one measure"
+  },
+  "inputs_sha256": {
+    "data/processed/annotation/sprint03/corpus_v1_release2/test_input.jsonl": "79a64e56db9a8511106a0d296863ab26e421dd8b8a10929bdd5a3539b0dc3ae9",
+    "data/processed/annotation/sprint03/corpus_v1_release2/manifest.json": "0abd9f01ae0b298d0ef44161e65426f9769302ebb89b8c9aa45097722b09aea8",
+    "resource_lock.json": "c661c42969da291e4c64b558be2d6493ae97cea1f558696b22bcbee9e4d47e71"
+  },
+  "code_sha256": {
+    "scripts/87_run_deepparse_zs.py": "f2c45527c33bebd883e4ef383c0686dfc673aeca8ab63dd535df614b0654fa05",
+    "scripts/69_bootstrap_frozen_results.py": "ee84d3b15eebf09cbd785c2451c44f3d9695043b9691c22deb948d4abe8fe151",
+    "src/evaluation/adapters/deepparse_adapter.py": "a7821e75ca07e8c8f3b436fb567798d890fbbddf139e2a114d861decc43b78ae",
+    "src/evaluation/adapters/deepparse_locked_adapter.py": "258f9f6ddac9271ae27ce6aec9e6437da58a4bcfb84c52c69ae7070e2151d295",
+    "src/modeling/deepparse_training.py": "0fdc224496dd13d9ebe9e8fd38e87c27db3e0679212729c96dabef98c4082995",
+    "src/modeling/resources.py": "dc48ce7797e39940519ca5b6392af186e654e6b335f94a24037111816a84b493",
+    "configs/deepparse_native_mapping_v1.json": "abeab44163ded4a28c06f75105454a1eeb152a7133e00186118c01b3ab2d49b5",
+    "src/evaluation/frozen_reliability.py": "3d2a679b82cb5e69eb531916aa621986550d95c9abdac07f58020c8c25b2302b",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/span_scorer.py": "5d8677ccb89d411eb9943811460f0300bdbdefdb8aba9e8568da223ef2664058"
+  },
+  "runtime": {
+    "python": "3.11.16",
+    "pip_freeze": [
+      "annotated-doc==0.0.5",
+      "anyio==4.16.0",
+      "azure-core==1.41.0",
+      "azure-storage-blob==12.31.1",
+      "azure-storage-file-datalake==12.26.1",
+      "boto3==1.43.123",
+      "botocore==1.43.123",
+      "bpemb==0.3.6",
+      "certifi==2026.10.23",
+      "cffi==2.1.1",
+      "charset-normalizer==3.5.2",
+      "click==8.5.0",
+      "cloudpathlib==0.26.0",
+      "cryptography==50.0.2",
+      "deepparse==0.11.0",
+      "fasteners==0.20",
+      "fasttext-wheel==0.9.2",
+      "filelock==4.2.4",
+      "fsspec==2026.9.0",
+      "gensim==4.4.0",
+      "google-api-core==2.43.2",
+      "google-auth==2.62.0",
+      "google-cloud-core==2.8.0",
+      "google-cloud-storage==3.17.1",
+      "google-crc32c==1.9.0",
+      "google-resumable-media==2.11.0",
+      "googleapis-common-protos==1.76.0",
+      "h11==0.16.0",
+      "hf-xet==1.8.0",
+      "httpcore2==2.16.0",
+      "httpx2==2.16.0",
+      "huggingface_hub==2.4.0",
+      "idna==3.20",
+      "isodate==0.7.2",
+      "Jinja2==3.1.6",
+      "jmespath==1.1.0",
+      "lightning-utilities==0.15.3",
+      "lz4==4.4.5",
+      "markdown-it-py==4.2.0",
+      "MarkupSafe==3.0.3",
+      "mdurl==0.1.2",
+      "mpmath==1.3.0",
+      "networkx==3.6.1",
+      "numpy==2.4.6",
+      "opentelemetry-api==1.45.2",
+      "packaging==26.3",
+      "pandas==3.1.0",
+      "Poutyne==1.17.4",
+      "proto-plus==1.29.0",
+      "protobuf==7.36.2",
+      "pyasn1==0.6.5",
+      "pyasn1_modules==0.4.2",
+      "pybind11==3.1.0",
+      "pycparser==3.12",
+      "Pygments==2.21.0",
+      "pymagnitude-light==0.1.147",
+      "python-dateutil==2.9.0.post0",
+      "PyYAML==6.0.3",
+      "regex==2026.9.29",
+      "requests==2.34.2",
+      "rich==15.0.0",
+      "s3transfer==0.19.3",
+      "safetensors==0.8.0",
+      "scipy==1.17.1",
+      "sentencepiece==0.2.2",
+      "shellingham==1.5.4",
+      "six==1.17.0",
+      "smart_open==9.0.1",
+      "sympy==1.14.0",
+      "tokenizers==0.23.3",
+      "torch==2.8.0+cpu",
+      "torchmetrics==1.9.0",
+      "tqdm==4.70.1",
+      "transformers==5.22.1",
+      "truststore==0.10.5",
+      "typer==0.27.3",
+      "typing_extensions==4.16.0",
+      "urllib3==2.8.0",
+      "wrapt==2.5.2",
+      "xxhash==4.0.2"
+    ],
+    "model_version": "fd3d3b5c08c083992bc6246dc0d08708509ebf4d"
+  },
+  "work_files": {
+    "raw_native.jsonl": {
+      "sha256": "eb9ac78a3bb04e97d1e6dcecf9bc2df1f11ebb615caaf45c95e90695e95b6ad5",
+      "rows": 100
+    },
+    "predictions.jsonl": {
+      "sha256": "891869d581153fb3c0b3a21c90ced6163ba10b2e05cfc6f3dc1e7764e19c183f",
+      "rows": 100
+    }
+  },
+  "rows_in": 100,
+  "rows_out": 100,
+  "finished_at": "2026-11-02T03:26:19.245027+00:00",
+  "seed_bootstrap": 20261014,
+  "n_resamples": 10000,
+  "frozen_predictions": {
+    "HEUR-JW": {
+      "path": "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/heur-jw/predictions.jsonl",
+      "sha256": "a88e04bd6fc10c734fee0dcbb632640376e2c158deabc52e38441494fb537063",
+      "frozen_sha256": "a88e04bd6fc10c734fee0dcbb632640376e2c158deabc52e38441494fb537063"
+    },
+    "CRF-INDEP": {
+      "path": "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/crf-indep/predictions.jsonl",
+      "sha256": "72f893156d56555c2ca753ce25aaa896f3ec722c119939b056dd75511073e9f6",
+      "frozen_sha256": "72f893156d56555c2ca753ce25aaa896f3ec722c119939b056dd75511073e9f6"
+    },
+    "PHOBERT-CRF": {
+      "path": "data/interim/modeling/sprint03/final_completion_20261005_v1/kaggle_final_output_v4/dacn_artifacts/dacn-s3-final-infer-20261005-v4/workspace/data/interim/modeling/sprint03/dacn-s3-final-infer-20261005-v4/pcrf_test/predictions.jsonl",
+      "sha256": "59c9a554b88e0f083f96a892f405f3b95863ead553359d0541bb0211d1a4a7f8",
+      "frozen_sha256": "59c9a554b88e0f083f96a892f405f3b95863ead553359d0541bb0211d1a4a7f8"
+    }
+  },
+  "gold_test_sha256": "9418642ca5acf15a6b7e44cc816cf3986fc2832e469dedfa50c68c06f275ff5c",
+  "outputs_sha256": {
+    "metrics.json": "c18bb5a2b9e54ce15c62d2f6f4041887ad484cc9758aa10b595394cd7fa0b486",
+    "tables/alignment.csv": "b5d68ace1540dc0ee0fd0ef76ac77a295d971603f7baef38f1d22178e6d34f9d",
+    "tables/label_metrics.csv": "5538a1d26948b9701eff6a80d9a692ff1410f7eff07e274b0a5b56b45351cc6f",
+    "tables/native_tags.csv": "514530d6050f5a907a59a836f2e099756dc4125ccc0e88a95f5f27e72613b0ab",
+    "tables/paired_comparisons.csv": "916343660ce3872929effe063e39b23f07957c5a19b95d710dfda2624abc215f",
+    "tables/system_metrics.csv": "57b24837ead9613712aeef2f786a7f7f2eb4d5179aa7c3ae130b3d2d2774b2f0"
+  }
+}

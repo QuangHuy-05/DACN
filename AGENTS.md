@@ -159,6 +159,7 @@ scripts/
   84_qa_pilot_export.py                        G2-3b: QA export pilot, phút/mẫu, kịch bản cỡ track, ca khó
   85_run_t1_context.py                         A1: T1-PIPE-CTX gỡ tên phường trùng bằng ngữ cảnh (kết quả âm)
   86_run_t2_reverse.py                         A2: T2 mới→cũ bằng bằng chứng tên đường và từ chối (risk–coverage)
+  87_run_deepparse_zs.py                       A5: DP-ZS-FT không huấn luyện, chạy trong ~/.venv_deepparse (fetch/lock/infer), chấm trong ~/.venv_dacn
 
 src/
   data/administrative_mapping.py            Nạp/kiểm tra đồ thị ánh xạ hành chính nguyên tử
@@ -197,7 +198,7 @@ tests/
   test_group2_feasibility.py, test_tb243_extraction.py, test_tb729_transcription.py, test_unresolved_new_wards.py,
   test_candidate_pool.py, test_pilot_package.py, test_pilot_qa.py, test_intra_annotator.py  Kiểm thử Nhóm 2
   test_t3_spec_examples.py, test_demo_pipeline.py, test_report_numbers.py  Kiểm thử Nhóm 3
-  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py  Kiểm thử gói cải thiện A1, A3, A2
+  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py  Kiểm thử gói cải thiện A1, A3, A2, A5
 
 third_party/
   vietnamadminunits/                        Bảng đối chiếu đơn vị hành chính cũ/mới
@@ -290,3 +291,5 @@ Hai bẫy vận hành đã gặp: (1) `git status`/`git diff` của WSL báo kho
 **21/10/2026 — Nhóm 2–3 Sprint 4 (cùng nhánh `sprint4_group1`; mục lục ở `docs/sprints/sprint_04/README.md`):** Amendment A3 (`18_amendment_a3_schedule_shift.md`) đã duyệt 15/10: dời lịch dữ liệu sang 16/11 (hạn cứng 23/11), giữ mọi cổng; có đính chính sau duyệt ở cuối file. Quyết định của chủ dự án ở `24_owner_decisions_20261015.md`: chỉ dùng nội bộ trường (quyền `local_research`/`annotation` đủ; `cloud_upload`/`redistribution` giữ PENDING); kết quả âm được chấp nhận; Deepparse có bằng chứng điều kiện sử dụng (upstream: trọng số theo MIT, GRAAL-Research/deepparse#327) nhưng **chưa hiện thực** (cần cài thư viện và tải trọng số, phải xin phép riêng); VQA/E4 `NOT_RUN`. Dữ liệu: G2-6 (`19`) không việc nào chạy được ngay, E2 `NEEDS_NEW_SOURCE`, T2 loại A `NOT_FEASIBLE`, loại C `NEEDS_NEW_SOURCE`; G2-7a (`23`) kiểm 298 dòng OSM, 9 alias chỉ đề xuất không áp dụng, E2 vẫn `NEEDS_NEW_SOURCE`; G2-2 (`21`) TB243 161 đơn vị / 165 dòng (bản PDF thiếu 6 xã cũ Bà Rịa-Vũng Tàu); G2-2b (`25`) TB729 chép bằng đọc ảnh 126/126 đơn vị, 199 dòng; G2-4a (`27`) pool 562 mẫu (pilot 14, gán lặp 30, track 516, loại trùng 2), 0 trùng với corpus Sprint 3. Gán nhãn (chủ dự án, một người): pilot 19 mẫu gán 20/10, QA 0 lỗi toàn vẹn (`29`); guideline `s4-span-v1` → `v2` → `v3` khóa 20/10 (`30`, `30b`, `30c`; track dùng v3, vòng 2 gán lặp giữ v2); vòng 1 gán lặp 30 mẫu bắt đầu 20/10, vòng 2 sớm nhất khoảng 27/10 (cổng 168 giờ); track 516 mẫu đang gán theo thứ tự ưu tiên đến 16/11. Track, pool và gán lặp **chưa phải gold đã phát hành**; IAA `NOT_MEASURED`; intra-annotator chờ vòng 2. Nhóm 3: G3-1 + B1 chương kết quả LaTeX ở `docs/report/` (số có nguồn kiểm bằng script 79); G3-2 đặc tả T3 (`20`, chỉ đặc tả, hiện thực dành cho ĐATN); G3-3 demo CLI (`22`). Gói cải thiện: A1 T1-PIPE-CTX là **kết quả âm** (`31`: đổi sai 11/11 mẫu cu tên trùng trên test); gói A3 Tầng 2 neural (`32`, `LOCAL_CPU_RETRAINED`, hậu nghiệm): H3 phủ cả PhoBERT-CRF và DYN, E1 giữ PARTLY_SUPPORTED; A2 T2 mới→cũ **PARTLY_SUPPORTED** (`33`: lỗi im lặng 554 → 24/600 khi trả lời 43,3%, chỉ trên Data 07). Repo GitHub đang **PUBLIC**: địa chỉ trích từ TB729/TB243 và mọi gói gán nhãn chỉ nằm trong `data/interim/` (gitignored); không đưa địa chỉ hay số điện thoại thật vào mã, test hay tài liệu commit. Bộ test (đo 21/10/2026 trong `~/.venv_dacn`): 713 test, 705 PASS / 8 SKIP / 0 FAIL.
 
 Bẫy vận hành thứ ba: **không mở file CSV nguồn hành chính (`data/reference/`, `edges.csv`, CSV ứng viên) bằng Excel**; Excel đổi mã phường thành số và làm mất số 0 đầu mã. Đọc bằng pandas với `dtype=str` hoặc trình soạn văn bản.
+
+**02/11/2026 — gói A5 Deepparse (`35_deepparse_zs_results.md`):** DP-ZS-FT đạt F1 0,3051 trên 5 nhãn hỗ trợ và 0,2984 trên 11 nhãn, 0/100 đúng trọn mẫu, `POST_HOC_SECONDARY`; đây là số đo của cấu hình cộng mapping khóa, không phải đánh giá Deepparse nói chung. DP-FT-FT vẫn ngoài phạm vi. Lock mới theo quyết định 11 của tài liệu 24. Runtime thứ tư `~/.venv_deepparse`. Bộ test (02/11/2026, `~/.venv_dacn`): 727 test, 719 PASS / 8 SKIP / 0 FAIL.
