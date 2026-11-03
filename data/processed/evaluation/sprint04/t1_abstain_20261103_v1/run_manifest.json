@@ -1,0 +1,379 @@
+{
+  "script_version": "t1-abstain-run-v1",
+  "status": "COMPLETE",
+  "declared_at": "2026-11-03T11:49:02+00:00",
+  "work_package": "A6 (17o_agent_prompts_a6_a7.md)",
+  "seeds": {
+    "ci_bootstrap": 20261103,
+    "t1_sets": 20261015
+  },
+  "n_resamples": 10000,
+  "rule_versions": {
+    "t1_abstain": "t1-abstain-v1",
+    "t1_context": "t1-context-v1",
+    "t1_pipeline": "t1-pipeline-v1",
+    "t1_situations": "t1-situations-v1",
+    "heur_jw": "heur_jw_compact_prefix_dual_snapshot_v4"
+  },
+  "candidate_variants": {
+    "ABS-WARD": "abstain when a PhuongXa span has contenders in both systems and reading it as cu versus moi would give different T1 verdicts (the verdict depends on the ambiguous ward)",
+    "ABS-ANY": "abstain when ANY administrative span (ward, district or province) has contenders in both systems",
+    "ABS-WARD-DIST": "ABS-WARD restricted to strings that also carry a span resolved as an old district: with a district visible the cu and Lai readings of the same text are indistinguishable (the A1 conflict); without a district the string has the two-level shape of the new system and the plain T1-PIPE verdict is kept"
+  },
+  "variant_reasons": {
+    "ABS-WARD": "domain: the T1-PIPE verdict ignores an ambiguous ward; abstain only if the ward decides it",
+    "ABS-ANY": "upper-coverage-cost bound: any cross-system homonym, whether or not it decides the verdict",
+    "ABS-WARD-DIST": "domain: the cu/Lai collision is textual only when an old district sits next to the homonym ward"
+  },
+  "abstention_output": "khong_ro with a reason code (HOMONYM_WARD, HOMONYM_WARD_DIST, HOMONYM_ANY) in predictions.jsonl; BASE_ABSTAIN marks strings T1-PIPE already abstains on",
+  "selection_set": "pooled dev {'moi': 44, 'cu': 39, 'Lai': 244}, HEUR-JW spans (dev has 8 synthetic cu, almost no cu with a homonym ward: the selection is weak)",
+  "selection_rule": "pooled dev = t1_synth_dev (273) + Sprint 3 dev eligible (54), HEUR-JW spans. A variant is admissible only if its silent errors (wrong answers) do not increase in any gold class and its total silent errors are strictly lower than T1-PIPE; among admissible variants take the highest accepted accuracy (accuracy when answering), then the highest coverage, then the variant name; no admissible variant -> NONE (T1-PIPE kept). Abstention variants never add an answer, so the 'not increased' guard holds by construction; the strict-decrease part is what can fail.",
+  "selection_trials": [
+    {
+      "variant": "ABS-ANY",
+      "silent_errors": 49,
+      "silent_by_class": {
+        "cu": 0,
+        "moi": 0,
+        "Lai": 49
+      },
+      "baseline_silent_errors": 157,
+      "no_class_increase": true,
+      "admissible": true,
+      "accepted_accuracy": 0.1694915254237288,
+      "coverage": 0.18042813455657492,
+      "accuracy": 0.03058103975535168,
+      "abstain_count": 268
+    },
+    {
+      "variant": "ABS-WARD",
+      "silent_errors": 89,
+      "silent_by_class": {
+        "cu": 2,
+        "moi": 1,
+        "Lai": 86
+      },
+      "baseline_silent_errors": 157,
+      "no_class_increase": true,
+      "admissible": true,
+      "accepted_accuracy": 0.5990990990990991,
+      "coverage": 0.6788990825688074,
+      "accuracy": 0.40672782874617736,
+      "abstain_count": 105
+    },
+    {
+      "variant": "ABS-WARD-DIST",
+      "silent_errors": 90,
+      "silent_by_class": {
+        "cu": 2,
+        "moi": 1,
+        "Lai": 87
+      },
+      "baseline_silent_errors": 157,
+      "no_class_increase": true,
+      "admissible": true,
+      "accepted_accuracy": 0.5964125560538116,
+      "coverage": 0.6819571865443425,
+      "accuracy": 0.40672782874617736,
+      "abstain_count": 104
+    }
+  ],
+  "selected_variant": "ABS-WARD",
+  "selected_reason": "ABS-WARD is admissible (silent errors 89 vs 157 for T1-PIPE) and has the highest accepted accuracy (0.5991) among admissible variants; coverage 0.6789",
+  "improvement_criterion": "IMPROVED for a span source iff, for the selected variant against T1-PIPE on the same spans, (a) on synth_eval and on data06 the cluster-bootstrap CI of the silent-error-rate difference (variant - T1-PIPE) lies below 0 (ci_high < 0), and (b) on the Sprint 3 test the accepted accuracy is not lower than T1-PIPE's. The verdict is reported per span source (HEUR-JW, CRF-INDEP; ORACLE is an upper bound and not part of it). Overall accuracy can fall because an abstention counts as not correct; this is reported, not hidden.",
+  "systems": {
+    "T1-PIPE": "t1_pipeline.pipe_predict on the span source (unchanged)",
+    "T1-PIPE-ABS": "t1_abstain.abstain_predict with the selected variant on the same spans"
+  },
+  "span_sources": {
+    "HEUR-JW": "locked HEUR-JW parse_spans (synthetic sets, dev); frozen Sprint 3 predictions (test)",
+    "CRF-INDEP": "WP2 run work/crf_indep_spans.jsonl and frozen Sprint 3 predictions; no dev spans, the HEUR-JW dev choice is applied",
+    "ORACLE": "gold fields located in the text (synthetic) / gold T0 spans (test); upper bound, reported apart"
+  },
+  "columns": {
+    "t1_synth_eval": {
+      "dataset": "synth_eval",
+      "subset": null,
+      "label": "STRESS_TRACK"
+    },
+    "t1_data06_heldout": {
+      "dataset": "data06",
+      "subset": null,
+      "label": "STRESS_TRACK"
+    },
+    "t1_data06_heldout_unseen_groups": {
+      "dataset": "data06",
+      "subset": "unseen_group",
+      "label": "STRESS_TRACK"
+    },
+    "s3_test_eligible": {
+      "dataset": "s3_test",
+      "subset": null,
+      "label": "POST_HOC_SECONDARY"
+    }
+  },
+  "statistics": {
+    "ci": "percentile cluster bootstrap over WP2 clusters (admin_group_key), B = 10000, seed 20261103; silent errors enter the CI as a rate (wrong answers / n); counts are exact",
+    "paired": "T1-PIPE-ABS minus T1-PIPE on the same spans: cluster paired bootstrap of silent-error rate, accepted accuracy, accuracy, coverage",
+    "abstention": "khong_ro counts as not correct in accuracy; silent error = a wrong answer",
+    "silent_errors_exclude": "abstentions"
+  },
+  "test_usage": "Sprint 3 test is POST_HOC_SECONDARY; nothing is selected on it",
+  "inputs_sha256": {
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/all_test_predictions_frozen.json": "16f5315d635f9d6ebbd2e7f933a435d88d7509a1617b5458b1e0cb6243e3ec21",
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/crf-indep/predictions.jsonl": "72f893156d56555c2ca753ce25aaa896f3ec722c119939b056dd75511073e9f6",
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/heur-jw/model_config.json": "236d4f69a788b0f8a525ea9a1712d0f7006cefe730bfca2c0ec02299c3f2da92",
+    "data/interim/modeling/sprint03/final_completion_20261005_v1/light_test_runs_v2/heur-jw/predictions.jsonl": "a88e04bd6fc10c734fee0dcbb632640376e2c158deabc52e38441494fb537063",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/run_manifest.json": "5d813a1a6e304422efe43741d9972bb9643dbc2cfa8cf9c523f78e456f6bffea",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/t1_data06_heldout.csv": "86ad90a797896028dd911970c4b36b502bd97c731e8ccb9d9aa72554ed7d703c",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/t1_synth_dev.csv": "6709b117e930ebf6ec0da3ba23e1833ec59ccbe922c88de63dae9c642f09af60",
+    "data/interim/modeling/sprint04/t1_sets_20261015_v1/t1_synth_eval.csv": "c5c377326690b8835522f6968e5b2cd7d6968784df8ff8a8c862a661465aa71b",
+    "data/processed/annotation/sprint03/corpus_v1_release2/dev.jsonl": "c16e1f6ec81df2203cb9236a558785277beb424aba8f94f6aa00e0d9426eee5b",
+    "data/processed/annotation/sprint03/corpus_v1_release2/identity_registry.jsonl": "906df2ac8fd5121d8edc41a833feec6576421e1042a8f7c9947946c2631e879a",
+    "data/processed/annotation/sprint03/corpus_v1_release2/manifest.json": "0abd9f01ae0b298d0ef44161e65426f9769302ebb89b8c9aa45097722b09aea8",
+    "data/processed/annotation/sprint03/corpus_v1_release2/test_benchmark_t0.jsonl": "9418642ca5acf15a6b7e44cc816cf3986fc2832e469dedfa50c68c06f275ff5c",
+    "data/processed/annotation/sprint03/corpus_v1_release2/test_input.jsonl": "79a64e56db9a8511106a0d296863ab26e421dd8b8a10929bdd5a3539b0dc3ae9",
+    "data/processed/annotation/sprint03/corpus_v1_release2/train.jsonl": "283b494713bc68fa55961c809631df3db28fef39564187845215e507a201802c",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/metrics.json": "312dfea7edde87eca6ab06f71e6d342cd2619276d210e888fb48155fc519f68e",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/predictions.jsonl": "a1dae726a7909d908d42734c1b81c28261670b96ba472cd1363dfeca0069dc12",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/run_manifest.json": "89f22168f5e40d924feb830d1e3d4ddfd612720bbaa4d91ad7ad2012553dc38d",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/tables/scoring_gold.csv": "ab8bafd274bd1aeff73c527c071b7566ca71238ecb9a4ab1038a225cbdb75f39",
+    "data/processed/evaluation/sprint04/t1_h5_20261015_v1/work/crf_indep_spans.jsonl": "53c175c63a2cc63cc86501f568944783894eedb5adb399f820aa33705c47eab4",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot/edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/aliases.csv": "0147a68673990da0233586e11e2a423348eb1fc4f6140fbe68ef6219a79e6c06",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/entities.csv": "90676aa996b760cce243f3032796a32febbb6ed7534fd3a93ef2a1dac070a666",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/manifest.json": "35e42cff0d220121d0e6c8c815451ff6081369a74ca8dbca5cbb84ef61159d5e",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/non_atomic_transitions.csv": "91fecdfa064e82e2dff07d5d22c64df597897bc4d4371d7fadda2fa6a12cc853"
+  },
+  "code_sha256": {
+    "scripts/85_run_t1_context.py": "72395b16c0c225082e3f35b23b3ef8bcb6ee9e4622cfa7087d4f1dc90c08afff",
+    "src/evaluation/t1_context.py": "f3fece4fbc674a9bf2412cf3bfbfd50b431f5c02b4e55712e5bdb4ba86c250f3",
+    "src/evaluation/t1_pipeline.py": "101f0f6d0986f296128e7d0c6b7c325db093554c9dd943c55e2b1700f909e5d7",
+    "src/evaluation/t1_situations.py": "4c97366f455bf3a3fdc5f3b1a195e7eb17adbf604f9a39e6bc1966626df6a5b1",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/leak_guard.py": "8dea9bf36261014a0a660e9784ebca4743b4f81606bfb56229098b197542ad33",
+    "src/evaluation/adapters/heur_jw_adapter.py": "d2cdbf8906e59de8c6026963fec3579f9feb54ffdbdc07eaced480108b4ed680",
+    "src/evaluation/adapters/heur_jw_followup.py": "f2b65233b7aa3516e2c990897646114cc2c332a7ef722ca45f05d2669b63ac5e",
+    "scripts/68_run_t1_evaluation.py": "934315b5eb29fd2f3f22577c7d592433d4bfeb9c02b866a4d0d853c4296b572e",
+    "scripts/90_run_t1_abstain.py": "4f584891415f1dc4173e163d5fbc86b80b557d0bdc8c5c910710dba4e6ffcd27",
+    "src/evaluation/t1_abstain.py": "5737910a0fe24bd4476765ed6ae30e86b0cad3b68c0e26b8e6fbca0aa5963bd2"
+  },
+  "python": "3.14.4",
+  "reproduction_checks": {
+    "oracle_fields_located_synth_dev": {
+      "located": 790,
+      "non_empty_gold_fields": 790
+    },
+    "oracle_fields_located_synth_eval": {
+      "located": 6256,
+      "non_empty_gold_fields": 6256
+    },
+    "oracle_fields_located_data06": {
+      "located": 1740,
+      "non_empty_gold_fields": 1740
+    },
+    "heur_t1_vs_wp2_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "pipe_crf_vs_wp2_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "heur_t1_vs_wp2_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "pipe_crf_vs_wp2_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "pipe_HEUR-JW_spans_vs_wp2_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "pipe_CRF-INDEP_spans_vs_wp2_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_synth_dev": {
+      "agree": 273,
+      "n": 273
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_synth_dev": {
+      "agree": 273,
+      "n": 273
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "resolve_items_equals_pipe_predict_CRF-INDEP_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "resolve_items_equals_pipe_predict_CRF-INDEP_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "resolve_items_equals_pipe_predict_HEUR-JW_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "resolve_items_equals_pipe_predict_CRF-INDEP_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "resolve_items_equals_pipe_predict_ORACLE_s3_test": {
+      "agree": 100,
+      "n": 100
+    },
+    "situation_tags_vs_wp2_synth_eval": {
+      "agree": 2195,
+      "n": 2195
+    },
+    "situation_tags_vs_wp2_data06": {
+      "agree": 580,
+      "n": 580
+    },
+    "a1_pipe_HEUR-JW_t1_synth_eval": {
+      "agree": 1093,
+      "n": 1093,
+      "rows": 2195
+    },
+    "a1_pipe_HEUR-JW_t1_data06_heldout": {
+      "agree": 171,
+      "n": 171,
+      "rows": 580
+    },
+    "a1_pipe_HEUR-JW_t1_data06_heldout_unseen_groups": {
+      "agree": 150,
+      "n": 150,
+      "rows": 553
+    },
+    "a1_pipe_HEUR-JW_s3_test_eligible": {
+      "agree": 59,
+      "n": 59,
+      "rows": 64
+    },
+    "a1_pipe_CRF-INDEP_t1_synth_eval": {
+      "agree": 1094,
+      "n": 1094,
+      "rows": 2195
+    },
+    "a1_pipe_CRF-INDEP_t1_data06_heldout": {
+      "agree": 171,
+      "n": 171,
+      "rows": 580
+    },
+    "a1_pipe_CRF-INDEP_t1_data06_heldout_unseen_groups": {
+      "agree": 150,
+      "n": 150,
+      "rows": 553
+    },
+    "a1_pipe_CRF-INDEP_s3_test_eligible": {
+      "agree": 60,
+      "n": 60,
+      "rows": 64
+    },
+    "a1_pipe_ORACLE_t1_synth_eval": {
+      "agree": 1092,
+      "n": 1092,
+      "rows": 2195
+    },
+    "a1_pipe_ORACLE_t1_data06_heldout": {
+      "agree": 171,
+      "n": 171,
+      "rows": 580
+    },
+    "a1_pipe_ORACLE_t1_data06_heldout_unseen_groups": {
+      "agree": 150,
+      "n": 150,
+      "rows": 553
+    },
+    "a1_pipe_ORACLE_s3_test_eligible": {
+      "agree": 62,
+      "n": 62,
+      "rows": 64
+    }
+  },
+  "rows_in": {
+    "synth_dev": 273,
+    "synth_eval": 2195,
+    "data06": 580,
+    "s3_test": 100,
+    "s3_dev": 54
+  },
+  "finished_at": "2026-11-03T11:49:41+00:00",
+  "outputs": {
+    "tables/main.csv": {
+      "rows": 24,
+      "columns": 60,
+      "duplicate_rows": 0,
+      "sha256": "73d7ebcc2d9a5819ccbc6c87e5b0bd862dbc0c3a520bdb22ecb3d67f47fbc2fe"
+    },
+    "tables/by_situation.csv": {
+      "rows": 144,
+      "columns": 14,
+      "duplicate_rows": 0,
+      "sha256": "28e4ace03e54453734f4fc1d1167f3cce01b8c355b99e3b2d16c514cdc501a8b"
+    },
+    "tables/transitions.csv": {
+      "rows": 15,
+      "columns": 9,
+      "duplicate_rows": 0,
+      "sha256": "8c168db3c8997c9a0876abb408fda445f2841f566ea76a29ece7f84f9485062a"
+    },
+    "tables/remaining_silent_errors.csv": {
+      "rows": 647,
+      "columns": 11,
+      "duplicate_rows": 0,
+      "sha256": "80b28d5e9c4981add5e9aac57e0ec91e0adf2e7d585093948d8901d732b4275f"
+    },
+    "tables/remaining_silent_errors_summary.csv": {
+      "rows": 43,
+      "columns": 7,
+      "duplicate_rows": 0,
+      "sha256": "e7fe1cfdae9a62321744739f8ecb9ac6437f12f3bbdb6ed8972819b1e8dd0494"
+    },
+    "tables/dev_selection.csv": {
+      "rows": 4,
+      "columns": 13,
+      "duplicate_rows": 0,
+      "sha256": "3a827ed871582a27a46eca6549ec55619729e08f1943ed3d297b2612a548b880"
+    },
+    "tables/variants_diagnostic.csv": {
+      "rows": 36,
+      "columns": 22,
+      "duplicate_rows": 0,
+      "sha256": "66c1c49405374f47467e4adc734bfe10a9c9814a7d677554a4f9e398c5639aa3"
+    },
+    "predictions.jsonl": {
+      "rows": 17250,
+      "sha256": "7742342ecc1d1566c8e96421cc0485099b4e475900882f9c7c457caa5595629c"
+    },
+    "metrics.json": {
+      "sha256": "a92ec4593392596c5fcf58f6c26254f3bb15cca44edd66cb7acb02e264763b87"
+    }
+  },
+  "rows_scored": {
+    "t1_synth_eval": 2195,
+    "t1_data06_heldout": 580,
+    "t1_data06_heldout_unseen_groups": 553,
+    "s3_test_eligible": 64
+  }
+}

@@ -1,0 +1,5 @@
+﻿variant,admissible,selected,silent_errors,silent_cu,silent_moi,silent_Lai,n,correct,accuracy,coverage,accepted_accuracy,abstain_count
+T1-PIPE,,False,157,2,1,154,327,137,0.418960,0.899083,0.465986,33
+ABS-WARD,True,True,89,2,1,86,327,133,0.406728,0.678899,0.599099,105
+ABS-ANY,True,False,49,0,0,49,327,10,0.030581,0.180428,0.169492,268
+ABS-WARD-DIST,True,False,90,2,1,87,327,133,0.406728,0.681957,0.596413,104
