@@ -1,0 +1,973 @@
+{
+  "a2_preflight": {
+    "data07_codes": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "data07_loai": {
+      "expected": {
+        "B": 244,
+        "M": 356
+      },
+      "observed": {
+        "B": 244,
+        "M": 356
+      },
+      "ok": true
+    },
+    "data07_rows": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "default_main_moi_to_cu_accuracy": {
+      "expected": 0.077,
+      "observed": 0.077,
+      "ok": true
+    },
+    "default_main_moi_to_cu_ci": {
+      "expected": [
+        0.04,
+        0.224
+      ],
+      "observed": [
+        0.04,
+        0.224
+      ],
+      "ok": true
+    },
+    "default_main_moi_to_cu_clusters": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "default_main_moi_to_cu_correct": {
+      "expected": 46,
+      "observed": 46,
+      "ok": true
+    },
+    "default_main_moi_to_cu_silent": {
+      "expected": 554,
+      "observed": 554,
+      "ok": true
+    },
+    "fan_in_mean": {
+      "expected": 3.2,
+      "observed": 3.2,
+      "ok": true
+    },
+    "new_keys_deterministic_pct": {
+      "expected": 4.1,
+      "observed": 4.1,
+      "ok": true
+    },
+    "stored_wp1_default_main_moi_to_cu": {
+      "expected": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "observed": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "ok": true
+    },
+    "strict_moi_to_cu_abstain": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "strict_moi_to_cu_answered": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "wp1_default_main_cu_to_moi_accuracy": {
+      "expected": 0.965,
+      "observed": 0.965,
+      "ok": true
+    },
+    "wp1_street_l1_evidence_rate": {
+      "expected": 0.89,
+      "observed": 0.89,
+      "ok": true
+    },
+    "wp1_street_l2_evidence_rate": {
+      "expected": 0.421,
+      "observed": 0.421,
+      "ok": true
+    },
+    "wp1_street_l2_main_accuracy": {
+      "expected": 0.993,
+      "observed": 0.993,
+      "ok": true
+    },
+    "wp1_street_l2_rows_without_street_in_index": {
+      "expected": 162,
+      "observed": 162,
+      "ok": true
+    }
+  },
+  "created_at": "2026-11-03T11:52:43.661930+00:00",
+  "direction": "moi_to_cu (new -> old), oracle segmentation, N2; Data 07 (600 rows, 23 new-ward clusters)",
+  "elapsed_seconds": 56.7,
+  "finished_at": "2026-11-03T11:53:37.334776+00:00",
+  "improvement_criterion": {
+    "status": "DECLARED_BEFORE_SCORING",
+    "text": "IMPROVED if, on pooled out-of-fold numbers, a system has (a) fewer silent errors than ABSTAIN with answered >= 260/600 (coverage >= 0.433) and the cluster CI (k=23) of the paired delta in silent errors excludes 0, or (b) more answered than ABSTAIN with silent errors <= 24 and the cluster CI of the paired delta in coverage excludes 0.  Better on the point estimate with a CI containing 0 is reported as INDISTINGUISHABLE.  Anything else is NOT_IMPROVED.  McNemar is reference only."
+  },
+  "input_sha256": {
+    "data/interim/osm/osm_old_snapshot_full.csv": "f5dbea0d7315a7514a9d4259607e0c41293ca39e947b7db33f578c3843ee4a86",
+    "data/processed/benchmark/07_bidirectional_pairs_verified.csv": "3f11b0d02a05922662613c460014da34f89def7da1e7e1ba6ef496aa369245fc",
+    "data/processed/osm/osm_real_bidirectional_pairs.csv": "ffd2cfe34292ccd31f5025cadc785281aa6046fb779fbfbb6808cd92475df1a5"
+  },
+  "output_sha256": {
+    "metrics.json": "68f2bbb2d286307b8a60e83e7e920a486fa0b1cc5deca4ec14e7999a8e3ccb7f",
+    "predictions.jsonl": "7ccfe19b33872779e84be7f5f6a59a40f423b908117d045a7816e4610ccb1537",
+    "tables/t2r2_aurc.csv": "616341650736712d388a359febd5da7813b8d1e64e42fed50572bd27b823d1d1",
+    "tables/t2r2_error_analysis.csv": "bd30aec0773b50c69c25db5bf2dc127f80586af1a0b7b60ce51e8f0b3d69ceae",
+    "tables/t2r2_folds.csv": "52f1105a5f0a6e4a31293f9edcdafde82949ed1e33f7ad3a347bddc5d610a2af",
+    "tables/t2r2_gate_tradeoff.csv": "fd7b0ff2a0728875234359b27e63355730f7e32314c119a1e6aef22952d2fac7",
+    "tables/t2r2_main.csv": "ee9d4d84b147402e1d4c18dc80291ec6c361162e8289adf6cffb6df6070f2fe5",
+    "tables/t2r2_metrics.csv": "fd356a2985f1cb132db00c6e6b54eed1abf3be126f6996392bd3485a9cf8785a",
+    "tables/t2r2_paired_vs_abstain.csv": "1ba5585a7a787da93b3e8d8fbaaf8dca2d01658d55170a3589582dc0d2ae2742",
+    "tables/t2r2_risk_coverage.csv": "733db00ab32d7743958d367c866ccda2b35931ee83f99ce102a235f1ee09d2da",
+    "tables/t2r2_selection_log.csv": "0328aa51bedd6d8541b813c1ce56f2abbd2f46f2058bd2438941213e1a97f078",
+    "tables/t2r2_verdicts.csv": "ebcbdff791b8eed6f2bb303a17b6177ad424d5ba866986608b314851624e8809"
+  },
+  "python": "3.14.4",
+  "reporting": {
+    "aurc": "sum over distinct thresholds of coverage gain x risk (wrong answers / answered), pooled out-of-fold scores; compared with the v1 tuple confidence ranking on the same plurality answers",
+    "ci": "cluster bootstrap percentile B=10000 seed=20261014",
+    "main_filter": "L2",
+    "random_abstention_reference": "silent errors of T2-STREET-REV-MAIN x coverage",
+    "sensitivity_filters": [
+      "L1",
+      "L3"
+    ]
+  },
+  "reproduction_of_report_33": {
+    "ABSTAIN@L1": {
+      "expected": [
+        261,
+        null,
+        25
+      ],
+      "observed": [
+        261,
+        236,
+        25
+      ],
+      "ok": true
+    },
+    "ABSTAIN@L3": {
+      "expected": [
+        210,
+        null,
+        23
+      ],
+      "observed": [
+        210,
+        187,
+        23
+      ],
+      "ok": true
+    },
+    "T2-LOOKUP-DEFAULT-MAIN@NA": {
+      "expected": [
+        600,
+        46,
+        554
+      ],
+      "observed": [
+        600,
+        46,
+        554
+      ],
+      "ok": true
+    },
+    "T2-LOOKUP-STRICT@NA": {
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-ABSTAIN@L2": {
+      "expected": [
+        260,
+        236,
+        24
+      ],
+      "observed": [
+        260,
+        236,
+        24
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-HN-ABSTAIN@L2": {
+      "expected": [
+        344,
+        285,
+        59
+      ],
+      "observed": [
+        344,
+        285,
+        59
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-MAIN@L2": {
+      "expected": [
+        600,
+        336,
+        264
+      ],
+      "observed": [
+        600,
+        336,
+        264
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-STRONG@L2": {
+      "expected": [
+        144,
+        130,
+        14
+      ],
+      "observed": [
+        144,
+        130,
+        14
+      ],
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L1": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L2": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L3": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    }
+  },
+  "rows_out": {
+    "predictions": 21600,
+    "table:t2r2_aurc": 9,
+    "table:t2r2_error_analysis": 222,
+    "table:t2r2_folds": 46,
+    "table:t2r2_gate_tradeoff": 18,
+    "table:t2r2_main": 36,
+    "table:t2r2_metrics": 92,
+    "table:t2r2_paired_vs_abstain": 204,
+    "table:t2r2_risk_coverage": 1142,
+    "table:t2r2_selection_log": 336,
+    "table:t2r2_verdicts": 33
+  },
+  "rule_versions": {
+    "t2_lookup": "t2-lookup-v1",
+    "t2_reverse": "t2-reverse-v1",
+    "t2_reverse_v2": "t2-reverse-v2"
+  },
+  "script_version": "91_run_t2_reverse_v2 v1",
+  "selection": {
+    "folds": {
+      "K_main": 5,
+      "K_sensitivity": 23,
+      "cluster_sizes": {
+        "00004": 350,
+        "00070": 90,
+        "00190": 1,
+        "09169": 26,
+        "09187": 57,
+        "09190": 27,
+        "09247": 7,
+        "09265": 11,
+        "09286": 5,
+        "09295": 1,
+        "09301": 1,
+        "09325": 3,
+        "09367": 7,
+        "09370": 1,
+        "09379": 1,
+        "09385": 3,
+        "09427": 1,
+        "26968": 1,
+        "27004": 1,
+        "27058": 1,
+        "27094": 3,
+        "27169": 1,
+        "27418": 1
+      },
+      "main_fold_of_cluster": {
+        "00004": 0,
+        "00070": 1,
+        "00190": 4,
+        "09169": 4,
+        "09187": 2,
+        "09190": 3,
+        "09247": 3,
+        "09265": 4,
+        "09286": 4,
+        "09295": 4,
+        "09301": 3,
+        "09325": 4,
+        "09367": 3,
+        "09370": 3,
+        "09379": 3,
+        "09385": 3,
+        "09427": 4,
+        "26968": 3,
+        "27004": 4,
+        "27058": 4,
+        "27094": 3,
+        "27169": 3,
+        "27418": 4
+      },
+      "method": "largest-first greedy balancing of whole MaPhuongXaMoi clusters",
+      "seed": 20261103
+    },
+    "no_selection_on": "the held-out fold; Sprint 3 test (not touched by this package)",
+    "objective": {
+      "status": "DECLARED_BEFORE_SCORING",
+      "text": "On the training clusters: minimise silent errors subject to coverage >= min(0.40, ABSTAIN coverage on the same training rows); ties -> more answered rows, then earlier position in the declared grid.  If no combo meets the floor, take the combo with most answered rows.  SCORE-OOF: threshold chosen by the same objective on the training-row scores of a logistic fitted on those rows."
+    },
+    "systems_and_grids": {
+      "FIXED_POINTS": {
+        "T2-REV2-MARGIN": {
+          "tau_m": 0.6,
+          "tau_s": 2
+        },
+        "T2-REV2-RANGE": {
+          "delta": 2,
+          "gate": true
+        },
+        "T2-REV2-RANGE+MARGIN": {
+          "delta": 2,
+          "tau_m": 0.6,
+          "tau_s": 2
+        }
+      },
+      "MARGIN": {
+        "grid": [
+          {
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "tau_m": 1.0,
+            "tau_s": 3
+          }
+        ],
+        "rule": "answer top candidate iff top support >= tau_s, s1 > s2 and (s1-s2)/total_support >= tau_m"
+      },
+      "RANGE": {
+        "grid": [
+          {
+            "delta": 0,
+            "gate": false
+          },
+          {
+            "delta": 2,
+            "gate": false
+          },
+          {
+            "delta": 5,
+            "gate": false
+          },
+          {
+            "delta": 10,
+            "gate": false
+          },
+          {
+            "delta": 25,
+            "gate": false
+          },
+          {
+            "delta": 100,
+            "gate": false
+          },
+          {
+            "delta": 0,
+            "gate": true
+          },
+          {
+            "delta": 2,
+            "gate": true
+          },
+          {
+            "delta": 5,
+            "gate": true
+          },
+          {
+            "delta": 10,
+            "gate": true
+          },
+          {
+            "delta": 25,
+            "gate": true
+          },
+          {
+            "delta": 100,
+            "gate": true
+          }
+        ],
+        "rule": "answer iff the query house number lies within delta of exactly one candidate's same-parity [min,max] interval on the street; gate=False keeps ABSTAIN's street-decisive answers, gate=True also requires the interval check there"
+      },
+      "RANGE+MARGIN": {
+        "grid": [
+          {
+            "delta": 0,
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.4,
+            "tau_s": 1
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.4,
+            "tau_s": 2
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.4,
+            "tau_s": 3
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.6,
+            "tau_s": 1
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.6,
+            "tau_s": 2
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.6,
+            "tau_s": 3
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.8,
+            "tau_s": 1
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.8,
+            "tau_s": 2
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.8,
+            "tau_s": 3
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.9,
+            "tau_s": 1
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.9,
+            "tau_s": 2
+          },
+          {
+            "delta": 0,
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "delta": 2,
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "delta": 5,
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "delta": 10,
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "delta": 25,
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "delta": 100,
+            "tau_m": 0.9,
+            "tau_s": 3
+          },
+          {
+            "delta": 0,
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "delta": 2,
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "delta": 5,
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "delta": 10,
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "delta": 25,
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "delta": 100,
+            "tau_m": 1.0,
+            "tau_s": 1
+          },
+          {
+            "delta": 0,
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "delta": 2,
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "delta": 5,
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "delta": 10,
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "delta": 25,
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "delta": 100,
+            "tau_m": 1.0,
+            "tau_s": 2
+          },
+          {
+            "delta": 0,
+            "tau_m": 1.0,
+            "tau_s": 3
+          },
+          {
+            "delta": 2,
+            "tau_m": 1.0,
+            "tau_s": 3
+          },
+          {
+            "delta": 5,
+            "tau_m": 1.0,
+            "tau_s": 3
+          },
+          {
+            "delta": 10,
+            "tau_m": 1.0,
+            "tau_s": 3
+          },
+          {
+            "delta": 25,
+            "tau_m": 1.0,
+            "tau_s": 3
+          },
+          {
+            "delta": 100,
+            "tau_m": 1.0,
+            "tau_s": 3
+          }
+        ],
+        "rule": "MARGIN rule first; else rescue by a unique interval at delta"
+      },
+      "SCORE-OOF": {
+        "features": [
+          "purity",
+          "log1p_top_support",
+          "margin_rel",
+          "is_unique",
+          "is_no_evidence",
+          "answer_in_range",
+          "log1p_dist_answer",
+          "has_range_answer",
+          "n_candidates_in_range0",
+          "other_in_range0",
+          "log1p_narrowed"
+        ],
+        "model": "logistic, L2=1.0, standardised features, Newton steps, fitted on training-cluster rows with an answer; label = plurality answer equals gold; threshold by the selection objective"
+      }
+    }
+  },
+  "source_sha256": {
+    "scripts/86_run_t2_reverse.py": "1fe971d67f8d86a3754bad998bc4aa76a4df67921beb4e6fed2fb443ed205cac",
+    "scripts/91_run_t2_reverse_v2.py": "f294fce45db331580832ff743ea0ea3a31e80560041ccc09487f1b59bc6762d2",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_reverse.py": "9ae9bd05b848ae3dad1ccd02486d3e15fbc3eb63f1fa4ed8dea27f28e1da7f68",
+    "src/evaluation/t2_reverse_v2.py": "911cbfa16140bb299b6582ef286f5d6242d6e28a44e23e9dc461355865b48bd7",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80"
+  },
+  "stage": "completed"
+}

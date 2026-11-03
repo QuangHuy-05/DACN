@@ -87,6 +87,8 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [35](35_deepparse_zs_results.md) | A5: Deepparse không huấn luyện (DP-ZS-FT); prompt [17k](17k_agent_prompt_deepparse_zs.md), [review](reviews/review_a5_deepparse_20261102.md). | Xong, review; F1 0,3051 (5 nhãn), 0,2984 (11 nhãn), `POST_HOC_SECONDARY` |
 | [36](36_t2_spatial_results.md) | P1: đa giác phường mới từ OSM thô, T2 cũ→mới ORACLE bằng toạ độ; prompt [17m](17m_agent_prompt_spatial_t2.md), [review](reviews/review_p1_spatial_20261102.md). | Xong, review; khớp 599/600 và 21/21 nhưng là độ khớp nội bộ OSM, "một phần" chưa giải quyết |
 | [38](38_intra_annotator_results.md) | Độ ổn định của một người gán, vòng 1 so với vòng 2 (30 mẫu). | F1 trùng span 0,835 [0,761; 0,902], T1 Kappa 0,891; Kappa token chưa đo được (2 span cắt giữa từ) |
+| [40](40_t1_abstain_results.md) | A6: T1-PIPE từ chối khi tên trùng hai hệ; prompt [17o](17o_agent_prompts_a6_a7.md). | Cải thiện theo tiêu chí trên dữ liệu sinh; test thật: mất 11 câu đúng, tránh 1 lỗi; không dùng làm mặc định |
+| [41](41_t2_reverse_v2_results.md) | A7: T2 mới→cũ chọn ngoài fold, dải số nhà, margin; prompt [17o](17o_agent_prompts_a6_a7.md). | NEGATIVE_RESULT: không hệ nào hơn ABSTAIN (24 lỗi im lặng) |
 | [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
 | [37](37_owner_task_guide_20261102.md) | Hướng dẫn từng bước các việc của chủ dự án (vòng 2, track, thu dữ liệu ngoài). | Tài liệu vận hành |
 
