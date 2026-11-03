@@ -1,0 +1,4 @@
+﻿old_entity_id,n_targets_in_edges,snapshot_points_in_a_target,targets_observed,points_per_target,all_outcomes
+cu:ward:ba72123b9781733da9f9,2,0,0,[],{}
+cu:ward:f15d5d58eb93e10e615e,2,18,1,[18],"{""27007"": 18, ""OTHER_UNIT"": 1}"
+cu:ward:f9d5644c289294db3c60,2,0,0,[],{}

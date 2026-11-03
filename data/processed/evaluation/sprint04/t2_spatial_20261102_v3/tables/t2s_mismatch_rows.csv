@@ -1,0 +1,2 @@
+﻿ID_Node,LoaiAnhXa,HinhThucSapNhap,label_code,point_code,reason,distance_to_boundary_m,point_code_in_text_candidates,label_code_in_text_candidates,cand_answer,cand_reason,label_unit_quality,point_unit_quality
+way:1350645039,M,Tách — nhập chủ yếu,00190,00235,OK_SPATIAL,51.394493,True,True,00235,OK_SPATIAL,QUALIFIED,QUALIFIED

@@ -160,6 +160,8 @@ scripts/
   85_run_t1_context.py                         A1: T1-PIPE-CTX gỡ tên phường trùng bằng ngữ cảnh (kết quả âm)
   86_run_t2_reverse.py                         A2: T2 mới→cũ bằng bằng chứng tên đường và từ chối (risk–coverage)
   87_run_deepparse_zs.py                       A5: DP-ZS-FT không huấn luyện, chạy trong ~/.venv_deepparse (fetch/lock/infer), chấm trong ~/.venv_dacn
+  88_run_t2_spatial.py                         P1: dựng đa giác phường mới từ OSM thô, kiểm chất lượng, chấm T2 cũ→mới ORACLE bằng toạ độ
+  89_qa_track_export.py                        A3: QA export track (s4-span-v3), đọc khac_type; chỉ báo, không sửa nhãn
 
 src/
   data/administrative_mapping.py            Nạp/kiểm tra đồ thị ánh xạ hành chính nguyên tử
@@ -198,7 +200,7 @@ tests/
   test_group2_feasibility.py, test_tb243_extraction.py, test_tb729_transcription.py, test_unresolved_new_wards.py,
   test_candidate_pool.py, test_pilot_package.py, test_pilot_qa.py, test_intra_annotator.py  Kiểm thử Nhóm 2
   test_t3_spec_examples.py, test_demo_pipeline.py, test_report_numbers.py  Kiểm thử Nhóm 3
-  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py  Kiểm thử gói cải thiện A1, A3, A2, A5
+  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py, test_t2_spatial.py, test_track_qa.py  Kiểm thử gói cải thiện A1, A3, A2, A5, P1 và QA track
 
 third_party/
   vietnamadminunits/                        Bảng đối chiếu đơn vị hành chính cũ/mới
@@ -293,3 +295,7 @@ Hai bẫy vận hành đã gặp: (1) `git status`/`git diff` của WSL báo kho
 Bẫy vận hành thứ ba: **không mở file CSV nguồn hành chính (`data/reference/`, `edges.csv`, CSV ứng viên) bằng Excel**; Excel đổi mã phường thành số và làm mất số 0 đầu mã. Đọc bằng pandas với `dtype=str` hoặc trình soạn văn bản.
 
 **02/11/2026 — gói A5 Deepparse (`35_deepparse_zs_results.md`):** DP-ZS-FT đạt F1 0,3051 trên 5 nhãn hỗ trợ và 0,2984 trên 11 nhãn, 0/100 đúng trọn mẫu, `POST_HOC_SECONDARY`; đây là số đo của cấu hình cộng mapping khóa, không phải đánh giá Deepparse nói chung. DP-FT-FT vẫn ngoài phạm vi. Lock mới theo quyết định 11 của tài liệu 24. Runtime thứ tư `~/.venv_deepparse`. Bộ test (02/11/2026, `~/.venv_dacn`): 727 test, 719 PASS / 8 SKIP / 0 FAIL.
+
+**02/11/2026 — gói P1 đa giác (`36_t2_spatial_results.md`):** file `data/raw/osm/vietnam-internal.osh.pbf` (tới 06/09/2026) đã có đa giác phường mới `admin_level=6`; dựng được 98,0% đơn vị, 23/23 phường của Data 07 đạt ngưỡng diện tích. Hệ ORACLE dùng toạ độ OSM khớp 599/600 nhãn Data 07 và 21/21 dòng "Tách — một phần", nhưng nhãn và đa giác cùng nguồn OSM (21 nhãn được gán trong một changeset sau lần sửa đa giác), nên đây là độ khớp nội bộ; "Tách — một phần" **chưa được giải quyết** về mặt khoa học, E2 và T2 loại A, C giữ nguyên trạng thái. Đa giác ở `data/interim/osm/boundaries_s4_v3/`. Quyết định 13 của tài liệu 24: phường bị tách thiếu đường, số nhà thì trả `AMBIGUOUS`; quyết định 16: chấp nhận việc v1, v2 của P1 đã bị xoá. Bộ test: 759 test, 751 PASS / 8 SKIP / 0 FAIL.
+
+**02–03/11/2026 — gán lặp và QA track:** vòng 2 gán lặp xong; độ ổn định một người gán F1 trùng span 0,835 [0,761; 0,902], T1 Kappa 0,891, Kappa token chưa đo được (`38_intra_annotator_results.md`). Gói A3 (`39_track_qa.md`, `scripts/89`) là bộ QA cho export track: tách `khac_type` trước converter Sprint 3, `track_spans.jsonl` có `qa_status`; định dạng `khac_type` chưa kiểm trên export thật. Track 0/516 mẫu đã gán (03/11). Bộ test (03/11/2026): 788 test, 780 PASS / 8 SKIP / 0 FAIL.

@@ -6,6 +6,8 @@ Trạng thái là SPRINT3_PARTIAL_DP_BLOCKED. Bản hiện hành gồm [corpus_v
 
 T0 test F1: HEUR-JW 0,9112; CRF-INDEP 0,9076; PhoBERT-CRF 0,9843; PROPOSED-DYN 0,9821; ablation không constraint 0,9843. DYN T1 accuracy 0,7188, macro-F1 0,5626, Lai F1 bằng 0 trên support 5. CRF/PhoBERT-CRF chưa triển khai T1. Hai cấu hình Deepparse chưa chạy do điều kiện sử dụng checkpoint chưa được xác minh. Agreement độc lập giữa người gán chưa đo. Cập nhật 02/11/2026: DP-ZS-FT đã chạy hậu nghiệm trên cùng test (F1 0,2984, [báo cáo 35](sprints/sprint_04/35_deepparse_zs_results.md)); số đo gồm cả mapping khóa, DP-FT-FT chưa chạy.
 
+Đa giác phường mới (gói P1, 02/11/2026, [báo cáo 36](sprints/sprint_04/36_t2_spatial_results.md)): dựng từ OSM thô có sẵn, phủ 98,0% đơn vị (Bắc Ninh, Quảng Ninh, Đồng Nai thiếu quan hệ cấp tỉnh nên một phần đơn vị tên trùng không phân giải được). Sai số diện tích so với bảng tham chiếu: trung vị 0,53%, 290 đơn vị lệch quá 10%; với đơn vị có tên trùng giữa các tỉnh, cột diện tích tham chiếu có dấu hiệu bị ghép theo tên nên cổng diện tích không đáng tin. Nhãn Data 07 và đa giác cùng nguồn OSM; độ khớp 599/600 không phải kiểm chứng độc lập.
+
 Bộ kiểm tra nghiệm thu đạt 266 PASS / 8 SKIP / 0 FAIL. Audit cuối xác nhận 2.352 hash được bảo vệ và 4 kiểm tra size/mtime không đổi. Chi tiết nằm trong [kết quả](sprints/sprint_03/49_sprint3_final_results.md), [hướng dẫn tái lập](sprints/sprint_03/50_sprint3_reproduction_and_handoff.md) và [báo cáo tổng kết](sprints/sprint_03/53_sprint3_end_to_end_report_20261005.md).
 
 ## Kết quả Nhóm 1 Sprint 4 (15/10/2026)

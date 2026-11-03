@@ -1,0 +1,223 @@
+{
+  "created_at": "2026-11-02T07:34:53.571602+00:00",
+  "elapsed_seconds": 95.9,
+  "finished_at": "2026-11-02T07:36:25.646002+00:00",
+  "input_sha256": {
+    "data/interim/osm/osm_old_snapshot_full.csv": "f5dbea0d7315a7514a9d4259607e0c41293ca39e947b7db33f578c3843ee4a86",
+    "data/processed/benchmark/07_bidirectional_pairs_verified.csv": "3f11b0d02a05922662613c460014da34f89def7da1e7e1ba6ef496aa369245fc",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/aliases.csv": "0147a68673990da0233586e11e2a423348eb1fc4f6140fbe68ef6219a79e6c06",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/entities.csv": "90676aa996b760cce243f3032796a32febbb6ed7534fd3a93ef2a1dac070a666",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/manifest.json": "35e42cff0d220121d0e6c8c815451ff6081369a74ca8dbca5cbb84ef61159d5e",
+    "data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2/non_atomic_transitions.csv": "91fecdfa064e82e2dff07d5d22c64df597897bc4d4371d7fadda2fa6a12cc853",
+    "data/raw/osm/vietnam-internal.osh.pbf": "3371669670769e224b3ab0c37992e4d0500bdc0bbab4c03d7833238fbcb300da",
+    "data/reference/administrative_units/vietnam-sap-nhap-phuong-xa.csv": "22bd8278cf7b3f969f255e841271f33f63f6d9db1cdf02defcaaf7360a764e53"
+  },
+  "interim_dir": "data/interim/osm/boundaries_s4_v3",
+  "interim_sha256": {
+    "build_report.json": "8917eff86b59a7222b964f79aab72d44a10075de0f1faca4bb898674a4bc20c0",
+    "element_points.csv": "3c234c9ad6eb3bc78ac9c62b3f9f8cf0d8398accce936c3947d503003ed99915",
+    "old_ward_relations.csv": "d271704efbcca6ff648ab76f15612681eecb5276871bb939ee33735ce2675c71",
+    "province_relations.csv": "496283728861c2386f9abd7bee3cb9ad949e4e438b8fb81089aeedb0b4bc9502",
+    "ward_relations.csv": "2debd81c5b49736bc8397346442c5b5a26a37df1663238bc8f101c1642d522ea"
+  },
+  "label": "ORACLE: systems use OSM coordinates of the element (not text-only); feasibility measurement only",
+  "max_rss_gb": 2.58,
+  "output_sha256": {
+    "metrics.json": "45d936e63484a9881313244b00d1677165726f7d80df72c0f4cd03b52a0f141d",
+    "tables/feasibility_type_a.csv": "446e7105859606ce41e8176ec48fa794ccafbb3390933e92587c2ae0e6ca4126",
+    "tables/polygon_quality_units.csv": "9d3c8f89af0e7f78c0dca047f6d4feb788a22450aa4a4ccb0c1486eb64f4c3ed",
+    "tables/province_gaps.csv": "64bb4458b7490d1232b6d6e0e6bf5a7fa6fce646e9fbc72cd63529461f047c95",
+    "tables/t2s_buffer_sensitivity.csv": "7cec122ce134f998d0571b483612e5ada06ba7aeb4757c5f9b932a2749f0fc33",
+    "tables/t2s_main.csv": "c3249a8e847ad4c4b4b3d469b03a56b77eae61268dc594ace9ae1f9c1becb328",
+    "tables/t2s_metrics.csv": "1ebf677862095fb67d311e203d00d39247ee0fd6e8a78e925f1ce8ac4e1f46ed",
+    "tables/t2s_mismatch_rows.csv": "d7a0c81aac021ee4a6d64322938216841ccc19e0661f1aaf98008f4b46a16e61",
+    "tables/t2s_paired_vs_default_main.csv": "34f5053fea3c97929d64189471f28ccfd31942390614f04208a7beca1ab81720"
+  },
+  "pbf": {
+    "mtime": "2026-09-15T09:27:39.574970+00:00",
+    "path": "data/raw/osm/vietnam-internal.osh.pbf",
+    "sha256_in_input_sha256": true,
+    "size_bytes": 756709921
+  },
+  "polygon_building": {
+    "assembly": "linemerge of outer ways into rings; every ring must close; every ring must be a valid polygon; holes from inner rings; any failure is a status, make_valid is diagnostic only",
+    "element_point": "node: its location; way: representative_point of the closed ring else line midpoint; all in the old view",
+    "history_views": "cur = last version in the file; old = last version with timestamp <= 2025-06-30T23:59:59Z (osm_extractor.CUTOFF_TIME); a deleted last version means absent",
+    "province_relations": "boundary=administrative, admin_level=4, name equal to a reference new-province name",
+    "unit_matching": "name exact incl. unit type; a name occurring once in the reference identifies the unit; a name occurring in several provinces needs a province from the parent province relation (subarea membership) or the province polygon containing the ward representative point; parent and polygon disagreeing, province lacking the name, or two relations for one unit -> UNRESOLVED; no fuzzy match; no alias",
+    "ward_relations": "boundary=administrative, admin_level=6, name exactly equal (NFC) to a reference new-ward name"
+  },
+  "preflight_checks": {
+    "data07_codes": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "data07_forms": {
+      "expected": {
+        "Hợp nhất toàn bộ": 244,
+        "Tách — một phần": 21,
+        "Tách — nhập chủ yếu": 335
+      },
+      "observed": {
+        "Hợp nhất toàn bộ": 244,
+        "Tách — một phần": 21,
+        "Tách — nhập chủ yếu": 335
+      },
+      "ok": true
+    },
+    "data07_partial_codes": {
+      "expected": [
+        "00004"
+      ],
+      "observed": [
+        "00004"
+      ],
+      "ok": true
+    },
+    "data07_rows": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "data07_unique_ids": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "reference_units": {
+      "expected": 3321,
+      "observed": 3321,
+      "ok": true
+    }
+  },
+  "python": "3.14.4",
+  "quality_thresholds_declared": {
+    "area": "relative error vs reference 'Diện tích mới (km²)' (equal-area projection); pass <= 0.1, warn <= 0.25",
+    "neighbours": "resolved polygons within 20.0 m",
+    "overlap": "overlap area with other resolved polygons / own area <= 0.05",
+    "qualified": "valid polygon AND area error <= 0.10 AND overlap ratio <= 0.05",
+    "row_tiers": "GOLD_QUALIFIED = the gold ward is qualified; LOCAL_QUALIFIED = gold ward and all its neighbours qualified; thresholds are not changed after seeing results"
+  },
+  "rows_out": {
+    "table:feasibility_type_a": 3,
+    "table:polygon_quality_units": 3321,
+    "table:province_gaps": 34,
+    "table:t2s_buffer_sensitivity": 20,
+    "table:t2s_main": 40,
+    "table:t2s_metrics": 132,
+    "table:t2s_mismatch_rows": 1,
+    "table:t2s_paired_vs_default_main": 120
+  },
+  "rule_versions": {
+    "t2_lookup": "t2-lookup-v1",
+    "t2_spatial": "t2-spatial-v1"
+  },
+  "script_version": "88_run_t2_spatial v3",
+  "seeds": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261014,
+    "sampling": "none (full Data 07, 600 rows)"
+  },
+  "source_sha256": {
+    "scripts/88_run_t2_spatial.py": "d29f89e804684b67cadbcfdd2086a8d14cbc8c6aa08bf49b07a0a6d6762e61ec",
+    "src/data/osm_boundaries.py": "bac5225db5bdfdabe864406819b9627f019eb84e0f9c7204670621140ce17028",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80",
+    "src/evaluation/t2_spatial.py": "3d5628cdbf76fb126756ec46a0d84fbc2c295f056e28c3a59637d7928caf8d92"
+  },
+  "stage": "completed",
+  "steps": {
+    "build_nodes": {
+      "elapsed_s": 43.4,
+      "max_rss_gb": 2.58,
+      "nodes_wanted": 1877640,
+      "status": "DONE"
+    },
+    "build_relations": {
+      "elapsed_s": 13.8,
+      "max_rss_gb": 1.68,
+      "max_timestamp": "2026-09-06T20:57:56+00:00",
+      "old_wards": 2343,
+      "provinces": 31,
+      "relation_versions": 254577,
+      "status": "DONE",
+      "wards": 3299
+    },
+    "build_ways": {
+      "elapsed_s": 26.4,
+      "max_rss_gb": 1.68,
+      "status": "DONE",
+      "ways_wanted": 36643
+    },
+    "build_write": {
+      "elapsed_s": 55.6,
+      "max_rss_gb": 2.58,
+      "old_rows": 2343,
+      "points": 26961,
+      "province_rows": 31,
+      "status": "DONE",
+      "ward_rows": 3299
+    },
+    "declare": {
+      "elapsed_s": 3.8,
+      "max_rss_gb": 0.17,
+      "status": "DONE"
+    },
+    "feasibility": {
+      "elapsed_s": 95.7,
+      "max_rss_gb": 2.58,
+      "status": "DONE"
+    },
+    "quality": {
+      "area_summary": {
+        "mean_signed": 0.05274827890708685,
+        "median_abs": 0.005317154775868972,
+        "n": 3251,
+        "over_10pct": 290,
+        "over_25pct": 200,
+        "p90_abs": 0.07380186012532904,
+        "status": "OK"
+      },
+      "elapsed_s": 76.9,
+      "max_rss_gb": 2.58,
+      "status": "DONE"
+    },
+    "score": {
+      "elapsed_s": 77.0,
+      "max_rss_gb": 2.58,
+      "status": "DONE",
+      "systems": [
+        "T2-LOOKUP-DEFAULT-MAIN",
+        "T2-SPATIAL-ORACLE-ANY",
+        "T2-SPATIAL-ORACLE-ANY-B10",
+        "T2-SPATIAL-ORACLE-ANY-B20",
+        "T2-SPATIAL-ORACLE-ANY-B5",
+        "T2-SPATIAL-ORACLE-ANY-B50",
+        "T2-SPATIAL-ORACLE-CAND",
+        "T2-SPATIAL-ORACLE-CAND-B10",
+        "T2-SPATIAL-ORACLE-CAND-B20",
+        "T2-SPATIAL-ORACLE-CAND-B5",
+        "T2-SPATIAL-ORACLE-CAND-B50"
+      ]
+    }
+  },
+  "systems": {
+    "T2-SPATIAL-ORACLE-ANY": "ward polygon (any resolved unit) containing the element point; no polygon, several polygons (overlap) or an unresolved polygon -> abstain",
+    "T2-SPATIAL-ORACLE-CAND": "as ANY but the unit must belong to the targets of the old key in edges.csv (old_to_new_candidates at N2 from the old address text); outside -> abstain",
+    "baseline_pair": "T2-LOOKUP-DEFAULT-MAIN old -> new, same 600 rows, N2",
+    "buffers_m": {
+      "main": 10.0,
+      "rule": "abstain when the distance from the point to the boundary of the containing polygon is < buffer; main systems are ANY, CAND (buffer 0) and ANY-B10, CAND-B10",
+      "sensitivity": [
+        0.0,
+        5.0,
+        20.0,
+        50.0
+      ]
+    }
+  },
+  "version_reason": "v1 -> v2: only the OLD-polygon feasibility rule changed (v1 required the last version <= cutoff to be administrative: 147 relations, no Doi Can/Kim Ma, because OSM re-tagged them boundary=historic before the cutoff). v2 -> v3: reporting only; the province-polygon gap was misleading (the OSM polygon of several merged provinces is far larger than the reference extent), so province_gaps.csv adds ward-union holes and polygon/reference ratios. Polygons, systems, buffers, thresholds and every scoring table are byte-identical across v1, v2, v3 (checked) and each version was re-run from scratch"
+}

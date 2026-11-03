@@ -85,6 +85,10 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [32](32_tier2_h3_e1_results.md) | A3: Tầng 2 neural của H3/E1 trên 6 checkpoint `LOCAL_CPU_RETRAINED`. | Xong, review; H3 phủ cả neural, E1 giữ PARTLY_SUPPORTED |
 | [33](33_t2_reverse_results.md) | A2: T2 mới→cũ bằng tên đường và từ chối (risk–coverage). | PARTLY_SUPPORTED: lỗi im lặng 554 → 24/600 khi trả lời 43,3%, chỉ trên Data 07 |
 | [35](35_deepparse_zs_results.md) | A5: Deepparse không huấn luyện (DP-ZS-FT); prompt [17k](17k_agent_prompt_deepparse_zs.md), [review](reviews/review_a5_deepparse_20261102.md). | Xong, review; F1 0,3051 (5 nhãn), 0,2984 (11 nhãn), `POST_HOC_SECONDARY` |
+| [36](36_t2_spatial_results.md) | P1: đa giác phường mới từ OSM thô, T2 cũ→mới ORACLE bằng toạ độ; prompt [17m](17m_agent_prompt_spatial_t2.md), [review](reviews/review_p1_spatial_20261102.md). | Xong, review; khớp 599/600 và 21/21 nhưng là độ khớp nội bộ OSM, "một phần" chưa giải quyết |
+| [38](38_intra_annotator_results.md) | Độ ổn định của một người gán, vòng 1 so với vòng 2 (30 mẫu). | F1 trùng span 0,835 [0,761; 0,902], T1 Kappa 0,891; Kappa token chưa đo được (2 span cắt giữa từ) |
+| [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
+| [37](37_owner_task_guide_20261102.md) | Hướng dẫn từng bước các việc của chủ dự án (vòng 2, track, thu dữ liệu ngoài). | Tài liệu vận hành |
 
 ### Khác
 
