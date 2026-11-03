@@ -1,0 +1,15 @@
+﻿metric,value,rows,share,of
+rows_all,600,,,
+clusters,23,,,
+full_poly_all,,0,0.000000,600
+full_qualified_all,,0,0.000000,600
+gold_poly_all,,472,0.786700,600
+full_poly_multi,,0,0.000000,600
+full_qualified_multi,,0,0.000000,600
+gold_poly_multi,,472,0.786700,600
+n_clusters_full_qualified,0,,,
+gate_rule,"""continue iff share of the 600 Data 07 rows with a complete and QUALIFIED old-polygon set (full_qualified_all) >= 0.3""",,,
+gate_pass,false,,,
+old_polygons,"{""relations"": 2341, ""resolved_and_built"": 1580, ""overlap_max"": 0.001284301792928103, ""overlap_gt_5pct"": 0}",,,
+edges_old_units,10035,,,
+edges_old_units_with_polygon,1580,,,

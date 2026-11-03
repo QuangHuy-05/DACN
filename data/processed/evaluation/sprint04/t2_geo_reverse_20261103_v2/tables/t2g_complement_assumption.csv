@@ -1,0 +1,13 @@
+﻿statistic,value
+new wards with every candidate polygon and a QUALIFIED new polygon,197
+of which with exactly one candidate,37
+new wards in edges.csv,3316
+"coverage of the new ward by the union of its old polygons, min",0.699300
+"coverage of the new ward by the union of its old polygons, p10",0.985100
+"coverage of the new ward by the union of its old polygons, p25",0.996600
+"coverage of the new ward by the union of its old polygons, median",1.000000
+"coverage of the new ward by the union of its old polygons, p75",1.000000
+"coverage of the new ward by the union of its old polygons, max",1.000000
+share of those wards with coverage >= 0.9,0.984800
+share of those wards with coverage >= 0.95,0.969500
+share of those wards with coverage >= 0.99,0.847700

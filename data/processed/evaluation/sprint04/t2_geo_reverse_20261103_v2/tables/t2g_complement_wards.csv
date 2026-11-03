@@ -1,0 +1,24 @@
+﻿new_ward_code,rows,missing_candidate,status,area_km2,share_of_new,largest_piece_share,present_overlap_in_ward,present_district_overlap_max,used
+00004,350,hà nội|quận hoàn kiếm|phường đồng xuân,TOO_SMALL,0.001322,0.000449,0.569783,0.000000,0.000000,False
+00070,90,hà nội|quận hoàn kiếm|phường đồng xuân,VALID,0.162327,0.084385,0.978261,0.000000,0.000000,True
+00190,1,hà nội|quận đống đa|phường văn miếu quốc tử giám,VALID,0.124993,0.067850,0.998254,0.000000,0.000000,True
+09169,26,,MISSING_NOT_ONE,,,,,0.000000,False
+09187,57,,MISSING_NOT_ONE,,,,,0.000000,False
+09190,27,,MISSING_NOT_ONE,,,,,0.000000,False
+09247,7,,MISSING_NOT_ONE,,,,,0.000000,False
+09265,11,bắc ninh|thị xã quế võ|phường phượng mao,TOO_SMALL,0.044772,0.003351,0.306135,0.000000,0.000000,False
+09286,5,,MISSING_NOT_ONE,,,,,0.000000,False
+09295,1,,MISSING_NOT_ONE,,,,,0.000000,False
+09301,1,,MISSING_NOT_ONE,,,,,0.000000,False
+09325,3,bắc ninh|thành phố bắc ninh|phường khắc niệm,TOO_SMALL,0.000606,0.000049,0.999507,0.000000,0.000000,False
+09367,7,,MISSING_NOT_ONE,,,,,0.000000,False
+09370,1,bắc ninh|thành phố từ sơn|phường tương giang,TOO_SMALL,0.004947,0.000346,0.463608,0.000000,0.000000,False
+09379,1,,MISSING_NOT_ONE,,,,,0.000000,False
+09385,3,,MISSING_NOT_ONE,,,,,0.000000,False
+09427,1,,MISSING_NOT_ONE,,,,,0.000000,False
+26968,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27004,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27058,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27094,3,,MISSING_NOT_ONE,,,,,0.000000,False
+27169,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27418,1,,MISSING_NOT_ONE,,,,,0.000000,False
