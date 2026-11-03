@@ -1,0 +1,1057 @@
+{
+  "a2_preflight": {
+    "data07_codes": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "data07_loai": {
+      "expected": {
+        "B": 244,
+        "M": 356
+      },
+      "observed": {
+        "B": 244,
+        "M": 356
+      },
+      "ok": true
+    },
+    "data07_rows": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "default_main_moi_to_cu_accuracy": {
+      "expected": 0.077,
+      "observed": 0.077,
+      "ok": true
+    },
+    "default_main_moi_to_cu_ci": {
+      "expected": [
+        0.04,
+        0.224
+      ],
+      "observed": [
+        0.04,
+        0.224
+      ],
+      "ok": true
+    },
+    "default_main_moi_to_cu_clusters": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "default_main_moi_to_cu_correct": {
+      "expected": 46,
+      "observed": 46,
+      "ok": true
+    },
+    "default_main_moi_to_cu_silent": {
+      "expected": 554,
+      "observed": 554,
+      "ok": true
+    },
+    "fan_in_mean": {
+      "expected": 3.2,
+      "observed": 3.2,
+      "ok": true
+    },
+    "new_keys_deterministic_pct": {
+      "expected": 4.1,
+      "observed": 4.1,
+      "ok": true
+    },
+    "stored_wp1_default_main_moi_to_cu": {
+      "expected": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "observed": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "ok": true
+    },
+    "strict_moi_to_cu_abstain": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "strict_moi_to_cu_answered": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "wp1_default_main_cu_to_moi_accuracy": {
+      "expected": 0.965,
+      "observed": 0.965,
+      "ok": true
+    },
+    "wp1_street_l1_evidence_rate": {
+      "expected": 0.89,
+      "observed": 0.89,
+      "ok": true
+    },
+    "wp1_street_l2_evidence_rate": {
+      "expected": 0.421,
+      "observed": 0.421,
+      "ok": true
+    },
+    "wp1_street_l2_main_accuracy": {
+      "expected": 0.993,
+      "observed": 0.993,
+      "ok": true
+    },
+    "wp1_street_l2_rows_without_street_in_index": {
+      "expected": 162,
+      "observed": 162,
+      "ok": true
+    }
+  },
+  "buffers_m": [
+    0,
+    25,
+    50,
+    100
+  ],
+  "build_log": [
+    {
+      "checks": 29,
+      "rss_gb": 0.19,
+      "status": "PASS",
+      "step": "reproduce",
+      "t": 7.4
+    },
+    {
+      "path": "data/interim/osm/geo_reverse_s4_v3",
+      "rss_gb": 0.19,
+      "status": "REUSED",
+      "step": "interim",
+      "t": 7.4
+    },
+    {
+      "full_poly_all": {
+        "of": 600,
+        "rows": 473,
+        "share": 0.7883
+      },
+      "full_qualified_all": {
+        "of": 600,
+        "rows": 513,
+        "share": 0.855
+      },
+      "gold_poly_all": {
+        "of": 600,
+        "rows": 555,
+        "share": 0.925
+      },
+      "rss_gb": 0.34,
+      "status": "PASS",
+      "step": "gate",
+      "t": 24.8
+    }
+  ],
+  "created_at": "2026-11-03T15:36:20.130719+00:00",
+  "direction": "moi_to_cu (new -> old), oracle segmentation, N2; Data 07 (600 rows, 23 new-ward clusters)",
+  "elapsed_seconds": 170.6,
+  "feasibility_gate": {
+    "clusters": 23,
+    "clusters_full_qualified": [
+      "00004",
+      "00070",
+      "00190",
+      "09169",
+      "09190",
+      "09286",
+      "09301",
+      "09325",
+      "09367",
+      "09385"
+    ],
+    "edges_old_units": 10035,
+    "edges_old_units_with_polygon": 8014,
+    "full_poly_all": {
+      "of": 600,
+      "rows": 473,
+      "share": 0.7883
+    },
+    "full_poly_multi": {
+      "of": 600,
+      "rows": 473,
+      "share": 0.7883
+    },
+    "full_qualified_all": {
+      "of": 600,
+      "rows": 513,
+      "share": 0.855
+    },
+    "full_qualified_multi": {
+      "of": 600,
+      "rows": 513,
+      "share": 0.855
+    },
+    "gate_pass": true,
+    "gate_rule": "continue iff share of the 600 Data 07 rows with a complete and QUALIFIED old-polygon set (full_qualified_all, complement counted) >= 0.3",
+    "gold_poly_all": {
+      "of": 600,
+      "rows": 555,
+      "share": 0.925
+    },
+    "gold_poly_multi": {
+      "of": 600,
+      "rows": 555,
+      "share": 0.925
+    },
+    "n_clusters_full_qualified": 10,
+    "old_polygons": {
+      "overlap_gt_5pct": 0,
+      "overlap_max": 0.0,
+      "relations": 11163,
+      "resolved_and_built": 8014
+    },
+    "rows_all": 600,
+    "via_complement_all": {
+      "of": 600,
+      "rows": 40,
+      "share": 0.0667
+    }
+  },
+  "finished_at": "2026-11-03T15:38:31.818496+00:00",
+  "fixed_points": {
+    "T2-GEO-FULL": {
+      "buffer": 50,
+      "min_len": 30.0,
+      "tau": 0.8
+    },
+    "T2-GEO-GEOM": {
+      "buffer": 50,
+      "min_len": 30.0
+    },
+    "T2-GEO-INDEX+GEOM": {
+      "buffer": 50,
+      "min_len": 30.0
+    },
+    "T2-GEO-XWALK-SCORE": {
+      "tau": 0.8
+    }
+  },
+  "gadm": {
+    "boundary_tolerance": {
+      "complement_present_buffer_m": 50,
+      "coverage_buffer_m": 50,
+      "street_buffers_m": [
+        0,
+        25,
+        50,
+        100
+      ]
+    },
+    "file": "data/raw/gadm/gadm41_VNM.gpkg",
+    "independence": "GADM is independent of the OSM tags that produced the Data 07 labels; the NEW ward polygons (P1) and the street geometry are still OSM",
+    "key_match": "NAME_1|NAME_2|TYPE_3 NAME_3 vs edges.csv province|district|ward: exact after NFC and casefold, district type prefix removed, no fuzzy match, no alias, GADM polygons never merged",
+    "layer": "ADM_ADM_3 (11,163 units, year 2022)",
+    "sha256": "f0a9d7df28fa6057c20c0cf029a2619ab2a5dc20cfe7433cdbae925aaf697e41",
+    "source_note": "data/raw/gadm/SOURCE.md",
+    "terms": "academic use only, no redistribution; derived polygons only in data/interim; data/processed holds counts, unit codes and ID_Node only"
+  },
+  "geometry_rules": {
+    "buildings": "ways with a building tag (not 'no'), last version <= 30/06/2025; the first node is the point; Data 07 / OSM diff element ids excluded; relations (multipolygon buildings) ignored",
+    "old_polygons": "P1 wide rule (last administrative version <= cutoff, later historic re-tag allowed); key = (province, district, ward) of edges.csv by exact name + parent relation at the cutoff, else unique ward name; anything else UNRESOLVED",
+    "street": "highway in ['living_street', 'motorway', 'motorway_link', 'pedestrian', 'primary', 'primary_link', 'residential', 'road', 'secondary', 'secondary_link', 'service', 'tertiary', 'tertiary_link', 'trunk', 'trunk_link', 'unclassified'] with a name tag whose street_key equals the query street_key; last version <= 30/06/2025; element ids of Data 07 and of the OSM diff set are excluded",
+    "unique_candidate": "answered as in A2 (OK_UNIQUE) by every system",
+    "usable_ward": "new polygon QUALIFIED in P1 and every candidate old polygon present; max overlap among old wards of a district <= 0.05; union of candidate old polygons covers >= 0.9 of the new polygon; pure-merge wards: |sum(old)/new - 1| <= 0.25; an unusable ward makes the geometry rules abstain (no guess)"
+  },
+  "grids": {
+    "T2-GEO-FULL": [
+      {
+        "buffer": 0,
+        "min_len": 10.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 0,
+        "min_len": 10.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 0,
+        "min_len": 10.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 0,
+        "min_len": 10.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 0,
+        "min_len": 10.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 0,
+        "min_len": 10.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0,
+        "tau": 1.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0,
+        "tau": 0.5
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0,
+        "tau": 0.6
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0,
+        "tau": 0.7
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0,
+        "tau": 0.8
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0,
+        "tau": 0.9
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0,
+        "tau": 1.0
+      }
+    ],
+    "T2-GEO-GEOM": [
+      {
+        "buffer": 0,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0
+      }
+    ],
+    "T2-GEO-INDEX+GEOM": [
+      {
+        "buffer": 0,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 0,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 0,
+        "min_len": 100.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 25,
+        "min_len": 100.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 50,
+        "min_len": 100.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 10.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 30.0
+      },
+      {
+        "buffer": 100,
+        "min_len": 100.0
+      }
+    ],
+    "T2-GEO-XWALK-SCORE": [
+      {
+        "tau": 0.5
+      },
+      {
+        "tau": 0.6
+      },
+      {
+        "tau": 0.7
+      },
+      {
+        "tau": 0.8
+      },
+      {
+        "tau": 0.9
+      },
+      {
+        "tau": 1.0
+      }
+    ]
+  },
+  "improvement_criterion": {
+    "status": "DECLARED_BEFORE_SCORING",
+    "text": "IMPROVED if, on pooled out-of-fold numbers (K=5 clusters), a system has (a) fewer silent errors than ABSTAIN with answered >= 260/600 (coverage >= 0.433) and the cluster CI (k=23) of the paired delta in silent errors excludes 0, or (b) more answered than ABSTAIN with silent errors <= 24 and the cluster CI of the paired delta in coverage excludes 0.  Better on the point estimate with a CI containing 0 is INDISTINGUISHABLE.  Anything else is NOT_IMPROVED.  McNemar is reference only."
+  },
+  "input_sha256": {
+    "data/interim/osm/osm_old_snapshot_full.csv": "f5dbea0d7315a7514a9d4259607e0c41293ca39e947b7db33f578c3843ee4a86",
+    "data/processed/benchmark/07_bidirectional_pairs_verified.csv": "3f11b0d02a05922662613c460014da34f89def7da1e7e1ba6ef496aa369245fc",
+    "data/processed/osm/osm_real_bidirectional_pairs.csv": "ffd2cfe34292ccd31f5025cadc785281aa6046fb779fbfbb6808cd92475df1a5",
+    "data/raw/osm/vietnam-internal.osh.pbf": "3371669670769e224b3ab0c37992e4d0500bdc0bbab4c03d7833238fbcb300da"
+  },
+  "interim_sha256": {
+    "build_report.json": "87c33585538bf61b2554e7014d018ce49d3ff99248b3a312429a990df1da9525",
+    "old_wards.csv": "066d05c0089422406e6f24bbbf7551446854683299ec7922aa48dc8d1af3e7bb"
+  },
+  "interim_streets_buildings_sha256": {
+    "buildings_bbox.npy": "8b302d821b373fc5934bfdd51918f01339519cb22f69b51c4501bdc223e3ff1b",
+    "streets.csv": "8fc42be7ffb600f3c3683539232d28040eb46e745b6f493f18e90a68578de9e3"
+  },
+  "max_rss_gb": 0.43,
+  "output_sha256": {
+    "metrics.json": "b8e3d1c2266a1235f4c42caf49479ee94f9bf4b12bf1544dc67f23ece7d68925",
+    "predictions.jsonl": "98dbfe5ea8d1f5430ac2437412840df8e43929f80e3d34372351172183edae5d",
+    "tables/t2g_cause_counts.csv": "89e0e3a58df8fa8b6e2af980d43eb29ad553f35dd3979aef6e57789aee3ab62a",
+    "tables/t2g_complement_assumption.csv": "fb4eeb56cc56a687f8187f9d92b8a5669fbee66bb3dec5f66adaab83fbf3b21a",
+    "tables/t2g_complement_split.csv": "fa8244180fcbf4b866ae680d584b9cc34d4c07c4ff8d48c8c596e4994ed108ef",
+    "tables/t2g_complement_wards.csv": "678d992b706a5b97ddb8fede460b9b2cc75836b00f1f8ee1fc56942c3a4f080a",
+    "tables/t2g_error_analysis.csv": "457f4261704db0b1c6de271c48cfdc2410316989a939648c02a11254915f7eeb",
+    "tables/t2g_folds.csv": "52f1105a5f0a6e4a31293f9edcdafde82949ed1e33f7ad3a347bddc5d610a2af",
+    "tables/t2g_gate_clusters.csv": "8e2e39c8ee66c938e5ef9b452ea2b61f9a28866d4419f2e864cca623de2b8625",
+    "tables/t2g_gate_summary.csv": "a9bcfcc059309b63d10e61c1affe307c9b08241b134a39a4e90f457f33b21c83",
+    "tables/t2g_gold_point_in_polygon.csv": "786425b83baf59990e7f456e55ea15930a4f08a193f65aa6b3358068e76e75a6",
+    "tables/t2g_main.csv": "282695602993813a87ec34a23f288ca6a6629ed085bbdf5353519923d470b88a",
+    "tables/t2g_metrics.csv": "2d367a20d599bc35f5f0991dccc35d88afba5bf58c8a511573383c17afda39fd",
+    "tables/t2g_old_polygons.csv": "0000def407be8840374f43885de5985c4a4f60fda0dc3617f3fd22822fa09737",
+    "tables/t2g_paired_vs_abstain.csv": "bbbcb6c0ca97967ff37d3d1a26353a5fae236ed73b444685fa2f4a4c600a43cd",
+    "tables/t2g_risk_coverage.csv": "1220d35a0c2fea7894495f835a037d2813bca5fac4966c2b43c4997556bacf4c",
+    "tables/t2g_selection_log.csv": "58a4b00bbc5ebb8fead835b54501dfb77d67bed1aef8db9f052f49659255973e",
+    "tables/t2g_verdicts.csv": "b875f88a02dc5235407692df075666053d973dc84d57f80ad9d668882195cd7d"
+  },
+  "p1_inputs_sha256": {
+    "data/interim/osm/boundaries_s4_v3/element_points.csv": "3c234c9ad6eb3bc78ac9c62b3f9f8cf0d8398accce936c3947d503003ed99915",
+    "data/interim/osm/boundaries_s4_v3/ward_relations.csv": "2debd81c5b49736bc8397346442c5b5a26a37df1663238bc8f101c1642d522ea",
+    "data/processed/evaluation/sprint04/t2_spatial_20261102_v3/tables/polygon_quality_units.csv": "9d3c8f89af0e7f78c0dca047f6d4feb788a22450aa4a4ccb0c1486eb64f4c3ed"
+  },
+  "python": "3.14.4",
+  "reporting": {
+    "ci": "cluster bootstrap percentile B=10000 seed=20261014",
+    "main_filter": "L2",
+    "sensitivity_filters": [
+      "L1",
+      "L3"
+    ]
+  },
+  "reproduction_of_report_33_41": {
+    "ABSTAIN@L1": {
+      "expected": [
+        261,
+        null,
+        25
+      ],
+      "observed": [
+        261,
+        236,
+        25
+      ],
+      "ok": true
+    },
+    "ABSTAIN@L3": {
+      "expected": [
+        210,
+        null,
+        23
+      ],
+      "observed": [
+        210,
+        187,
+        23
+      ],
+      "ok": true
+    },
+    "T2-LOOKUP-DEFAULT-MAIN@NA": {
+      "expected": [
+        600,
+        46,
+        554
+      ],
+      "observed": [
+        600,
+        46,
+        554
+      ],
+      "ok": true
+    },
+    "T2-LOOKUP-STRICT@NA": {
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-ABSTAIN@L2": {
+      "expected": [
+        260,
+        236,
+        24
+      ],
+      "observed": [
+        260,
+        236,
+        24
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-HN-ABSTAIN@L2": {
+      "expected": [
+        344,
+        285,
+        59
+      ],
+      "observed": [
+        344,
+        285,
+        59
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-MAIN@L2": {
+      "expected": [
+        600,
+        336,
+        264
+      ],
+      "observed": [
+        600,
+        336,
+        264
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-STRONG@L2": {
+      "expected": [
+        144,
+        130,
+        14
+      ],
+      "observed": [
+        144,
+        130,
+        14
+      ],
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L1": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L2": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L3": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    }
+  },
+  "rows_out": {
+    "predictions": 25200,
+    "table:t2g_cause_counts": 5,
+    "table:t2g_complement_assumption": 12,
+    "table:t2g_complement_split": 12,
+    "table:t2g_complement_wards": 18,
+    "table:t2g_error_analysis": 28,
+    "table:t2g_folds": 46,
+    "table:t2g_gate_clusters": 23,
+    "table:t2g_gate_summary": 15,
+    "table:t2g_gold_point_in_polygon": 24,
+    "table:t2g_main": 42,
+    "table:t2g_metrics": 112,
+    "table:t2g_old_polygons": 3,
+    "table:t2g_paired_vs_abstain": 252,
+    "table:t2g_risk_coverage": 14,
+    "table:t2g_selection_log": 336,
+    "table:t2g_verdicts": 39
+  },
+  "rule_versions": {
+    "t2_geo_reverse": "t2-geo-reverse-v1",
+    "t2_lookup": "t2-lookup-v1",
+    "t2_reverse": "t2-reverse-v1",
+    "t2_reverse_v2": "t2-reverse-v2"
+  },
+  "script_version": "92_run_t2_geo_reverse v3 (v1 rule; --complement = v2; --gadm = v3)",
+  "selection": {
+    "folds": {
+      "K_main": 5,
+      "K_sensitivity": 23,
+      "cluster_sizes": {
+        "00004": 350,
+        "00070": 90,
+        "00190": 1,
+        "09169": 26,
+        "09187": 57,
+        "09190": 27,
+        "09247": 7,
+        "09265": 11,
+        "09286": 5,
+        "09295": 1,
+        "09301": 1,
+        "09325": 3,
+        "09367": 7,
+        "09370": 1,
+        "09379": 1,
+        "09385": 3,
+        "09427": 1,
+        "26968": 1,
+        "27004": 1,
+        "27058": 1,
+        "27094": 3,
+        "27169": 1,
+        "27418": 1
+      },
+      "main_fold_of_cluster": {
+        "00004": 0,
+        "00070": 1,
+        "00190": 4,
+        "09169": 4,
+        "09187": 2,
+        "09190": 3,
+        "09247": 3,
+        "09265": 4,
+        "09286": 4,
+        "09295": 4,
+        "09301": 3,
+        "09325": 4,
+        "09367": 3,
+        "09370": 3,
+        "09379": 3,
+        "09385": 3,
+        "09427": 4,
+        "26968": 3,
+        "27004": 4,
+        "27058": 4,
+        "27094": 3,
+        "27169": 3,
+        "27418": 4
+      },
+      "method": "largest-first greedy balancing of whole MaPhuongXaMoi clusters (A7)",
+      "seed": 20261103
+    },
+    "no_selection_on": "held-out fold; Sprint 3 test (not touched)",
+    "objective": {
+      "status": "DECLARED_BEFORE_SCORING",
+      "text": "Same as A7: on the training clusters minimise silent errors subject to coverage >= min(0.40, ABSTAIN coverage on the same training rows); ties -> more answered rows, then earlier position in the declared grid; if no combo meets the floor take the combo with most answered rows."
+    }
+  },
+  "source_sha256": {
+    "scripts/86_run_t2_reverse.py": "1fe971d67f8d86a3754bad998bc4aa76a4df67921beb4e6fed2fb443ed205cac",
+    "scripts/91_run_t2_reverse_v2.py": "f294fce45db331580832ff743ea0ea3a31e80560041ccc09487f1b59bc6762d2",
+    "scripts/92_run_t2_geo_reverse.py": "d9c274bb21419bc868c417790c1c438ea0499b9b144a6211917b39fce7090b3e",
+    "src/data/osm_boundaries.py": "bac5225db5bdfdabe864406819b9627f019eb84e0f9c7204670621140ce17028",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_geo_reverse.py": "a14938cb7bb8450ae8dec838c661ffabb5a4e3281a941ff79e85819de4d97f57",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_reverse.py": "9ae9bd05b848ae3dad1ccd02486d3e15fbc3eb63f1fa4ed8dea27f28e1da7f68",
+    "src/evaluation/t2_reverse_v2.py": "911cbfa16140bb299b6582ef286f5d6242d6e28a44e23e9dc461355865b48bd7",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80"
+  },
+  "stage": "completed",
+  "systems_declared": {
+    "T2-GEO-FULL": "ABSTAIN answer -> else GEOM -> else XWALK-SCORE",
+    "T2-GEO-GEOM": "highway ways of the query street (street_key, OSM state 30/06/2025) clipped to the new ward polygon buffered by b; the candidate old ward counts as touched when the clipped street inside candidate.buffer(b) is >= min_len metres; exactly one touched candidate answers, else abstain",
+    "T2-GEO-INDEX+GEOM": "ABSTAIN answer kept; otherwise GEOM; ABSTAIN and GEOM answering different units -> abstain",
+    "T2-GEO-XWALK-ARGMAX": "reference: always answers the candidate with most buildings (ties/no buildings -> DEFAULT-MAIN order), to isolate the value of building weights vs DEFAULT-MAIN 0.077",
+    "T2-GEO-XWALK-SCORE": "share = buildings in (candidate old polygon ∩ new polygon) / buildings in the new ward over candidates; answer the top candidate iff share >= tau and no tie",
+    "T2-REV2-ABSTAIN": "A2 ABSTAIN reference (index only)"
+  },
+  "version": {
+    "complement_mode": true,
+    "complement_rule": {
+      "assumption": "the old wards feeding a new ward cover it; measured on wards with complete polygons (t2g_complement_assumption), not assumed",
+      "construction": "exactly one candidate without polygon and all others valid: new ward polygon minus the union of (other candidates ∩ new ward); two or more missing: not built",
+      "flags": "COMPLEMENT on rows of such wards; COMPLEMENT_USED on answers resting on geometry there",
+      "gate": "unchanged: >= 0.3 of rows with a usable ward, complement counted",
+      "rule_version": "t2-geo-reverse-complement-v1",
+      "status": "DECLARED_BEFORE_SCORING",
+      "valid_iff": {
+        "area_km2_min": 0.01,
+        "largest_piece_share_min": 0.8,
+        "present_district_overlap_max": 0.05,
+        "present_overlap_inside_ward_max": 0.05,
+        "share_of_new_min": 0.01
+      }
+    },
+    "gadm_mode": true,
+    "version_reason": "v1 and v2 stopped at the feasibility gate (0/600 and 91/600 rows with usable old polygons) because the OSM full-history file lacks or lost many old ward relations.  v3 (owner decision 17) takes the OLD ward polygons from GADM 4.1 level 3 (2022, independent of the OSM tags behind the Data 07 labels) matched to edges.csv keys by exact names; the v2 complement rule and thresholds are kept; street buffers and the coverage buffer are widened (declared) because two independently drawn boundary sets differ by tens of metres.  v1 and v2 are untouched"
+  }
+}

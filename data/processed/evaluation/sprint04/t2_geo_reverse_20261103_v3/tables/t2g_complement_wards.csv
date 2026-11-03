@@ -1,0 +1,19 @@
+﻿new_ward_code,rows,missing_candidate,status,area_km2,share_of_new,largest_piece_share,present_overlap_in_ward,present_district_overlap_max,used
+00190,1,hà nội|quận đống đa|phường văn miếu quốc tử giám,VALID,0.065976,0.035814,1.000000,0.000000,0.000000,True
+09169,26,bắc ninh|thành phố bắc ninh|phường kim chân,VALID,4.317127,0.321802,0.991843,0.000000,0.000000,True
+09187,57,,MISSING_NOT_ONE,,,,,0.000000,False
+09247,7,,MISSING_NOT_ONE,,,,,0.000000,False
+09265,11,,MISSING_NOT_ONE,,,,,0.000000,False
+09286,5,bắc ninh|thành phố bắc ninh|phường nam sơn,VALID,11.737541,0.632223,0.998747,0.000000,0.000000,True
+09295,1,,MISSING_NOT_ONE,,,,,0.000000,False
+09301,1,bắc ninh|thị xã quế võ|phường phù lương,VALID,8.063202,0.295612,0.949053,0.000000,0.000000,True
+09367,7,bắc ninh|thành phố từ sơn|phường phù chẩn,VALID,5.914413,0.289731,0.978746,0.000000,0.000000,True
+09370,1,,MISSING_NOT_ONE,,,,,0.000000,False
+09379,1,,MISSING_NOT_ONE,,,,,0.000000,False
+09427,1,,MISSING_NOT_ONE,,,,,0.000000,False
+26968,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27004,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27058,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27094,3,,MISSING_NOT_ONE,,,,,0.000000,False
+27169,1,,MISSING_NOT_ONE,,,,,0.000000,False
+27418,1,,MISSING_NOT_ONE,,,,,0.000000,False

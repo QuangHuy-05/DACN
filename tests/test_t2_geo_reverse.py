@@ -238,5 +238,79 @@ class ComplementTest(unittest.TestCase):
         self.assertAlmostEqual(G.new_ward_coverage(self.NEW, [box(-0.01, -0.01, 0.01, 0.03)]), 0.5, places=2)
 
 
+def gpkg_blob(geom, envelope=True, empty=False):
+    import struct
+
+    flags = 0x01 | (0x02 if envelope else 0x00) | (0x10 if empty else 0x00)
+    header = b"GP" + bytes([0, flags]) + struct.pack("<i", 4326)
+    if envelope:
+        minx, miny, maxx, maxy = geom.bounds
+        header += struct.pack("<4d", minx, maxx, miny, maxy)
+    return header + (b"" if empty else shapely.to_wkb(geom))
+
+
+class GadmTest(unittest.TestCase):
+    def test_parser_reads_blobs_with_and_without_envelope(self):
+        poly = box(0.0, 0.0, 1.0, 2.0)
+        for envelope in (True, False):
+            got = G.parse_gpkg_geometry(gpkg_blob(poly, envelope))
+            self.assertTrue(got.equals(poly))
+
+    def test_parser_empty_and_bad_blobs(self):
+        self.assertIsNone(G.parse_gpkg_geometry(gpkg_blob(box(0, 0, 1, 1), envelope=False, empty=True)))
+        with self.assertRaises(ValueError):
+            G.parse_gpkg_geometry(b"XX" + bytes(6))
+
+    @staticmethod
+    def grow(n1, n2, n3, t3):
+        return {"NAME_1": n1, "NAME_2": n2, "NAME_3": n3, "TYPE_3": t3}
+
+    def test_exact_match_ignores_district_type_prefix_only(self):
+        rows = [self.grow("Hà Nội", "Ba Đình", "Đội Cấn", "Phường"), self.grow("Hà Nội", "Ba Đình", "Kim Mã", "Phường")]
+        keys = [("hà nội", "quận ba đình", "phường đội cấn"), ("hà nội", "quận ba đình", "phường văn miếu"),
+                ("hà nội", "quận ba đình", "xã kim mã")]
+        got = G.match_edge_keys_to_gadm(keys, rows)
+        self.assertEqual(got[keys[0]].status, G.RESOLVED)
+        self.assertEqual(got[keys[0]].index, 0)
+        self.assertEqual(got[keys[1]].status, "UNRESOLVED_NOT_IN_GADM")
+        self.assertEqual(got[keys[2]].status, "UNRESOLVED_NOT_IN_GADM")  # unit type is part of the exact name
+
+    def test_ambiguous_and_shared_rows_are_unresolved(self):
+        dup = [self.grow("Hà Nội", "Ba Đình", "Đội Cấn", "Phường")] * 2
+        key = ("hà nội", "quận ba đình", "phường đội cấn")
+        self.assertEqual(G.match_edge_keys_to_gadm([key], dup)[key].status, "UNRESOLVED_AMBIGUOUS_GADM")
+        one = [self.grow("Hà Nội", "Tân Phú", "An Bình", "Phường")]
+        k1 = ("hà nội", "quận tân phú", "phường an bình")
+        k2 = ("hà nội", "huyện tân phú", "phường an bình")  # both edges keys reduce to the same GADM key
+        got = G.match_edge_keys_to_gadm([k1, k2], one)
+        self.assertEqual({got[k1].status, got[k2].status}, {"UNRESOLVED_SHARED_GADM_ROW"})
+
+    def test_province_prefix_is_handled_like_edges_csv(self):
+        rows = [self.grow("Hà Nội", "Ba Đình", "Đội Cấn", "Phường")]
+        key = ("hà nội", "quận ba đình", "phường đội cấn")  # province_key already drops 'Thành phố'
+        self.assertEqual(G.match_edge_keys_to_gadm([key], rows)[key].status, G.RESOLVED)
+
+    def test_profile_switch_changes_grids_and_restores(self):
+        base = len(G.param_grid(G.SYS_GEOM))
+        G.use_profile("gadm")
+        try:
+            self.assertEqual(G.buffers(), G.BUFFERS_M_GADM)
+            self.assertEqual(len(G.param_grid(G.SYS_GEOM)), len(G.BUFFERS_M_GADM) * len(G.MIN_LEN_M))
+            for family, params in G.fixed_points().items():
+                self.assertIn(params, G.param_grid(family))
+        finally:
+            G.use_profile("osm")
+        self.assertEqual(len(G.param_grid(G.SYS_GEOM)), base)
+
+    def test_coverage_buffer_absorbs_a_boundary_offset(self):
+        new = box(0.0, 0.0, 0.02, 0.02)
+        shifted = box(0.0005, 0.0, 0.0205, 0.02)  # ~55 m offset on the left edge
+        strict = G.new_ward_quality(new, {"a": shifted}, {"a": 0.0}, False)
+        self.assertEqual(strict.status, "QUALIFIED")  # offset too small to matter for 90% coverage
+        gap = box(0.0, 0.0, 0.0175, 0.02)  # leaves 12.5% uncovered
+        self.assertEqual(G.new_ward_quality(new, {"a": gap}, {"a": 0.0}, False).status, "NEW_NOT_COVERED")
+        self.assertEqual(G.new_ward_quality(new, {"a": gap}, {"a": 0.0}, False, 0.003).status, "QUALIFIED")
+
+
 if __name__ == "__main__":
     unittest.main()

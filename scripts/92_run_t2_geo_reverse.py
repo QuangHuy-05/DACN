@@ -45,11 +45,23 @@ OSM_PBF = Path("data/raw/osm/vietnam-internal.osh.pbf")
 P1_INTERIM = Path("data/interim/osm/boundaries_s4_v3")
 P1_RUN = Path("data/processed/evaluation/sprint04/t2_spatial_20261102_v3")
 INTERIM = Path("data/interim/osm/geo_reverse_s4_v1")
+INTERIM_V3 = Path("data/interim/osm/geo_reverse_s4_v3")
+GADM_GPKG = Path("data/raw/gadm/gadm41_VNM.gpkg")
+GADM_SOURCE = Path("data/raw/gadm/SOURCE.md")
+GADM_EXPECTED_SHA256 = "f0a9d7df28fa6057c20c0cf029a2619ab2a5dc20cfe7433cdbae925aaf697e41"
+GADM_EXPECTED_ROWS = 11163
+DEFAULT_OUT_V3 = Path("data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3")
 INTERIM_DIAG = Path("data/interim/osm/geo_reverse_s4_v1_diag_ignore_deletions")
 DEFAULT_OUT = Path("data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v1")
-SCRIPT_VERSION = "92_run_t2_geo_reverse v2 (v1 rule plus --complement)"
+SCRIPT_VERSION = "92_run_t2_geo_reverse v3 (v1 rule; --complement = v2; --gadm = v3)"
 DEFAULT_OUT_V2 = Path("data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v2")
 USABLE_STATUSES = ("QUALIFIED", "QUALIFIED_COMPLEMENT")
+VERSION_REASON_V3 = (
+    "v1 and v2 stopped at the feasibility gate (0/600 and 91/600 rows with usable old polygons) because the OSM full-history "
+    "file lacks or lost many old ward relations.  v3 (owner decision 17) takes the OLD ward polygons from GADM 4.1 level 3 "
+    "(2022, independent of the OSM tags behind the Data 07 labels) matched to edges.csv keys by exact names; the v2 complement "
+    "rule and thresholds are kept; street buffers and the coverage buffer are widened (declared) because two independently "
+    "drawn boundary sets differ by tens of metres.  v1 and v2 are untouched")
 VERSION_REASON = (
     "v1 (t2_geo_reverse_20261103_v1) stopped at the feasibility gate: 0/600 rows had a complete old-polygon set, three "
     "clusters (441 rows) each missing exactly one candidate (Phường Đồng Xuân, Phường Văn Miếu Quốc Tử Giám).  v2 keeps "
@@ -102,10 +114,14 @@ class GeoRun:
         self.base = self.v2.base
         self.out = self.base.out
         self.diag = bool(getattr(args, "diagnostic_ignore_deletions", False))
-        self.complement_mode = bool(getattr(args, "complement", False))
+        self.complement_mode = bool(getattr(args, "complement", False)) or bool(getattr(args, "gadm", False))
         self.comp: dict[str, tuple] = {}  # code -> (missing candidate key, G.Complement) for VALID complements
         self.comp_attempts: dict[str, tuple] = {}
-        self.interim = REPO / (INTERIM_DIAG if self.diag else INTERIM)
+        self.gadm_mode = bool(getattr(args, "gadm", False))
+        if self.gadm_mode:
+            G.use_profile("gadm")
+        self.base_interim = REPO / INTERIM  # OSM streets and buildings (v1 build), reused by v2 and v3
+        self.interim = REPO / (INTERIM_V3 if self.gadm_mode else INTERIM_DIAG if self.diag else INTERIM)
         self.log: list[dict] = []
 
     def step(self, name: str, status: str, **info) -> None:
@@ -202,6 +218,42 @@ class GeoRun:
             "note": "data/interim is gitignored; polygons and coordinates never copied to data/processed"})
         self.step("build_buildings", "DONE", total=int(len(b_ids)), in_bbox=int(box.sum()))
 
+    def build_interim_gadm(self) -> None:
+        """GADM 4.1 ADM_ADM_3 rows matched to edges.csv old keys; matched polygons go to the (gitignored) interim dir."""
+        if not (self.base_interim / "streets.csv").exists():
+            raise FileNotFoundError("OSM streets/buildings cache missing; run the v1 build first")
+        gpkg = REPO / GADM_GPKG
+        sha = RR.sha256_file(gpkg)
+        if sha != GADM_EXPECTED_SHA256:
+            raise ValueError(f"GADM sha256 mismatch: {sha}")
+        rows = G.read_gadm_adm3(gpkg)
+        if len(rows) != GADM_EXPECTED_ROWS:
+            raise ValueError(f"GADM ADM_ADM_3 rows {len(rows)} != {GADM_EXPECTED_ROWS}")
+        edge_keys = {e.old_key for e in self.base.table.edges}
+        match = G.match_edge_keys_to_gadm(edge_keys, rows)
+        key_of_row = {m.index: k for k, m in match.items() if m.status == G.RESOLVED}
+        self.interim.mkdir(parents=True, exist_ok=False)
+        out_rows = []
+        for i, row in enumerate(rows):
+            geom = row["geometry"]
+            valid = geom is not None and geom.is_valid and not geom.is_empty and geom.geom_type in ("Polygon", "MultiPolygon")
+            key = key_of_row.get(i)
+            out_rows.append({
+                "relation_id": row["GID_3"], "name": f"{row['TYPE_3']} {row['NAME_3']}", "timestamp": "GADM 4.1 (2022)",
+                "status": B.STATUS_BUILT if valid else B.STATUS_INVALID, "detail": "",
+                "resolution": G.RESOLVED if key else "UNRESOLVED_GADM_ROW_UNMATCHED",
+                "basis": "GADM_EXACT_NAME" if key else "", "cause": "", "key": "|".join(key) if key else "",
+                "area_km2": B.area_km2(geom) if (key and valid) else "",
+                "wkb_hex": geom.wkb_hex if (key and valid) else ""})
+        RR.write_csv(self.interim / "old_wards.csv", out_rows, list(out_rows[0]))
+        by_status = Counter(m.status for m in match.values())
+        RR.dump_json(self.interim / "build_report.json", {
+            "created_at": RR.now_iso(), "gadm_sha256": sha, "gadm_rows": len(rows), "edge_old_keys": len(edge_keys),
+            "edge_key_match_status": dict(by_status),
+            "gadm_rows_invalid_geometry": sum(1 for r in out_rows if r["status"] != B.STATUS_BUILT),
+            "note": "GADM terms: academic use, no redistribution; polygons only in data/interim (gitignored)"})
+        self.step("build_gadm", "DONE", edge_keys=len(edge_keys), **dict(by_status))
+
     def new_polygons_for_data07(self) -> dict:
         """code -> shapely polygon (new wards of Data 07) from the P1 interim output (read only)."""
         import shapely
@@ -225,9 +277,9 @@ class GeoRun:
                 self.old_poly[key] = shapely.from_wkb(bytes.fromhex(r["wkb_hex"]))
                 self.old_info[key] = r
         self.lines: dict[str, list] = defaultdict(list)
-        for r in read_rows(self.interim / "streets.csv"):
+        for r in read_rows(self.base_interim / "streets.csv"):
             self.lines[r["street_key"]].append(shapely.from_wkb(bytes.fromhex(r["wkb_hex"])))
-        self.buildings = np.load(self.interim / "buildings_bbox.npy")
+        self.buildings = np.load(self.base_interim / "buildings_bbox.npy")
         self.new_poly = self.new_polygons_for_data07()
         quality = {r["code"]: r["quality"] for r in read_rows(REPO / P1_RUN / "tables" / "polygon_quality_units.csv")}
         self.p1_new_quality = quality
@@ -293,7 +345,7 @@ class GeoRun:
                 recs = [(r, res) for r, res, f in zip(sysd["rec"], sysd["res"], flagged) if f == want]
                 answered = [r for r, _ in recs if r["answered"]]
                 rows.append({"system": name, "subset": label, "rows": len(recs), "answered": len(answered),
-                             "correct": sum(r["correct"] for r in answered), "silent_errors": sum(r["silent"] for r in recs),
+                             "correct": sum(r["correct"] for r in answered), "silent_errors": sum(r["silent"] for r, _ in recs),
                              "answers_using_complement": sum(1 for r, res in recs if res.flags.get("COMPLEMENT_USED")),
                              "silent_errors_using_complement": sum(1 for r, res in recs
                                                                    if r["silent"] and res.flags.get("COMPLEMENT_USED"))})
@@ -322,9 +374,10 @@ class GeoRun:
             polys = {c.key: self.old_poly.get(c.key) for c in cands}
             pure = bool(edges_of_code[code]) and all(e.merge_form == G.PURE_MERGE_FORM for e in edges_of_code[code])
             new_poly = self.new_poly.get(code) if self.p1_new_quality.get(code) == "QUALIFIED" else None
-            q = G.new_ward_quality(new_poly, polys, self.overlap, pure)
+            cov_deg = G.GADM_COVERAGE_BUFFER_M / 111_320 if self.gadm_mode else 0.0
+            q = G.new_ward_quality(new_poly, polys, self.overlap, pure, cov_deg)
             if self.complement_mode and q.status == "INCOMPLETE_OLD_POLYGONS":
-                key, comp = G.complement_for(new_poly, polys)
+                key, comp = G.complement_for(new_poly, polys, cov_deg)
                 present_overlap = max((self.overlap.get(k, 0.0) for k, g in polys.items() if g is not None), default=0.0)
                 self.comp_attempts[code] = (key, comp, present_overlap)
                 if comp.status == G.COMPLEMENT_VALID and present_overlap <= G.OLD_OVERLAP_MAX:
@@ -432,7 +485,7 @@ class GeoRun:
         polys = self.cand_polys(code, cands)
         new_poly = self.new_poly[code]
         lines = self.lines.get(street, []) if street else []
-        lengths, totals, near = G.street_lengths(lines, new_poly, polys, G.BUFFERS_M)
+        lengths, totals, near = G.street_lengths(lines, new_poly, polys, G.buffers())
         counts = G.building_counts(self.buildings, new_poly, polys)
         comp_key = self.comp[code][0] if code in self.comp else None
         return G.GeoEvidence(True, "", len(lines), near, lengths, totals, counts, sum(counts.values()), comp_key)
@@ -502,7 +555,7 @@ class GeoRun:
             self._store(leak, V.SYS_ABSTAIN, [V.rule_abstain(ev) for ev in evs], None, "reference")
             self._store(leak, G.SYS_XWALK_ARGMAX, [G.apply_family(ev, ge, G.SYS_XWALK_ARGMAX, {}) for ev, ge in zip(evs, ges)],
                         None, "reference_always_answers")
-            for fam, params in G.FIXED_POINTS.items():
+            for fam, params in G.fixed_points().items():
                 self._store(leak, fam + "-FIXED", [G.apply_family(ev, ge, fam, params) for ev, ge in zip(evs, ges)], None, "fixed")
             for k, suffix in ((K_MAIN, ""), (K_SENS, f"@LOCO{K_SENS}")):
                 res = self.oof(leak, k)
@@ -564,8 +617,8 @@ class GeoRun:
         rows = []
         main_silent = sum(r["silent"] for r in self.base.cells[(self.base.R.STREET_REV_MAIN, MAIN_LEAK)])
         evs, ges = self.v2.evidence[MAIN_LEAK], self.ges[MAIN_LEAK]
-        fp = G.FIXED_POINTS[G.SYS_FULL]
-        for family, label in ((G.SYS_XWALK, "XWALK-SCORE tau sweep"), (G.SYS_FULL, "FULL tau sweep (buffer 10 m, min 30 m)")):
+        fp = G.fixed_points()[G.SYS_FULL]
+        for family, label in ((G.SYS_XWALK, "XWALK-SCORE tau sweep"), (G.SYS_FULL, "FULL tau sweep (fixed buffer and min length)")):
             for tau in (*G.TAU_X, 0.0):
                 params = {"tau": tau} if family == G.SYS_XWALK else {**fp, "tau": tau}
                 recs = []
@@ -611,7 +664,7 @@ class GeoRun:
     def error_rows(self) -> tuple[list[dict], list[dict]]:
         import shapely
 
-        ref = G.FIXED_POINTS[G.SYS_GEOM]
+        ref = G.fixed_points()[G.SYS_GEOM]
         pts = self.data07_points()
         abst = self.systems[(MAIN_LEAK, V.SYS_ABSTAIN)]["rec"]
         a_err = {i for i, r in enumerate(abst) if r["silent"]}
@@ -635,7 +688,7 @@ class GeoRun:
                 "in_abstain_errors": i in a_err, "n_candidates": len(ev.decision.candidates),
                 "cause_reference_geom": self.cause(i, None, ref),
                 "lines_any": ge.n_lines_any, "lines_near": ge.n_lines_near,
-                "street_m_in_ward_b10": round(ge.totals.get(10, 0.0), 1),
+                "street_m_in_ward_at_fixed_buffer": round(ge.totals.get(G.fixed_points()[G.SYS_GEOM]["buffer"], 0.0), 1),
                 "gold_has_polygon": gold in self.old_poly, "data07_point_in_gold_polygon": in_gold,
                 "buildings_in_ward": ge.total_count,
                 "gold_building_share": round(ge.counts.get(gold, 0) / ge.total_count, 4) if ge.total_count else None,
@@ -689,7 +742,7 @@ class GeoRun:
                 G.SYS_XWALK_ARGMAX: "reference: always answers the candidate with most buildings (ties/no buildings -> "
                                     "DEFAULT-MAIN order), to isolate the value of building weights vs DEFAULT-MAIN 0.077",
             },
-            "grids": {fam: G.param_grid(fam) for fam in G.FAMILIES}, "fixed_points": G.FIXED_POINTS,
+            "grids": {fam: G.param_grid(fam) for fam in G.FAMILIES}, "fixed_points": G.fixed_points(), "buffers_m": list(G.buffers()),
             "geometry_rules": {
                 "street": f"highway in {sorted(G.HIGHWAY_VALUES)} with a name tag whose street_key equals the query street_key; "
                           "last version <= 30/06/2025; element ids of Data 07 and of the OSM diff set are excluded",
@@ -712,7 +765,8 @@ class GeoRun:
             "reporting": {"main_filter": MAIN_LEAK, "sensitivity_filters": ["L1", "L3"],
                           "ci": f"cluster bootstrap percentile B={self.args.resamples} seed={CI_SEED}"},
             "feasibility_gate": gate["summary"],
-            "version": {"complement_mode": self.complement_mode, "version_reason": VERSION_REASON if self.complement_mode else None,
+            "version": {"complement_mode": self.complement_mode, "gadm_mode": self.gadm_mode,
+                        "version_reason": (VERSION_REASON_V3 if self.gadm_mode else VERSION_REASON if self.complement_mode else None),
                         "complement_rule": ({
                             "rule_version": G.COMPLEMENT_RULE_VERSION, "status": "DECLARED_BEFORE_SCORING",
                             "construction": "exactly one candidate without polygon and all others valid: new ward polygon minus the "
@@ -729,6 +783,19 @@ class GeoRun:
             "reproduction_of_report_33_41": repro, "a2_preflight": preflight,
             "input_sha256": {str(p): RR.sha256_file(REPO / p) for p in (RR.DATA07, RR.OSM_OLD_SNAPSHOT, RR.OSM_DIFF_PAIRS, OSM_PBF)},
             "interim_sha256": interim_hashes,
+            "interim_streets_buildings_sha256": {p.name: RR.sha256_file(p) for p in sorted(self.base_interim.glob("*"))
+                                                  if p.is_file() and p.name in ("streets.csv", "buildings_bbox.npy")},
+            "gadm": ({"file": str(GADM_GPKG), "sha256": RR.sha256_file(REPO / GADM_GPKG), "source_note": str(GADM_SOURCE),
+                      "layer": "ADM_ADM_3 (11,163 units, year 2022)",
+                      "terms": "academic use only, no redistribution; derived polygons only in data/interim; "
+                               "data/processed holds counts, unit codes and ID_Node only",
+                      "key_match": "NAME_1|NAME_2|TYPE_3 NAME_3 vs edges.csv province|district|ward: exact after NFC and "
+                                   "casefold, district type prefix removed, no fuzzy match, no alias, GADM polygons never merged",
+                      "boundary_tolerance": {"street_buffers_m": list(G.buffers()),
+                                             "coverage_buffer_m": G.GADM_COVERAGE_BUFFER_M,
+                                             "complement_present_buffer_m": G.GADM_COVERAGE_BUFFER_M},
+                      "independence": "GADM is independent of the OSM tags that produced the Data 07 labels; the NEW ward "
+                                      "polygons (P1) and the street geometry are still OSM"} if self.gadm_mode else None),
             "p1_inputs_sha256": {str(p): RR.sha256_file(REPO / p) for p in (P1_INTERIM / "ward_relations.csv",
                                                                            P1_INTERIM / "element_points.csv",
                                                                            P1_RUN / "tables" / "polygon_quality_units.csv")},
@@ -752,9 +819,9 @@ class GeoRun:
             return 2
         self.step("reproduce", "PASS", checks=len(checks) + len(repro))
         if not self.interim.exists():
-            self.build_interim()
+            (self.build_interim_gadm if self.gadm_mode else self.build_interim)()
         else:
-            self.step("interim", "REUSED", path=str(INTERIM))
+            self.step("interim", "REUSED", path=str(self.interim.relative_to(REPO)))
         if self.args.build_only:
             return 0
         self.load_geometry()
@@ -839,6 +906,8 @@ class GeoRun:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out-dir", type=Path, default=None, help="default: v1 dir, or the v2 dir with --complement")
+    parser.add_argument("--gadm", action="store_true",
+                        help="v3: old ward polygons from GADM 4.1 level 3 (implies --complement)")
     parser.add_argument("--complement", action="store_true",
                         help="v2 rule: complement polygon for exactly one missing candidate (declared before scoring)")
     parser.add_argument("--resamples", type=int, default=10_000)
@@ -847,7 +916,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="POST-HOC feasibility diagnostic with deletions before the cutoff ignored; never scores")
     args = parser.parse_args(argv)
     if args.out_dir is None:
-        args.out_dir = DEFAULT_OUT_V2 if args.complement else DEFAULT_OUT
+        args.out_dir = DEFAULT_OUT_V3 if args.gadm else DEFAULT_OUT_V2 if args.complement else DEFAULT_OUT
     return GeoRun(args).execute()
 
 

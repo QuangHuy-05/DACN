@@ -89,7 +89,7 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [38](38_intra_annotator_results.md) | Độ ổn định của một người gán, vòng 1 so với vòng 2 (30 mẫu). | F1 trùng span 0,835 [0,761; 0,902], T1 Kappa 0,891; Kappa token chưa đo được (2 span cắt giữa từ) |
 | [40](40_t1_abstain_results.md) | A6: T1-PIPE từ chối khi tên trùng hai hệ; prompt [17o](17o_agent_prompts_a6_a7.md). | Cải thiện theo tiêu chí trên dữ liệu sinh; test thật: mất 11 câu đúng, tránh 1 lỗi; không dùng làm mặc định |
 | [41](41_t2_reverse_v2_results.md) | A7: T2 mới→cũ chọn ngoài fold, dải số nhà, margin; prompt [17o](17o_agent_prompts_a6_a7.md). | NEGATIVE_RESULT: không hệ nào hơn ABSTAIN (24 lỗi im lặng) |
-| [42](42_t2_geo_reverse_results.md) | A8: T2 mới→cũ bằng hình học đường và crosswalk building; prompt [17p](17p_agent_prompt_a8_geo_reverse.md). | Dừng ở cổng khả thi (v1 0/600, v2 91/600 dòng đủ đa giác phường cũ); chưa chấm |
+| [42](42_t2_geo_reverse_results.md) | A8: T2 mới→cũ bằng hình học đường và crosswalk building; prompt [17p](17p_agent_prompt_a8_geo_reverse.md). | v1, v2 dừng ở cổng (OSM thiếu đa giác phường cũ); v3 với GADM 4.1: INDEX+GEOM độ phủ 0,433 → 0,630 với cùng 24 lỗi im lặng (IMPROVED ở L2, L1) |
 | [43](43_research_t2_new_to_old.md) | Research hướng cải thiện T2 mới→cũ (12 nhóm nguồn). | Hai hướng ưu tiên đã thử ở A8; cần nguồn ranh giới cũ ngoài OSM |
 | [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
 | [37](37_owner_task_guide_20261102.md) | Hướng dẫn từng bước các việc của chủ dự án (vòng 2, track, thu dữ liệu ngoài). | Tài liệu vận hành |

@@ -1,0 +1,6 @@
+﻿scope,cause,rows
+24 silent errors of ABSTAIN (L2),GEOM_MULTI_CANDIDATE_GOLD_TOUCHED,21
+24 silent errors of ABSTAIN (L2),WARD_INCOMPLETE_OLD_POLYGONS,3
+"silent errors of FULL (K=5 out of fold, L2)",GEOM_MULTI_CANDIDATE_GOLD_TOUCHED,24
+"silent errors of FULL (K=5 out of fold, L2)",GEOM_ONE_CANDIDATE_NOT_GOLD,1
+"silent errors of FULL (K=5 out of fold, L2)",WARD_INCOMPLETE_OLD_POLYGONS,3

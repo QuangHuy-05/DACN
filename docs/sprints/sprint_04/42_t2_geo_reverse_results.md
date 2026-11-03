@@ -1,6 +1,6 @@
-# Báo cáo 42 — A8 dừng ở cổng khả thi ở cả hai bản: v1 0/600 dòng đủ đa giác phường cũ, v2 (phần bù cho một ứng viên thiếu) 91/600 (15,2%) dưới ngưỡng 30%; chưa hệ nào được chấm
+# Báo cáo 42 — A8 v3 (đa giác phường cũ từ GADM 4.1): INDEX+GEOM nâng độ phủ từ 0,433 lên 0,630 với đúng 24 lỗi im lặng, đạt tiêu chí cải thiện ngoài fold, nhưng không sửa được lỗi nào trong 24 lỗi của A2; v1 và v2 dừng ở cổng
 
-**Báo cáo gồm hai phần: v1 (cổng, mục 1–8) và v2 (luật phần bù, Phần 2 ở cuối).** v1 giữ nguyên, không sửa, không xoá.
+**Báo cáo gồm ba phần: v1 (cổng, mục 1–8), v2 (luật phần bù, Phần 2) và v3 (đa giác cũ từ GADM 4.1, Phần 3 ở cuối, bản cho kết quả).** v1 và v2 giữ nguyên, không sửa, không xoá.
 
 Gói A8 (prompt [17p](17p_agent_prompt_a8_geo_reverse.md), ngày 03/11/2026). Đầu ra chính thức: `data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v1/` (`run_manifest.json` với `stage = STOPPED_AT_GATE`, bốn bảng khả thi). Chẩn đoán hậu nghiệm (chỉ đếm, không chấm): `..._v1_gate_diag/`. Hình học trung gian ở `data/interim/osm/geo_reverse_s4_v1/` và `..._diag_ignore_deletions/` (gitignored, không đưa vào `data/processed`).
 
@@ -126,3 +126,89 @@ python -m unittest discover -s tests
 ```
 
 - Bộ test (03/11/2026): 855 test, 847 PASS / 8 SKIP / 0 FAIL (826 trước + 29 test của `tests/test_t2_geo_reverse.py`, trong đó 7 test phần bù: một thiếu thì dựng đúng, hai thiếu không dựng, chồng nhau quá ngưỡng, vỡ vụn, rỗng/quá nhỏ, cờ `COMPLEMENT`, độ phủ).
+
+
+---
+
+# Phần 3 — v3: đa giác phường cũ từ GADM 4.1
+
+Run: `data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3/` (`stage = completed`, 171 giây, RSS 0,43 GiB). Hình học trung gian: `data/interim/osm/geo_reverse_s4_v3/` (gitignored). Lý do phiên bản ghi ở `run_manifest.json` (`version.version_reason`). Quyết định 17 của chủ dự án cho phép dùng GADM.
+
+**Nguồn và điều khoản.** GADM 4.1, lớp `ADM_ADM_3` (11.163 đơn vị, dữ liệu chốt năm 2022), `data/raw/gadm/gadm41_VNM.gpkg`, SHA-256 `f0a9d7df28fa6057c20c0cf029a2619ab2a5dc20cfe7433cdbae925aaf697e41` (ghi đủ vào manifest). Điều khoản (https://gadm.org/license.html): dùng học thuật và phi thương mại được phép, **không phát hành lại**. Vì vậy đa giác dẫn xuất chỉ ở `data/interim/`; `data/processed` chỉ chứa số tổng hợp, tên đơn vị hành chính công khai, mã phường và `ID_Node`, không có toạ độ hay hình học.
+
+## 3.1 Có cải thiện không
+
+**Có, theo đúng tiêu chí khai báo, nhưng chỉ về độ phủ và chỉ ở hệ INDEX+GEOM.** Trên số ngoài fold (K = 5 và LOCO 23 cho cùng số), bộ lọc rò rỉ L2:
+
+| Hệ | trả lời | đúng | lỗi im lặng | độ chính xác khi trả lời [CI cụm] | độ phủ | kết luận |
+|---|---|---|---|---|---|---|
+| ABSTAIN (A2, mốc) | 260 | 236 | 24 | 0,907 [0,828; 0,958] | 0,433 | — |
+| **INDEX+GEOM** | **378** | 354 | **24** | 0,936 [0,866; 0,952] | **0,630** | **IMPROVED** |
+| GEOM (chỉ hình học) | 217 | 212 | 5 | 0,976 [0,954; 1,000] | 0,361 | NOT_IMPROVED |
+| FULL (INDEX → GEOM → XWALK) | 347 | 319 | 28 | 0,919 [0,853; 0,938] | 0,578 | NOT_IMPROVED |
+| XWALK-SCORE | 73 | 42 | 31 | 0,575 | 0,121 | NOT_IMPROVED |
+| XWALK-ARGMAX (trả lời mọi dòng) | 600 | 356 | 244 | 0,593 | 1,000 | tham chiếu |
+
+Ghép cặp INDEX+GEOM so với ABSTAIN: Δ độ phủ **+0,197, CI cụm (k = 23) [0,061; 0,232]**, không chứa 0; Δ lỗi im lặng 0,000 [−0,005; 0,015]. Điều kiện (b) của tiêu chí (nhiều dòng trả lời hơn với lỗi im lặng ≤ 24, CI của Δ độ phủ không chứa 0) thỏa. Độ chính xác khi trả lời tăng từ 0,907 lên 0,936 nhưng hai khoảng tin cậy chồng nhau. GEOM chỉ còn 5 lỗi (so với 24) nhưng độ phủ thấp hơn mốc (Δ −0,072, CI [−0,320; 0,097]) nên không đạt (a) hay (b); Δ lỗi im lặng −0,032 có CI [−0,080; 0,000], chạm 0.
+
+**Độ nhạy theo bộ lọc rò rỉ.** L1: IMPROVED (379 trả lời, 25 lỗi so với 261, 25). L3 (loại cả 1.631 phần tử OSM diff): **NOT_IMPROVED** về điều kiện, 393 trả lời với 24 lỗi nhưng ABSTAIN-L3 chỉ có 23 lỗi, nên điều kiện "lỗi ≤ mốc" trượt đúng một lỗi, dù Δ độ phủ +0,305 CI [0,061; 0,464] không chứa 0.
+
+## 3.2 Cổng khả thi v3
+
+Khớp khóa cũ `edges.csv` ↔ GADM (khai báo trước): `NAME_1|NAME_2|TYPE_3 NAME_3`, chính xác sau NFC và casefold, bỏ tiền tố loại đơn vị cấp huyện khi so, không fuzzy, không alias, không hợp nhất đa giác GADM. Luật phần bù của v2 và các ngưỡng của nó giữ nguyên; thêm khai báo cho độ lệch biên giữa hai nguồn: buffer đường {0, 25, 50, 100} m (điểm cố định 50 m), buffer 50 m (xấp xỉ theo độ) cho hợp các ứng viên khi kiểm độ phủ và khi trừ phần bù.
+
+| Chỉ số | Giá trị |
+|---|---|
+| Khóa cũ của `edges.csv` khớp được GADM | 8.014 / 10.035 (79,9%); 2.021 không có trong GADM |
+| Đa giác GADM không hợp lệ; chồng nhau cùng huyện | 0 đa giác không hợp lệ; chồng nhau tối đa 0 |
+| Ứng viên của Data 07 có đa giác (theo cụm, 97 vị trí) | 54/97 (55,7%); 92 khóa khác nhau, 49 khớp |
+| Dòng đủ đa giác mọi ứng viên | 473/600 (78,8%) |
+| Dòng dùng được (kể cả 40 dòng nhờ phần bù ở `00190`, `09169`, `09286`, `09301`, `09367`) | **513/600 (85,5%)**, 10/23 cụm; **qua cổng** |
+| Dòng có đa giác của đáp án đúng | 555/600 (92,5%) |
+| Điểm OSM nằm trong đa giác GADM của đáp án (chẩn đoán, độc lập với phần đường) | 528 trong, 27 ngoài, 45 không có đa giác (95,1% trên 555) |
+
+Phần chọn lọc quan trọng: `00004` (350 dòng) có đủ 10/10 ứng viên (độ phủ W 0,964), `00070` (90 dòng) 14/14, nên chúng không cần phần bù. Các khóa không khớp chủ yếu là phường vốn là "xã" năm 2022 rồi lên phường (Bắc Ninh), phường đánh số của TP.HCM và các phường Thủ Đức, `Phường Văn Miếu Quốc Tử Giám`. **Số của điều phối (88/97 khớp) không tái lập được:** luật khai báo, có `TYPE_3` trong khóa, cho 54/97; bỏ loại đơn vị (chỉ đếm, không chấm, không dùng) cho 73/97. Chênh lệch có thể do cách khớp khác (ví dụ số phường, huyện cũ của Thủ Đức); tôi giữ luật khai báo.
+
+Giả định "các phường cũ phủ kín W" đo trên 1.966 phường mới có đủ đa giác GADM (105 phường một ứng viên): độ phủ trung vị 0,986; P10 0,892; P25 0,973; nhỏ nhất 0,069; ≥ 0,90 ở 89,4%, ≥ 0,95 ở 84,4%, ≥ 0,99 ở 36,0%. Giả định tốt về trung vị nhưng đuôi dài; độ phủ ≥ 0,99 chỉ 36% cho thấy lệch biên giữa hai nguồn là thật, nên buffer 50 m được dùng.
+
+## 3.3 24 lỗi im lặng của A2
+
+| Hệ | đúng | sai | từ chối |
+|---|---|---|---|
+| GEOM | 3 | 2 | 19 |
+| **INDEX+GEOM** | 0 | **21** | **3** |
+| XWALK-SCORE | 0 | 6 | 18 |
+| FULL | 0 | 24 | 0 |
+| XWALK-ARGMAX | 2 | 22 | 0 |
+
+INDEX+GEOM **không sửa lỗi nào**: 21/24 lỗi vẫn sai (chỉ mục trả lời sai, hình học không mâu thuẫn), 3 chuyển thành từ chối, và 3 lỗi mới xuất hiện ở cụm `00070`; tổng vẫn 24. Nguyên nhân hình học (tham số cố định 50 m, 30 m): 21/24 là đường đi qua ít nhất hai ứng viên, trong đó có đáp án đúng; 3/24 thuộc phường không dùng được (thiếu từ hai ứng viên). Tức là đúng như điều phối dự đoán: lỗi của A2 là đường vắt ngang ranh giới. Hình học đúng khi đường nằm trong một phường cũ (GEOM chỉ sai 5/217), nhưng nó chỉ thêm phủ ở những dòng mà chỉ mục trước đó từ chối.
+
+**"Tách — một phần" (21 dòng, cụm `00004`):** ABSTAIN trả lời 7 (đúng 1, im lặng 6); INDEX+GEOM trả lời 6 (đúng 1, im lặng 5); GEOM trả lời 3 (đúng 2, sai 1); FULL trả lời 7 (đúng 1, sai 6). Chưa được giải quyết; chỉ GEOM có tín hiệu (2/3), quá ít để kết luận.
+
+## 3.4 Phân tích
+
+- Phủ thêm ở đâu: INDEX+GEOM trả lời thêm 118 dòng so với ABSTAIN, trong đó 83 ở `00004` (151 → 234) và 35 ở các cụm khác (109 → 144); lỗi im lặng 12 + 12 so với 14 + 10. Kết quả phụ thuộc mạnh vào cụm `00004` (58% dòng); CI theo cụm đã phản ánh điều đó (cận dưới 0,061).
+- XWALK (trọng số công trình) làm điểm ngưỡng kém (73 trả lời, 31 sai), nhưng làm hệ trả lời mọi dòng cho 0,593 so với DEFAULT-MAIN 0,077: ARGMAX chọn một phường cũ cố định cho mỗi phường mới, tức giá trị của trọng số công trình là một tiên nghiệm theo phường, không phải bằng chứng theo địa chỉ. 244 lỗi im lặng nên không dùng để trả lời không từ chối.
+- Lựa chọn ngoài fold chọn buffer 0 m ở mọi fold cho GEOM và INDEX+GEOM (buffer lớn hơn không giúp trên phần huấn luyện); kết quả giống nhau giữa K = 5 và LOCO 23.
+- Lệch biên giữa đa giác phường mới của OSM (2026) và phường cũ của GADM (2022) là nguồn ồn; `00004` có độ phủ W 0,964 chứ không phải 1,0.
+
+## 3.5 Độc lập và vòng lặp còn lại
+
+GADM độc lập với nhãn Data 07 (nhãn từ thẻ OSM của phần tử), nên đây là lần đầu phép kiểm đa giác không cùng nguồn với nhãn: 95,1% điểm của phần tử nằm trong đa giác GADM của đáp án (so với 97,5% ở đa giác OSM của v1). Vòng lặp còn lại: đa giác phường **mới** (P1) và hình học **đường** vẫn từ OSM; chỉ mục địa chỉ của A2 (ABSTAIN) cũng từ OSM; gold của Data 07 giải khóa cũ qua `edges.csv`.
+
+## 3.6 Giới hạn
+
+- Một cụm chiếm 58% dòng; 10/23 cụm dùng được.
+- GADM chốt 2022: các phường đổi loại hoặc tên sau 2019 bị UNRESOLVED (2.021 khóa); không bù bằng hợp nhất đa giác.
+- Lệch biên giữa hai nguồn (ngưỡng 50 m, độ phủ 0,90) là khai báo của tôi, không hiệu chuẩn.
+- Không dùng test Sprint 3; mọi số ngoài fold.
+- GADM không được phát hành lại; người tái lập cần tải lại tệp (SHA-256 ở trên).
+
+## 3.7 Lệnh tái lập và kiểm thử
+
+```bash
+python -m scripts.92_run_t2_geo_reverse --gadm --out-dir data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3
+python -m unittest discover -s tests
+```
+
+Cần có `data/interim/osm/geo_reverse_s4_v1/` (hình học đường và công trình OSM từ bản dựng v1). Bộ test (03/11/2026): 862 test, 854 PASS / 8 SKIP / 0 FAIL (826 trước + 36 test của `tests/test_t2_geo_reverse.py`, thêm test parser GPKG, luật khớp khóa, hồ sơ tham số GADM, buffer độ phủ). Nguồn nghiên cứu: như mục 7.

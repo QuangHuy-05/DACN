@@ -26,6 +26,7 @@ from dataclasses import dataclass, field
 import functools
 import math
 from pathlib import Path
+import sqlite3
 from typing import Iterable, Sequence
 
 import numpy as np
@@ -57,6 +58,36 @@ FIXED_POINTS = {
     SYS_XWALK: {"tau": 0.8},
     SYS_FULL: {"buffer": 10, "min_len": 30.0, "tau": 0.8},
 }
+
+# v3 (GADM polygons, boundaries drawn independently of OSM and dated 2022): wider tolerances, declared before scoring.
+BUFFERS_M_GADM = (0, 25, 50, 100)
+FIXED_POINTS_GADM = {
+    SYS_GEOM: {"buffer": 50, "min_len": 30.0},
+    SYS_INDEX_GEOM: {"buffer": 50, "min_len": 30.0},
+    SYS_XWALK: {"tau": 0.8},
+    SYS_FULL: {"buffer": 50, "min_len": 30.0, "tau": 0.8},
+}
+GADM_COVERAGE_BUFFER_M = 50  # candidate union is buffered by this many metres (approximate degrees) when checking coverage
+_PROFILE = {"name": "osm", "buffers": BUFFERS_M, "fixed": FIXED_POINTS}
+
+
+def use_profile(name: str) -> None:
+    """Select the declared grids: 'osm' (v1, v2) or 'gadm' (v3).  Module state, set once at start of a run."""
+    if name == "gadm":
+        _PROFILE.update(name="gadm", buffers=BUFFERS_M_GADM, fixed=FIXED_POINTS_GADM)
+    elif name == "osm":
+        _PROFILE.update(name="osm", buffers=BUFFERS_M, fixed=FIXED_POINTS)
+    else:
+        raise ValueError(name)
+
+
+def buffers() -> tuple:
+    return _PROFILE["buffers"]
+
+
+def fixed_points() -> dict:
+    return _PROFILE["fixed"]
+
 
 # Polygon quality thresholds (declared; same spirit as P1).
 OLD_OVERLAP_MAX = 0.05  # overlap among old wards of one district / own area
@@ -188,6 +219,102 @@ def resolve_old_keys(rels: dict[int, OldRelation], edge_keys: Iterable[tuple]) -
         if len(rids) > 1:
             for rid in rids:
                 out[rid] = OldResolution(UNRESOLVED + "DUPLICATE", cause=f"{len(rids)} relations for one key")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# v3: GADM 4.1 level-3 polygons (GeoPackage, read only, not redistributed)
+# ---------------------------------------------------------------------------
+
+_GPKG_ENVELOPE_BYTES = {0: 0, 1: 32, 2: 48, 3: 48, 4: 64}
+DISTRICT_PREFIXES = ("thành phố ", "thị xã ", "quận ", "huyện ")
+GADM_REQUIRED_COLUMNS = ("GID_3", "NAME_1", "NAME_2", "NAME_3", "TYPE_3", "geom")
+
+
+def parse_gpkg_geometry(blob: bytes):
+    """GeoPackage binary geometry ('GP', version, flags, srs id, optional envelope, then WKB) -> shapely geometry."""
+    import shapely
+
+    if blob is None or len(blob) < 8 or blob[:2] != b"GP":
+        raise ValueError("not a GeoPackage geometry blob")
+    flags = blob[3]
+    if flags & 0x10:  # empty geometry flag
+        return None
+    envelope = (flags >> 1) & 0x07
+    if envelope not in _GPKG_ENVELOPE_BYTES:
+        raise ValueError(f"bad envelope indicator {envelope}")
+    return shapely.from_wkb(bytes(blob[8 + _GPKG_ENVELOPE_BYTES[envelope]:]))
+
+
+def read_gadm_adm3(path: Path) -> list[dict]:
+    """Rows of the ADM_ADM_3 layer with a parsed ``geometry`` (None when empty); the file is opened read only."""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(path)
+    con = sqlite3.connect(f"file:{path.as_posix()}?mode=ro", uri=True)
+    try:
+        cur = con.execute("select * from ADM_ADM_3")
+        columns = [d[0] for d in cur.description]
+        missing = [c for c in GADM_REQUIRED_COLUMNS if c not in columns]
+        if missing:
+            raise ValueError(f"ADM_ADM_3 lacks columns {missing}")
+        rows = []
+        for values in cur:
+            row = dict(zip(columns, values))
+            row["geometry"] = parse_gpkg_geometry(row.pop("geom"))
+            rows.append(row)
+    finally:
+        con.close()
+    return rows
+
+
+def _strip_district_prefix(key: str) -> str:
+    for prefix in DISTRICT_PREFIXES:
+        if key.startswith(prefix):
+            return key[len(prefix):]
+    return key
+
+
+def gadm_key(row: dict) -> tuple:
+    """(province, district, ward) in the comparable form of ``edges.csv`` (district type prefix removed)."""
+    return (province_key(row["NAME_1"]), _strip_district_prefix(unit_key(row["NAME_2"])),
+            unit_key(f"{row['TYPE_3']} {row['NAME_3']}"))
+
+
+def edge_compare_key(key: tuple) -> tuple:
+    return (key[0], _strip_district_prefix(key[1]), key[2])
+
+
+@dataclass
+class GadmMatch:
+    status: str  # RESOLVED or UNRESOLVED_*
+    index: int | None = None  # row index in the GADM list
+
+
+def match_edge_keys_to_gadm(edge_keys: Iterable[tuple], gadm_rows: Sequence[dict]) -> dict[tuple, GadmMatch]:
+    """Exact (NFC, accents kept) match of edges.csv old keys to GADM rows; no fuzzy match, no alias.
+
+    A key matching no row, several rows, or sharing its GADM row with another edges key is UNRESOLVED.
+    Units created or renamed after GADM 4.1 (2022) therefore stay UNRESOLVED; GADM polygons are never merged.
+    """
+    by_key: dict[tuple, list[int]] = defaultdict(list)
+    for i, row in enumerate(gadm_rows):
+        by_key[gadm_key(row)].append(i)
+    out: dict[tuple, GadmMatch] = {}
+    claims: dict[int, list[tuple]] = defaultdict(list)
+    for key in edge_keys:
+        hits = by_key.get(edge_compare_key(key), [])
+        if not hits:
+            out[key] = GadmMatch(UNRESOLVED + "NOT_IN_GADM")
+        elif len(hits) > 1:
+            out[key] = GadmMatch(UNRESOLVED + "AMBIGUOUS_GADM")
+        else:
+            out[key] = GadmMatch(RESOLVED, hits[0])
+            claims[hits[0]].append(key)
+    for idx, keys in claims.items():
+        if len(keys) > 1:
+            for key in keys:
+                out[key] = GadmMatch(UNRESOLVED + "SHARED_GADM_ROW")
     return out
 
 
@@ -328,7 +455,8 @@ class WardQuality:
     detail: str = ""
 
 
-def new_ward_quality(new_poly, cand_polys: dict[tuple, object], overlap: dict[tuple, float], pure_merge: bool) -> WardQuality:
+def new_ward_quality(new_poly, cand_polys: dict[tuple, object], overlap: dict[tuple, float], pure_merge: bool,
+                     coverage_buffer_deg: float = 0.0) -> WardQuality:
     """Quality of the polygon set of one new ward (declared thresholds, independent of Data 07 labels)."""
     if new_poly is None:
         return WardQuality("NO_NEW_POLYGON")
@@ -338,6 +466,8 @@ def new_ward_quality(new_poly, cand_polys: dict[tuple, object], overlap: dict[tu
     import shapely
 
     union = shapely.union_all(list(cand_polys.values()))
+    if coverage_buffer_deg:
+        union = union.buffer(coverage_buffer_deg)  # absorbs boundary offsets between two independently drawn sources
     new_m = B.project_geometry(new_poly)
     cover = B.project_geometry(union).intersection(new_m).area / new_m.area if new_m.area else 0.0
     ratio = sum(B.project_geometry(g).area for g in cand_polys.values()) / new_m.area if new_m.area else None
@@ -374,7 +504,7 @@ class Complement:
     present_overlap: float | None = None
 
 
-def build_complement(new_poly, present: dict) -> Complement:
+def build_complement(new_poly, present: dict, present_buffer_deg: float = 0.0) -> Complement:
     """Part of the new ward not covered by the present candidate old polygons.
 
     Assumption (measured separately, never assumed true): the old wards feeding the new ward cover it.  The part is
@@ -399,7 +529,8 @@ def build_complement(new_poly, present: dict) -> Complement:
     overlap = pair / new_m.area
     if overlap > COMPLEMENT_MAX_PRESENT_OVERLAP:
         return Complement("PRESENT_OVERLAP", present_overlap=overlap)
-    rest = new_poly.difference(shapely.union_all(parts))
+    covered = shapely.union_all(parts)
+    rest = new_poly.difference(covered.buffer(present_buffer_deg) if present_buffer_deg else covered)
     pieces = [p for p in shapely.get_parts(rest) if p.geom_type == "Polygon" and not p.is_empty]
     if not pieces:
         return Complement("EMPTY", present_overlap=overlap)
@@ -414,13 +545,13 @@ def build_complement(new_poly, present: dict) -> Complement:
     return Complement(COMPLEMENT_VALID, shapely.union_all(pieces), area_km2, share, largest, overlap)
 
 
-def complement_for(new_poly, cand_polys: dict) -> tuple[tuple | None, Complement]:
+def complement_for(new_poly, cand_polys: dict, present_buffer_deg: float = 0.0) -> tuple[tuple | None, Complement]:
     """(key of the single missing candidate, complement); (None, MISSING_NOT_ONE) unless exactly one is missing."""
     missing = [k for k, g in cand_polys.items() if g is None]
     if len(missing) != 1:
         return None, Complement("MISSING_NOT_ONE")
     present = {k: g for k, g in cand_polys.items() if g is not None}
-    return missing[0], build_complement(new_poly, present)
+    return missing[0], build_complement(new_poly, present, present_buffer_deg)
 
 
 def new_ward_coverage(new_poly, cand_polys: Iterable) -> float:
@@ -455,7 +586,7 @@ def street_lengths(lines: Sequence, new_poly, cand_polys: dict[tuple, object], b
 
     if not lines or new_poly is None:
         return {b: {k: 0.0 for k in cand_polys} for b in buffers}, {b: 0.0 for b in buffers}, 0
-    near = [ln for ln in lines if ln.intersects(new_poly.buffer(0.0005))]  # ~50 m margin in degrees
+    near = [ln for ln in lines if ln.intersects(new_poly.buffer(0.0005 + max(buffers) / 111_320))]  # margin >= largest buffer
     if not near:
         return {b: {k: 0.0 for k in cand_polys} for b in buffers}, {b: 0.0 for b in buffers}, 0
     lon0, lat0 = ward_frame(new_poly)
@@ -591,7 +722,7 @@ def rule_xwalk_argmax(ev: V.RowEvidence, ge: GeoEvidence):
 
 
 def param_grid(family: str) -> list[dict]:
-    geom = [{"buffer": b, "min_len": m} for b in BUFFERS_M for m in MIN_LEN_M]
+    geom = [{"buffer": b, "min_len": m} for b in buffers() for m in MIN_LEN_M]
     if family in (SYS_GEOM, SYS_INDEX_GEOM):
         return geom
     if family == SYS_XWALK:
