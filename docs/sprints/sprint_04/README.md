@@ -95,6 +95,7 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [45](45_t2_hn_axis_results.md) | A13: trục đường cho đường đôi/nhánh rẽ để lớp HN chạy; HN-VETO, HN-OVERRIDE. | Kết quả âm: HN qua cổng 37 → 47 dòng, không mâu thuẫn INDEX+GEOM ở dòng nào; HN-OVERRIDE 390 / 24, CI chạm 0 |
 | [46](46_t2_tb729_external_results.md) | A14: hệ T2 mới→cũ đóng băng trên Data 07, chấm trên bảng trụ sở TB729 (đáp án không từ OSM); mục 3a kiểm đáp án, mục 3b phụ lục hậu nghiệm A14b. | LEN-SHARE không chuyển giao; độ chính xác khi trả lời 0,83–0,93 (Data 07: 0,94–0,98) trên 41 dòng được trả lời, 6 dòng sai chung; đáp án 41/41 đúng khi người kiểm; độ phủ 14–20% |
 | [47](47_research_t2_external_plan.md) | Research và kế hoạch sau A13, A14: chẩn đoán, nguồn đáp án ngoài mới (thông báo đổi địa chỉ chi nhánh ngân hàng), lớp thôn → xã cũ. | P0 xong (kiểm đáp án, A14b); P1–P3 chờ chủ dự án cho phép nguồn |
+| [48](48_a15_bank_external_declaration.md) | A15: khai báo trước chấm bộ kiểm tra ngoài thứ hai (phụ lục đổi địa chỉ chi nhánh Techcombank, VIB), hệ đóng băng từ A14. | Khai báo; chưa chấm |
 | [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
 | [37](37_owner_task_guide_20261102.md) | Hướng dẫn từng bước các việc của chủ dự án (vòng 2, track, thu dữ liệu ngoài). | Tài liệu vận hành |
 
