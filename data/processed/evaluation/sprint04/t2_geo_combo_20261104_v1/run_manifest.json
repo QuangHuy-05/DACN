@@ -1,0 +1,1239 @@
+{
+  "a2_preflight": {
+    "data07_codes": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "data07_loai": {
+      "expected": {
+        "B": 244,
+        "M": 356
+      },
+      "observed": {
+        "B": 244,
+        "M": 356
+      },
+      "ok": true
+    },
+    "data07_rows": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "default_main_moi_to_cu_accuracy": {
+      "expected": 0.077,
+      "observed": 0.077,
+      "ok": true
+    },
+    "default_main_moi_to_cu_ci": {
+      "expected": [
+        0.04,
+        0.224
+      ],
+      "observed": [
+        0.04,
+        0.224
+      ],
+      "ok": true
+    },
+    "default_main_moi_to_cu_clusters": {
+      "expected": 23,
+      "observed": 23,
+      "ok": true
+    },
+    "default_main_moi_to_cu_correct": {
+      "expected": 46,
+      "observed": 46,
+      "ok": true
+    },
+    "default_main_moi_to_cu_silent": {
+      "expected": 554,
+      "observed": 554,
+      "ok": true
+    },
+    "fan_in_mean": {
+      "expected": 3.2,
+      "observed": 3.2,
+      "ok": true
+    },
+    "new_keys_deterministic_pct": {
+      "expected": 4.1,
+      "observed": 4.1,
+      "ok": true
+    },
+    "stored_wp1_default_main_moi_to_cu": {
+      "expected": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "observed": [
+        "46",
+        "554",
+        "0.039807",
+        "0.224301"
+      ],
+      "ok": true
+    },
+    "strict_moi_to_cu_abstain": {
+      "expected": 600,
+      "observed": 600,
+      "ok": true
+    },
+    "strict_moi_to_cu_answered": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "wp1_default_main_cu_to_moi_accuracy": {
+      "expected": 0.965,
+      "observed": 0.965,
+      "ok": true
+    },
+    "wp1_street_l1_evidence_rate": {
+      "expected": 0.89,
+      "observed": 0.89,
+      "ok": true
+    },
+    "wp1_street_l2_evidence_rate": {
+      "expected": 0.421,
+      "observed": 0.421,
+      "ok": true
+    },
+    "wp1_street_l2_main_accuracy": {
+      "expected": 0.993,
+      "observed": 0.993,
+      "ok": true
+    },
+    "wp1_street_l2_rows_without_street_in_index": {
+      "expected": 162,
+      "observed": 162,
+      "ok": true
+    }
+  },
+  "a8_criterion": {
+    "status": "DECLARED_BEFORE_SCORING",
+    "text": "IMPROVED if, on pooled out-of-fold numbers (K=5 clusters), a system has (a) fewer silent errors than ABSTAIN with answered >= 260/600 (coverage >= 0.433) and the cluster CI (k=23) of the paired delta in silent errors excludes 0, or (b) more answered than ABSTAIN with silent errors <= 24 and the cluster CI of the paired delta in coverage excludes 0.  Better on the point estimate with a CI containing 0 is INDISTINGUISHABLE.  Anything else is NOT_IMPROVED.  McNemar is reference only."
+  },
+  "a8_run_sha256": {
+    "data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3/predictions.jsonl": "98dbfe5ea8d1f5430ac2437412840df8e43929f80e3d34372351172183edae5d",
+    "data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3/run_manifest.json": "82b743de9e7a23b12ef0d9c3c2c114a87334d1ea45ae0071a76c29acd6804339",
+    "data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3/tables/t2g_main.csv": "282695602993813a87ec34a23f288ca6a6629ed085bbdf5353519923d470b88a"
+  },
+  "build_log": [
+    {
+      "checks": 29,
+      "rss_gb": 0.19,
+      "status": "PASS",
+      "step": "reproduce_a2",
+      "t": 3.2
+    },
+    {
+      "checks": 30,
+      "rss_gb": 0.37,
+      "status": "PASS",
+      "step": "reproduce_a8_v3",
+      "t": 15.8
+    },
+    {
+      "density": 10,
+      "rss_gb": 0.38,
+      "status": "DONE",
+      "step": "layers",
+      "t": 20.4
+    },
+    {
+      "rss_gb": 0.38,
+      "status": "DONE",
+      "step": "declared",
+      "t": 21.0
+    },
+    {
+      "rss_gb": 0.38,
+      "status": "DONE",
+      "step": "matrices",
+      "t": 24.3
+    },
+    {
+      "rss_gb": 0.4,
+      "status": "DONE",
+      "step": "systems",
+      "systems": 57,
+      "t": 24.9
+    },
+    {
+      "rss_gb": 0.4,
+      "status": "DONE",
+      "step": "metrics",
+      "t": 90.5
+    }
+  ],
+  "created_at": "2026-11-04T02:07:37.129570+00:00",
+  "density_thresholds": {
+    "how_chosen": "from the unlabelled ward minimum densities below, before scoring",
+    "values": [
+      null,
+      100.0,
+      500.0
+    ],
+    "ward_min_density_per_km2": {
+      "00004": 0.0,
+      "00070": 634.740035152813,
+      "00190": 268.5526649948304,
+      "09169": 6.717430261197278,
+      "09190": 1.090803983477378,
+      "09286": 22.406738406772714,
+      "09301": 0.12402020816701148,
+      "09325": 9.52316536875055,
+      "09367": 16.86413739717257,
+      "09385": 2.953870046993779
+    }
+  },
+  "direction": "moi_to_cu (new -> old), oracle segmentation, N2; Data 07 (600 rows, 23 new-ward clusters)",
+  "elapsed_seconds": 91.1,
+  "feasibility_gate_a8": {
+    "clusters": 23,
+    "clusters_full_qualified": [
+      "00004",
+      "00070",
+      "00190",
+      "09169",
+      "09190",
+      "09286",
+      "09301",
+      "09325",
+      "09367",
+      "09385"
+    ],
+    "edges_old_units": 10035,
+    "edges_old_units_with_polygon": 8014,
+    "full_poly_all": {
+      "of": 600,
+      "rows": 473,
+      "share": 0.7883
+    },
+    "full_poly_multi": {
+      "of": 600,
+      "rows": 473,
+      "share": 0.7883
+    },
+    "full_qualified_all": {
+      "of": 600,
+      "rows": 513,
+      "share": 0.855
+    },
+    "full_qualified_multi": {
+      "of": 600,
+      "rows": 513,
+      "share": 0.855
+    },
+    "gate_pass": true,
+    "gate_rule": "continue iff share of the 600 Data 07 rows with a complete and QUALIFIED old-polygon set (full_qualified_all, complement counted) >= 0.3",
+    "gold_poly_all": {
+      "of": 600,
+      "rows": 555,
+      "share": 0.925
+    },
+    "gold_poly_multi": {
+      "of": 600,
+      "rows": 555,
+      "share": 0.925
+    },
+    "n_clusters_full_qualified": 10,
+    "old_polygons": {
+      "overlap_gt_5pct": 0,
+      "overlap_max": 0.0,
+      "relations": 11163,
+      "resolved_and_built": 8014
+    },
+    "rows_all": 600,
+    "via_complement_all": {
+      "of": 600,
+      "rows": 40,
+      "share": 0.0667
+    }
+  },
+  "finished_at": "2026-11-04T02:08:47.819103+00:00",
+  "fixed_layers": {
+    "buffer": 50,
+    "d_max": 50.0,
+    "delta_max": 10,
+    "density": null,
+    "min_len": 30.0,
+    "n_min": 3,
+    "rho_min": 0.6,
+    "tau_l": 0.9,
+    "tau_x": 0.8
+  },
+  "fixed_points": {
+    "T2-COMBO-CONSENSUS": {
+      "buffer": 50,
+      "min_len": 30.0,
+      "tau_l": 0.9
+    },
+    "T2-COMBO-CONSENSUS+POINT": {
+      "buffer": 50,
+      "delta_max": 10,
+      "min_len": 30.0,
+      "tau_l": 0.9
+    },
+    "T2-COMBO-CONSENSUS+POINT+HN": {
+      "buffer": 50,
+      "d_max": 50.0,
+      "delta_max": 10,
+      "min_len": 30.0,
+      "n_min": 3,
+      "rho_min": 0.6,
+      "tau_l": 0.9
+    },
+    "T2-COMBO-VOTE": {
+      "buffer": 50,
+      "d_max": 50.0,
+      "delta_max": 10,
+      "density": null,
+      "m": 2,
+      "min_len": 30.0,
+      "n_min": 3,
+      "rho_min": 0.6,
+      "tau_l": 0.9,
+      "tau_x": 0.8
+    }
+  },
+  "gadm": {
+    "file": "data/raw/gadm/gadm41_VNM.gpkg",
+    "sha256": "f0a9d7df28fa6057c20c0cf029a2619ab2a5dc20cfe7433cdbae925aaf697e41",
+    "terms": "academic use only, no redistribution; polygons only in data/interim"
+  },
+  "grids": {
+    "T2-COMBO-CONSENSUS": {
+      "geom_buffer_min_len": [
+        [
+          0,
+          30.0
+        ],
+        [
+          50,
+          30.0
+        ],
+        [
+          0,
+          10.0
+        ],
+        [
+          50,
+          10.0
+        ]
+      ],
+      "size": 20,
+      "tau_l": [
+        0.6,
+        0.8,
+        0.9,
+        0.95,
+        0.99
+      ]
+    },
+    "T2-COMBO-CONSENSUS+POINT": {
+      "plus_delta_max": [
+        2,
+        6,
+        10,
+        20,
+        50
+      ],
+      "size": 100
+    },
+    "T2-COMBO-CONSENSUS+POINT+HN": {
+      "plus_d_max_m": [
+        50.0,
+        200.0
+      ],
+      "plus_n_min": [
+        3,
+        5
+      ],
+      "plus_rho_min": [
+        0.6,
+        0.8
+      ],
+      "size": 800
+    },
+    "T2-COMBO-VOTE": {
+      "density_threshold": [
+        null,
+        100.0,
+        500.0
+      ],
+      "geom_buffer": [
+        0,
+        50
+      ],
+      "m": [
+        1,
+        2,
+        3
+      ],
+      "other_layers": {
+        "buffer": 50,
+        "d_max": 50.0,
+        "delta_max": 10,
+        "density": null,
+        "min_len": 30.0,
+        "n_min": 3,
+        "rho_min": 0.6,
+        "tau_l": 0.9,
+        "tau_x": 0.8
+      },
+      "size": 18
+    },
+    "order": "nested loops in the order listed (outer first); earlier entries win ties"
+  },
+  "improvement_criterion": {
+    "reference": "T2-GEO-INDEX+GEOM of the same leak filter and fold scheme (L2, K=5: 378 answered / 24 silent)",
+    "status": "DECLARED_BEFORE_SCORING",
+    "text": "Pooled out-of-fold numbers, K=5 clusters, main filter L2, cluster CI k=23, B=10,000, seed as A8.  IMPROVED_RISK: answered >= ABSTAIN's answered (260/600) and silent errors < INDEX+GEOM's (24), and the cluster CI of the paired delta in silent errors vs INDEX+GEOM excludes 0.  IMPROVED_COVERAGE: answered > INDEX+GEOM's (378) with silent errors <= 24, and the CI of the paired delta in coverage excludes 0.  Better on the point estimate with a CI containing 0: INDISTINGUISHABLE.  Anything else: NOT_IMPROVED.  Also reported: A8's criterion against ABSTAIN.  L1 and L3 are sensitivity only; the conclusion rests on L2."
+  },
+  "input_sha256": {
+    "data/interim/osm/osm_old_snapshot_full.csv": "f5dbea0d7315a7514a9d4259607e0c41293ca39e947b7db33f578c3843ee4a86",
+    "data/processed/benchmark/07_bidirectional_pairs_verified.csv": "3f11b0d02a05922662613c460014da34f89def7da1e7e1ba6ef496aa369245fc",
+    "data/processed/osm/osm_real_bidirectional_pairs.csv": "ffd2cfe34292ccd31f5025cadc785281aa6046fb779fbfbb6808cd92475df1a5"
+  },
+  "interim_sha256": {
+    "data/interim/osm/boundaries_s4_v3/element_points.csv": "3c234c9ad6eb3bc78ac9c62b3f9f8cf0d8398accce936c3947d503003ed99915",
+    "data/interim/osm/boundaries_s4_v3/ward_relations.csv": "2debd81c5b49736bc8397346442c5b5a26a37df1663238bc8f101c1642d522ea",
+    "data/interim/osm/geo_reverse_s4_v1/buildings_bbox.npy": "8b302d821b373fc5934bfdd51918f01339519cb22f69b51c4501bdc223e3ff1b",
+    "data/interim/osm/geo_reverse_s4_v1/streets.csv": "8fc42be7ffb600f3c3683539232d28040eb46e745b6f493f18e90a68578de9e3",
+    "data/interim/osm/geo_reverse_s4_v3/build_report.json": "87c33585538bf61b2554e7014d018ce49d3ff99248b3a312429a990df1da9525",
+    "data/interim/osm/geo_reverse_s4_v3/old_wards.csv": "066d05c0089422406e6f24bbbf7551446854683299ec7922aa48dc8d1af3e7bb",
+    "data/processed/evaluation/sprint04/t2_spatial_20261102_v3/tables/polygon_quality_units.csv": "9d3c8f89af0e7f78c0dca047f6d4feb788a22450aa4a4ccb0c1486eb64f4c3ed"
+  },
+  "layers": {
+    "DENSITY": "buildings (A8 first-node points) per km2 of candidate ∩ new ward; parts below 0.01 km2 ignored; the ward minimum gates the XWALK vote of VOTE",
+    "HN": "highway ways of the street (A8 cache) intersecting the new ward, clipped to the ward buffered by 50.0 m and merged with shapely.line_merge; more than one piece -> NON_LINEAR_STREET.  Same-parity POINT elements with a house number (located or not) within 100.0 m of the axis are projected; |Spearman(number, position)| >= rho_min and >= n_min elements; inside the number range: interpolation between the closest numbers below and above; outside: from the end element with the least-squares slope, at most d_max metres; the point is moved to the median signed side offset of those elements (capped at 30.0 m) and must lie in exactly one candidate polygon and >= 10.0 m from every other",
+    "LEN_SHARE": "street metres in (candidate buffered by b) / street metres in the new ward buffered by b (GeoEvidence.lengths/totals of A8); best-fit % of the answer is written to the flags",
+    "POINT": "snapshot elements (old view) whose street_key equals the query's, after the A2 leak filters of the same filter (L1 id+text, L2 +pair, L3 +OSM diff ids) but without the ward-tag requirement; point from boundaries_s4_v3/element_points.csv (source=snapshot); kept when inside the new ward polygon buffered by 50.0 m; located iff exactly one candidate GADM polygon (complement included) contains it; the element's ward tag is never read as a label.  Vote = candidate of the nearest same-parity house number (delta in numbers), ties abstain"
+  },
+  "max_rss_gb": 0.41,
+  "output_sha256": {
+    "metrics.json": "ba9f9f0dee452546c949579d7c39c506f58d390f19f7f08b8f9b65238bee5f2f",
+    "predictions.jsonl": "794389988c66422d819a5bc353175066945717a4235109430d7bbaf0daafef33",
+    "tables/a12_aurc.csv": "1cd492993aaa49feaacad47b18baa63798248f6971c040fba5dfeebb03a6a9e2",
+    "tables/a12_cause_counts.csv": "2d48d3463b5b59e0d2e0d57bba83e5dbd80cf5f3655082245038753705006c8d",
+    "tables/a12_density_clusters.csv": "c04d0f5e7169fa70f9a008faf501552b85cbc2f799cdbd42ba7effde9ce2a4c8",
+    "tables/a12_error_analysis.csv": "cd024e82412b502a11b42f72176077647e1e20deb73b45181ba2452ee7b06be5",
+    "tables/a12_error_sets.csv": "37818f20dbc646ba14d44de66965932d5d84cd410c54f5216de393b0a3f0a3ba",
+    "tables/a12_folds.csv": "52f1105a5f0a6e4a31293f9edcdafde82949ed1e33f7ad3a347bddc5d610a2af",
+    "tables/a12_hn_status.csv": "19738b044bfaa1df9de4baace13b9d3710915203793ad39a242cca30a0eff15f",
+    "tables/a12_layer_votes.csv": "a0e441bdad7741e3677a0b9786f3fc1c070a5a2f72be691fe34b657c4ef64892",
+    "tables/a12_main.csv": "6462a39b8d52c78d9fee5aa2a0f6e6700b21ff7cace392189cc4fe2d40d5f186",
+    "tables/a12_metrics.csv": "9b078d6a83d034424f3b1d99b04c783bdbd5f2e6fa11d35c1ca85535bcb2344a",
+    "tables/a12_paired.csv": "babddcf27d6d01d3f45cf6428b6ee6009c1b7a7e80d2dedace3090c8930ecbeb",
+    "tables/a12_point_counts.csv": "c6cb77febc781b6b42075fd2a3a2eab827816a9fd4afe626b89ef637f0699b4b",
+    "tables/a12_reproduction_a8.csv": "4d2ab345758660516330da145fcaf828735eb7d21d798c4d27bae20090fe2a27",
+    "tables/a12_risk_coverage.csv": "3b55351178aca97cadea4dae823c8848d894db4db8824aa8bc832b5b10368020",
+    "tables/a12_selection_log.csv": "05953e71b4d66aeb8ca2b97f14cca30f15b1584e7c580799508d5b7593868abb",
+    "tables/a12_splits.csv": "2e9904250b88c0430616f3bfeb7bae213510090bfe382634e57ff102fc311983",
+    "tables/a12_verdicts.csv": "2c6257e648d65ad1c5d570cbc4916033a180d15720808695eca11998824aec13"
+  },
+  "point_counts": [
+    {
+      "coordinator_04_11": null,
+      "count": "L1:dropped_id_overlap",
+      "matches_coordinator": null,
+      "observed": 599
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:dropped_text_overlap",
+      "matches_coordinator": null,
+      "observed": 279
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:kept",
+      "matches_coordinator": null,
+      "observed": 3179
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:kept_with_house_number",
+      "matches_coordinator": null,
+      "observed": 2699
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:kept_with_ward_tag",
+      "matches_coordinator": null,
+      "observed": 2522
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:kept_without_ward_tag",
+      "matches_coordinator": null,
+      "observed": 657
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:on_query_streets",
+      "matches_coordinator": null,
+      "observed": 4057
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:other_street",
+      "matches_coordinator": null,
+      "observed": 22904
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:rows_in",
+      "matches_coordinator": null,
+      "observed": 26961
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:rows_with_located_point_without_ward_tag",
+      "matches_coordinator": null,
+      "observed": 143
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:rows_with_point_in_exactly_one_candidate",
+      "matches_coordinator": null,
+      "observed": 345
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:rows_with_point_in_two_or_more_candidates",
+      "matches_coordinator": null,
+      "observed": 0
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L1:rows_with_same_parity_located_point",
+      "matches_coordinator": null,
+      "observed": 232
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L2:dropped_id_overlap",
+      "matches_coordinator": null,
+      "observed": 599
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L2:dropped_pair_overlap",
+      "matches_coordinator": null,
+      "observed": 228
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L2:dropped_text_overlap",
+      "matches_coordinator": null,
+      "observed": 279
+    },
+    {
+      "coordinator_04_11": 2951,
+      "count": "L2:kept",
+      "matches_coordinator": true,
+      "observed": 2951
+    },
+    {
+      "coordinator_04_11": 2661,
+      "count": "L2:kept_with_house_number",
+      "matches_coordinator": true,
+      "observed": 2661
+    },
+    {
+      "coordinator_04_11": 2359,
+      "count": "L2:kept_with_ward_tag",
+      "matches_coordinator": true,
+      "observed": 2359
+    },
+    {
+      "coordinator_04_11": 592,
+      "count": "L2:kept_without_ward_tag",
+      "matches_coordinator": true,
+      "observed": 592
+    },
+    {
+      "coordinator_04_11": 4057,
+      "count": "L2:on_query_streets",
+      "matches_coordinator": true,
+      "observed": 4057
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L2:other_street",
+      "matches_coordinator": null,
+      "observed": 22904
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L2:rows_in",
+      "matches_coordinator": null,
+      "observed": 26961
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L2:rows_with_located_point_without_ward_tag",
+      "matches_coordinator": null,
+      "observed": 127
+    },
+    {
+      "coordinator_04_11": 326,
+      "count": "L2:rows_with_point_in_exactly_one_candidate",
+      "matches_coordinator": true,
+      "observed": 326
+    },
+    {
+      "coordinator_04_11": 56,
+      "count": "L2:rows_with_point_in_two_or_more_candidates",
+      "matches_coordinator": false,
+      "observed": 0
+    },
+    {
+      "coordinator_04_11": 224,
+      "count": "L2:rows_with_same_parity_located_point",
+      "matches_coordinator": true,
+      "observed": 224
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:dropped_id_overlap",
+      "matches_coordinator": null,
+      "observed": 954
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:dropped_pair_overlap",
+      "matches_coordinator": null,
+      "observed": 211
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:dropped_text_overlap",
+      "matches_coordinator": null,
+      "observed": 117
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:kept",
+      "matches_coordinator": null,
+      "observed": 2775
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:kept_with_house_number",
+      "matches_coordinator": null,
+      "observed": 2508
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:kept_with_ward_tag",
+      "matches_coordinator": null,
+      "observed": 2260
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:kept_without_ward_tag",
+      "matches_coordinator": null,
+      "observed": 515
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:on_query_streets",
+      "matches_coordinator": null,
+      "observed": 4057
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:other_street",
+      "matches_coordinator": null,
+      "observed": 22904
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:rows_in",
+      "matches_coordinator": null,
+      "observed": 26961
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:rows_with_located_point_without_ward_tag",
+      "matches_coordinator": null,
+      "observed": 47
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:rows_with_point_in_exactly_one_candidate",
+      "matches_coordinator": null,
+      "observed": 218
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:rows_with_point_in_two_or_more_candidates",
+      "matches_coordinator": null,
+      "observed": 0
+    },
+    {
+      "coordinator_04_11": null,
+      "count": "L3:rows_with_same_parity_located_point",
+      "matches_coordinator": null,
+      "observed": 93
+    },
+    {
+      "coordinator_04_11": 87,
+      "count": "rows_ward_geometry_unusable",
+      "matches_coordinator": true,
+      "observed": 87
+    }
+  ],
+  "python": "3.14.4",
+  "reporting": {
+    "aurc": "V.risk_coverage on pooled out-of-fold SCORE values",
+    "boundary_diagnostic_m": 30.0,
+    "ci": "cluster bootstrap percentile B=10000 seed=20261014",
+    "main_filter": "L2",
+    "no_coordinates": "data/processed holds counts, unit codes and ID_Node only (GADM terms)",
+    "sensitivity_filters": [
+      "L1",
+      "L3"
+    ]
+  },
+  "reproduction_a8_v3": {
+    "rows:T2-GEO-GEOM@L1": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-GEOM@L2": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-GEOM@L3": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-GEOM@LOCO23@L1": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-GEOM@LOCO23@L2": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-GEOM@LOCO23@L3": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-INDEX+GEOM@L1": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-INDEX+GEOM@L2": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-INDEX+GEOM@L3": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-INDEX+GEOM@LOCO23@L1": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-INDEX+GEOM@LOCO23@L2": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-GEO-INDEX+GEOM@LOCO23@L3": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-REV2-ABSTAIN@L1": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-REV2-ABSTAIN@L2": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "rows:T2-REV2-ABSTAIN@L3": {
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    "table:T2-GEO-GEOM@L1": {
+      "expected": [
+        217,
+        212,
+        5
+      ],
+      "observed": [
+        217,
+        212,
+        5
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-GEOM@L2": {
+      "expected": [
+        217,
+        212,
+        5
+      ],
+      "observed": [
+        217,
+        212,
+        5
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-GEOM@L3": {
+      "expected": [
+        189,
+        186,
+        3
+      ],
+      "observed": [
+        189,
+        186,
+        3
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-GEOM@LOCO23@L1": {
+      "expected": [
+        217,
+        212,
+        5
+      ],
+      "observed": [
+        217,
+        212,
+        5
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-GEOM@LOCO23@L2": {
+      "expected": [
+        217,
+        212,
+        5
+      ],
+      "observed": [
+        217,
+        212,
+        5
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-GEOM@LOCO23@L3": {
+      "expected": [
+        189,
+        186,
+        3
+      ],
+      "observed": [
+        189,
+        186,
+        3
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-INDEX+GEOM@L1": {
+      "expected": [
+        379,
+        354,
+        25
+      ],
+      "observed": [
+        379,
+        354,
+        25
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-INDEX+GEOM@L2": {
+      "expected": [
+        378,
+        354,
+        24
+      ],
+      "observed": [
+        378,
+        354,
+        24
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-INDEX+GEOM@L3": {
+      "expected": [
+        393,
+        369,
+        24
+      ],
+      "observed": [
+        393,
+        369,
+        24
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-INDEX+GEOM@LOCO23@L1": {
+      "expected": [
+        379,
+        354,
+        25
+      ],
+      "observed": [
+        379,
+        354,
+        25
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-INDEX+GEOM@LOCO23@L2": {
+      "expected": [
+        378,
+        354,
+        24
+      ],
+      "observed": [
+        378,
+        354,
+        24
+      ],
+      "ok": true
+    },
+    "table:T2-GEO-INDEX+GEOM@LOCO23@L3": {
+      "expected": [
+        393,
+        369,
+        24
+      ],
+      "observed": [
+        393,
+        369,
+        24
+      ],
+      "ok": true
+    },
+    "table:T2-REV2-ABSTAIN@L1": {
+      "expected": [
+        261,
+        236,
+        25
+      ],
+      "observed": [
+        261,
+        236,
+        25
+      ],
+      "ok": true
+    },
+    "table:T2-REV2-ABSTAIN@L2": {
+      "expected": [
+        260,
+        236,
+        24
+      ],
+      "observed": [
+        260,
+        236,
+        24
+      ],
+      "ok": true
+    },
+    "table:T2-REV2-ABSTAIN@L3": {
+      "expected": [
+        210,
+        187,
+        23
+      ],
+      "observed": [
+        210,
+        187,
+        23
+      ],
+      "ok": true
+    }
+  },
+  "reproduction_of_report_33_41": {
+    "ABSTAIN@L1": {
+      "expected": [
+        261,
+        null,
+        25
+      ],
+      "observed": [
+        261,
+        236,
+        25
+      ],
+      "ok": true
+    },
+    "ABSTAIN@L3": {
+      "expected": [
+        210,
+        null,
+        23
+      ],
+      "observed": [
+        210,
+        187,
+        23
+      ],
+      "ok": true
+    },
+    "T2-LOOKUP-DEFAULT-MAIN@NA": {
+      "expected": [
+        600,
+        46,
+        554
+      ],
+      "observed": [
+        600,
+        46,
+        554
+      ],
+      "ok": true
+    },
+    "T2-LOOKUP-STRICT@NA": {
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0,
+        0
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-ABSTAIN@L2": {
+      "expected": [
+        260,
+        236,
+        24
+      ],
+      "observed": [
+        260,
+        236,
+        24
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-HN-ABSTAIN@L2": {
+      "expected": [
+        344,
+        285,
+        59
+      ],
+      "observed": [
+        344,
+        285,
+        59
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-MAIN@L2": {
+      "expected": [
+        600,
+        336,
+        264
+      ],
+      "observed": [
+        600,
+        336,
+        264
+      ],
+      "ok": true
+    },
+    "T2-STREET-REV-STRONG@L2": {
+      "expected": [
+        144,
+        130,
+        14
+      ],
+      "observed": [
+        144,
+        130,
+        14
+      ],
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L1": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L2": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    "v2_abstain_equals_v1@L3": {
+      "expected": true,
+      "observed": true,
+      "ok": true
+    }
+  },
+  "rows_out": {
+    "predictions": 34200,
+    "table:a12_aurc": 6,
+    "table:a12_cause_counts": 113,
+    "table:a12_density_clusters": 23,
+    "table:a12_error_analysis": 29,
+    "table:a12_error_sets": 24,
+    "table:a12_folds": 46,
+    "table:a12_hn_status": 43,
+    "table:a12_layer_votes": 5,
+    "table:a12_main": 57,
+    "table:a12_metrics": 113,
+    "table:a12_paired": 306,
+    "table:a12_point_counts": 42,
+    "table:a12_reproduction_a8": 30,
+    "table:a12_risk_coverage": 1257,
+    "table:a12_selection_log": 420,
+    "table:a12_splits": 36,
+    "table:a12_verdicts": 48
+  },
+  "rule_versions": {
+    "t2_geo_combo": "t2-geo-combo-v1",
+    "t2_geo_reverse": "t2-geo-reverse-v1",
+    "t2_lookup": "t2-lookup-v1",
+    "t2_reverse": "t2-reverse-v1",
+    "t2_reverse_v2": "t2-reverse-v2"
+  },
+  "score": {
+    "candidate_order": [
+      "INDEX",
+      "GEOM",
+      "POINT",
+      "HN",
+      "XWALK"
+    ],
+    "features": [
+      "index_purity",
+      "log1p_index_support",
+      "n_touched",
+      "geometry_measurable",
+      "len_share_answer",
+      "n_agree",
+      "n_conflict",
+      "has_point_delta",
+      "log1p_point_delta",
+      "hn_vote",
+      "hn_extrapolated",
+      "building_share_answer"
+    ],
+    "l2": 1.0
+  },
+  "script_version": "93_run_t2_geo_combo v1",
+  "selection": {
+    "folds": {
+      "K_main": 5,
+      "K_sensitivity": 23,
+      "cluster_sizes": {
+        "00004": 350,
+        "00070": 90,
+        "00190": 1,
+        "09169": 26,
+        "09187": 57,
+        "09190": 27,
+        "09247": 7,
+        "09265": 11,
+        "09286": 5,
+        "09295": 1,
+        "09301": 1,
+        "09325": 3,
+        "09367": 7,
+        "09370": 1,
+        "09379": 1,
+        "09385": 3,
+        "09427": 1,
+        "26968": 1,
+        "27004": 1,
+        "27058": 1,
+        "27094": 3,
+        "27169": 1,
+        "27418": 1
+      },
+      "main_fold_of_cluster": {
+        "00004": 0,
+        "00070": 1,
+        "00190": 4,
+        "09169": 4,
+        "09187": 2,
+        "09190": 3,
+        "09247": 3,
+        "09265": 4,
+        "09286": 4,
+        "09295": 4,
+        "09301": 3,
+        "09325": 4,
+        "09367": 3,
+        "09370": 3,
+        "09379": 3,
+        "09385": 3,
+        "09427": 4,
+        "26968": 3,
+        "27004": 4,
+        "27058": 4,
+        "27094": 3,
+        "27169": 3,
+        "27418": 4
+      },
+      "method": "largest-first greedy balancing of whole MaPhuongXaMoi clusters (A7/A8)",
+      "seed": 20261103
+    },
+    "no_selection_on": "the held-out fold; Sprint 3 test (not touched)",
+    "objective": {
+      "status": "DECLARED_BEFORE_SCORING",
+      "text": "Same as A7: on the training clusters minimise silent errors subject to coverage >= min(0.40, ABSTAIN coverage on the same training rows); ties -> more answered rows, then earlier position in the declared grid; if no combo meets the floor take the combo with most answered rows.  SCORE: the threshold is chosen by the same objective over the training rows (unique-candidate rows count as answered), on the scores of a logistic fitted on those rows."
+    }
+  },
+  "source_sha256": {
+    "scripts/86_run_t2_reverse.py": "1fe971d67f8d86a3754bad998bc4aa76a4df67921beb4e6fed2fb443ed205cac",
+    "scripts/91_run_t2_reverse_v2.py": "f294fce45db331580832ff743ea0ea3a31e80560041ccc09487f1b59bc6762d2",
+    "scripts/92_run_t2_geo_reverse.py": "d9c274bb21419bc868c417790c1c438ea0499b9b144a6211917b39fce7090b3e",
+    "scripts/93_run_t2_geo_combo.py": "187fa2cf0fb4ac13878cf07e45be720a3c7ac601d1bb3833fcdd7545c3266f22",
+    "src/data/osm_boundaries.py": "bac5225db5bdfdabe864406819b9627f019eb84e0f9c7204670621140ce17028",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_geo_combo.py": "b9f5956de0dc38891b73c794f20f92c9b96953823f24c86943ee80daf7dd6f7b",
+    "src/evaluation/t2_geo_reverse.py": "a14938cb7bb8450ae8dec838c661ffabb5a4e3281a941ff79e85819de4d97f57",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_reverse.py": "9ae9bd05b848ae3dad1ccd02486d3e15fbc3eb63f1fa4ed8dea27f28e1da7f68",
+    "src/evaluation/t2_reverse_v2.py": "911cbfa16140bb299b6582ef286f5d6242d6e28a44e23e9dc461355865b48bd7",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80"
+  },
+  "stage": "completed",
+  "systems_declared": {
+    "T2-COMBO-CONSENSUS": "INDEX+GEOM, but the index answer is kept only when LEN-SHARE of that candidate at buffer b >= tau_l, or when the street is not measurable (ward geometry unusable, or no street geometry in the ward: reason STREET_EVIDENCE_LEN_SHARE_NA); otherwise abstain with INDEX_MULTI_TOUCH.  INDEX and GEOM answering different units -> abstain.  No index answer -> GEOM (one touched candidate)",
+    "T2-COMBO-CONSENSUS+POINT": "CONSENSUS; a row still without answer (not a failed lookup) is answered by POINT when the nearest same-parity located neighbour has delta <= delta_max and its candidate is among the GEOM-touched candidates (when the street is measured and touches any); else POINT_GEOM_CONFLICT",
+    "T2-COMBO-CONSENSUS+POINT+HN": "CONSENSUS+POINT; HN answers rows still without answer (same GEOM compatibility check); an HN position that passes its gates and names another unit than an existing answer -> abstain (HN_CONFLICT)",
+    "T2-COMBO-SCORE": "candidate answer = first vote in INDEX -> GEOM -> POINT -> HN at the fixed layer parameters, else the XWALK top (no tie); confidence = L2 logistic (fit_logistic of t2_reverse_v2, L2=1) on the declared features, fitted on training-cluster rows with a candidate; threshold by the selection objective on training rows; unique-candidate rows always answered",
+    "T2-COMBO-VOTE": "one vote per layer: INDEX (A2 ABSTAIN answer), GEOM (one touched candidate), POINT (delta <= 10), HN (fixed gates), XWALK (top share >= 0.8, only when the ward minimum density >= threshold); answer iff >= m votes agree and no layer names another unit",
+    "T2-GEO-GEOM": "A8 v3 GEOM, K=5 out of fold (context)",
+    "T2-GEO-INDEX+GEOM": "A8 v3 INDEX+GEOM, K=5 out of fold: the reference of the A12 criterion",
+    "T2-REV2-ABSTAIN": "A2 ABSTAIN reference (index only), as rebuilt by A8"
+  }
+}

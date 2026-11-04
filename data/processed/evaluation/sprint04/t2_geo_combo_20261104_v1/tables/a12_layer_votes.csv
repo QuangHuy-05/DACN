@@ -1,0 +1,6 @@
+﻿layer,params,votes,right,wrong,votes_on_a2_errors,right_on_a2_errors
+INDEX,fixed layers; XWALK with density >= 500.0,260,236,24,24,0
+GEOM,fixed layers; XWALK with density >= 500.0,117,116,1,0,0
+POINT,fixed layers; XWALK with density >= 500.0,118,114,4,2,0
+HN,fixed layers; XWALK with density >= 500.0,37,37,0,0,0
+XWALK,fixed layers; XWALK with density >= 500.0,0,0,0,0,0

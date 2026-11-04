@@ -1,0 +1,31 @@
+﻿check,expected,observed,ok
+table:T2-REV2-ABSTAIN@L1,"[261, 236, 25]","[261, 236, 25]",True
+table:T2-GEO-GEOM@L1,"[217, 212, 5]","[217, 212, 5]",True
+table:T2-GEO-INDEX+GEOM@L1,"[379, 354, 25]","[379, 354, 25]",True
+table:T2-GEO-GEOM@LOCO23@L1,"[217, 212, 5]","[217, 212, 5]",True
+table:T2-GEO-INDEX+GEOM@LOCO23@L1,"[379, 354, 25]","[379, 354, 25]",True
+table:T2-REV2-ABSTAIN@L2,"[260, 236, 24]","[260, 236, 24]",True
+table:T2-GEO-GEOM@L2,"[217, 212, 5]","[217, 212, 5]",True
+table:T2-GEO-INDEX+GEOM@L2,"[378, 354, 24]","[378, 354, 24]",True
+table:T2-GEO-GEOM@LOCO23@L2,"[217, 212, 5]","[217, 212, 5]",True
+table:T2-GEO-INDEX+GEOM@LOCO23@L2,"[378, 354, 24]","[378, 354, 24]",True
+table:T2-REV2-ABSTAIN@L3,"[210, 187, 23]","[210, 187, 23]",True
+table:T2-GEO-GEOM@L3,"[189, 186, 3]","[189, 186, 3]",True
+table:T2-GEO-INDEX+GEOM@L3,"[393, 369, 24]","[393, 369, 24]",True
+table:T2-GEO-GEOM@LOCO23@L3,"[189, 186, 3]","[189, 186, 3]",True
+table:T2-GEO-INDEX+GEOM@LOCO23@L3,"[393, 369, 24]","[393, 369, 24]",True
+rows:T2-REV2-ABSTAIN@L1,0,0,True
+rows:T2-GEO-GEOM@L1,0,0,True
+rows:T2-GEO-INDEX+GEOM@L1,0,0,True
+rows:T2-GEO-GEOM@LOCO23@L1,0,0,True
+rows:T2-GEO-INDEX+GEOM@LOCO23@L1,0,0,True
+rows:T2-REV2-ABSTAIN@L2,0,0,True
+rows:T2-GEO-GEOM@L2,0,0,True
+rows:T2-GEO-INDEX+GEOM@L2,0,0,True
+rows:T2-GEO-GEOM@LOCO23@L2,0,0,True
+rows:T2-GEO-INDEX+GEOM@LOCO23@L2,0,0,True
+rows:T2-REV2-ABSTAIN@L3,0,0,True
+rows:T2-GEO-GEOM@L3,0,0,True
+rows:T2-GEO-INDEX+GEOM@L3,0,0,True
+rows:T2-GEO-GEOM@LOCO23@L3,0,0,True
+rows:T2-GEO-INDEX+GEOM@LOCO23@L3,0,0,True

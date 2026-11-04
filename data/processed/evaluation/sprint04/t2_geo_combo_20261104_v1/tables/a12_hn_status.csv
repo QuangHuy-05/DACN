@@ -1,0 +1,44 @@
+﻿scope,gates,status,rows,of
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",GEOMETRY_UNUSABLE,87,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",HN_EXTRAPOLATION_TOO_FAR,7,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",HN_FEW_POINTS,23,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",HN_LOW_RHO,1,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",HN_NEAR_OTHER_CANDIDATE,2,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",NON_LINEAR_STREET,161,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",NO_QUERY_HOUSE,45,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",NO_STREET_GEOMETRY,6,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",OFF_LINE,2,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",PASS,37,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",STREET_NOT_IN_WARD,1,600
+"rows needing an old ward (not unique, lookup ok)","fixed gates (n_min 3, rho 0.6, d_max 50)",TOO_FEW_POINTS,228,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",GEOMETRY_UNUSABLE,87,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_EXTRAPOLATION_TOO_FAR,2,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_FEW_POINTS,23,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_LOW_RHO,1,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_NEAR_OTHER_CANDIDATE,2,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",NON_LINEAR_STREET,161,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_QUERY_HOUSE,45,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_STREET_GEOMETRY,6,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",OFF_LINE,2,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",PASS,42,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",STREET_NOT_IN_WARD,1,600
+"rows needing an old ward (not unique, lookup ok)","loosest grid gates (n_min 3, rho 0.6, d_max 200)",TOO_FEW_POINTS,228,600
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",GEOMETRY_UNUSABLE,46,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_EXTRAPOLATION_TOO_FAR,1,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_FEW_POINTS,8,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_NEAR_OTHER_CANDIDATE,1,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",NON_LINEAR_STREET,42,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",NO_QUERY_HOUSE,22,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",NO_STREET_GEOMETRY,6,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",OFF_LINE,1,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",PASS,4,264
+of which not answered by CONSENSUS+POINT-FIXED,"fixed gates (n_min 3, rho 0.6, d_max 50)",TOO_FEW_POINTS,133,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",GEOMETRY_UNUSABLE,46,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_FEW_POINTS,8,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_NEAR_OTHER_CANDIDATE,1,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NON_LINEAR_STREET,42,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_QUERY_HOUSE,22,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_STREET_GEOMETRY,6,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",OFF_LINE,1,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",PASS,5,264
+of which not answered by CONSENSUS+POINT-FIXED,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",TOO_FEW_POINTS,133,264

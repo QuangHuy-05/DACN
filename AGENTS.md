@@ -164,7 +164,8 @@ scripts/
   89_qa_track_export.py                        A3: QA export track (s4-span-v3), đọc khac_type; chỉ báo, không sửa nhãn
   90_run_t1_abstain.py                         A6: T1-PIPE từ chối khi tên trùng hai hệ (chọn trên dev)
   91_run_t2_reverse_v2.py                      A7: T2 mới→cũ chọn ngưỡng ngoài fold theo cụm, dải số nhà, margin (kết quả âm)
-  92_run_t2_geo_reverse.py                     A8: T2 mới→cũ bằng hình học đường và crosswalk building; dừng ở cổng khả thi (thiếu đa giác phường cũ)
+  92_run_t2_geo_reverse.py                     A8: T2 mới→cũ bằng hình học đường và crosswalk building; v1/v2 dừng ở cổng, v3 dùng đa giác cũ GADM 4.1
+  93_run_t2_geo_combo.py                       A12: T2 mới→cũ kết hợp lớp INDEX, GEOM, POINT, HN, đầu lọc LEN-SHARE, VOTE, SCORE (kết quả âm)
 
 src/
   data/administrative_mapping.py            Nạp/kiểm tra đồ thị ánh xạ hành chính nguyên tử
@@ -203,7 +204,7 @@ tests/
   test_group2_feasibility.py, test_tb243_extraction.py, test_tb729_transcription.py, test_unresolved_new_wards.py,
   test_candidate_pool.py, test_pilot_package.py, test_pilot_qa.py, test_intra_annotator.py  Kiểm thử Nhóm 2
   test_t3_spec_examples.py, test_demo_pipeline.py, test_report_numbers.py  Kiểm thử Nhóm 3
-  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py, test_t2_spatial.py, test_track_qa.py, test_t1_abstain.py, test_t2_reverse_v2.py, test_t2_geo_reverse.py  Kiểm thử gói cải thiện A1, A3, A2, A5, P1, QA track, A6, A7, A8
+  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py, test_t2_spatial.py, test_track_qa.py, test_t1_abstain.py, test_t2_reverse_v2.py, test_t2_geo_reverse.py, test_t2_geo_combo.py  Kiểm thử gói cải thiện A1, A3, A2, A5, P1, QA track, A6, A7, A8, A12
 
 third_party/
   vietnamadminunits/                        Bảng đối chiếu đơn vị hành chính cũ/mới
@@ -308,3 +309,5 @@ Bẫy vận hành thứ ba: **không mở file CSV nguồn hành chính (`data/r
 **03/11/2026 — research và gói A8:** research chiều mới→cũ (`43_research_t2_new_to_old.md`): không công cụ mở nào làm chiều mới→cũ; hướng chuẩn là crosswalk có trọng số (NHGIS, target-density weighting theo building) và đặt địa chỉ lên trục đường rồi đối chiếu ranh giới cũ. A8 (`42_t2_geo_reverse_results.md`) dừng ở cổng khả thi: OSM chỉ dựng được đa giác cho 15,7% phường cũ khớp `edges.csv`; v1 0/600 dòng Data 07 đủ đa giác ứng viên, v2 (phần bù cho một ứng viên thiếu) 91/600, dưới ngưỡng 30%; chưa hệ nào được chấm. Hướng tiếp: cần nguồn ranh giới phường cũ ngoài OSM (ví dụ GADM 4.1, phải được chủ dự án cho phép tải). Bộ test: 855 test, 847 PASS / 8 SKIP / 0 FAIL.
 
 **03/11/2026 — A8 v3 với GADM 4.1:** chủ dự án cho tải GADM 4.1 (quyết định 17; `data/raw/gadm/`, gitignored; điều khoản cấm phát hành lại, nên đa giác dẫn xuất chỉ ở `data/interim/`, không commit). Cổng qua (513/600 dòng). INDEX+GEOM (chỉ mục A2, rồi hình học đường ∩ đa giác phường cũ GADM) nâng độ phủ chiều mới→cũ từ 0,433 lên 0,630 với cùng 24 lỗi im lặng (Δ độ phủ +0,197 [0,061; 0,232], ngoài fold), đạt tiêu chí ở L2 và L1, trượt một lỗi ở L3; không sửa được lỗi nào trong 24 lỗi của A2 (21/24 là đường đi qua ≥ 2 ứng viên). GEOM riêng: 217 trả lời, 5 lỗi. Kết quả phụ thuộc mạnh vào cụm `00004`. Bộ test: 862 test, 854 PASS / 8 SKIP / 0 FAIL.
+
+**04/11/2026 — gói A12 kết hợp lớp (`44_t2_geo_combo_results.md`):** **kết quả âm** theo tiêu chí khai báo trên L2: không hệ nào hơn INDEX+GEOM (378 trả lời / 24 lỗi im lặng) với CI cụm không chứa 0. Đầu lọc LEN-SHARE (CONSENSUS) giảm lỗi im lặng 24 → 8 nhưng độ phủ 0,630 → 0,458; VOTE 404 / 24 (thêm 26 câu đúng). CI của cả hai chạm 0 vì hiệu ứng nằm ở ≤ 3 trên 23 cụm. Lớp điểm láng giềng (POINT) và vị trí số nhà dọc trục (HN) không sửa đúng được lỗi nào trong 24 lỗi: đáp án đúng không có điểm nào trên đường ở 24/24 lỗi; HN chỉ chạy được 37 dòng. Building OSM quá thưa để dùng trọng số (chỉ `00070` đủ mật độ). Mọi mức giảm lỗi đều đến từ từ chối. Bộ test: 886 test, 878 PASS / 8 SKIP / 0 FAIL.
