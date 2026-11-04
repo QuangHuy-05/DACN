@@ -1,0 +1,7 @@
+﻿system,params,grid_index,grid_size,data07_in_sample_answered,data07_in_sample_silent,coverage_floor
+T2-GEO-GEOM,"{""buffer"": 0, ""min_len"": 100.0}",2,12,224,5,0.400000
+T2-GEO-INDEX+GEOM,"{""buffer"": 0, ""min_len"": 10.0}",0,12,368,22,0.400000
+T2-COMBO-CONSENSUS,"{""buffer"": 0, ""min_len"": 10.0, ""tau_l"": 0.95}",13,20,248,5,0.400000
+T2-COMBO-CONSENSUS+POINT+HN-AXIS,"{""buffer"": 0, ""d_max"": 200.0, ""delta_max"": 2, ""min_len"": 10.0, ""n_min"": 3, ""rho_min"": 0.6, ""tau_l"": 0.99}",561,800,273,4,0.400000
+T2-COMBO-VOTE-AXIS,"{""buffer"": 0, ""d_max"": 50.0, ""delta_max"": 10, ""density"": null, ""m"": 1, ""min_len"": 30.0, ""n_min"": 3, ""rho_min"": 0.6, ""tau_l"": 0.9, ""tau_x"": 0.8}",0,18,404,24,0.400000
+T2-AXIS-INDEX+GEOM+HN-OVERRIDE,"{""buffer"": 0, ""d_max"": 200.0, ""min_len"": 10.0, ""n_min"": 3, ""rho_min"": 0.6}",1,96,386,22,0.400000

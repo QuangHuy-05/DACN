@@ -1,0 +1,10 @@
+﻿count,rows
+gold=NOT_IN_TABLE,4
+gold=NOT_PARSED,6
+gold=NO_OLD_PART,1
+gold=RESOLVED,188
+scored_rows,188
+scored_clusters,124
+scored_rows_gold_in_candidates,185
+scored_rows_without_new_ward_in_text,3
+scored_rows_one_per_site,188

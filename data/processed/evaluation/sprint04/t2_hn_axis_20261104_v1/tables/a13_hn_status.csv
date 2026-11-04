@@ -1,0 +1,49 @@
+﻿layers,gates,status,rows,of
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",GEOMETRY_UNUSABLE,87,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_EXTRAPOLATION_TOO_FAR,7,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_FEW_POINTS,23,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_LOW_RHO,1,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_NEAR_OTHER_CANDIDATE,2,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",NON_LINEAR_STREET,161,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",NO_QUERY_HOUSE,45,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",NO_STREET_GEOMETRY,6,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",OFF_LINE,2,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",PASS,37,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",STREET_NOT_IN_WARD,1,600
+A12,"fixed gates (n_min 3, rho 0.6, d_max 50)",TOO_FEW_POINTS,228,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",GEOMETRY_UNUSABLE,87,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_EXTRAPOLATION_TOO_FAR,2,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_FEW_POINTS,23,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_LOW_RHO,1,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_NEAR_OTHER_CANDIDATE,2,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NON_LINEAR_STREET,161,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_QUERY_HOUSE,45,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_STREET_GEOMETRY,6,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",OFF_LINE,2,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",PASS,42,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",STREET_NOT_IN_WARD,1,600
+A12,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",TOO_FEW_POINTS,228,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",GEOMETRY_UNUSABLE,87,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_EXTRAPOLATION_TOO_FAR,22,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_FEW_POINTS,30,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_LOW_RHO,1,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",HN_NEAR_OTHER_CANDIDATE,2,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",NON_LINEAR_STREET,84,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",NO_QUERY_HOUSE,45,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",NO_STREET_GEOMETRY,6,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",OFF_LINE,8,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",PASS,47,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",STREET_NOT_IN_WARD,1,600
+AXIS,"fixed gates (n_min 3, rho 0.6, d_max 50)",TOO_FEW_POINTS,267,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",GEOMETRY_UNUSABLE,87,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_EXTRAPOLATION_TOO_FAR,16,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_FEW_POINTS,30,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_LOW_RHO,1,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",HN_NEAR_OTHER_CANDIDATE,2,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NON_LINEAR_STREET,84,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_QUERY_HOUSE,45,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",NO_STREET_GEOMETRY,6,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",OFF_LINE,8,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",PASS,53,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",STREET_NOT_IN_WARD,1,600
+AXIS,"loosest grid gates (n_min 3, rho 0.6, d_max 200)",TOO_FEW_POINTS,267,600

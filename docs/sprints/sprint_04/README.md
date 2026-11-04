@@ -92,6 +92,9 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [42](42_t2_geo_reverse_results.md) | A8: T2 mới→cũ bằng hình học đường và crosswalk building; prompt [17p](17p_agent_prompt_a8_geo_reverse.md). | v1, v2 dừng ở cổng (OSM thiếu đa giác phường cũ); v3 với GADM 4.1: INDEX+GEOM độ phủ 0,433 → 0,630 với cùng 24 lỗi im lặng (IMPROVED ở L2, L1) |
 | [43](43_research_t2_new_to_old.md) | Research hướng cải thiện T2 mới→cũ (12 nhóm nguồn). | Hai hướng ưu tiên đã thử ở A8; cần nguồn ranh giới cũ ngoài OSM |
 | [44](44_t2_geo_combo_results.md) | A12: T2 mới→cũ kết hợp lớp bằng chứng và đầu lọc; prompt [17q](17q_agent_prompt_a12_layer_combination.md). | Kết quả âm: CONSENSUS 275 / 8 lỗi, VOTE 404 / 24, CI cụm chạm 0; POINT và HN không sửa lỗi nào trong 24 lỗi |
+| [45](45_t2_hn_axis_results.md) | A13: trục đường cho đường đôi/nhánh rẽ để lớp HN chạy; HN-VETO, HN-OVERRIDE. | Kết quả âm: HN qua cổng 37 → 47 dòng, không mâu thuẫn INDEX+GEOM ở dòng nào; HN-OVERRIDE 390 / 24, CI chạm 0 |
+| [46](46_t2_tb729_external_results.md) | A14: hệ T2 mới→cũ đóng băng trên Data 07, chấm trên bảng trụ sở TB729 (đáp án không từ OSM); mục 3a kiểm đáp án, mục 3b phụ lục hậu nghiệm A14b. | LEN-SHARE không chuyển giao; độ chính xác khi trả lời 0,83–0,93 (Data 07: 0,94–0,98) trên 41 dòng được trả lời, 6 dòng sai chung; đáp án 41/41 đúng khi người kiểm; độ phủ 14–20% |
+| [47](47_research_t2_external_plan.md) | Research và kế hoạch sau A13, A14: chẩn đoán, nguồn đáp án ngoài mới (thông báo đổi địa chỉ chi nhánh ngân hàng), lớp thôn → xã cũ. | P0 xong (kiểm đáp án, A14b); P1–P3 chờ chủ dự án cho phép nguồn |
 | [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
 | [37](37_owner_task_guide_20261102.md) | Hướng dẫn từng bước các việc của chủ dự án (vòng 2, track, thu dữ liệu ngoài). | Tài liệu vận hành |
 

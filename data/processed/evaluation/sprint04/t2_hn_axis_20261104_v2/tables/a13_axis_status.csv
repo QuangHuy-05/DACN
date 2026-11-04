@@ -1,0 +1,13 @@
+﻿scope,a12_hn_status,axis_kind,a13_hn_status,rows,median_pieces,median_components,min_cover,median_cover
+"rows (L2, needing an old ward, ward geometry usable)",A12_OTHER,-,NO_QUERY_HOUSE,45,,,,
+"rows (L2, needing an old ward, ward geometry usable)",A12_OTHER,-,NO_STREET_GEOMETRY,6,,,,
+"rows (L2, needing an old ward, ward geometry usable)",A12_OTHER,-,OFF_LINE,2,,,,
+"rows (L2, needing an old ward, ward geometry usable)",A12_OTHER,-,OK,70,,,,
+"rows (L2, needing an old ward, ward geometry usable)",A12_OTHER,-,STREET_NOT_IN_WARD,1,,,,
+"rows (L2, needing an old ward, ward geometry usable)",A12_OTHER,-,TOO_FEW_POINTS,228,,,,
+"rows (L2, needing an old ward, ward geometry usable)",NON_LINEAR_STREET,AXIS,OFF_LINE,6,,,,
+"rows (L2, needing an old ward, ward geometry usable)",NON_LINEAR_STREET,AXIS,OK,32,,,,
+"rows (L2, needing an old ward, ward geometry usable)",NON_LINEAR_STREET,AXIS,TOO_FEW_POINTS,39,,,,
+"rows (L2, needing an old ward, ward geometry usable)",NON_LINEAR_STREET,AXIS_LOW_COVER,NON_LINEAR_STREET,84,,,,
+"(new ward, street) pairs that were NON_LINEAR_STREET in A12",NON_LINEAR_STREET,AXIS,,16,3.000000,1.000000,0.918500,1.000000
+"(new ward, street) pairs that were NON_LINEAR_STREET in A12",NON_LINEAR_STREET,AXIS_LOW_COVER,,9,5.000000,3.000000,0.287400,0.677700

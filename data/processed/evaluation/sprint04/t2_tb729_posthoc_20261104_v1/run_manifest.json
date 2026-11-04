@@ -1,0 +1,71 @@
+{
+  "package": "A14b",
+  "status": "POST_HOC",
+  "stage": "completed",
+  "rule_version": "t2-transfer-posthoc-v1",
+  "purpose": "addendum to A14 after review (report 47, P0); does not change the declared A14 verdicts",
+  "comparison": "two-sample cluster bootstrap of accuracy-when-answered Data 07 minus TB729; clusters of each set resampled independently; percentile CI; DATA07_HIGHER when the CI is above 0",
+  "sensitivity": "Data 07 without cluster 00004",
+  "reference_only": "Fisher exact two-sided on (errors, answered); ignores clusters",
+  "resamples": 10000,
+  "seed": 20261014,
+  "data07_leak_filter": "L2",
+  "tb729_leak_filter": "L2-TB",
+  "data07_source": {
+    "T2-REV2-ABSTAIN": {
+      "run": "t2_reverse_v2_20261103_v1",
+      "system": "T2-REV2-ABSTAIN",
+      "k_folds": null
+    },
+    "T2-GEO-GEOM": {
+      "run": "t2_geo_reverse_20261103_v3",
+      "system": "T2-GEO-GEOM",
+      "k_folds": 5
+    },
+    "T2-GEO-INDEX+GEOM": {
+      "run": "t2_geo_reverse_20261103_v3",
+      "system": "T2-GEO-INDEX+GEOM",
+      "k_folds": 5
+    },
+    "T2-COMBO-CONSENSUS": {
+      "run": "t2_geo_combo_20261104_v1",
+      "system": "T2-COMBO-CONSENSUS",
+      "k_folds": 5
+    },
+    "T2-COMBO-CONSENSUS+POINT+HN-AXIS": {
+      "run": "t2_hn_axis_20261104_v2",
+      "system": "T2-COMBO-CONSENSUS+POINT+HN-AXIS",
+      "k_folds": 5
+    },
+    "T2-COMBO-VOTE-AXIS": {
+      "run": "t2_hn_axis_20261104_v2",
+      "system": "T2-COMBO-VOTE-AXIS",
+      "k_folds": 5
+    },
+    "T2-AXIS-INDEX+GEOM+HN-OVERRIDE": {
+      "run": "t2_hn_axis_20261104_v2",
+      "system": "T2-AXIS-INDEX+GEOM+HN-OVERRIDE",
+      "k_folds": 5
+    }
+  },
+  "gold_check": "TB729 rows answered by any system checked by the owner, 41/41 correct (report 46, 3a)",
+  "inputs": {
+    "data/processed/benchmark/07_bidirectional_pairs_verified.csv": "a7bba861e66f2c78571ffb50894878908187d770d0b43b89e741fb96fb1fc7cb",
+    "data/processed/evaluation/sprint04/t2_tb729_external_20261104_v1/tables/a14_rows.csv": "9aea46642fd504f8d7e935a5863e96b2f1474e6471ece6c46c8167db4764531e",
+    "data/processed/evaluation/sprint04/t2_tb729_external_20261104_v1/tables/a14_main.csv": "33364822aec00eeede6507dc5ae7a367ed16c3610e021abb7068e32e6506ff8b",
+    "data/processed/evaluation/sprint04/t2_tb729_external_20261104_v1/predictions.jsonl": "44e021da542401fb7b6d78592d441a35d27b6dc3500f89131c2712717d61edd9",
+    "data/processed/evaluation/sprint04/t2_geo_combo_20261104_v1/predictions.jsonl": "794389988c66422d819a5bc353175066945717a4235109430d7bbaf0daafef33",
+    "data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v3/predictions.jsonl": "98dbfe5ea8d1f5430ac2437412840df8e43929f80e3d34372351172183edae5d",
+    "data/processed/evaluation/sprint04/t2_hn_axis_20261104_v2/predictions.jsonl": "c538355b563d1c8b0793318adcac2595e5326426614e5cd07a868e40ac5b7b2d",
+    "data/processed/evaluation/sprint04/t2_reverse_v2_20261103_v1/predictions.jsonl": "7ccfe19b33872779e84be7f5f6a59a40f423b908117d045a7816e4610ccb1537"
+  },
+  "outputs": {
+    "metrics.json": "fd1b8d9d006e9f0d9e864be2f2bd4daa6a0c8467e979fbded27dcf8880f86ea9",
+    "tables/a14b_operating_points.csv": "fb78f850b17a49a56e067a796cb1c8579f17324a2b6838f56da1312a4ff8242d",
+    "tables/a14b_overlap_pairs.csv": "36e175cd4a86f24a5a450b242601bf0f9911ed5facf77cd10482806ea1e00e6c",
+    "tables/a14b_reproduction.csv": "4fb675b6473289ea4578a9640a48227b58e9b1c52e8724ef419f66421c05412b",
+    "tables/a14b_two_sided.csv": "819ba39ca9ed89b0658e380427e436f7e3bd15825689da9804a08f288ecd533e",
+    "tables/a14b_union_rows.csv": "2de3601ad14b8277e291f0199009c9ca65a1e9071a38ba1eea2a98794e7d97d9"
+  },
+  "seconds": 7.3
+}

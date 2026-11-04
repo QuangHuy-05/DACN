@@ -166,6 +166,10 @@ scripts/
   91_run_t2_reverse_v2.py                      A7: T2 mới→cũ chọn ngưỡng ngoài fold theo cụm, dải số nhà, margin (kết quả âm)
   92_run_t2_geo_reverse.py                     A8: T2 mới→cũ bằng hình học đường và crosswalk building; v1/v2 dừng ở cổng, v3 dùng đa giác cũ GADM 4.1
   93_run_t2_geo_combo.py                       A12: T2 mới→cũ kết hợp lớp INDEX, GEOM, POINT, HN, đầu lọc LEN-SHARE, VOTE, SCORE (kết quả âm)
+  94_run_t2_hn_axis.py                         A13: trục đường cho đường đôi/nhánh rẽ để lớp HN chạy, HN-VETO/OVERRIDE trên INDEX+GEOM (kết quả âm)
+  95_run_t2_tb729_external.py                  A14: hệ T2 mới→cũ đóng băng trên Data 07, chấm trên bảng trụ sở TB729 (đáp án không từ OSM)
+  96_prepare_tb729_gold_check.py               P0 (báo cáo 47): gói kiểm mù đáp án TB729 cho người, đầu ra chỉ ở data/interim (cần Pillow: chạy bằng Python Windows)
+  97_run_t2_tb729_posthoc.py                   A14b (hậu nghiệm): so hai phía Data 07 − TB729 bằng bootstrap cụm hai mẫu, chồng lấn câu trả lời, điểm vận hành
 
 src/
   data/administrative_mapping.py            Nạp/kiểm tra đồ thị ánh xạ hành chính nguyên tử
@@ -191,6 +195,9 @@ src/
   evaluation/intra_annotator.py             G2-5a: exact-span, Kappa token, T1 giữa hai vòng gán lặp; cổng 168 giờ
   evaluation/t1_context.py                  A1: luật T1-PIPE-CTX theo ngữ cảnh cho tên phường trùng hai hệ
   evaluation/t2_reverse.py                  A2: T2-STREET-REV mới→cũ và mức từ chối
+  evaluation/t2_hn_axis.py                  A13: trục đường từ nhiều mảnh (đồ thị đầu mút, đường ngắn nhất giữa hai nút xa nhất, độ phủ ≥ 90%)
+  evaluation/t2_external_tb729.py           A14: tách địa chỉ mới/cũ của TB729 (chỉ văn bản), đáp án phường cũ, tập rò rỉ, kết luận chuyển giao
+  evaluation/t2_transfer_posthoc.py         A14b: bootstrap cụm hai mẫu, Fisher chính xác hai phía, chồng lấn dòng trả lời/sai giữa các hệ
   data/sprint4_candidate_pool.py            G2-4a: site group, kiểm trùng, tập gán lặp phân tầng, thứ tự track
   demo/pipeline.py                          G3-3: pipeline demo T0 → T1 → T2 (không neural)
   utils/text_normalize.py                   Chuẩn hóa văn bản và vùng miền
@@ -204,7 +211,7 @@ tests/
   test_group2_feasibility.py, test_tb243_extraction.py, test_tb729_transcription.py, test_unresolved_new_wards.py,
   test_candidate_pool.py, test_pilot_package.py, test_pilot_qa.py, test_intra_annotator.py  Kiểm thử Nhóm 2
   test_t3_spec_examples.py, test_demo_pipeline.py, test_report_numbers.py  Kiểm thử Nhóm 3
-  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py, test_t2_spatial.py, test_track_qa.py, test_t1_abstain.py, test_t2_reverse_v2.py, test_t2_geo_reverse.py, test_t2_geo_combo.py  Kiểm thử gói cải thiện A1, A3, A2, A5, P1, QA track, A6, A7, A8, A12
+  test_t1_context.py, test_tier2_h3_e1.py, test_t2_reverse.py, test_deepparse_zs.py, test_t2_spatial.py, test_track_qa.py, test_t1_abstain.py, test_t2_reverse_v2.py, test_t2_geo_reverse.py, test_t2_geo_combo.py, test_t2_hn_axis.py, test_t2_external_tb729.py, test_t2_transfer_posthoc.py  Kiểm thử gói cải thiện A1, A3, A2, A5, P1, QA track, A6, A7, A8, A12, A13, A14, A14b
 
 third_party/
   vietnamadminunits/                        Bảng đối chiếu đơn vị hành chính cũ/mới
@@ -311,3 +318,7 @@ Bẫy vận hành thứ ba: **không mở file CSV nguồn hành chính (`data/r
 **03/11/2026 — A8 v3 với GADM 4.1:** chủ dự án cho tải GADM 4.1 (quyết định 17; `data/raw/gadm/`, gitignored; điều khoản cấm phát hành lại, nên đa giác dẫn xuất chỉ ở `data/interim/`, không commit). Cổng qua (513/600 dòng). INDEX+GEOM (chỉ mục A2, rồi hình học đường ∩ đa giác phường cũ GADM) nâng độ phủ chiều mới→cũ từ 0,433 lên 0,630 với cùng 24 lỗi im lặng (Δ độ phủ +0,197 [0,061; 0,232], ngoài fold), đạt tiêu chí ở L2 và L1, trượt một lỗi ở L3; không sửa được lỗi nào trong 24 lỗi của A2 (21/24 là đường đi qua ≥ 2 ứng viên). GEOM riêng: 217 trả lời, 5 lỗi. Kết quả phụ thuộc mạnh vào cụm `00004`. Bộ test: 862 test, 854 PASS / 8 SKIP / 0 FAIL.
 
 **04/11/2026 — gói A12 kết hợp lớp (`44_t2_geo_combo_results.md`):** **kết quả âm** theo tiêu chí khai báo trên L2: không hệ nào hơn INDEX+GEOM (378 trả lời / 24 lỗi im lặng) với CI cụm không chứa 0. Đầu lọc LEN-SHARE (CONSENSUS) giảm lỗi im lặng 24 → 8 nhưng độ phủ 0,630 → 0,458; VOTE 404 / 24 (thêm 26 câu đúng). CI của cả hai chạm 0 vì hiệu ứng nằm ở ≤ 3 trên 23 cụm. Lớp điểm láng giềng (POINT) và vị trí số nhà dọc trục (HN) không sửa đúng được lỗi nào trong 24 lỗi: đáp án đúng không có điểm nào trên đường ở 24/24 lỗi; HN chỉ chạy được 37 dòng. Building OSM quá thưa để dùng trọng số (chỉ `00070` đủ mật độ). Mọi mức giảm lỗi đều đến từ từ chối. Bộ test: 886 test, 878 PASS / 8 SKIP / 0 FAIL.
+
+**04/11/2026 — gói A13 trục đường và A14 kiểm tra ngoài bằng TB729 (worktree `Research_new_to_old`; `45_t2_hn_axis_results.md`, `46_t2_tb729_external_results.md`):** A13 **kết quả âm**: luật trục (đồ thị đầu mút gom trong 15 m, đường ngắn nhất giữa hai nút xa nhất, phủ ≥ 90% độ dài trong 40 m) nhận 16/25 cặp phường–đường (77/161 dòng `NON_LINEAR_STREET`); số dòng HN qua mọi cổng 37 → 47; không hệ nào đạt tiêu chí so với INDEX+GEOM. HN chưa từng mâu thuẫn với câu trả lời của INDEX+GEOM (0 lần `HN_VETO`); HN-OVERRIDE 390 / 24 (thêm 12 câu đúng ở 2 cụm, CI chạm 0). 5/13 lỗi từng bị chặn ở bước gộp nay có trục nhưng 0 điểm số nhà cùng chẵn/lẻ; nút thắt là điểm, không phải hình học. Run chính `t2_hn_axis_20261104_v2` (v1 giữ nguyên, chỉ thiếu dòng bảng phụ). A14: tham số chọn một lần trên toàn bộ Data 07 rồi đóng băng, chấm 188 dòng TB729 có đáp án (124 cụm phường mới Hà Nội, đáp án là "địa chỉ cũ" của văn bản, không từ OSM): độ chính xác khi trả lời 0,83–0,93 so với 0,94–0,98 trên Data 07, nhưng gộp cả bảy hệ chỉ có 41 dòng được trả lời và 6 dòng sai chung, nên nhãn `LOWER_ON_TB729` của CONSENSUS và `CONSISTENT` của các hệ khác phụ thuộc luật kết luận (so điểm Data 07 với CI TB729); kết luận vững nhất là đầu lọc LEN-SHARE không chuyển giao; chủ dự án đã kiểm mù 41/41 dòng được trả lời, cả 41 đúng (báo cáo 46, mục 3a); từ nay TB729 chỉ là tập phát triển ngoài (research `47_research_t2_external_plan.md`: đề xuất tập kiểm tra ngoài từ thông báo đổi địa chỉ chi nhánh ngân hàng và lớp thôn → xã cũ); độ phủ chỉ 14–20% (100/188 dòng là thôn/xóm không tên đường, chỉ mục OSM có bằng chứng ở 12/199 dòng); đầu lọc LEN-SHARE không bớt lỗi nào trên TB729; DEFAULT-MAIN đúng 0,351 (Data 07: 0,077). TB243 không dùng được (chỉ ghi "số cũ" của số nhà). Hình học đường TB729 ở `data/interim/osm/tb729_streets_s4_v1/` (gitignored). Bộ test trong worktree (04/11/2026, `~/.venv_dacn`): 896 test, 5 FAIL / 14 ERROR / 9 SKIP, đúng tập lỗi của mốc đầu phiên (858 test); lỗi do worktree thiếu file gitignore của gói T0/T1, không ở test T2; 38 test mới PASS.
+
+**04/11/2026 — P0 sau review A14 (research `47_research_t2_external_plan.md`):** chủ dự án kiểm mù 41/41 dòng TB729 được trả lời, cả 41 đúng (`scripts/96`, báo cáo 46 mục 3a). Phụ lục hậu nghiệm A14b (`t2_tb729_posthoc_20261104_v1`, báo cáo 46 mục 3b): bootstrap cụm hai mẫu cho cùng nhãn với luật khai báo ở cả 7 hệ; chênh lệch của họ CONSENSUS sát ngưỡng (cận dưới CI 0,007 và 0,020; CONSENSUS không còn phân biệt được khi bỏ cụm `00004`); hợp các hệ là 41 dòng ở 33 cụm, 6 dòng sai, 0 dòng có hệ đúng còn hệ khác sai. TB729 từ nay là tập phát triển ngoài. Bộ test trong worktree: 914 test, 5 FAIL / 14 ERROR / 9 SKIP (cùng 19 lỗi môi trường); chạy lại các lớp chứa 19 lỗi đó trong `/mnt/d/DACN` (cùng commit `a6406e9`): 42 test OK; 18 test mới của A14b PASS.
