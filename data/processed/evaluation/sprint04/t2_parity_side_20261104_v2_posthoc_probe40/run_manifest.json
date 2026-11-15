@@ -1,0 +1,70 @@
+{
+  "elapsed_s": 66.2,
+  "label_free": {
+    "diag": {
+      "data07:P2_AXIS_NON_LINEAR_STREET": 90,
+      "data07:P2_AXIS_NO_STREET_GEOMETRY": 11,
+      "data07:P2_AXIS_STREET_NOT_IN_WARD": 1,
+      "data07:P2_INCONSISTENT": 3,
+      "data07:P2_NOT_ALONG": 391,
+      "data07:P2_NOT_APPLICABLE": 87,
+      "data07:P2_NO_MAPPING": 2,
+      "data07:P2_REGULATION": 15,
+      "tb729:B1_ANSWER": 15,
+      "tb729:B1_NONE": 88,
+      "tb729:P2_AXIS_NON_LINEAR_STREET": 8,
+      "tb729:P2_AXIS_NO_STREET_GEOMETRY": 13,
+      "tb729:P2_AXIS_STREET_NOT_IN_WARD": 3,
+      "tb729:P2_NOT_ALONG": 44,
+      "tb729:P2_NOT_APPLICABLE": 124,
+      "tb729:P2_NO_MAPPING": 1,
+      "tb729:P2_NO_SAMPLES": 5,
+      "tb729:P2_REGULATION": 1
+    },
+    "elapsed_s": 66.1,
+    "gadm_7a": {
+      "missing": 2021,
+      "old_keys": 10035,
+      "resolved_now": 8014,
+      "type_free_unique_gain": 0
+    },
+    "regulation_on_learned_streets": {}
+  },
+  "outputs": {
+    "a16_layers_alone.csv": "87b1362ed3f3dabbbe625e4307ba8ddac80d967deaf139c742ab97526e8be71b",
+    "a16_systems.csv": "98dbbd7721c2a8987ddf73f33a75aad7f83c0b8c01d807b66926414182a52b6a"
+  },
+  "package": "A16 (report 51)",
+  "probe_m": 40.0,
+  "rules": {
+    "boundary_run": {
+      "gamma_min": 0.8,
+      "pair_min": 0.8,
+      "probe_m": 20.0,
+      "step_m": 10.0
+    },
+    "combinations": {
+      "P2": "VETO, and P2 answers where the base abstains",
+      "P2+B1": "P2, and B1 name-in-text answers village rows the others leave",
+      "VETO": "base answer != P2 answer -> abstain"
+    },
+    "data": "Data 07 L2 out-of-fold base records (K = 5); TB729 L2-TB frozen A14 systems; A15 not used",
+    "parity_map": {
+      "dir_min_points": 3,
+      "dir_min_rho": 0.6,
+      "max_offset_m": 40.0,
+      "min_consistency": 0.9,
+      "min_points": 4,
+      "point_buffer_m": 300.0,
+      "regulation_fallback": "odd on the left of the increasing direction (QĐ 05/2006, TT 08/2024)"
+    },
+    "rule_version": "t2-parity-side-v1",
+    "status": "DECLARED_BEFORE_SCORING (fixed constants, no grid)"
+  },
+  "source_sha256": {
+    "scripts/101_run_t2_parity_side.py": "e01cec19e5707be618fb4cdd7fbac16494d2ef9aeac4a4a7b2e21d63b6d4b7ed",
+    "src/evaluation/t2_parity_side.py": "96ebeed7dcaeab29817e599d4610cdcdcf05f08ac507398d1d4b3de2fca4ab6e",
+    "src/evaluation/t2_transfer_posthoc.py": "613b43baa9573e2fb674443f17579b9a97db09158aa9f531314414f6d1c9cdcd"
+  },
+  "status": "POST_HOC_SENSITIVITY"
+}

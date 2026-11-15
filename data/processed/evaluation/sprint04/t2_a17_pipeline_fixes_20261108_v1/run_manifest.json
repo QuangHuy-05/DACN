@@ -1,0 +1,30 @@
+{
+  "configs": {
+    "all": [
+      "gadm",
+      "lane",
+      "rewrite"
+    ],
+    "gadm": [
+      "gadm"
+    ],
+    "none": [],
+    "rewrite": [
+      "rewrite"
+    ]
+  },
+  "data": "Data 07 L2 out-of-fold K = 5 (systems rebuilt per config); TB729 L2-TB development set; A15 not used",
+  "outputs": {
+    "a17_label_free.csv": "0c671c9a0a4c808df797c31fcdf9a32b80ac924740f9d8b4b1b13e77f521f6ec",
+    "a17_reproduction.csv": "6aff10e4bd64b98735c186b0d6f17520840fc2be219def0f0bff59fb1807b586",
+    "a17_systems.csv": "c745cbd8d1265f5d533aee502c25de438d1cac1c27d0369b52317237fb252c5f"
+  },
+  "package": "A17 (report 54)",
+  "reproduction_all_ok": true,
+  "rule_version": "t2-a17-fixes-v1",
+  "source_sha256": {
+    "scripts/102_run_t2_a17_pipeline_fixes.py": "9d497368230d23a686b53a4bb6d256a33d0f68cedac641af97991719d31b91ae",
+    "src/evaluation/t2_a17_fixes.py": "97b22a565f49e86b852083e3ce4ec20bbd39d3acb8f872656b2455910ffe6ec5"
+  },
+  "status": "DEV_EXPERIMENT"
+}

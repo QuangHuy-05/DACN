@@ -1,0 +1,6 @@
+﻿dataset,layer,answered,correct,clusters
+Data 07,P2_LEARNED,0,0,0
+Data 07,P2_REGULATION,0,0,0
+TB729,P2_LEARNED,0,0,0
+TB729,P2_REGULATION,1,1,1
+TB729,B1_NAME_IN_TEXT,14,14,13

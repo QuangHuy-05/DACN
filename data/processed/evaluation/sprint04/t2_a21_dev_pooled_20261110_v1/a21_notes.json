@@ -1,0 +1,264 @@
+{
+  "reproduction": {
+    "T2-COMBO-VOTE-AXIS+B1/a15": {
+      "expected": [
+        111,
+        101,
+        10
+      ],
+      "got": [
+        111,
+        101,
+        10
+      ],
+      "ok": true
+    },
+    "T2-COMBO-VOTE-AXIS+B1/a19": {
+      "expected": [
+        138,
+        127,
+        11
+      ],
+      "got": [
+        138,
+        127,
+        11
+      ],
+      "ok": true
+    },
+    "T2-COMBO-VOTE-AXIS+B1/tb729": {
+      "expected": [
+        54,
+        49,
+        5
+      ],
+      "got": [
+        54,
+        49,
+        5
+      ],
+      "ok": true
+    }
+  },
+  "x0_base": {
+    "chosen": "X0_OOF",
+    "d07_correct": 247,
+    "oof_correct": 247,
+    "oof_risk": 0.0749
+  },
+  "x1": {
+    "b1_block_overlap": 12,
+    "by_kind": [
+      [
+        [
+          "place=village",
+          "SINGLE",
+          true
+        ],
+        12
+      ],
+      [
+        [
+          "landuse=residential",
+          "SINGLE",
+          true
+        ],
+        11
+      ],
+      [
+        [
+          "place=suburb",
+          "SINGLE",
+          true
+        ],
+        5
+      ],
+      [
+        [
+          "landuse=industrial",
+          "SINGLE",
+          true
+        ],
+        5
+      ],
+      [
+        [
+          "place=neighbourhood",
+          "SINGLE",
+          true
+        ],
+        3
+      ],
+      [
+        [
+          "place=hamlet",
+          "SINGLE",
+          true
+        ],
+        3
+      ],
+      [
+        [
+          "place=quarter",
+          "SINGLE",
+          true
+        ],
+        3
+      ],
+      [
+        [
+          "landuse=residential,place=quarter",
+          "SET",
+          true
+        ],
+        2
+      ],
+      [
+        [
+          "place=quarter",
+          "SINGLE",
+          false
+        ],
+        2
+      ],
+      [
+        [
+          "landuse=residential",
+          "SINGLE",
+          false
+        ],
+        2
+      ],
+      [
+        [
+          "place=hamlet,place=village",
+          "SINGLE",
+          true
+        ],
+        1
+      ],
+      [
+        [
+          "landuse=retail",
+          "SINGLE",
+          true
+        ],
+        1
+      ],
+      [
+        [
+          "place=suburb",
+          "SINGLE",
+          false
+        ],
+        1
+      ],
+      [
+        [
+          "landuse=industrial,landuse=residential",
+          "SET",
+          true
+        ],
+        1
+      ],
+      [
+        [
+          "landuse=industrial,place=village",
+          "SINGLE",
+          true
+        ],
+        1
+      ]
+    ],
+    "features_usable": 16135,
+    "gate_pass": true,
+    "gate_rows_with_match": 61,
+    "outcomes": {
+      "NONE": 8,
+      "NO_MATCH": 235,
+      "SET": 3,
+      "SINGLE": 50
+    },
+    "place_set": {
+      "hits": 3,
+      "rows": 3
+    },
+    "place_single": {
+      "correct": 45,
+      "rows": 50
+    },
+    "report": {
+      "counts": {
+        "node place=hamlet": 6085,
+        "node place=isolated_dwelling": 2,
+        "node place=locality": 116,
+        "node place=neighbourhood": 720,
+        "node place=quarter": 2304,
+        "node place=suburb": 1323,
+        "node place=village": 5286,
+        "way landuse=commercial": 1711,
+        "way landuse=industrial": 1183,
+        "way landuse=residential": 1136,
+        "way landuse=retail": 518,
+        "way place=hamlet": 10,
+        "way place=locality": 2,
+        "way place=neighbourhood": 5,
+        "way place=quarter": 45,
+        "way place=village": 19
+      },
+      "created_at": "2026-11-09T11:51:44",
+      "elapsed_s": 188.9,
+      "features": 20465,
+      "note": "data/interim only; relations (multipolygons) not used",
+      "pbf": "data/raw/osm/vietnam-internal.osh.pbf",
+      "view": "last version <= 2025-06-30",
+      "ways_dropped_missing_nodes": 0
+    },
+    "status": "OK"
+  },
+  "x4": {
+    "length_top1": 82,
+    "length_top2": 133,
+    "main_top1": 79,
+    "main_top2": 131,
+    "sets": 137,
+    "size_2": 85,
+    "size_3": 52
+  },
+  "x5": {
+    "blocked_rows": {
+      "complement_FRAGMENTED": 41,
+      "complement_TOO_SMALL": 4,
+      "complement_VALID": 13,
+      "missing_1": 58,
+      "missing_2": 73,
+      "missing_3+": 201
+    },
+    "relaxed": {
+      "T2-GEO-GEOM | FRAGMENTED | answered": 5,
+      "T2-GEO-GEOM | FRAGMENTED | correct": 5,
+      "T2-GEO-GEOM | FRAGMENTED | gold_is_complement": 5,
+      "T2-GEO-GEOM | FRAGMENTED | rows": 41,
+      "T2-GEO-GEOM | TOO_SMALL | answered": 1,
+      "T2-GEO-GEOM | TOO_SMALL | correct": 1,
+      "T2-GEO-GEOM | TOO_SMALL | gold_is_complement": 0,
+      "T2-GEO-GEOM | TOO_SMALL | rows": 4,
+      "T2-GEO-GEOM | VALID | answered": 2,
+      "T2-GEO-GEOM | VALID | correct": 1,
+      "T2-GEO-GEOM | VALID | gold_is_complement": 0,
+      "T2-GEO-GEOM | VALID | rows": 13,
+      "T2-GEO-INDEX+GEOM | FRAGMENTED | answered": 5,
+      "T2-GEO-INDEX+GEOM | FRAGMENTED | correct": 5,
+      "T2-GEO-INDEX+GEOM | FRAGMENTED | gold_is_complement": 5,
+      "T2-GEO-INDEX+GEOM | FRAGMENTED | rows": 41,
+      "T2-GEO-INDEX+GEOM | TOO_SMALL | answered": 2,
+      "T2-GEO-INDEX+GEOM | TOO_SMALL | correct": 1,
+      "T2-GEO-INDEX+GEOM | TOO_SMALL | gold_is_complement": 0,
+      "T2-GEO-INDEX+GEOM | TOO_SMALL | rows": 4,
+      "T2-GEO-INDEX+GEOM | VALID | answered": 3,
+      "T2-GEO-INDEX+GEOM | VALID | correct": 2,
+      "T2-GEO-INDEX+GEOM | VALID | gold_is_complement": 0,
+      "T2-GEO-INDEX+GEOM | VALID | rows": 13
+    }
+  }
+}

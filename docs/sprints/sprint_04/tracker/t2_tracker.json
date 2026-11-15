@@ -1,0 +1,1250 @@
+{
+  "schema_version": 1,
+  "title": "T2 mới → cũ: theo dõi các gói thử nghiệm",
+  "updated": "2026-11-15",
+  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng.",
+  "datasets": [
+    {
+      "id": "DATA07",
+      "name": "Data 07 (OSM diff)",
+      "rows": 600,
+      "clusters": 23,
+      "role": "selection",
+      "label_source": "OSM",
+      "default_main_acc": 0.077,
+      "note": "Cụm 00004 chiếm 58%; nhãn và chỉ mục cùng từ OSM",
+      "source": "53"
+    },
+    {
+      "id": "TB729",
+      "name": "TB729 trụ sở Hà Nội",
+      "rows": 188,
+      "clusters": 124,
+      "role": "dev",
+      "label_source": "văn bản + người kiểm",
+      "default_main_acc": 0.351,
+      "used_by": "A14",
+      "source": "46"
+    },
+    {
+      "id": "A15",
+      "name": "Ngân hàng 1 (Techcombank + VIB)",
+      "rows": 331,
+      "clusters": 194,
+      "role": "dev",
+      "label_source": "phụ lục + người kiểm",
+      "default_main_acc": 0.351,
+      "used_by": "A15",
+      "source": "49"
+    },
+    {
+      "id": "A19",
+      "name": "Ngân hàng 2 (VietinBank + Sacombank, 50 trang)",
+      "rows": 536,
+      "clusters": 365,
+      "role": "dev",
+      "label_source": "phụ lục + người kiểm",
+      "default_main_acc": 0.485,
+      "used_by": "A19",
+      "source": "58"
+    },
+    {
+      "id": "RESERVE",
+      "name": "74 trang còn lại của phụ lục A19 (dự trữ)",
+      "rows_raw": 972,
+      "rows_estimated": 840,
+      "role": "external_test_used",
+      "label_source": "phụ lục + chủ dự án xác nhận sơ bộ 600/600 (không tick từng dòng)",
+      "note": "Chấm một lần 12/11/2026 (báo cáo 66); từ nay là tập phát triển",
+      "source": "66",
+      "rows_main": 875,
+      "clusters": 533
+    },
+    {
+      "id": "DEV_POOLED",
+      "name": "Tập phát triển gộp TB729 + A15 + A19",
+      "rows": 1055,
+      "clusters": 511,
+      "role": "selection_dev",
+      "label_source": "văn bản/phụ lục + người kiểm",
+      "source": "62"
+    },
+    {
+      "id": "DEV_POOLED_V2",
+      "name": "Tập phát triển gộp TB729 + A15 + A19 + A24",
+      "rows": 1930,
+      "clusters": 795,
+      "role": "selection_dev",
+      "label_source": "văn bản/phụ lục + người kiểm",
+      "source": "70"
+    }
+  ],
+  "packages": [
+    {
+      "id": "WP1",
+      "date": "2026-10-13",
+      "report": "09",
+      "title": "Tra bảng mặc định",
+      "kind": "baseline",
+      "verdict": "BASELINE",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "DEFAULT-MAIN",
+          "answered": 600,
+          "correct": 46,
+          "errors": 554,
+          "coverage": 1.0
+        }
+      ],
+      "weakness": "Mỗi phường mới có nhiều phường cũ; Data 07 lệch về địa chỉ ngoài phường cũ chính",
+      "cause": "bản chất bài toán"
+    },
+    {
+      "id": "A2",
+      "date": "2026-10-21",
+      "report": "33",
+      "title": "Chỉ mục địa chỉ OSM + từ chối",
+      "kind": "method",
+      "verdict": "PARTLY_SUPPORTED",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "ABSTAIN",
+          "answered": 260,
+          "correct": 236,
+          "errors": 24,
+          "coverage": 0.433
+        }
+      ],
+      "weakness": "Chỉ mục quyết bằng rất ít điểm",
+      "cause": "dữ liệu: OSM chỉ có 26.962 điểm địa chỉ cả nước"
+    },
+    {
+      "id": "A7",
+      "date": "2026-11-03",
+      "report": "41",
+      "title": "Chọn ngưỡng ngoài fold",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [],
+      "weakness": "Ngưỡng không sửa được lỗi",
+      "cause": "dữ liệu: 24/24 lỗi không có điểm ở phường đúng"
+    },
+    {
+      "id": "A8",
+      "date": "2026-11-03",
+      "report": "42",
+      "title": "Hình học đường ∩ đa giác cũ GADM",
+      "kind": "method",
+      "verdict": "SUPPORTED",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "INDEX+GEOM",
+          "answered": 378,
+          "correct": 354,
+          "errors": 24,
+          "coverage": 0.63
+        },
+        {
+          "dataset": "DATA07",
+          "system": "GEOM",
+          "answered": 217,
+          "correct": 212,
+          "errors": 5,
+          "coverage": 0.362
+        }
+      ],
+      "weakness": "Phụ thuộc cụm 00004; nhiều phường thiếu đa giác",
+      "cause": "dữ liệu: GADM 2022 thiếu đơn vị sắp xếp 2023–2025"
+    },
+    {
+      "id": "A12",
+      "date": "2026-11-04",
+      "report": "44",
+      "title": "Kết hợp lớp INDEX/GEOM/POINT/HN",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "VOTE",
+          "answered": 404,
+          "correct": 380,
+          "errors": 24
+        },
+        {
+          "dataset": "DATA07",
+          "system": "CONSENSUS",
+          "errors": 8,
+          "coverage": 0.458
+        }
+      ],
+      "weakness": "Mọi mức giảm lỗi đến từ từ chối",
+      "cause": "dữ liệu: thiếu điểm cấp nhà"
+    },
+    {
+      "id": "A13",
+      "date": "2026-11-04",
+      "report": "45",
+      "title": "Trục đường cho lớp số nhà (HN)",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "HN-OVERRIDE",
+          "answered": 390,
+          "correct": 366,
+          "errors": 24
+        }
+      ],
+      "weakness": "HN chỉ chạy được 47 dòng",
+      "cause": "dữ liệu: nút thắt là điểm số nhà"
+    },
+    {
+      "id": "A14",
+      "date": "2026-11-04",
+      "report": "46",
+      "title": "Kiểm ngoài TB729",
+      "kind": "evaluation",
+      "verdict": "UNDERPOWERED",
+      "results": [
+        {
+          "dataset": "TB729",
+          "system": "UNION_OF_SYSTEMS",
+          "answered": 41,
+          "correct": 35,
+          "errors": 6
+        }
+      ],
+      "gold_check": {
+        "checked": 41,
+        "correct": 41
+      },
+      "weakness": "Độ phủ 14–20%",
+      "cause": "kiểu địa chỉ: 53% thôn/xóm không có đường"
+    },
+    {
+      "id": "A15",
+      "date": "2026-11-08",
+      "report": "49",
+      "title": "Kiểm ngoài ngân hàng 1",
+      "kind": "evaluation",
+      "verdict": "UNDERPOWERED",
+      "results": [
+        {
+          "dataset": "A15",
+          "system": "DEFAULT-MAIN",
+          "answered": 331,
+          "correct": 116,
+          "errors": 215,
+          "coverage": 1.0
+        },
+        {
+          "dataset": "A15",
+          "system": "GEOM",
+          "answered": 43,
+          "correct": 43,
+          "errors": 0,
+          "coverage": 0.13
+        },
+        {
+          "dataset": "A15",
+          "system": "INDEX+GEOM",
+          "answered": 85,
+          "correct": 75,
+          "errors": 10,
+          "coverage": 0.257
+        },
+        {
+          "dataset": "A15",
+          "system": "CONSENSUS",
+          "answered": 75,
+          "correct": 71,
+          "errors": 4,
+          "coverage": 0.227
+        },
+        {
+          "dataset": "A15",
+          "system": "VOTE-AXIS",
+          "answered": 100,
+          "correct": 90,
+          "errors": 10,
+          "coverage": 0.302
+        }
+      ],
+      "gold_check": {
+        "checked": 152,
+        "correct": 152
+      },
+      "weakness": "Mọi lỗi đến từ chỉ mục OSM",
+      "cause": "dữ liệu: 32% dòng thiếu đa giác cũ"
+    },
+    {
+      "id": "A16",
+      "date": "2026-11-08",
+      "report": "52",
+      "title": "Chẵn/lẻ → bên đường (P2) và tên đơn vị cũ trong chuỗi (B1)",
+      "kind": "method",
+      "verdict": "MIXED",
+      "results": [
+        {
+          "dataset": "TB729",
+          "system": "B1 (riêng câu B1)",
+          "answered": 14,
+          "correct": 14,
+          "errors": 0
+        }
+      ],
+      "weakness": "P2 âm; B1 chỉ đúng với tên thôn",
+      "cause": "dữ liệu: thiếu điểm; tên dự án"
+    },
+    {
+      "id": "A17",
+      "date": "2026-11-08",
+      "report": "54",
+      "title": "Sửa pipeline (GADM bỏ loại đơn vị, chuẩn hoá tên đường)",
+      "kind": "method",
+      "verdict": "SMALL_GAIN",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "INDEX+GEOM",
+          "answered": 392,
+          "correct": 368,
+          "errors": 24
+        },
+        {
+          "dataset": "A15",
+          "system": "VOTE-AXIS+B1",
+          "answered": 111,
+          "correct": 101,
+          "errors": 10,
+          "coverage": 0.335
+        },
+        {
+          "dataset": "TB729",
+          "system": "VOTE-AXIS+B1",
+          "answered": 54,
+          "correct": 49,
+          "errors": 5,
+          "coverage": 0.287
+        }
+      ],
+      "weakness": "Lợi ích nhỏ trên dữ liệu thật",
+      "cause": "pipeline chỉ sửa được 5–10% số dòng"
+    },
+    {
+      "id": "A18",
+      "date": "2026-11-09",
+      "report": "56",
+      "title": "Ưu tiên độ phủ: rủi ro ≤ 10%, trả lời dạng tập",
+      "kind": "method",
+      "verdict": "SUPPORTED_ON_DEV",
+      "results": [
+        {
+          "dataset": "DATA07",
+          "system": "VOTE-AXIS+B1 full",
+          "answered": 439,
+          "correct": 413,
+          "errors": 26,
+          "set_rows": 119,
+          "set_hits": 119,
+          "info_coverage": 0.93
+        },
+        {
+          "dataset": "A15",
+          "system": "VOTE-AXIS+B1 full",
+          "answered": 111,
+          "correct": 101,
+          "errors": 10,
+          "set_rows": 48,
+          "set_hits": 47,
+          "info_coverage": 0.48
+        },
+        {
+          "dataset": "TB729",
+          "system": "VOTE-AXIS+B1 full",
+          "answered": 54,
+          "correct": 49,
+          "errors": 5,
+          "set_rows": 12,
+          "set_hits": 12,
+          "info_coverage": 0.351
+        }
+      ],
+      "weakness": "Tăng độ phủ trên Data 07 tập trung ở cụm 00004",
+      "cause": "đánh giá: chọn tham số trên tập lệch"
+    },
+    {
+      "id": "A19",
+      "date": "2026-11-09",
+      "report": "58",
+      "title": "Kiểm ngoài ngân hàng 2 (chấm A18 một lần)",
+      "kind": "evaluation",
+      "verdict": "2_PASS_1_FAIL_1_UNDERPOWERED",
+      "results": [
+        {
+          "dataset": "A19",
+          "system": "DEFAULT-MAIN",
+          "answered": 536,
+          "correct": 260,
+          "errors": 276,
+          "coverage": 1.0
+        },
+        {
+          "dataset": "A19",
+          "system": "GEOM",
+          "answered": 82,
+          "correct": 79,
+          "errors": 3,
+          "set_rows": 83,
+          "set_hits": 83,
+          "info_coverage": 0.308
+        },
+        {
+          "dataset": "A19",
+          "system": "CONSENSUS",
+          "answered": 111,
+          "correct": 105,
+          "errors": 6,
+          "set_rows": 86,
+          "set_hits": 86,
+          "info_coverage": 0.368
+        },
+        {
+          "dataset": "A19",
+          "system": "VOTE-AXIS",
+          "answered": 126,
+          "correct": 120,
+          "errors": 6,
+          "set_rows": 77,
+          "set_hits": 77,
+          "info_coverage": 0.379
+        },
+        {
+          "dataset": "A19",
+          "system": "VOTE-AXIS+B1",
+          "answered": 138,
+          "correct": 127,
+          "errors": 11,
+          "set_rows": 77,
+          "set_hits": 77,
+          "info_coverage": 0.401,
+          "acc_ci": [
+            0.865,
+            0.965
+          ]
+        }
+      ],
+      "criteria": [
+        {
+          "id": "H-A19-1",
+          "rule": "cận dưới CI độ chính xác đơn ≥ 0,80",
+          "value": 0.865,
+          "verdict": "PASS"
+        },
+        {
+          "id": "H-A19-2",
+          "rule": "tập chứa đáp án ≥ 0,95",
+          "value": 1.0,
+          "verdict": "PASS"
+        },
+        {
+          "id": "H-A19-3",
+          "rule": "độ phủ thông tin ≥ 0,45",
+          "value": 0.401,
+          "verdict": "FAIL"
+        },
+        {
+          "id": "H-A19-4",
+          "rule": "so với Data 07",
+          "value": 0.021,
+          "verdict": "UNDERPOWERED"
+        }
+      ],
+      "gold_check": {
+        "checked": 266,
+        "correct": 266
+      },
+      "weakness": "Độ phủ thông tin dưới ngưỡng; B1 sai 5/12",
+      "cause": "dữ liệu: không có đường 25%, thiếu đa giác cũ 20%"
+    },
+    {
+      "id": "A20",
+      "date": "2026-11-09",
+      "report": "59",
+      "title": "Luật loại tên dự án cho B1",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_POOLED",
+          "system": "B1 gốc (riêng câu B1)",
+          "answered": 36,
+          "correct": 30,
+          "errors": 6
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "B1-BLOCK (riêng câu B1)",
+          "answered": 16,
+          "correct": 16,
+          "errors": 0
+        }
+      ],
+      "weakness": "Mất 14 câu đúng để bỏ 6 lỗi",
+      "cause": "pipeline: B1 dựa vào tên, không dựa vào vị trí"
+    },
+    {
+      "id": "A21",
+      "date": "2026-11-10",
+      "report": "62",
+      "title": "Chọn tham số trên tập gộp (X0) + 5 lớp không tải (X1–X5)",
+      "kind": "method",
+      "verdict": "MIXED",
+      "results": [
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS (X0, ngoài fold)",
+          "answered": 267,
+          "correct": 247,
+          "errors": 20,
+          "set_rows": 137,
+          "set_hits": 136,
+          "info_coverage": 0.383
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS+B1 (A18)",
+          "answered": 303,
+          "correct": 277,
+          "errors": 26,
+          "set_rows": 137,
+          "set_hits": 136,
+          "info_coverage": 0.417
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (X1)",
+          "answered": 321,
+          "correct": 296,
+          "errors": 25,
+          "set_rows": 140,
+          "set_hits": 139,
+          "info_coverage": 0.437
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS guard ≤1 điểm (X2b)",
+          "answered": 234,
+          "correct": 221,
+          "errors": 13,
+          "set_rows": 137,
+          "set_hits": 136,
+          "info_coverage": 0.352
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "BLOCK+PLACE+X3b (kết hợp, mô tả)",
+          "answered": 321,
+          "correct": 296,
+          "errors": 25,
+          "set_rows": 165,
+          "set_hits": 159,
+          "info_coverage": 0.461
+        },
+        {
+          "dataset": "A19",
+          "system": "BLOCK+PLACE+X3b (kết hợp, mô tả)",
+          "answered": 144,
+          "correct": 136,
+          "errors": 8,
+          "set_rows": 88,
+          "set_hits": 86,
+          "info_coverage": 0.433
+        }
+      ],
+      "criteria": [
+        {
+          "id": "X0",
+          "rule": "rủi ro ≤ 0,10, số đúng không thấp hơn",
+          "value": 0.075,
+          "verdict": "PASS (không đổi hệ chính)"
+        },
+        {
+          "id": "X1",
+          "rule": "≥ +15 đúng, độ chính xác ≥ 0,90, không thêm lỗi so với B1-BLOCK",
+          "value": 33,
+          "verdict": "PARTLY (+5 lỗi)"
+        },
+        {
+          "id": "X2",
+          "rule": "lỗi −30%, độ phủ thông tin −≤0,02",
+          "value": -0.031,
+          "verdict": "FAIL"
+        },
+        {
+          "id": "X3a",
+          "rule": "chứa đáp án ≥ 0,95, kích thước −0,3",
+          "value": 0.942,
+          "verdict": "FAIL (sát ngưỡng)"
+        },
+        {
+          "id": "X3b",
+          "rule": "chứa đáp án ≥ 0,95, độ phủ thông tin tăng",
+          "value": 0.963,
+          "verdict": "PASS"
+        },
+        {
+          "id": "X5",
+          "rule": "thêm câu trả lời, không thêm lỗi",
+          "value": 6,
+          "verdict": "PASS GEOM / FAIL INDEX+GEOM"
+        }
+      ],
+      "weakness": "Lớp vị trí sai ở khu phố/khu dân cư ranh giới mờ; 82% dòng thiếu đa giác thiếu ≥ 2 phường",
+      "cause": "dữ liệu: cần đa giác cũ 2023–2025 (X6)"
+    },
+    {
+      "id": "A22",
+      "date": "2026-11-10",
+      "report": "63",
+      "title": "X6: đa giác phường cũ mốc 2025 (khớp tên chuẩn hoá + ghép theo nghị quyết TP.HCM)",
+      "kind": "method",
+      "verdict": "SUPPORTED_ON_DEV",
+      "results": [
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (A21)",
+          "answered": 321,
+          "correct": 296,
+          "errors": 25,
+          "set_rows": 140,
+          "set_hits": 139,
+          "info_coverage": 0.437
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (X6)",
+          "answered": 394,
+          "correct": 362,
+          "errors": 32,
+          "set_rows": 196,
+          "set_hits": 194,
+          "info_coverage": 0.559
+        },
+        {
+          "dataset": "A15",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (X6)",
+          "answered": 154,
+          "correct": 141,
+          "errors": 13,
+          "set_rows": 71,
+          "set_hits": 70,
+          "info_coverage": 0.68
+        },
+        {
+          "dataset": "A19",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (X6)",
+          "answered": 173,
+          "correct": 160,
+          "errors": 13,
+          "set_rows": 112,
+          "set_hits": 111,
+          "info_coverage": 0.532
+        },
+        {
+          "dataset": "TB729",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (X6)",
+          "answered": 67,
+          "correct": 61,
+          "errors": 6,
+          "set_rows": 13,
+          "set_hits": 13,
+          "info_coverage": 0.426
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "BLOCK+PLACE+X3b (X6, mô tả)",
+          "answered": 394,
+          "correct": 362,
+          "errors": 32,
+          "set_rows": 224,
+          "set_hits": 218,
+          "info_coverage": 0.586
+        }
+      ],
+      "criteria": [
+        {
+          "id": "X6",
+          "rule": "độ phủ thông tin +≥0,03; độ chính xác đơn ≥ 0,90",
+          "value": 0.122,
+          "verdict": "PASS"
+        }
+      ],
+      "weakness": "Lớp khớp tên giả định cùng tên là cùng lãnh thổ (7/8 lỗi mới); còn 56 dòng thiếu đa giác",
+      "cause": "dữ liệu: cần thêm nghị quyết các tỉnh khác"
+    },
+    {
+      "id": "A23",
+      "date": "2026-11-10",
+      "report": "64",
+      "title": "X6b: thêm nghị quyết Hà Nội (NQ 1286), đơn vị điều chỉnh một phần, luật khớp tên mới, v6 vs v6s",
+      "kind": "method",
+      "verdict": "SUPPORTED_ON_DEV",
+      "results": [
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (v6)",
+          "answered": 392,
+          "correct": 362,
+          "errors": 30,
+          "set_rows": 202,
+          "set_hits": 200,
+          "info_coverage": 0.563
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (v6s, loại AT_RISK)",
+          "answered": 367,
+          "correct": 339,
+          "errors": 28,
+          "set_rows": 186,
+          "set_hits": 185,
+          "info_coverage": 0.524
+        },
+        {
+          "dataset": "DEV_POOLED",
+          "system": "BLOCK+PLACE+X3b (v6, chọn cho A24)",
+          "answered": 392,
+          "correct": 362,
+          "errors": 30,
+          "set_rows": 204,
+          "set_hits": 198,
+          "info_coverage": 0.589
+        },
+        {
+          "dataset": "A19",
+          "system": "VOTE-AXIS+B1-BLOCK+PLACE (v6)",
+          "answered": 174,
+          "correct": 161,
+          "errors": 13,
+          "set_rows": 115,
+          "set_hits": 114,
+          "info_coverage": 0.539
+        }
+      ],
+      "criteria": [
+        {
+          "id": "X6b",
+          "rule": "chọn biến thể nhiều câu đúng đơn hơn với rủi ro ≤ 0,10 (v6 hơn v6s +23 đúng > 5)",
+          "value": 362,
+          "verdict": "PASS (chọn v6)"
+        }
+      ],
+      "weakness": "Loại AT_RISK (v6s) mất 23 câu đúng chỉ giảm 2 lỗi",
+      "cause": "dữ liệu: đa giác GADM thiếu nhiều xã nông thôn chưa đổi tên"
+    },
+    {
+      "id": "A24",
+      "date": "2026-11-12",
+      "report": "66",
+      "title": "Kiểm tra cuối trên 74 trang dự trữ (bộ chính 875 dòng / 533 cụm)",
+      "kind": "evaluation",
+      "verdict": "5_PASS",
+      "results": [
+        {
+          "dataset": "RESERVE",
+          "system": "PRIMARY (v6)",
+          "answered": 292,
+          "correct": 264,
+          "errors": 28,
+          "acc_ci": [
+            0.869,
+            0.936
+          ],
+          "set_rows": 181,
+          "set_hits": 175,
+          "set_hit_ci": [
+            0.938,
+            0.99
+          ],
+          "set1_rows": 25,
+          "set1_hits": 23,
+          "info_coverage": 0.569,
+          "info_coverage_excl_set1": 0.541,
+          "source": "66"
+        },
+        {
+          "dataset": "RESERVE",
+          "system": "SAFE (v6 + X2b)",
+          "answered": 282,
+          "correct": 256,
+          "errors": 26,
+          "set_rows": 181,
+          "set_hits": 175,
+          "set1_rows": 25,
+          "set1_hits": 23,
+          "info_coverage": 0.558,
+          "source": "66"
+        },
+        {
+          "dataset": "RESERVE",
+          "system": "REF-A21 (v4)",
+          "answered": 250,
+          "correct": 224,
+          "errors": 26,
+          "set_rows": 136,
+          "set_hits": 131,
+          "set1_rows": 20,
+          "set1_hits": 18,
+          "info_coverage": 0.464,
+          "source": "66"
+        },
+        {
+          "dataset": "RESERVE",
+          "system": "REF-A18 (v4)",
+          "answered": 240,
+          "correct": 216,
+          "errors": 24,
+          "set_rows": 130,
+          "set_hits": 129,
+          "set1_rows": 0,
+          "info_coverage": 0.423,
+          "source": "66"
+        }
+      ],
+      "gold_check": {
+        "checked": 600,
+        "correct": 600,
+        "total_to_check": 600,
+        "note": "chủ dự án kiểm sơ bộ rồi xác nhận toàn bộ; agent điền theo yêu cầu"
+      },
+      "weakness": "Cùng nguồn với A19; quần thể đô thị; kiểm mù là xác nhận sơ bộ; C4 sát ngưỡng ở vế lỗi (+4 so với 4,8)",
+      "cause": "đánh giá: tập dự trữ cùng hai phụ lục ngân hàng",
+      "criteria": [
+        {
+          "id": "C1",
+          "rule": "cận dưới CI độ chính xác đơn ≥ 0,80",
+          "value": 0.869,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C2",
+          "rule": "tập ≥ 2 chứa đáp án ≥ 0,95, cận dưới CI ≥ 0,90",
+          "value": 0.967,
+          "ci_low": 0.938,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C3",
+          "rule": "độ phủ thông tin ≥ 0,45",
+          "value": 0.569,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C4",
+          "rule": "so REF-A18: Δ dòng có thông tin > 0 (p < 0,05), Δ lỗi ≤ 10% Δ đúng",
+          "value": 128,
+          "delta_correct": 48,
+          "delta_errors": 4,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C5",
+          "rule": "≥ 150 câu đơn",
+          "value": 292,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "B0",
+      "date": "2026-11-15",
+      "report": "70",
+      "title": "Gộp A24 vào tập phát triển (1.930 dòng / 795 cụm); thước đo bổ sung",
+      "kind": "method",
+      "verdict": "REPRODUCED",
+      "results": [
+        {
+          "dataset": "RESERVE",
+          "system": "PRIMARY (v6) tái lập từ dump",
+          "answered": 292,
+          "correct": 264,
+          "errors": 28,
+          "set_rows": 181,
+          "set_hits": 175,
+          "set1_rows": 25,
+          "set1_hits": 23,
+          "source": "70"
+        }
+      ],
+      "weakness": "Thước đo mô tả trên tập đã dùng; chưa có kiểm định đổi dấu cho bảng 2×2",
+      "cause": "chuẩn bị: mọi gói sau chọn tham số trên tập gộp 4 bộ",
+      "extra": {
+        "value_added_vs_default_A24": {
+          "sys_ok_def_ok": 107,
+          "sys_ok_def_wrong": 157,
+          "sys_wrong_def_ok": 11,
+          "sys_wrong_def_wrong": 17
+        },
+        "no_street_coverage_A24": "37/240",
+        "street_coverage_A24": "460/632",
+        "source": "70"
+      }
+    },
+    {
+      "id": "B1",
+      "date": "2026-11-15",
+      "report": "71",
+      "title": "Cổng đếm mốc ngõ/hẻm và số xuyệt (không nhãn)",
+      "kind": "method",
+      "verdict": "GATE_PASS",
+      "results": [],
+      "gate": {
+        "rule": "dừng nếu < 40 dòng kẹp hai phía cùng chẵn/lẻ",
+        "bracketed": 170,
+        "same_old_polygon": 97,
+        "same_old_polygon_gap_le100": 75,
+        "same_old_polygon_gap_le50": 57,
+        "clusters_same_old_polygon": 64,
+        "source": "71"
+      },
+      "weakness": "Cùng đa giác cũ chỉ xét hai điểm mốc; 50/170 dòng kẹp cách > 100 số",
+      "cause": "dữ liệu: điểm neo số nhà thưa"
+    },
+    {
+      "id": "A24-DIAG",
+      "date": "2026-11-15",
+      "report": "72",
+      "title": "Chẩn đoán từng dòng A24 (hậu nghiệm) và cổng N10a, N10b",
+      "kind": "method",
+      "verdict": "N10A_N10B_GATE_FAIL",
+      "results": [],
+      "gate": {
+        "N10a_rows": 16,
+        "N10a_clusters": 13,
+        "N10a_threshold": 30,
+        "N10b_rows_type_name_same_province": 29,
+        "N10b_threshold": 30,
+        "source": "72"
+      },
+      "weakness": "Chẩn đoán trên tập đã xem đáp án",
+      "cause": "dữ liệu: tập phát triển ít trùng đường/thôn giữa các dòng"
+    },
+    {
+      "id": "B3",
+      "date": "2026-11-15",
+      "report": "76",
+      "title": "Mốc ngõ/hẻm, luật kẹp giữa (khai báo 75)",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_POOLED_V2",
+          "system": "LANE (câu đơn mới)",
+          "answered": 67,
+          "correct": 56,
+          "errors": 11,
+          "acc_ci": [
+            0.7465,
+            0.9206
+          ],
+          "source": "76"
+        },
+        {
+          "dataset": "DEV_POOLED_V2",
+          "system": "B3+S1",
+          "answered": 798,
+          "correct": 726,
+          "errors": 72,
+          "source": "76"
+        },
+        {
+          "dataset": "DEV_POOLED_V2",
+          "system": "PRIMARY+S1",
+          "answered": 734,
+          "correct": 673,
+          "errors": 61,
+          "source": "76"
+        }
+      ],
+      "weakness": "D2 trượt: độ chính xác câu mới 0,836 < 0,90; 11/11 lỗi từ cặp hai mốc ngõ (hậu nghiệm)",
+      "cause": "dữ liệu: số ngõ trên OSM không luôn khớp số nhà mặt đường (giả thuyết, chưa kiểm)"
+    }
+  ],
+  "failure_buckets": [
+    {
+      "dataset": "DATA07",
+      "system": "INDEX+GEOM (A8-A12)",
+      "source": "53",
+      "buckets": {
+        "answered_correct": 354,
+        "answered_wrong": 24,
+        "multi_old_wards": 161,
+        "missing_old_polygon": 46,
+        "no_street_geometry": 11,
+        "other": 4
+      }
+    },
+    {
+      "dataset": "TB729",
+      "system": "INDEX+GEOM",
+      "source": "53",
+      "buckets": {
+        "answered_correct": 29,
+        "answered_wrong": 5,
+        "no_street_name": 100,
+        "missing_old_polygon": 27,
+        "multi_old_wards": 21,
+        "no_street_geometry": 13,
+        "missing_new_polygon": 11
+      }
+    },
+    {
+      "dataset": "A15",
+      "system": "INDEX+GEOM (A17)",
+      "source": "55",
+      "note": "các nhóm từ chối, không cộng thành 331",
+      "buckets": {
+        "missing_old_polygon": 105,
+        "multi_old_wards": 62,
+        "missing_new_polygon": 37,
+        "no_street_geometry": 35,
+        "no_street_name": 50
+      }
+    },
+    {
+      "dataset": "A19",
+      "system": "VOTE-AXIS+B1 full",
+      "source": "60",
+      "buckets": {
+        "answered_correct": 127,
+        "answered_wrong": 11,
+        "no_street_name": 134,
+        "missing_old_polygon": 107,
+        "multi_old_wards": 91,
+        "no_street_geometry": 37,
+        "missing_new_polygon": 25,
+        "other": 4
+      }
+    },
+    {
+      "dataset": "A24",
+      "system": "PRIMARY (v6)",
+      "source": "72",
+      "buckets": {
+        "answered_correct": 264,
+        "answered_wrong": 28,
+        "set_hit": 175,
+        "set_miss": 6,
+        "set_single": 25,
+        "no_street_name": 203,
+        "missing_old_polygon": 50,
+        "no_street_geometry": 38,
+        "street_not_in_new_ward": 39,
+        "multi_old_wards_4plus": 11,
+        "missing_new_polygon": 9,
+        "other": 27
+      }
+    }
+  ],
+  "plan": [
+    {
+      "id": "X0",
+      "title": "Chọn tham số trên tập phát triển gộp TB729 + A15 + A19",
+      "phase": 0,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W7"
+    },
+    {
+      "id": "X1",
+      "title": "Lớp vị trí thôn/KĐT/KCN từ OSM có sẵn",
+      "phase": 1,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W2"
+    },
+    {
+      "id": "X2",
+      "title": "Chặn chỉ mục quyết một mình khi thiếu hình học",
+      "phase": 1,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W4"
+    },
+    {
+      "id": "X3",
+      "title": "Thu nhỏ tập trả lời (hiệu chỉnh theo cụm)",
+      "phase": 1,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "F5"
+    },
+    {
+      "id": "X4",
+      "title": "Xếp hạng phường trong tập",
+      "phase": 1,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W3"
+    },
+    {
+      "id": "X5",
+      "title": "Đa giác phần bù khi thiếu đúng một đa giác",
+      "phase": 1,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W1"
+    },
+    {
+      "id": "X6",
+      "title": "Đa giác phường cũ 2025 từ nghị quyết UBTVQH 2023–2025",
+      "phase": 2,
+      "needs_permission": true,
+      "status": "DONE",
+      "targets": "W1"
+    },
+    {
+      "id": "X7",
+      "title": "Đa giác phường mới chính thức",
+      "phase": 2,
+      "needs_permission": true,
+      "status": "WAITING_PERMISSION",
+      "targets": "W6"
+    },
+    {
+      "id": "X8",
+      "title": "Điểm địa chỉ Overture places",
+      "phase": 2,
+      "needs_permission": true,
+      "status": "WAITING_PERMISSION",
+      "targets": "W3"
+    },
+    {
+      "id": "FINAL",
+      "title": "Kiểm tra cuối trên 74 trang dự trữ",
+      "phase": 3,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W7"
+    },
+    {
+      "id": "B0",
+      "title": "Gộp A24 vào tập phát triển; thước đo bổ sung",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W7"
+    },
+    {
+      "id": "B1",
+      "title": "Cổng đếm mốc ngõ/hẻm và số xuyệt",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "DONE",
+      "targets": "W3"
+    },
+    {
+      "id": "B2",
+      "title": "N1: điểm rủi ro hiệu chỉnh + tập conformal (tổng hợp 73; chỉ chạy cổng G1–G6 trước)",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "PROPOSED",
+      "targets": "W4"
+    },
+    {
+      "id": "B3",
+      "title": "Mốc ngõ/hẻm, luật kẹp giữa (B1 qua cổng)",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W3"
+    },
+    {
+      "id": "N10a",
+      "title": "Điểm neo từ dòng khác của tập phát triển",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W3"
+    },
+    {
+      "id": "N10b",
+      "title": "Tên thôn của dòng khác làm điểm neo",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W2"
+    },
+    {
+      "id": "C1",
+      "title": "Tập kiểm tra ngoài mới có địa chỉ nông thôn (khai báo nháp 74)",
+      "phase": 4,
+      "needs_permission": true,
+      "status": "PROPOSED",
+      "targets": "W7"
+    }
+  ],
+  "weaknesses": [
+    {
+      "id": "W1",
+      "title": "Thiếu đa giác phường cũ mốc 2025",
+      "share": {
+        "A19": 0.2,
+        "A15": 0.32,
+        "TB729": 0.14
+      }
+    },
+    {
+      "id": "W2",
+      "title": "Địa chỉ không có tên đường",
+      "share": {
+        "A19": 0.25,
+        "A15": 0.15,
+        "TB729": 0.53
+      }
+    },
+    {
+      "id": "W3",
+      "title": "Đường qua ≥ 2 phường cũ, thiếu điểm cấp nhà",
+      "share": {
+        "A19": 0.17,
+        "A15": 0.19,
+        "TB729": 0.11
+      }
+    },
+    {
+      "id": "W4",
+      "title": "Chỉ mục quyết một mình khi thiếu hình học",
+      "share": {}
+    },
+    {
+      "id": "W5",
+      "title": "Thiếu tên/hình học đường trong OSM",
+      "share": {
+        "A19": 0.07,
+        "A15": 0.11,
+        "TB729": 0.07
+      }
+    },
+    {
+      "id": "W6",
+      "title": "Phường mới thiếu đa giác",
+      "share": {
+        "A19": 0.05,
+        "A15": 0.11,
+        "TB729": 0.06
+      }
+    },
+    {
+      "id": "W7",
+      "title": "Chọn tham số trên tập lệch; bộ ngoài nhỏ, dùng một lần",
+      "share": {}
+    }
+  ]
+}

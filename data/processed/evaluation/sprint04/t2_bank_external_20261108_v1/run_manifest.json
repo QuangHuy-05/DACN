@@ -1,0 +1,2490 @@
+{
+  "build_log": [
+    {
+      "rss_gb": 0.45,
+      "status": "PASS",
+      "step": "reproduce_data07_a2_a8_a12_a13",
+      "t": 63.8
+    },
+    {
+      "rss_gb": 0.45,
+      "status": "PASS",
+      "step": "freeze_on_data07_equals_a14",
+      "systems": 6,
+      "t": 65.9
+    },
+    {
+      "rows": 402,
+      "rss_gb": 0.49,
+      "status": "DONE",
+      "step": "bank_layers",
+      "t": 118.0,
+      "wards": 209
+    },
+    {
+      "rss_gb": 0.49,
+      "status": "DONE",
+      "step": "declared",
+      "t": 118.3
+    },
+    {
+      "rss_gb": 0.49,
+      "scored": 331,
+      "status": "DONE",
+      "step": "scored",
+      "t": 217.1
+    }
+  ],
+  "created_at": "2026-11-08T07:04:11.908893+00:00",
+  "data07_reference_oof_k5_l2": {
+    "T2-AXIS-INDEX+GEOM+HN-OVERRIDE": {
+      "accepted_accuracy": 0.9384615384615385,
+      "accepted_ci_high": 0.9553072625698324,
+      "accepted_ci_low": 0.8695652173913043,
+      "answered": 390,
+      "correct": 366,
+      "rows": 600,
+      "silent": 24
+    },
+    "T2-COMBO-CONSENSUS": {
+      "accepted_accuracy": 0.9709090909090909,
+      "accepted_ci_high": 0.985781990521327,
+      "accepted_ci_low": 0.9306916385280147,
+      "answered": 275,
+      "correct": 267,
+      "rows": 600,
+      "silent": 8
+    },
+    "T2-COMBO-CONSENSUS+POINT+HN-AXIS": {
+      "accepted_accuracy": 0.973421926910299,
+      "accepted_ci_high": 0.9863640785284754,
+      "accepted_ci_low": 0.938458904109589,
+      "answered": 301,
+      "correct": 293,
+      "rows": 600,
+      "silent": 8
+    },
+    "T2-COMBO-VOTE-AXIS": {
+      "accepted_accuracy": 0.9405940594059405,
+      "accepted_ci_high": 0.9579839951247675,
+      "accepted_ci_low": 0.8703703703703703,
+      "answered": 404,
+      "correct": 380,
+      "rows": 600,
+      "silent": 24
+    },
+    "T2-DEFAULT-MAIN": {
+      "accepted_accuracy": 0.07666666666666666,
+      "accepted_ci_high": 0.22430056314402105,
+      "accepted_ci_low": 0.03980671943083627,
+      "answered": 600,
+      "correct": 46,
+      "rows": 600,
+      "silent": 554
+    },
+    "T2-GEO-GEOM": {
+      "accepted_accuracy": 0.9769585253456221,
+      "accepted_ci_high": 1.0,
+      "accepted_ci_low": 0.9545454545454546,
+      "answered": 217,
+      "correct": 212,
+      "rows": 600,
+      "silent": 5
+    },
+    "T2-GEO-INDEX+GEOM": {
+      "accepted_accuracy": 0.9365079365079365,
+      "accepted_ci_high": 0.9526315789473684,
+      "accepted_ci_low": 0.8666666666666667,
+      "answered": 378,
+      "correct": 354,
+      "rows": 600,
+      "silent": 24
+    },
+    "T2-REV2-ABSTAIN": {
+      "accepted_accuracy": 0.9076923076923077,
+      "accepted_ci_high": 0.9583333333333334,
+      "accepted_ci_low": 0.8289473684210527,
+      "answered": 260,
+      "correct": 236,
+      "rows": 600,
+      "silent": 24
+    }
+  },
+  "elapsed_seconds": 217.4,
+  "filter_rule": {
+    "order": [
+      "gold RESOLVED (exactly one old unit at N2)",
+      "SAME_SITE (house number and street equal, old vs new)",
+      "new ward found in the table",
+      "gold among the candidates of the new ward (else NEW_WARD_INCONSISTENT)",
+      "main set: >= 2 candidates",
+      "main set: one row per site (new ward, house, street), first row_id kept"
+    ],
+    "status": "DECLARED_BEFORE_SCORING (report 48, section 4)"
+  },
+  "finished_at": "2026-11-08T07:05:51.170600+00:00",
+  "frozen_equal_to_a14": true,
+  "frozen_parameters_from_data07": [
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 224,
+      "data07_in_sample_silent": 5,
+      "grid_index": 2,
+      "grid_size": 12,
+      "params": "{\"buffer\": 0, \"min_len\": 100.0}",
+      "system": "T2-GEO-GEOM"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 368,
+      "data07_in_sample_silent": 22,
+      "grid_index": 0,
+      "grid_size": 12,
+      "params": "{\"buffer\": 0, \"min_len\": 10.0}",
+      "system": "T2-GEO-INDEX+GEOM"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 248,
+      "data07_in_sample_silent": 5,
+      "grid_index": 13,
+      "grid_size": 20,
+      "params": "{\"buffer\": 0, \"min_len\": 10.0, \"tau_l\": 0.95}",
+      "system": "T2-COMBO-CONSENSUS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 273,
+      "data07_in_sample_silent": 4,
+      "grid_index": 561,
+      "grid_size": 800,
+      "params": "{\"buffer\": 0, \"d_max\": 200.0, \"delta_max\": 2, \"min_len\": 10.0, \"n_min\": 3, \"rho_min\": 0.6, \"tau_l\": 0.99}",
+      "system": "T2-COMBO-CONSENSUS+POINT+HN-AXIS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 404,
+      "data07_in_sample_silent": 24,
+      "grid_index": 0,
+      "grid_size": 18,
+      "params": "{\"buffer\": 0, \"d_max\": 50.0, \"delta_max\": 10, \"density\": null, \"m\": 1, \"min_len\": 30.0, \"n_min\": 3, \"rho_min\": 0.6, \"tau_l\": 0.9, \"tau_x\": 0.8}",
+      "system": "T2-COMBO-VOTE-AXIS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 386,
+      "data07_in_sample_silent": 22,
+      "grid_index": 1,
+      "grid_size": 96,
+      "params": "{\"buffer\": 0, \"d_max\": 200.0, \"min_len\": 10.0, \"n_min\": 3, \"rho_min\": 0.6}",
+      "system": "T2-AXIS-INDEX+GEOM+HN-OVERRIDE"
+    }
+  ],
+  "gold_check": {
+    "files": {
+      "data/interim/annotation/sprint04/bank_branches_s4_v1/bank_gold_check_result.csv": "302f87399d22f450da1893a382c28b31211e896cce4e70153d2ba4ecaa1edb38"
+    },
+    "khong_ro": [],
+    "rows": 140
+  },
+  "input_sha256": {
+    "data/interim/annotation/sprint04/bank_branches_s4_v1/candidates.csv": "d285c32261217fdb39700581fc28a6c3627c7dd92970e81711d87d4813522cd6",
+    "data/interim/annotation/sprint04/bank_branches_s4_v1/check_rows.csv": "eecafbda29d58539ad9198e97c3b22ba9b517a12a4086e084bb4094efb64d811"
+  },
+  "label_free_counts": [
+    {
+      "count": "kind=NO_STREET",
+      "scope": "parse",
+      "value": 66
+    },
+    {
+      "count": "kind=STREET",
+      "scope": "parse",
+      "value": 336
+    },
+    {
+      "count": "rows",
+      "scope": "parse",
+      "value": 402
+    },
+    {
+      "count": "rows_with_house_number",
+      "scope": "parse",
+      "value": 344
+    },
+    {
+      "count": "new_ward_matched_after_tone_fallback",
+      "scope": "parse",
+      "value": 0
+    },
+    {
+      "count": "lookup=NO_MATCH",
+      "scope": "candidates",
+      "value": 17
+    },
+    {
+      "count": "lookup=OK",
+      "scope": "candidates",
+      "value": 385
+    },
+    {
+      "count": "rows_with_2_or_more",
+      "scope": "candidates",
+      "value": 384
+    },
+    {
+      "count": "mean_candidates_matched",
+      "scope": "candidates",
+      "value": 4.668
+    },
+    {
+      "count": "parsed_code_differs_from_document_code",
+      "scope": "candidates",
+      "value": 0
+    },
+    {
+      "count": "quality=INCOMPLETE_OLD_POLYGONS",
+      "scope": "wards",
+      "value": 83
+    },
+    {
+      "count": "quality=NEW_NOT_COVERED",
+      "scope": "wards",
+      "value": 12
+    },
+    {
+      "count": "quality=NO_NEW_POLYGON",
+      "scope": "wards",
+      "value": 11
+    },
+    {
+      "count": "quality=QUALIFIED",
+      "scope": "wards",
+      "value": 83
+    },
+    {
+      "count": "quality=QUALIFIED_COMPLEMENT",
+      "scope": "wards",
+      "value": 20
+    },
+    {
+      "count": "index_rows_kept",
+      "scope": "L1-TB",
+      "value": 9639
+    },
+    {
+      "count": "index_dropped_text",
+      "scope": "L1-TB",
+      "value": 0
+    },
+    {
+      "count": "index_dropped_pair",
+      "scope": "L1-TB",
+      "value": 0
+    },
+    {
+      "count": "index_evidence=none",
+      "scope": "L1-TB",
+      "value": 314
+    },
+    {
+      "count": "index_evidence=street_decisive",
+      "scope": "L1-TB",
+      "value": 64
+    },
+    {
+      "count": "index_evidence=street_plurality",
+      "scope": "L1-TB",
+      "value": 23
+    },
+    {
+      "count": "index_evidence=unique_candidate",
+      "scope": "L1-TB",
+      "value": 1
+    },
+    {
+      "count": "rows_geometry_usable",
+      "scope": "L1-TB",
+      "value": 165
+    },
+    {
+      "count": "rows_street_touches_ward",
+      "scope": "L1-TB",
+      "value": 120
+    },
+    {
+      "count": "point=GEOMETRY_UNUSABLE",
+      "scope": "L1-TB",
+      "value": 219
+    },
+    {
+      "count": "point=NOT_NEEDED",
+      "scope": "L1-TB",
+      "value": 18
+    },
+    {
+      "count": "point=NO_LOCATED_POINT",
+      "scope": "L1-TB",
+      "value": 54
+    },
+    {
+      "count": "point=NO_QUERY_HOUSE",
+      "scope": "L1-TB",
+      "value": 29
+    },
+    {
+      "count": "point=NO_SAME_PARITY_POINT",
+      "scope": "L1-TB",
+      "value": 10
+    },
+    {
+      "count": "point=OK",
+      "scope": "L1-TB",
+      "value": 71
+    },
+    {
+      "count": "point=POINT_TIE",
+      "scope": "L1-TB",
+      "value": 1
+    },
+    {
+      "count": "hn_fixed_gate=GEOMETRY_UNUSABLE",
+      "scope": "L1-TB",
+      "value": 219
+    },
+    {
+      "count": "hn_fixed_gate=HN_EXTRAPOLATION_TOO_FAR",
+      "scope": "L1-TB",
+      "value": 2
+    },
+    {
+      "count": "hn_fixed_gate=HN_FEW_POINTS",
+      "scope": "L1-TB",
+      "value": 10
+    },
+    {
+      "count": "hn_fixed_gate=HN_NO_CANDIDATE",
+      "scope": "L1-TB",
+      "value": 2
+    },
+    {
+      "count": "hn_fixed_gate=NON_LINEAR_STREET",
+      "scope": "L1-TB",
+      "value": 40
+    },
+    {
+      "count": "hn_fixed_gate=NOT_NEEDED",
+      "scope": "L1-TB",
+      "value": 18
+    },
+    {
+      "count": "hn_fixed_gate=NO_QUERY_HOUSE",
+      "scope": "L1-TB",
+      "value": 29
+    },
+    {
+      "count": "hn_fixed_gate=NO_STREET_GEOMETRY",
+      "scope": "L1-TB",
+      "value": 10
+    },
+    {
+      "count": "hn_fixed_gate=OFF_LINE",
+      "scope": "L1-TB",
+      "value": 2
+    },
+    {
+      "count": "hn_fixed_gate=PASS",
+      "scope": "L1-TB",
+      "value": 19
+    },
+    {
+      "count": "hn_fixed_gate=STREET_NOT_IN_WARD",
+      "scope": "L1-TB",
+      "value": 5
+    },
+    {
+      "count": "hn_fixed_gate=TOO_FEW_POINTS",
+      "scope": "L1-TB",
+      "value": 46
+    },
+    {
+      "count": "points:dropped_no_point",
+      "scope": "L1-TB",
+      "value": 177
+    },
+    {
+      "count": "points:kept",
+      "scope": "L1-TB",
+      "value": 6286
+    },
+    {
+      "count": "points:kept_with_house_number",
+      "scope": "L1-TB",
+      "value": 5110
+    },
+    {
+      "count": "points:kept_with_ward_tag",
+      "scope": "L1-TB",
+      "value": 4932
+    },
+    {
+      "count": "points:kept_without_ward_tag",
+      "scope": "L1-TB",
+      "value": 1354
+    },
+    {
+      "count": "points:on_query_streets",
+      "scope": "L1-TB",
+      "value": 6286
+    },
+    {
+      "count": "points:other_street",
+      "scope": "L1-TB",
+      "value": 20675
+    },
+    {
+      "count": "points:rows_in",
+      "scope": "L1-TB",
+      "value": 26961
+    },
+    {
+      "count": "index_rows_kept",
+      "scope": "L2-TB",
+      "value": 9621
+    },
+    {
+      "count": "index_dropped_text",
+      "scope": "L2-TB",
+      "value": 0
+    },
+    {
+      "count": "index_dropped_pair",
+      "scope": "L2-TB",
+      "value": 18
+    },
+    {
+      "count": "index_evidence=none",
+      "scope": "L2-TB",
+      "value": 314
+    },
+    {
+      "count": "index_evidence=street_decisive",
+      "scope": "L2-TB",
+      "value": 64
+    },
+    {
+      "count": "index_evidence=street_plurality",
+      "scope": "L2-TB",
+      "value": 23
+    },
+    {
+      "count": "index_evidence=unique_candidate",
+      "scope": "L2-TB",
+      "value": 1
+    },
+    {
+      "count": "rows_geometry_usable",
+      "scope": "L2-TB",
+      "value": 165
+    },
+    {
+      "count": "rows_street_touches_ward",
+      "scope": "L2-TB",
+      "value": 120
+    },
+    {
+      "count": "point=GEOMETRY_UNUSABLE",
+      "scope": "L2-TB",
+      "value": 219
+    },
+    {
+      "count": "point=NOT_NEEDED",
+      "scope": "L2-TB",
+      "value": 18
+    },
+    {
+      "count": "point=NO_LOCATED_POINT",
+      "scope": "L2-TB",
+      "value": 54
+    },
+    {
+      "count": "point=NO_QUERY_HOUSE",
+      "scope": "L2-TB",
+      "value": 29
+    },
+    {
+      "count": "point=NO_SAME_PARITY_POINT",
+      "scope": "L2-TB",
+      "value": 10
+    },
+    {
+      "count": "point=OK",
+      "scope": "L2-TB",
+      "value": 72
+    },
+    {
+      "count": "hn_fixed_gate=GEOMETRY_UNUSABLE",
+      "scope": "L2-TB",
+      "value": 219
+    },
+    {
+      "count": "hn_fixed_gate=HN_EXTRAPOLATION_TOO_FAR",
+      "scope": "L2-TB",
+      "value": 4
+    },
+    {
+      "count": "hn_fixed_gate=HN_FEW_POINTS",
+      "scope": "L2-TB",
+      "value": 7
+    },
+    {
+      "count": "hn_fixed_gate=HN_NO_CANDIDATE",
+      "scope": "L2-TB",
+      "value": 2
+    },
+    {
+      "count": "hn_fixed_gate=NON_LINEAR_STREET",
+      "scope": "L2-TB",
+      "value": 40
+    },
+    {
+      "count": "hn_fixed_gate=NOT_NEEDED",
+      "scope": "L2-TB",
+      "value": 18
+    },
+    {
+      "count": "hn_fixed_gate=NO_QUERY_HOUSE",
+      "scope": "L2-TB",
+      "value": 29
+    },
+    {
+      "count": "hn_fixed_gate=NO_STREET_GEOMETRY",
+      "scope": "L2-TB",
+      "value": 10
+    },
+    {
+      "count": "hn_fixed_gate=OFF_LINE",
+      "scope": "L2-TB",
+      "value": 2
+    },
+    {
+      "count": "hn_fixed_gate=PASS",
+      "scope": "L2-TB",
+      "value": 16
+    },
+    {
+      "count": "hn_fixed_gate=STREET_NOT_IN_WARD",
+      "scope": "L2-TB",
+      "value": 5
+    },
+    {
+      "count": "hn_fixed_gate=TOO_FEW_POINTS",
+      "scope": "L2-TB",
+      "value": 50
+    },
+    {
+      "count": "points:dropped_no_point",
+      "scope": "L2-TB",
+      "value": 175
+    },
+    {
+      "count": "points:dropped_pair_overlap",
+      "scope": "L2-TB",
+      "value": 77
+    },
+    {
+      "count": "points:kept",
+      "scope": "L2-TB",
+      "value": 6209
+    },
+    {
+      "count": "points:kept_with_house_number",
+      "scope": "L2-TB",
+      "value": 5033
+    },
+    {
+      "count": "points:kept_with_ward_tag",
+      "scope": "L2-TB",
+      "value": 4868
+    },
+    {
+      "count": "points:kept_without_ward_tag",
+      "scope": "L2-TB",
+      "value": 1341
+    },
+    {
+      "count": "points:on_query_streets",
+      "scope": "L2-TB",
+      "value": 6286
+    },
+    {
+      "count": "points:other_street",
+      "scope": "L2-TB",
+      "value": 20675
+    },
+    {
+      "count": "points:rows_in",
+      "scope": "L2-TB",
+      "value": 26961
+    }
+  ],
+  "leak_filter_names": "L1-TB / L2-TB are the A14 names; here they filter the bank rows' own texts and pairs",
+  "max_rss_gb": 0.49,
+  "output_sha256": {
+    "metrics.json": "8ddd8ec2311e4cf2c5a4a9f1a0dc4d69e2a33ed3c137df6160674a6b23d5bbc5",
+    "predictions.jsonl": "f10bb19ba24cda584bb76975224cbc576cf6635883ae24677cf85039c97192d6",
+    "tables/a15_error_counts.csv": "6ab4227fa80cc190ea162c5b20ee02cbe9d9899e78d74ca706a382dc96e7c7a3",
+    "tables/a15_gold_and_filters.csv": "a056426361d0e1ab58dc19c2e0fcd339c6e145bbdc2463d26045a895f6253d5b",
+    "tables/a15_label_free_counts.csv": "13a0763d43eb5a54dff11774ebe9c90b357e98fb6ac54295809706b04e9a8c88",
+    "tables/a15_main.csv": "9328491340cfe27f8f09a891e4cd7de3fa446da854f2888f23699bf51dfe534d",
+    "tables/a15_paired.csv": "cf3c83bc6eb2720adff93d0b1578c5dd5abb4bf8fa2c931b8bccd665f7db0faf",
+    "tables/a15_rows.csv": "f8beb87f6a50a61bae57fa4f4695987c44e7def1a074ea1d7f16641c93f80c5a",
+    "tables/a15_subsets.csv": "b26414dde6ff18ee096bc88db49929ca4a1eabc6641e1c273ae5d8e114f7e708",
+    "tables/a15_wards.csv": "5f89b9d69cf355268db7211f325afbbb7ea5e018d2f2dd299b1a3ba374f0fe15"
+  },
+  "package": "A15 (P1 of report 47); declaration docs/sprints/sprint_04/48_a15_bank_external_declaration.md",
+  "python": "3.14.4",
+  "reproduction_data07": {
+    "a12_checks": 59,
+    "a13": {
+      "a13:T2-AXIS-INDEX+GEOM+HN-OVERRIDE@L2": {
+        "expected": [
+          390,
+          366,
+          24
+        ],
+        "observed": [
+          390,
+          366,
+          24
+        ],
+        "ok": true
+      },
+      "a13:T2-COMBO-CONSENSUS+POINT+HN-AXIS@L2": {
+        "expected": [
+          301,
+          293,
+          8
+        ],
+        "observed": [
+          301,
+          293,
+          8
+        ],
+        "ok": true
+      },
+      "a13:T2-COMBO-CONSENSUS@L2": {
+        "expected": [
+          275,
+          267,
+          8
+        ],
+        "observed": [
+          275,
+          267,
+          8
+        ],
+        "ok": true
+      },
+      "a13:T2-COMBO-VOTE-AXIS@L2": {
+        "expected": [
+          404,
+          380,
+          24
+        ],
+        "observed": [
+          404,
+          380,
+          24
+        ],
+        "ok": true
+      },
+      "a13:T2-GEO-GEOM@L2": {
+        "expected": [
+          217,
+          212,
+          5
+        ],
+        "observed": [
+          217,
+          212,
+          5
+        ],
+        "ok": true
+      },
+      "a13:T2-GEO-INDEX+GEOM@L2": {
+        "expected": [
+          378,
+          354,
+          24
+        ],
+        "observed": [
+          378,
+          354,
+          24
+        ],
+        "ok": true
+      },
+      "a13:T2-REV2-ABSTAIN@L2": {
+        "expected": [
+          260,
+          236,
+          24
+        ],
+        "observed": [
+          260,
+          236,
+          24
+        ],
+        "ok": true
+      }
+    },
+    "a13_unchanged_checks": 18,
+    "a2_preflight_checks": 18,
+    "a8_checks": 30,
+    "report_33_41_checks": 11
+  },
+  "rows_out": {
+    "predictions": 6432,
+    "table:a15_error_counts": 22,
+    "table:a15_gold_and_filters": 20,
+    "table:a15_label_free_counts": 87,
+    "table:a15_main": 16,
+    "table:a15_paired": 84,
+    "table:a15_rows": 402,
+    "table:a15_subsets": 64,
+    "table:a15_wards": 209
+  },
+  "script_version": "99_run_t2_bank_external v1",
+  "source_sha256": {
+    "scripts/86_run_t2_reverse.py": "1fe971d67f8d86a3754bad998bc4aa76a4df67921beb4e6fed2fb443ed205cac",
+    "scripts/91_run_t2_reverse_v2.py": "f294fce45db331580832ff743ea0ea3a31e80560041ccc09487f1b59bc6762d2",
+    "scripts/92_run_t2_geo_reverse.py": "d9c274bb21419bc868c417790c1c438ea0499b9b144a6211917b39fce7090b3e",
+    "scripts/93_run_t2_geo_combo.py": "187fa2cf0fb4ac13878cf07e45be720a3c7ac601d1bb3833fcdd7545c3266f22",
+    "scripts/94_run_t2_hn_axis.py": "926d34285fcbca3c2ad3f315418531f30daabe2ddb4b09dbf9a07817d5a72163",
+    "scripts/95_run_t2_tb729_external.py": "be25ffda40b937dd51f1f1fac5b57cb6d1c38bd47212f9e6f1592038985c32ad",
+    "scripts/98_extract_bank_appendices.py": "c7fa8c446ffb12d39261ed5c73cba1f6dcf916aa3b780b280f7e507ff9b8d419",
+    "scripts/99_run_t2_bank_external.py": "754193b87827add4e0bc262530fd5cae3d1ff9e3e4274f664835764f88aac020",
+    "src/data/osm_boundaries.py": "bac5225db5bdfdabe864406819b9627f019eb84e0f9c7204670621140ce17028",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_external_bank.py": "b232263e613ea00794cf3da76a9b99b5acde47d72ac306a4516b421cd1157cb4",
+    "src/evaluation/t2_external_tb729.py": "68885fec83ef26746351dcf80219579767c000d3e9a77898e493a0d66a3c6fae",
+    "src/evaluation/t2_geo_combo.py": "b9f5956de0dc38891b73c794f20f92c9b96953823f24c86943ee80daf7dd6f7b",
+    "src/evaluation/t2_geo_reverse.py": "a14938cb7bb8450ae8dec838c661ffabb5a4e3281a941ff79e85819de4d97f57",
+    "src/evaluation/t2_hn_axis.py": "607472e41966122c52cf1ad89ac4d4c4986c9429b20990ab19f7216f94cde8b4",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_reverse.py": "9ae9bd05b848ae3dad1ccd02486d3e15fbc3eb63f1fa4ed8dea27f28e1da7f68",
+    "src/evaluation/t2_reverse_v2.py": "911cbfa16140bb299b6582ef286f5d6242d6e28a44e23e9dc461355865b48bd7",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80",
+    "src/evaluation/t2_transfer_posthoc.py": "613b43baa9573e2fb674443f17579b9a97db09158aa9f531314414f6d1c9cdcd"
+  },
+  "source_use": "owner decision 18 (doc 24): appendix files only; addresses stay in data/raw and data/interim",
+  "stage": "completed",
+  "street_build": {
+    "created_at": "2026-11-04T06:53:32.483736+00:00",
+    "dropped_missing_node": 0,
+    "interim_sha256": "5aa747b044fe65b2618f32f475c135d139b6517ead187d8b4c7ac40a9afb9b72",
+    "keys_with_geometry": 193,
+    "keys_without_geometry": 12,
+    "note": "data/interim is gitignored; geometry never copied to data/processed",
+    "pbf": "data/raw/osm/vietnam-internal.osh.pbf",
+    "pbf_sha256": "3371669670769e224b3ab0c37992e4d0500bdc0bbab4c03d7833238fbcb300da",
+    "street_ways": 23668,
+    "view": "last version <= 2025-06-30 cutoff (as A8)",
+    "wanted_matches_build": true,
+    "wanted_now": 205,
+    "wanted_street_keys": 205,
+    "way_pass": {
+      "buildings_excluded_by_id": 0,
+      "buildings_without_node": 0,
+      "streets_excluded_by_id": 0,
+      "way_versions": 10724811
+    }
+  },
+  "system_set": "a14",
+  "systems_declared": {
+    "T2-AXIS-INDEX+GEOM+HN-OVERRIDE": "A13 INDEX+GEOM+HN-OVERRIDE, parameters frozen on Data 07",
+    "T2-COMBO-CONSENSUS": "A12 CONSENSUS (LEN-SHARE filter on the index answer), parameters frozen on Data 07",
+    "T2-COMBO-CONSENSUS+POINT+HN-AXIS": "A12 CONSENSUS+POINT+HN with the A13 street axis, parameters frozen on Data 07",
+    "T2-COMBO-VOTE-AXIS": "A12 VOTE with the A13 street axis, parameters frozen on Data 07 (XWALK never votes: no building counts are built for TB729; the Data 07 selection uses no XWALK vote)",
+    "T2-DEFAULT-MAIN": "DEFAULT-MAIN lookup (merge-form priority), always answers: the floor",
+    "T2-GEO-GEOM": "A8 v3 GEOM (street geometry x GADM old polygons), parameters frozen on Data 07",
+    "T2-GEO-INDEX+GEOM": "A8 v3 INDEX+GEOM, parameters frozen on Data 07",
+    "T2-REV2-ABSTAIN": "A2 street index with abstention (index from the OSM snapshot, TB729 leak filter)"
+  },
+  "transfer_test": "two-sample cluster bootstrap of A14b (Data 07 minus A15), B as given, seed 20261014; UNDERPOWERED when a system answers < 150 main rows",
+  "ward_geometry": [
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 8,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00008",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00025",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 14,
+      "candidates_with_gadm_polygon": 14,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00070",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 9,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00082",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 9,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00103",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 8,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00118",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 9,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00160",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00166",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00175",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00190",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00229",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00235",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00256",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00283",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 9,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00292",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00316",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 10,
+      "candidates_with_gadm_polygon": 10,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00331",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00352",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00367",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00565",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00592",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00611",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00634",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "00643",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "02647",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "04252",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 8,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "05443",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "05500",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "05860",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "05977",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "06184",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "06673",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "FAILED",
+      "new_ward_code": "06685",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 2
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "FAILED",
+      "new_ward_code": "06688",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "FAILED_WARN",
+      "new_ward_code": "06712",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "06781",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "FAILED_WARN",
+      "new_ward_code": "06793",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "06811",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "07069",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "07210",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "07900",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "FAILED_WARN",
+      "new_ward_code": "07909",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "08716",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "08740",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "09187",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "09247",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "09367",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 9,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "09556",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "09784",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "10003",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "10354",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "10507",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "10532",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "10546",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "10549",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11311",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11329",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11359",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 1
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 8,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11383",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 4
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11407",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11443",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11560",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "11953",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "12004",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "12025",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "12031",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "12103",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "12452",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "13225",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "13285",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "13693",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 11,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "14329",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 12,
+      "candidates_with_gadm_polygon": 11,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "14797",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 7
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "14818",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "16609",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "16681",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "16690",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "17464",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "17920",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 8,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "18073",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "18754",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 7,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "18880",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "19753",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "19789",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20197",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20200",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20209",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 4
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20242",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20257",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20260",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20275",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20314",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20341",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "20401",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "21025",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "21028",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "21583",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "22333",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "22366",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "22402",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "22924",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "23575",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "24133",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "24781",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25195",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25459",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25630",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25708",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25747",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25750",
+      "quality": "QUALIFIED",
+      "rows": 4
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25813",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25891",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25942",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25951",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25966",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "25993",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26005",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26017",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 4
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "NO_POLYGON",
+      "new_ward_code": "26020",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26041",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26080",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "NO_POLYGON",
+      "new_ward_code": "26248",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 1
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "FAILED_WARN",
+      "new_ward_code": "26506",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26526",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "FAILED",
+      "new_ward_code": "26536",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26560",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26704",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26737",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26740",
+      "quality": "QUALIFIED",
+      "rows": 6
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26743",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26791",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26809",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 5,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26824",
+      "quality": "QUALIFIED",
+      "rows": 4
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26833",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "FAILED_WARN",
+      "new_ward_code": "26842",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26848",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 4
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26876",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26878",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26882",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26884",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 6
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26890",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26905",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26929",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26944",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 5
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26956",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 7
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26968",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26977",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 4
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "26983",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27004",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 4
+    },
+    {
+      "candidates": 1,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27007",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27013",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27019",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27022",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27028",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "NO_POLYGON",
+      "new_ward_code": "27031",
+      "quality": "NO_NEW_POLYGON",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27058",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27073",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27094",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 4
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27097",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27112",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27139",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 4
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27142",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27154",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27163",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 7
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27169",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 4
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27211",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27226",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27265",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27301",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27316",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27343",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27349",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27364",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27367",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27373",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27418",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27424",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27448",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27460",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27475",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27478",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27484",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27487",
+      "quality": "QUALIFIED",
+      "rows": 5
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27496",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27553",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27559",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27592",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27619",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27655",
+      "quality": "QUALIFIED",
+      "rows": 3
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "27694",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "28249",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "28261",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "28439",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 1,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "29557",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 2
+    },
+    {
+      "candidates": 15,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "29869",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 3
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "29905",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "30292",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 6,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "30307",
+      "quality": "QUALIFIED",
+      "rows": 2
+    },
+    {
+      "candidates": 5,
+      "candidates_with_gadm_polygon": 4,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "30316",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 1
+    },
+    {
+      "candidates": 9,
+      "candidates_with_gadm_polygon": 9,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "30742",
+      "quality": "QUALIFIED",
+      "rows": 4
+    },
+    {
+      "candidates": 8,
+      "candidates_with_gadm_polygon": 6,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31078",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31120",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 3
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31135",
+      "quality": "NEW_NOT_COVERED",
+      "rows": 2
+    },
+    {
+      "candidates": 2,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31147",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31150",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 3,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31201",
+      "quality": "QUALIFIED",
+      "rows": 1
+    },
+    {
+      "candidates": 4,
+      "candidates_with_gadm_polygon": 0,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "31510",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    },
+    {
+      "candidates": 3,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "32014",
+      "quality": "QUALIFIED_COMPLEMENT",
+      "rows": 2
+    },
+    {
+      "candidates": 7,
+      "candidates_with_gadm_polygon": 2,
+      "new_polygon_p1_quality": "QUALIFIED",
+      "new_ward_code": "32025",
+      "quality": "INCOMPLETE_OLD_POLYGONS",
+      "rows": 1
+    }
+  ]
+}

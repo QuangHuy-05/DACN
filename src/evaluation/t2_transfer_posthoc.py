@@ -98,6 +98,45 @@ def fisher_exact_two_sided(errors_a: int, answered_a: int, errors_b: int, answer
     return float(min(1.0, sum(p for p in (prob(x) for x in range(lo, hi + 1)) if p <= p_obs * (1 + 1e-9))))
 
 
+def cluster_sign_flip(values_a, values_b, clusters: Sequence, n_resamples: int = 100_000, *, seed: int) -> dict:
+    """Paired sign-flip randomisation test over clusters (Cameron, Gelbach & Miller 2008 style; report 50, PA5).
+
+    d_g = sum over the cluster of (a - b).  Under H0 each d_g is symmetric around 0: flip signs at random and compare
+    |sum d_g|.  Two-sided p with the +1 correction; exact enumeration when 2^G <= n_resamples.
+    """
+    a, b = np.asarray(values_a, dtype=float), np.asarray(values_b, dtype=float)
+    if len(a) != len(b) or len(a) != len(clusters):
+        raise ValueError("lengths differ")
+    groups: dict = {}
+    for v, c in zip(a - b, clusters):
+        groups[c] = groups.get(c, 0.0) + v
+    d = np.array([v for v in groups.values() if v != 0.0])
+    obs = float(d.sum())
+    if len(d) == 0:
+        return {"method": "cluster_sign_flip", "delta_sum": 0.0, "nonzero_clusters": 0, "p_value": 1.0}
+    if 2 ** len(d) <= n_resamples:
+        signs = ((np.arange(2 ** len(d))[:, None] >> np.arange(len(d))) & 1) * 2 - 1
+        stats = (signs * d).sum(axis=1)
+        p = float(np.mean(np.abs(stats) >= abs(obs) - 1e-12))
+        method = "cluster_sign_flip_exact"
+    else:
+        rng = np.random.default_rng(seed)
+        stats = (rng.choice([-1.0, 1.0], size=(n_resamples, len(d))) * d).sum(axis=1)
+        p = float((np.sum(np.abs(stats) >= abs(obs) - 1e-12) + 1) / (n_resamples + 1))
+        method = "cluster_sign_flip_mc"
+    return {"method": method, "delta_sum": obs, "nonzero_clusters": int(len(d)), "p_value": p}
+
+
+def macro_accuracy(correct: Sequence, answered: Sequence, clusters: Sequence) -> float | None:
+    """Mean over clusters with >= 1 answer of the cluster's accuracy when answered (each cluster weight 1)."""
+    per: dict = {}
+    for c, a, g in zip(correct, answered, clusters):
+        if a:
+            k, n = per.get(g, (0, 0))
+            per[g] = (k + int(c), n + 1)
+    return float(np.mean([k / n for k, n in per.values()])) if per else None
+
+
 def answer_overlap(outcomes: Mapping[str, Mapping[str, str]]) -> dict:
     """outcomes[system][row] in RIGHT / WRONG / ABSTAIN.  Union and pairwise overlap of answered and wrong rows."""
     answered = {s: {r for r, o in rows.items() if o in (RIGHT, WRONG)} for s, rows in outcomes.items()}

@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-11-09T07:52:34.075815+00:00",
+  "inputs": {
+    "data/interim/annotation/sprint04/bank2_branches_s4_v1/candidates.csv": "53e275c86193089d67365a0dc5ead6fb47abefc03d5ff3c841e5e7ca31f42d9b",
+    "data/interim/annotation/sprint04/bank_branches_s4_v1/candidates.csv": "d285c32261217fdb39700581fc28a6c3627c7dd92970e81711d87d4813522cd6",
+    "data/interim/annotation/sprint04/tb729_candidates_20261019_v2/candidates.csv": "f2d784ada75aebe3ae97f7cc59119de5bf6a102ca684bc0e217314f55f071405"
+  },
+  "note": "counts and row ids only; addresses stay in data/interim",
+  "package": "A20 B1 project/facility guard (development sets only); declaration docs/sprints/sprint_04/59_a20_b1_project_guard.md",
+  "reproduction_plain_b1": {
+    "A15": [
+      10,
+      9
+    ],
+    "A19": [
+      12,
+      7
+    ],
+    "TB729": [
+      14,
+      14
+    ]
+  },
+  "rule_version": "t2-b1-guard-v1",
+  "source_sha256": {
+    "scripts/105_run_t2_b1_guard.py": "36523cc6a297fd446d2b38f8081a1336e88721efc658664ec282410fcfc23a53",
+    "src/evaluation/t2_b1_guard.py": "69177b8454963454c811be4dff31c0cc6daaff43050ba0c95c76532c5df60dc7",
+    "src/evaluation/t2_parity_side.py": "96ebeed7dcaeab29817e599d4610cdcdcf05f08ac507398d1d4b3de2fca4ab6e"
+  }
+}

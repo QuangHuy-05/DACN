@@ -94,3 +94,43 @@ File, SHA-256 và URL ghi trong `data/raw/bank_notices/SOURCE.md` (gitignored).
 - Phường mới do ngân hàng tự ánh xạ. Phường bị tách có thể bị ghi theo đích mặc định; bộ lọc 3 bắt một phần.
 - S1 là bản scan, đọc bằng ảnh, nên cần bước 3 (người kiểm).
 - Chỉ mục, điểm và đường vẫn từ OSM; chỉ đáp án là độc lập.
+
+## 9. Sửa đổi 1 (08/11/2026): thêm hệ A17, khai báo trước khi đọc đáp án A15
+
+**Bối cảnh:** gói A17 (báo cáo [54](54_a17_pipeline_fixes_results.md)) được làm sau khai báo gốc. Đến thời điểm ghi sửa đổi này, **chưa hệ nào được chấm trên A15**. Người kiểm mù đã xong 140/140 dòng ở giai đoạn 3 (cả 140 ĐÚNG), nhưng kết quả đó chỉ là kiểm bản chép, không phải chấm hệ.
+
+1. **Hệ A17 thêm vào A15:**
+   - Gồm các hệ của bảng TRANSFER (A14), chạy với hai sửa đổi đã giữ ở báo cáo 54:
+     - khôi phục đa giác GADM bỏ loại đơn vị (P-1);
+     - chuẩn hoá tên đường theo danh mục tên OSM (P-2/P-3).
+   - Cộng thêm **INDEX+GEOM+B1** và **VOTE-AXIS+B1**: B1 trả lời dòng thôn khi đúng một tên đơn vị cũ ứng viên có trong chuỗi.
+   - Không dùng lớp ngõ (P-5) và lớp chẵn/lẻ (P2).
+   - Tham số đóng băng **lại** trên Data 07 đã dựng với các sửa đổi (`scripts/102` `rebuild_data07`), cùng mục tiêu chọn của A14. Không chọn gì trên A15.
+   - Mã: `scripts/99_run_t2_bank_external.py --system-set a17`. Bộ A14 chạy như khai báo gốc (`--system-set a14`).
+2. **Không đổi so với khai báo gốc:**
+   - dòng, đáp án, bộ lọc (kể cả SAME_SITE so bản chép gốc, không so tên đã chuẩn hoá);
+   - bộ chính, cụm, bộ lọc rò rỉ (cộng cặp số nhà + tên đường đã chuẩn hoá vào L2);
+   - tiêu chí hai phía, ngưỡng `UNDERPOWERED` 150.
+3. **Kiểm mù bổ sung:**
+   - Danh sách: các dòng mà một hệ A17 biết từ chối (hoặc B1) trả lời nhưng chưa nằm trong 140 dòng đã kiểm. Chọn không nhãn, ghi một lần vào `check_rows_a17_supplement.csv`.
+   - Chủ dự án kiểm bằng gói như giai đoạn 3.
+   - Bước chấm từ chối chạy khi kết quả kiểm chưa phủ đủ cả hai danh sách.
+4. **Chấm:**
+   - Bộ A14 và bộ A17 chấm **một lần mỗi bộ**, sau khi kiểm bổ sung xong.
+   - Kết luận chuyển giao báo riêng cho từng bộ.
+   - So A17 với A14 trên A15 là so ghép cặp **mô tả**: A17 được thiết kế sau A14, nên không có kết luận "cải thiện" khai báo trước.
+5. **Sửa đổi luật tách địa chỉ sau khai báo gốc** (ghi lại để minh bạch). Các luật dưới đây được thêm sau khi xem bản chép, nhưng trước khi có câu trả lời của bất kỳ hệ nào; chúng chỉ ảnh hưởng việc dòng nào được chấm:
+   - tách chữ dính ("phườngX", "Số125", "thành phố. X");
+   - nhận "184 A" là số nhà;
+   - giữ "(Số 124)" thành một đoạn;
+   - so "Lũy"/"Luỹ" như nhau trong SAME_SITE;
+   - thêm "khu phố"/"KP N" vào danh sách bỏ qua khi tìm tên đường;
+   - lấy tên đường đứng sau "và số …".
+6. **SHA-256 lúc ghi sửa đổi:** ghi trong bảng dưới.
+
+| File | SHA-256 |
+|---|---|
+| `scripts/99_run_t2_bank_external.py` | `754193b87827add4e0bc262530fd5cae3d1ff9e3e4274f664835764f88aac020` |
+| `scripts/102_run_t2_a17_pipeline_fixes.py` | `d2ff0c8dec2da635a7c2d19397f1cf7d11301bb661d4ded50d2120909262fcb2` |
+| `src/evaluation/t2_a17_fixes.py` | `97b22a565f49e86b852083e3ce4ec20bbd39d3acb8f872656b2455910ffe6ec5` |
+| `src/evaluation/t2_external_bank.py` | `b232263e613ea00794cf3da76a9b99b5acde47d72ac306a4516b421cd1157cb4` |

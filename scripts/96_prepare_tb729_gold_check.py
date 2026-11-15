@@ -80,7 +80,7 @@ textarea{{width:100%;height:42px}} #bar{{position:sticky;top:0;background:#fff;p
 <b>KHÔNG RÕ</b> nếu ảnh không đọc được hoặc văn bản tự mâu thuẫn.</p>
 {cards}
 <script>
-const KEY="tb729_gold_check_20261104_v1";
+const KEY="{key}";
 let st=JSON.parse(localStorage.getItem(KEY)||"{{}}");
 function save(){{localStorage.setItem(KEY,JSON.stringify(st));
  let c=0;document.querySelectorAll(".card").forEach(e=>{{const r=st[e.id];const ok=r&&r.v;e.classList.toggle("done",!!ok);if(ok)c++;}});
@@ -91,7 +91,7 @@ function dl(){{let rows=[["row_id","ket_qua","ghi_chu"]];
  document.querySelectorAll(".card").forEach(e=>{{const r=st[e.id]||{{}};rows.push([e.id,r.v||"",(r.n||"").replace(/"/g,'""')]);}});
  const csv="\\ufeff"+rows.map(r=>r.map(x=>'"'+x+'"').join(",")).join("\\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{{type:"text/csv"}}));
- a.download="tb729_gold_check_result.csv";a.click();}}
+ a.download="{fname}";a.click();}}
 window.onload=()=>{{for(const id in st){{const r=st[id];
  if(r.v){{const el=document.querySelector(`input[name="${{id}}"][value="${{r.v}}"]`);if(el)el.checked=true;}}
  if(r.n){{const t=document.getElementById("n_"+id);if(t)t.value=r.n;}}}} save();}};
@@ -114,6 +114,8 @@ CARD = """<div class="card" id="{rid}"><div><b>{i}. {rid}</b> (trang {page})</di
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    ap.add_argument("--ids-file", type=Path,
+                    help="CSV with a row_id column: check these rows instead of the A14 answered rows (e.g. B1, report 54)")
     args = ap.parse_args()
     out = REPO / args.out_dir
     if out.exists() and any(out.iterdir()):
@@ -123,7 +125,10 @@ def main() -> None:
     for col in ("row_id", "page", "image_path", "bbox_normalized", "unit_col", "new_address_part", "old_address_part"):
         if col not in next(iter(cand.values())):
             raise SystemExit(f"missing column {col} in {CANDIDATES}")
-    ids = sorted(answered_rows(read_csv(REPO / A14_ROWS)))  # blind order: by row_id, no outcome shown
+    if args.ids_file:  # still blind: no answer shown, order by row_id
+        ids = sorted({r["row_id"] for r in read_csv(REPO / args.ids_file)})
+    else:
+        ids = sorted(answered_rows(read_csv(REPO / A14_ROWS)))  # blind order: by row_id, no outcome shown
     table = L.T2Table.load(REPO / GAZETTEER_DIR)
 
     cards, sheet = [], []
@@ -139,7 +144,8 @@ def main() -> None:
                       "gold_district": g.district})
 
     out.mkdir(parents=True)
-    (out / "review.html").write_text(PAGE.format(n=len(ids), cards="\n".join(cards)), encoding="utf-8")
+    (out / "review.html").write_text(PAGE.format(n=len(ids), cards="\n".join(cards), key=out.name,
+                                                         fname=f"{out.name}_result.csv"), encoding="utf-8")
     with (out / "rows.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(sheet[0]))
         w.writeheader()

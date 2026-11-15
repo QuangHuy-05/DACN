@@ -1,0 +1,32 @@
+{
+  "declaration": "docs/sprints/sprint_04/61_a21_dev_pooled_declaration.md",
+  "elapsed_s": 61.1,
+  "folds": {
+    "clusters": 511,
+    "k": 5,
+    "seed": 20261110
+  },
+  "inputs": {
+    "dump_a15.pkl": "db9ed7a1875e20c81b8661855bb24fe69480b1f4db4b8eb832ffa957c6938f36",
+    "dump_a19.pkl": "ff013132d049a069b6a8a533d76f41f51df5a1b55721d7b6d9f6c20cf25ab743",
+    "dump_tb729.pkl": "c243a6c62ea1151b5b8de936e3a8e9afac9c9b8e3c1a226e9cd587d219728e4b"
+  },
+  "outputs": {
+    "a21_compare.csv": "1563400d8fce5a68af1548bed0fdb830576529b743e87768f229259334e05625",
+    "a21_notes.json": "e8ccaed821d783d99fa443e22a7834b16b586453400dddbb44089e1ed6b2dc56",
+    "a21_params.csv": "fd56fc090483dcdc0b772a172bc3f63f49a9db12c5d5517b0f4c38789a64f384",
+    "a21_systems.csv": "9d72b2e301673495d629bbd0e9e44e22da809da9528794ec1609655dc795751b"
+  },
+  "package": "A21 (reports 61, 62)",
+  "rows": {
+    "a15": 331,
+    "a19": 536,
+    "tb729": 188
+  },
+  "rule_version": "t2-a21-dev-v1",
+  "source_sha256": {
+    "scripts/108_run_t2_a21_dev_pooled.py": "9e5d1cf021c8237abdb9f021f286f6aa31ecf6f2e7505481650b30f05d4774f8",
+    "src/evaluation/t2_a21_dev.py": "0181533573919be85b51ca648d60b1dd2ea8c3bc7985c2bd5e9494bfa1724891"
+  },
+  "status": "DEV_EXPERIMENT"
+}

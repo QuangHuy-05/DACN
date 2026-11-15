@@ -1,0 +1,5 @@
+﻿system,polygons,leak_filter,subset,rows,clusters,answered,correct,silent_errors,coverage,accepted_accuracy,accepted_ci_low,accepted_ci_high,clusters_with_answers,set_rows,set_hits,set_hit_rate,set_hit_ci_low,set_hit_ci_high,mean_set_size,set1_rows,set1_hits,informative_coverage,informative_coverage_excl_set1,informative_correct_rate,power_flag
+PRIMARY,v6,L2-TB,main,875,533,292,264,28,0.333700,0.904100,0.868512,0.936170,205,181,175,0.966900,1.028732,1.168675,2.304000,25,23,0.569100,0.540600,0.927700,ADEQUATE
+REF-A18,v4,L2-TB,main,875,533,240,216,24,0.274300,0.900000,0.859091,0.936975,169,130,129,0.992300,0.974138,1.000000,2.285000,0,0,0.422900,0.422900,0.932400,ADEQUATE
+REF-A21,v4,L2-TB,main,875,533,250,224,26,0.285700,0.896000,0.854626,0.933071,177,136,131,0.963200,1.023077,1.179688,2.243000,20,18,0.464000,0.441100,0.918700,ADEQUATE
+SAFE,v6,L2-TB,main,875,533,282,256,26,0.322300,0.907800,0.872263,0.939931,198,181,175,0.966900,1.028732,1.168675,2.304000,25,23,0.557700,0.529100,0.930300,ADEQUATE

@@ -1,0 +1,5 @@
+﻿criterion,system,metric,estimate,ci_low,ci_high,verdict
+H-A19-1,T2-COMBO-VOTE-AXIS+B1,accepted_ci_low >= 0.80,0.920300,0.865079,0.965278,PASS
+H-A19-2,T2-COMBO-VOTE-AXIS+B1,set_hit_rate >= 0.95 and set_hit_ci_low >= 0.90,1.000000,1.000000,1.000000,PASS
+H-A19-3,T2-COMBO-VOTE-AXIS+B1,informative_coverage >= 0.45,0.401100,,,FAIL
+H-A19-4,T2-COMBO-VOTE-AXIS+B1,delta_data07_minus_a19 (two-sample cluster bootstrap),0.020500,-0.048200,0.076900,NOT_DISTINGUISHABLE (UNDERPOWERED)

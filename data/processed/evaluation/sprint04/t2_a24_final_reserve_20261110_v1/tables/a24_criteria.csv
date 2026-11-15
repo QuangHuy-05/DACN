@@ -1,0 +1,7 @@
+﻿criterion,system,metric,estimate,ci_low,ci_high,verdict
+C1,PRIMARY,accepted_ci_low >= 0.80,0.904100,0.868512,0.936170,PASS
+C2,PRIMARY,set_hit_rate (>=2 wards) >= 0.95 and set_hit_ci_low >= 0.90,0.966900,1.028732,1.168675,PASS
+C3,PRIMARY,informative_coverage >= 0.45,0.569100,,,PASS
+C3-S1,PRIMARY,"descriptive (amendment 1): informative coverage without one-ward sets; ci_low = set1 rows, ci_high = set1 hits",0.540600,25,23,DESCRIPTIVE
+C4,PRIMARY,vs REF-A18: delta_info_rows > 0 (p < 0.05) and delta_errors <= 0.10 * delta_correct,128,48,4,PASS
+C5,PRIMARY,single_answered >= 150,292,150,,PASS

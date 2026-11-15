@@ -24,6 +24,7 @@ import json
 from pathlib import Path
 import platform
 import random
+import re
 import sys
 import time
 
@@ -35,6 +36,7 @@ S97 = importlib.import_module("scripts.97_run_t2_tb729_posthoc")
 RR, GS, X, V, G = S95.RR, S95.GS, S95.X, S95.V, S95.G
 
 from src.evaluation import t2_external_bank as K  # noqa: E402
+from src.evaluation import t2_parity_side as PS  # noqa: E402
 from src.evaluation import t2_transfer_posthoc as P  # noqa: E402
 from src.evaluation.leak_guard import normalize_for_overlap  # noqa: E402
 
@@ -69,6 +71,12 @@ def read_rows(path: Path) -> list[dict]:
 
 class BankRun(S95.ExternalRun):
     """A14 pipeline with the bank input, gold and filters."""
+
+    system_set = "a14"
+    frozen_equal_to_a14 = True
+    check_rows_file = CHECK_ROWS
+    label_free_file = "label_free_counts.json"
+    gold_check_files = ((CHECK_ROWS, CHECK_RESULT),)
 
     def load_tb729(self) -> None:  # name kept: the A14 pipeline calls it
         base = self.ax.base
@@ -290,12 +298,12 @@ class BankRun(S95.ExternalRun):
         check = self.check_list(answered)
 
         if self.args.answers_only:
-            path = REPO / CHECK_ROWS
+            path = REPO / self.check_rows_file
             if path.exists():
                 print(f"REFUSED: {path} exists; the blind check list is written once", file=sys.stderr)
                 return 3
             RR.write_csv(path, check, ["row_id", "why"])
-            RR.dump_json(REPO / BANK_DIR / "label_free_counts.json", {
+            RR.dump_json(REPO / BANK_DIR / self.label_free_file, {
                 "created_at": RR.now_iso(), "declaration": DECLARATION, "rows": len(self.tb),
                 "check_rows": Counter(r["why"] for r in check), "answered_by_system": {k: sum(v) for k, v in answered.items()},
                 "counts": counts, "wards": Counter(w["quality"] for w in wards), "streets": streets,
@@ -305,14 +313,17 @@ class BankRun(S95.ExternalRun):
             return 0
 
         # stage 4: the blind check must be complete and must list exactly the check rows
-        listed = [r["row_id"] for r in read_rows(REPO / CHECK_ROWS)]
+        listed = [r["row_id"] for r in read_rows(REPO / self.check_rows_file)]
         if [r["row_id"] for r in check] != listed:
             print("CHECK LIST DIFFERS FROM THE ONE GIVEN TO THE OWNER: stop.", file=sys.stderr)
             return 2
-        result = {r["row_id"]: r for r in read_rows(REPO / CHECK_RESULT)}
-        if set(result) != set(listed):
-            print("GOLD CHECK RESULT DOES NOT COVER THE CHECK LIST: stop.", file=sys.stderr)
-            return 2
+        result = {}
+        for rows_file, result_file in self.gold_check_files:
+            part = {r["row_id"]: r for r in read_rows(REPO / result_file)}
+            if set(part) != {r["row_id"] for r in read_rows(REPO / rows_file)}:
+                print(f"GOLD CHECK RESULT {result_file} DOES NOT COVER {rows_file}: stop.", file=sys.stderr)
+                return 2
+            result.update(part)
         pending = [k for k, r in result.items() if r["ket_qua"] not in ("DUNG", "SAI", "KHONG_RO")]
         wrong = [k for k, r in result.items() if r["ket_qua"] == "SAI"]
         if pending or wrong:
@@ -327,16 +338,17 @@ class BankRun(S95.ExternalRun):
             "python": platform.python_version(), "package": "A15 (P1 of report 47); declaration " + DECLARATION,
             "leak_filter_names": "L1-TB / L2-TB are the A14 names; here they filter the bank rows' own texts and pairs",
             "systems_declared": S95.SYSTEMS_DECLARED, "frozen_parameters_from_data07": frozen,
-            "frozen_equal_to_a14": True, "data07_reference_oof_k5_l2": ref, "filter_rule": FILTER_RULE,
+            "frozen_equal_to_a14": self.frozen_equal_to_a14, "system_set": self.system_set,
+            "data07_reference_oof_k5_l2": ref, "filter_rule": FILTER_RULE,
             "transfer_test": "two-sample cluster bootstrap of A14b (Data 07 minus A15), B as given, seed 20261014; "
                              f"UNDERPOWERED when a system answers < {POWER_MIN_ANSWERED} main rows",
             "label_free_counts": counts, "ward_geometry": wards, "street_build": streets,
-            "gold_check": {"file": str(CHECK_RESULT), "sha256": RR.sha256_file(REPO / CHECK_RESULT),
+            "gold_check": {"files": {str(f): RR.sha256_file(REPO / f) for _, f in self.gold_check_files},
                            "rows": len(result), "khong_ro": unclear},
             "reproduction_data07": self.repro,
             "source_use": "owner decision 18 (doc 24): appendix files only; addresses stay in data/raw and data/interim",
             "input_sha256": {str(BANK_DIR / "candidates.csv"): RR.sha256_file(REPO / BANK_DIR / "candidates.csv"),
-                             str(CHECK_ROWS): RR.sha256_file(REPO / CHECK_ROWS)},
+                             **{str(r): RR.sha256_file(REPO / r) for r, _ in self.gold_check_files}},
             "source_sha256": {p: RR.sha256_file(REPO / p) for p in SOURCE_FILES},
         }
         RR.dump_json(self.out / "run_manifest.json", manifest)
@@ -382,15 +394,155 @@ class BankRun(S95.ExternalRun):
         return 0
 
 
+# ---------------------------------------------------------------------------------------------------- A17 system set
+
+CHECK_ROWS_A17 = BANK_DIR / "check_rows_a17_supplement.csv"
+CHECK_RESULT_A17 = BANK_DIR / "bank_gold_check_a17_supplement_result.csv"
+STREETS_INTERIM_A17 = Path("data/interim/osm/bank_streets_a17_v1")
+DEFAULT_OUT_A17 = Path("data/processed/evaluation/sprint04/t2_bank_external_a17_20261108_v1")
+A17_FIXES = {"gadm", "rewrite"}  # report 54: P-1 and P-2/P-3 kept; the lane rule (P-5) is not a default
+
+
+class BankRunA17(BankRun):
+    """Amendment 1 of report 48: the A17 systems (report 54) on the same rows, gold, filters and scoring.
+
+    Data 07 is rebuilt with the GADM type-free polygons and the street rewrite, the A14 parameters are frozen again
+    on that Data 07 (scripts/102 ``rebuild_data07``), bank queries get the same street rewrite, and B1 (name in text)
+    answers village rows for INDEX+GEOM and VOTE-AXIS.  Rows answered only by these systems are checked blind in a
+    supplement before scoring.
+    """
+
+    system_set = "a17"
+    frozen_equal_to_a14 = False
+    check_rows_file = CHECK_ROWS_A17
+    label_free_file = "label_free_counts_a17.json"
+    gold_check_files = ((CHECK_ROWS, CHECK_RESULT), (CHECK_ROWS_A17, CHECK_RESULT_A17))
+    b1_systems = (S95.G.SYS_INDEX_GEOM, S95.C.SYS_VOTE + S95.H.AXIS_SUFFIX)
+
+    def __init__(self, args: argparse.Namespace) -> None:
+        self.S102 = importlib.import_module("scripts.102_run_t2_a17_pipeline_fixes")
+        GS.INTERIM_V3 = self.S102.GADM_V4  # before GeoRun is built
+        super().__init__(args)
+        self.uni = self.S102.universe()
+        self.a17_log = Counter()
+
+    def prepare(self):
+        self.t0 = self.ax.t0 = self.ax.geo.t0 = time.time()
+        _, repro_a2, _, usable, frozen, ref = self.S102.rebuild_data07(self, A17_FIXES, self.uni, self.a17_log)
+        self.repro = {"a17": "Data 07 rebuilt with fixes; reproduction of A2-A13 not enforced (report 54 checks config none)",
+                      "a2_reproduction_flags": repro_a2, "data07_rows_geometry_usable_L2": usable}
+        self.step("rebuild_data07_a17", "DONE", geometry_usable=usable)
+        S95.STREETS_INTERIM = STREETS_INTERIM_A17
+        self.load_tb729()
+        streets = self.build_streets()
+        wards = self.ward_geometry()
+        counts = self.build_layers()
+        counts.append({"scope": "a17", "count": "log", "value": json.dumps(dict(self.a17_log), ensure_ascii=False)})
+        self.step("bank_layers", "DONE", rows=len(self.tb), wards=len(wards))
+        return frozen, ref, counts, wards, streets
+
+    def load_tb729(self) -> None:
+        import dataclasses
+
+        orig = K.new_query
+        rewritten = []
+
+        def new_query(text):
+            q, p = orig(text)
+            if q.street:
+                s2, status = self.S102.F.resolve_street(q.street, self.uni)
+                self.a17_log[f"bank_street_{status}"] += 1
+                if status == "REWRITE":
+                    rewritten.append((q.house, s2))
+                    q = dataclasses.replace(q, street=s2)
+            return q, p  # Parsed keeps the text as written: SAME_SITE and the gold filters stay those of A14
+
+        K.new_query = new_query
+        try:
+            super().load_tb729()
+        finally:
+            K.new_query = orig
+        if rewritten:  # the branch's own OSM element may carry the OSM spelling: drop it from the L2 index too
+            from src.evaluation.leak_guard import normalize_for_overlap
+            from src.evaluation.t2_lookup import street_key
+            self.leak_pairs = set(self.leak_pairs) | {(normalize_for_overlap(h), street_key(s)) for h, s in rewritten if h}
+            self.indexes["L2-TB"] = S95.R.build_reverse_street_index(self.ax.base.table, self.ax.base.snapshot, set(),
+                                                                      self.leak_texts, self.leak_pairs)
+        # B1 (label-free): the only candidate whose bare name appears in the head of a village address
+        self.b1 = []
+        for q, p, (cands, reason) in zip(self.queries, self.parsed_new, self.cands):
+            key = None
+            if q.kind == K.KIND_NO_STREET and not reason and len(cands) >= 2:
+                names = {c.key: re.sub(r"^(phường|xã|thị trấn)\s+", "", c.key[2]) for c in cands}
+                key = PS.name_in_text(p.head, names)
+            self.b1.append(key)
+        self.a17_log["b1_answers"] = sum(k is not None for k in self.b1)
+
+    def answers_without_gold(self) -> dict[str, list[bool]]:
+        out = super().answers_without_gold()
+        for name in self.b1_systems:
+            out[name + "+B1"] = [a or (k is not None) for a, k in zip(out[name], self.b1)]
+        return out
+
+    def check_list(self, answered: dict[str, list[bool]]) -> list[dict]:
+        """Supplement: rows answered by an abstaining A17 system (or B1) that the first check did not cover."""
+        done = {r["row_id"] for r in read_rows(REPO / CHECK_ROWS)}
+        names = [n for n, _, kind, _ in S95.TRANSFER if kind != "default"] + [n + "+B1" for n in self.b1_systems]
+        hit = [i for i in range(len(self.tb)) if any(answered[n][i] for n in names)]
+        return sorted(({"row_id": self.tb[i]["row_id"], "why": "ANSWERED_BY_A17_NOT_IN_FIRST_CHECK"}
+                       for i in hit if self.tb[i]["row_id"] not in done), key=lambda r: r["row_id"])
+
+    def score(self) -> None:
+        super().score()
+        from src.evaluation.t2_lookup import Resolution
+        for leak in ("L1-TB", "L2-TB"):
+            for name in self.b1_systems:
+                recs = []
+                for i, rec in enumerate(self.results[(leak, name)]):
+                    rec = dict(rec)
+                    k = self.b1[i]
+                    if not rec["answered"] and k is not None:
+                        cand = next(c for c in self.cands[i][0] if c.key == k)
+                        ok = self.gold[i].key == k
+                        rec.update({"answered": True, "correct": ok, "silent": not ok,
+                                    "res": Resolution(name + "+B1", "ANSWER", "B1_NAME_IN_TEXT", list(self.cands[i][0]),
+                                                      cand)})
+                    recs.append(rec)
+                self.results[(leak, name + "+B1")] = recs
+
+    def summary_rows(self, ref: dict) -> list[dict]:
+        """Two-sided test against the A17 Data 07 out-of-fold rows (not the stored A13 ones)."""
+        ax, base = self.ax, self.ax.base
+        d07 = {}
+        for tb_name, _, _, refname in S95.TRANSFER:
+            if refname is None:
+                continue
+            d07[tb_name] = {base.rows07[i]["ID_Node"]: ("ABSTAIN" if not r["answered"] else "RIGHT" if r["correct"] else "WRONG")
+                            for i, r in enumerate(ax.systems[("L2", refname)]["rec"])}
+        for name in self.b1_systems:
+            d07[name + "+B1"] = d07[name]  # B1 never acts on Data 07 (no village rows)
+            ref[name + "+B1"] = ref[name]
+        orig = S97.load_data07
+        S97.load_data07 = lambda clusters: d07
+        try:
+            return super().summary_rows(ref)
+        finally:
+            S97.load_data07 = orig
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--resamples", type=int, default=10_000)
     parser.add_argument("--answers-only", action="store_true",
                         help="stage 2: run the systems on the new part only and write the blind check list; no gold")
+    parser.add_argument("--system-set", choices=("a14", "a17"), default="a14",
+                        help="a14: frozen A14 systems (report 48); a17: A17 systems (amendment 1 of report 48)")
     args = parser.parse_args(argv)
     args.layers_only = False
-    return BankRun(args).execute()
+    if args.out_dir is None:
+        args.out_dir = DEFAULT_OUT_A17 if args.system_set == "a17" else DEFAULT_OUT
+    return (BankRunA17 if args.system_set == "a17" else BankRun)(args).execute()
 
 
 if __name__ == "__main__":

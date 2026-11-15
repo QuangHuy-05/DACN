@@ -1,0 +1,32 @@
+{
+  "declaration": "docs/sprints/sprint_04/63_a22_x6_old_polygons.md",
+  "elapsed_s": 39.1,
+  "folds": {
+    "clusters": 511,
+    "k": 5,
+    "seed": 20261110
+  },
+  "inputs": {
+    "dump_a15.pkl": "10b78c024a02d372763394102bb81a65afb4488d5db5f277bd2d5d7af2e997e4",
+    "dump_a19.pkl": "c451a2008c8895afb7f68e85a8d5d1349272938f6c45df25526a5c69e44cdce6",
+    "dump_tb729.pkl": "d51a316eba58d27328962f6cad3f52d584b440d117513f4f364a2edd94259e32"
+  },
+  "outputs": {
+    "a21_compare.csv": "bf928ce1785cd7e4e9700a7ebaae228891d242a313c9248a4b0ce4bc7a37b78a",
+    "a21_notes.json": "690b7988ce62d1f0ee1515753364e7be26cf2e7e1b061f3e3d367a964014cfb9",
+    "a21_params.csv": "1b18e6c2be329a9b2f2e13d4ebfed8b7ab8c191e7d87ab437d68cffc73a5ded4",
+    "a21_systems.csv": "92ce64830eca42ca416b6ed86ad638c75038626161b4d227bdb5775dc4980467"
+  },
+  "package": "A21 (reports 61, 62)",
+  "rows": {
+    "a15": 331,
+    "a19": 536,
+    "tb729": 188
+  },
+  "rule_version": "t2-a21-dev-v1",
+  "source_sha256": {
+    "scripts/108_run_t2_a21_dev_pooled.py": "9e5d1cf021c8237abdb9f021f286f6aa31ecf6f2e7505481650b30f05d4774f8",
+    "src/evaluation/t2_a21_dev.py": "0181533573919be85b51ca648d60b1dd2ea8c3bc7985c2bd5e9494bfa1724891"
+  },
+  "status": "DEV_EXPERIMENT"
+}

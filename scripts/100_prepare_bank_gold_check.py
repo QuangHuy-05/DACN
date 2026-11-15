@@ -27,7 +27,13 @@ from src.evaluation import t2_lookup as L  # noqa: E402
 
 BANK_DIR = Path("data/interim/annotation/sprint04/bank_branches_s4_v1")
 RAW = Path("data/raw/bank_notices")
-PDF = {"S1_TECHCOMBANK": RAW / "techcombank_qd0418_2025_appendix.pdf", "S2_VIB": RAW / "vib_25tinh_20250701_appendix.pdf"}
+RAW_A19 = Path("data/raw/bank_notices_a19")
+PDF = {
+    "S1_TECHCOMBANK": RAW / "techcombank_qd0418_2025_appendix.pdf",
+    "S2_VIB": RAW / "vib_25tinh_20250701_appendix.pdf",
+    "V_VIETINBANK": RAW_A19 / "vietinbank_20250701_appendix.pdf",
+    "S_SACOMBANK": RAW_A19 / "sacombank_20250717_appendix.pdf",
+}
 GAZETTEER_DIR = Path("data/processed/gazetteer/s3_v4_nso_dual_snapshot_release2")
 OUT = BANK_DIR / "gold_check_v1"
 
@@ -60,7 +66,7 @@ vào ô ghi chú); <b>KHÔNG RÕ</b> nếu ảnh không đọc được. Dòng i
 in đậm sai ý văn bản, ghi vào ô ghi chú (vẫn chọn ĐÚNG). Ảnh Techcombank bị xoay: dùng nút xoay.</p>
 {cards}
 <script>
-const KEY="a15_bank_gold_check_v1";let st=JSON.parse(localStorage.getItem(KEY)||"{{}}");
+const KEY="{key}";let st=JSON.parse(localStorage.getItem(KEY)||"{{}}");
 function save(){{localStorage.setItem(KEY,JSON.stringify(st));let c=0;document.querySelectorAll(".card").forEach(e=>{{const r=st[e.id];
  const ok=r&&r.v;e.classList.toggle("done",!!ok);if(ok)c++;}});document.getElementById("cnt").textContent=c;}}
 function setv(id,v){{st[id]=st[id]||{{}};st[id].v=v;save();}} function setn(id,t){{st[id]=st[id]||{{}};st[id].n=t;save();}}
@@ -68,7 +74,7 @@ function rot(id,d){{const im=document.getElementById("im_"+id);const a=((parseIn
  im.dataset.a=a;im.style.transform="rotate("+a+"deg)";}}
 function dl(){{let rows=[["row_id","ket_qua","ghi_chu"]];document.querySelectorAll(".card").forEach(e=>{{const r=st[e.id]||{{}};
  rows.push([e.id,r.v||"",(r.n||"").replace(/"/g,'""')]);}});const csv="\\ufeff"+rows.map(r=>r.map(x=>'"'+x+'"').join(",")).join("\\n");
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{{type:"text/csv"}}));a.download="bank_gold_check_result.csv";a.click();}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{{type:"text/csv"}}));a.download="{fname}";a.click();}}
 window.onload=()=>{{for(const id in st){{const r=st[id];if(r.v){{const el=document.querySelector(`input[name="${{id}}"][value="${{r.v}}"]`);
  if(el)el.checked=true;}}if(r.n){{const t=document.getElementById("n_"+id);if(t)t.value=r.n;}}}}save();}};
 </script></body></html>"""
@@ -91,16 +97,22 @@ def main() -> None:
     import fitz
 
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--bank-dir", type=Path, default=BANK_DIR)
     ap.add_argument("--out-dir", type=Path, default=OUT)
+    ap.add_argument("--check-file", type=Path, default=None)
+    ap.add_argument("--result-name", default="bank_gold_check_result.csv", help="file name of the downloaded result")
     args = ap.parse_args()
+    bank_dir = args.bank_dir
+    check_file = args.check_file or (bank_dir / "check_rows.csv")
     out = REPO / args.out_dir
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"refuse to overwrite {out}")
     (out / "img").mkdir(parents=True)
-    cand = {r["row_id"]: r for r in read_rows(REPO / BANK_DIR / "candidates.csv")}
-    check = read_rows(REPO / BANK_DIR / "check_rows.csv")
+    cand = {r["row_id"]: r for r in read_rows(REPO / bank_dir / "candidates.csv")}
+    check = read_rows(REPO / check_file)
     table = L.T2Table.load(REPO / GAZETTEER_DIR)
-    docs = {k: fitz.open(REPO / p) for k, p in PDF.items()}
+    used_sources = {r["source"] for r in cand.values()}
+    docs = {k: fitz.open(REPO / p) for k, p in PDF.items() if k in used_sources}
     cards, done_pages = [], set()
     for i, c in enumerate(check, 1):
         r = cand[c["row_id"]]
@@ -116,7 +128,8 @@ def main() -> None:
             page.get_pixmap(matrix=fitz.Matrix(2, 2), clip=clip).save(out / name)
             rot = ""
         else:
-            name = f"img/tcb_page{int(r['page']):02d}.jpg"
+            prefix = "tcb" if r["source"] == "S1_TECHCOMBANK" else r["source"].lower()
+            name = f"img/{prefix}_page{int(r['page']):02d}.jpg"
             if name not in done_pages:
                 page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6)).save(out / name, jpg_quality=80)
                 done_pages.add(name)
@@ -128,11 +141,12 @@ def main() -> None:
                                  unit=html.escape(r["unit_name"][:60]), rot=rot, img=name, old=html.escape(r["old_text"]),
                                  new=html.escape(r["new_text"]), gold=html.escape(gold or "—"),
                                  neww=html.escape(f"{q.ward}, {q.province}" if q.ward else "—")))
-    (out / "review.html").write_text(PAGE.format(n=len(check), cards="\n".join(cards)), encoding="utf-8")
+    (out / "review.html").write_text(PAGE.format(n=len(check), cards="\n".join(cards), key=f"{bank_dir.name}_{out.name}",
+                                                 fname=args.result_name), encoding="utf-8")
     (out / "manifest.json").write_text(json.dumps({
-        "purpose": "A15 stage 3 blind gold check (report 48)", "rows": len(check), "blind": "no system outcome shown",
-        "inputs": {str(BANK_DIR / "candidates.csv"): sha256(REPO / BANK_DIR / "candidates.csv"),
-                   str(BANK_DIR / "check_rows.csv"): sha256(REPO / BANK_DIR / "check_rows.csv")},
+        "purpose": "blind gold check", "rows": len(check), "blind": "no system outcome shown",
+        "inputs": {str(bank_dir / "candidates.csv"): sha256(REPO / bank_dir / "candidates.csv"),
+                   str(check_file): sha256(REPO / check_file)},
         "review_html_sha256": sha256(out / "review.html")}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{len(check)} rows -> {out / 'review.html'}")
 

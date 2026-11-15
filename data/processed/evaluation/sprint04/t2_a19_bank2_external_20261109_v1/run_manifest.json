@@ -1,0 +1,201 @@
+{
+  "a17_a18_log": {
+    "amendment1_province_tone_matched": 11,
+    "b1_answers": 14,
+    "bank2_street_AS_IS": 430,
+    "bank2_street_NOT_IN_OSM": 20,
+    "bank2_street_REWRITE": 5,
+    "data07_keys_missing_geometry": 9,
+    "data07_street_AS_IS": 596,
+    "data07_street_NOT_IN_OSM": 4,
+    "h2_NEW_NOT_COVERED_NOT_PURE_MERGE": 11,
+    "h2_NEW_NOT_COVERED_UNION_OK": 22,
+    "h2_NO_NEW_POLYGON_NOT_PURE_MERGE": 4,
+    "h2_NO_NEW_POLYGON_OLD_POLYGON_MISSING": 4,
+    "h2_NO_NEW_POLYGON_UNION_OK": 19,
+    "h2_new_quality_QUALIFIED": 41,
+    "overlap_with_a15_or_tb729": 0
+  },
+  "created_at": "2026-11-09T07:15:08.004543+00:00",
+  "elapsed_seconds": 983.6,
+  "finished_at": "2026-11-09T07:18:29.944359+00:00",
+  "frozen_parameters_full": [
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 264,
+      "data07_in_sample_silent": 5,
+      "grid_index": 2,
+      "grid_size": 12,
+      "params": "{\"buffer\": 0, \"min_len\": 100.0}",
+      "system": "T2-GEO-GEOM"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 393,
+      "data07_in_sample_silent": 24,
+      "grid_index": 1,
+      "grid_size": 12,
+      "params": "{\"buffer\": 0, \"min_len\": 30.0}",
+      "system": "T2-GEO-INDEX+GEOM"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 364,
+      "data07_in_sample_silent": 13,
+      "grid_index": 0,
+      "grid_size": 20,
+      "params": "{\"buffer\": 0, \"min_len\": 30.0, \"tau_l\": 0.6}",
+      "system": "T2-COMBO-CONSENSUS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 427,
+      "data07_in_sample_silent": 19,
+      "grid_index": 33,
+      "grid_size": 800,
+      "params": "{\"buffer\": 0, \"d_max\": 200.0, \"delta_max\": 50, \"min_len\": 30.0, \"n_min\": 3, \"rho_min\": 0.6, \"tau_l\": 0.6}",
+      "system": "T2-COMBO-CONSENSUS+POINT+HN-AXIS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 439,
+      "data07_in_sample_silent": 26,
+      "grid_index": 0,
+      "grid_size": 18,
+      "params": "{\"buffer\": 0, \"d_max\": 50.0, \"delta_max\": 10, \"density\": null, \"m\": 1, \"min_len\": 30.0, \"n_min\": 3, \"rho_min\": 0.6, \"tau_l\": 0.9, \"tau_x\": 0.8}",
+      "system": "T2-COMBO-VOTE-AXIS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 418,
+      "data07_in_sample_silent": 26,
+      "grid_index": 9,
+      "grid_size": 96,
+      "params": "{\"buffer\": 0, \"d_max\": 200.0, \"min_len\": 30.0, \"n_min\": 3, \"rho_min\": 0.6}",
+      "system": "T2-AXIS-INDEX+GEOM+HN-OVERRIDE"
+    }
+  ],
+  "frozen_parameters_ref": [
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 263,
+      "data07_in_sample_silent": 4,
+      "grid_index": 1,
+      "grid_size": 12,
+      "params": "{\"buffer\": 0, \"min_len\": 30.0}",
+      "system": "T2-GEO-GEOM"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 382,
+      "data07_in_sample_silent": 22,
+      "grid_index": 0,
+      "grid_size": 12,
+      "params": "{\"buffer\": 0, \"min_len\": 10.0}",
+      "system": "T2-GEO-INDEX+GEOM"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 247,
+      "data07_in_sample_silent": 3,
+      "grid_index": 13,
+      "grid_size": 20,
+      "params": "{\"buffer\": 0, \"min_len\": 10.0, \"tau_l\": 0.95}",
+      "system": "T2-COMBO-CONSENSUS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 291,
+      "data07_in_sample_silent": 4,
+      "grid_index": 561,
+      "grid_size": 800,
+      "params": "{\"buffer\": 0, \"d_max\": 200.0, \"delta_max\": 2, \"min_len\": 10.0, \"n_min\": 3, \"rho_min\": 0.6, \"tau_l\": 0.99}",
+      "system": "T2-COMBO-CONSENSUS+POINT+HN-AXIS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 439,
+      "data07_in_sample_silent": 26,
+      "grid_index": 0,
+      "grid_size": 18,
+      "params": "{\"buffer\": 0, \"d_max\": 50.0, \"delta_max\": 10, \"density\": null, \"m\": 1, \"min_len\": 30.0, \"n_min\": 3, \"rho_min\": 0.6, \"tau_l\": 0.9, \"tau_x\": 0.8}",
+      "system": "T2-COMBO-VOTE-AXIS"
+    },
+    {
+      "coverage_floor": 0.4,
+      "data07_in_sample_answered": 412,
+      "data07_in_sample_silent": 24,
+      "grid_index": 1,
+      "grid_size": 96,
+      "params": "{\"buffer\": 0, \"d_max\": 200.0, \"min_len\": 10.0, \"n_min\": 3, \"rho_min\": 0.6}",
+      "system": "T2-AXIS-INDEX+GEOM+HN-OVERRIDE"
+    }
+  ],
+  "gold_check": {
+    "files": {
+      "data/interim/annotation/sprint04/bank2_branches_s4_v1/bank2_gold_check_result.csv": "572f324d845f85b4f630638726546632a6892dd66a00ed586a04dd834c78d2fe"
+    },
+    "khong_ro": [],
+    "rows": 266
+  },
+  "input_sha256": {
+    "data/interim/annotation/sprint04/bank2_branches_s4_v1/candidates.csv": "53e275c86193089d67365a0dc5ead6fb47abefc03d5ff3c841e5e7ca31f42d9b",
+    "data/interim/annotation/sprint04/bank2_branches_s4_v1/check_rows.csv": "a5bffe1ef0fce9e79c29e3a877b9a52b26fabb68568a6c1d67e9caea52c3ccfd"
+  },
+  "max_rss_gb": 0.58,
+  "output_sha256": {
+    "metrics.json": "28a9513fc101d8eb4bc9af0d05a72908109396fdeb28a9ad409d20f83e4132dc",
+    "tables/a19_criteria.csv": "8afa1e7e4db98edcb69d43658d23040b340e4a49b99603225e03b3b372aa997e",
+    "tables/a19_declared_systems.csv": "a9848891f0454b46b4017c7786729d0e5e25b5cf1fe0b5ac8424210b6d4d8d0c",
+    "tables/a19_gold_and_filters.csv": "a844abd1f0bfcaef29d14568fc4d16e77d01ac7465a124c2e6284a46edb83ac1",
+    "tables/a19_main.csv": "b10ac6aae14518f19bef098cdd2b6b35c46733ad359d8040c56e7b89f6d31c05",
+    "tables/a19_subsets.csv": "5931f310f11f121becdd55667f79e32ac2dc1c21404ce08cc0f706acd3b2c237",
+    "tables/a19_wards_full.csv": "6be030a826817ea65e1e0d3985256d4fae57a032f254a700eb9b829f299dbb61",
+    "tables/a19_wards_ref.csv": "3e010460b7d9eb0f90753f43eb7f4c75e5bf7d70897be87629633e28765e9e8d"
+  },
+  "package": "A19 (third external T2 set: VietinBank + Sacombank); declaration docs/sprints/sprint_04/57_a19_bank2_external_declaration.md",
+  "primary_system": "T2-COMBO-VOTE-AXIS+B1",
+  "python": "3.14.4",
+  "rows_out": {
+    "table:a19_criteria": 4,
+    "table:a19_declared_systems": 8,
+    "table:a19_gold_and_filters": 17,
+    "table:a19_main": 20,
+    "table:a19_subsets": 110,
+    "table:a19_wards_full": 407,
+    "table:a19_wards_ref": 407
+  },
+  "script_version": "104_run_t2_a19_bank2_external v1.1 (with_rates fix before the first scoring run)",
+  "source_sha256": {
+    "scripts/103_run_t2_a18_coverage.py": "900ab19163a4e775697b3171e11caf45bf088a2e3018b71cb5152d9b1801b106",
+    "scripts/104_run_t2_a19_bank2_external.py": "db46d3e90bba2b1d276ceaea5b088f40d8281ab4bc165772b35fe0a9d527db5d",
+    "scripts/86_run_t2_reverse.py": "1fe971d67f8d86a3754bad998bc4aa76a4df67921beb4e6fed2fb443ed205cac",
+    "scripts/91_run_t2_reverse_v2.py": "f294fce45db331580832ff743ea0ea3a31e80560041ccc09487f1b59bc6762d2",
+    "scripts/92_run_t2_geo_reverse.py": "d9c274bb21419bc868c417790c1c438ea0499b9b144a6211917b39fce7090b3e",
+    "scripts/93_run_t2_geo_combo.py": "187fa2cf0fb4ac13878cf07e45be720a3c7ac601d1bb3833fcdd7545c3266f22",
+    "scripts/94_run_t2_hn_axis.py": "926d34285fcbca3c2ad3f315418531f30daabe2ddb4b09dbf9a07817d5a72163",
+    "scripts/95_run_t2_tb729_external.py": "be25ffda40b937dd51f1f1fac5b57cb6d1c38bd47212f9e6f1592038985c32ad",
+    "scripts/98_extract_bank_appendices.py": "c7fa8c446ffb12d39261ed5c73cba1f6dcf916aa3b780b280f7e507ff9b8d419",
+    "scripts/99_run_t2_bank_external.py": "754193b87827add4e0bc262530fd5cae3d1ff9e3e4274f664835764f88aac020",
+    "src/data/osm_boundaries.py": "bac5225db5bdfdabe864406819b9627f019eb84e0f9c7204670621140ce17028",
+    "src/evaluation/stats.py": "260c12c2aad92e5de3c6a81d05b05f7ae89bdf5e867e18f885399fc2d843b093",
+    "src/evaluation/t2_a18_coverage.py": "c55338c10372806cea87d0dd2837c2ba333aafbe8de5e62da48b5b26cf419c2c",
+    "src/evaluation/t2_external_bank.py": "b232263e613ea00794cf3da76a9b99b5acde47d72ac306a4516b421cd1157cb4",
+    "src/evaluation/t2_external_tb729.py": "68885fec83ef26746351dcf80219579767c000d3e9a77898e493a0d66a3c6fae",
+    "src/evaluation/t2_geo_combo.py": "b9f5956de0dc38891b73c794f20f92c9b96953823f24c86943ee80daf7dd6f7b",
+    "src/evaluation/t2_geo_reverse.py": "a14938cb7bb8450ae8dec838c661ffabb5a4e3281a941ff79e85819de4d97f57",
+    "src/evaluation/t2_hn_axis.py": "607472e41966122c52cf1ad89ac4d4c4986c9429b20990ab19f7216f94cde8b4",
+    "src/evaluation/t2_lookup.py": "16296f8ff9d98a509f6fe332f4579585533ccc67cff3bdbcf87776eb409e785d",
+    "src/evaluation/t2_reverse.py": "9ae9bd05b848ae3dad1ccd02486d3e15fbc3eb63f1fa4ed8dea27f28e1da7f68",
+    "src/evaluation/t2_reverse_v2.py": "911cbfa16140bb299b6582ef286f5d6242d6e28a44e23e9dc461355865b48bd7",
+    "src/evaluation/t2_scorer.py": "f5d2a79feac8277cc565b7df4c25f64c430e513d2f8202b0923784b80c60fc80",
+    "src/evaluation/t2_transfer_posthoc.py": "613b43baa9573e2fb674443f17579b9a97db09158aa9f531314414f6d1c9cdcd"
+  },
+  "stage": "completed",
+  "systems_declared": [
+    "T2-COMBO-VOTE-AXIS+B1",
+    "T2-COMBO-CONSENSUS",
+    "T2-GEO-GEOM",
+    "T2-GEO-INDEX+GEOM+B1"
+  ]
+}

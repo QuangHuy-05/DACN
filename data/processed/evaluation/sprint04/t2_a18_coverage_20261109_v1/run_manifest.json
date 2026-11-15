@@ -1,0 +1,44 @@
+{
+  "base": "A17 (GADM type-free polygons + street rewrite; B1 on village rows)",
+  "configs": {
+    "full": {
+      "h2_union_new_polygons": true,
+      "risk_max": 0.1
+    },
+    "h2": {
+      "h2_union_new_polygons": true,
+      "risk_max": null
+    },
+    "h3r05": {
+      "h2_union_new_polygons": false,
+      "risk_max": 0.05
+    },
+    "h3r10": {
+      "h2_union_new_polygons": false,
+      "risk_max": 0.1
+    },
+    "ref": {
+      "h2_union_new_polygons": false,
+      "risk_max": null
+    }
+  },
+  "data": "Data 07 L2 OOF K = 5; TB729 L2-TB and A15 L2-TB are development sets (A15 used by report 49)",
+  "outputs": {
+    "a18_frozen_parameters.csv": "6e1cf45e1e250861da8bfb17dd22d83e35e5a73f733f3b7a524cf9991f0b64c5",
+    "a18_h2_counts.csv": "179aee1ecb8d7adcb53d1201ac69f3da7303e847914974dff808519c43453acb",
+    "a18_systems.csv": "5e6ef1a24285ff4d68d33fc347ddb22fed5628ce31609caf95eb0bafc108f0fc"
+  },
+  "package": "A18 (report 56)",
+  "rule_version": "t2-a18-coverage-v1",
+  "set_answer": {
+    "buffer_m": 50,
+    "counted": "only when the system abstains; never as a single answer",
+    "k_max": 3,
+    "min_len_m": 30.0
+  },
+  "source_sha256": {
+    "scripts/103_run_t2_a18_coverage.py": "900ab19163a4e775697b3171e11caf45bf088a2e3018b71cb5152d9b1801b106",
+    "src/evaluation/t2_a18_coverage.py": "c55338c10372806cea87d0dd2837c2ba333aafbe8de5e62da48b5b26cf419c2c"
+  },
+  "status": "DEV_EXPERIMENT"
+}
