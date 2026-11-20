@@ -1,6 +1,6 @@
 # Review độc lập gói A5 (DP-ZS-FT) — 02/11/2026
 
-**Người review:** phiên review độc lập, Opus 5.5. **Hợp đồng:** [17k](../17k_agent_prompt_deepparse_zs.md) + Khối chung của [07](../07_agent_prompts_group1.md). **Báo cáo được rà:** [35](../35_deepparse_zs_results.md). Chỉ có file này được tạo; không sửa file nào khác, không commit, không gọi mạng, không cài thư viện. Dữ liệu tạm nằm trong scratchpad ngoài repo và đã xóa. File này không chứa chuỗi địa chỉ, chỉ dẫn `sample_id`.
+**Người review:** phiên review độc lập, Opus 5.5. **Hợp đồng:** [17k](../prompts/17k_agent_prompt_deepparse_zs.md) + Khối chung của [07](../prompts/07_agent_prompts_group1.md). **Báo cáo được rà:** [35](../35_deepparse_zs_results.md). Chỉ có file này được tạo; không sửa file nào khác, không commit, không gọi mạng, không cài thư viện. Dữ liệu tạm nằm trong scratchpad ngoài repo và đã xóa. File này không chứa chuỗi địa chỉ, chỉ dẫn `sample_id`.
 
 ## 1. Phán quyết
 

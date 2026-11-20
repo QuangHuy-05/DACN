@@ -1,0 +1,7 @@
+﻿criterion,estimate,ci_low,ci_high,verdict,set1_rows,set1_hits
+C1,0.869300,0.821988,0.914894,PASS,,
+C2,0.934600,0.878044,0.980769,FAIL,,
+C3,0.677400,,,PASS,,
+C4,7,,,FAIL,,
+C5,199,,,PASS,,
+C3-S1,0.653800,,,DESCRIPTIVE,11,11

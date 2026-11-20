@@ -2,7 +2,7 @@
 
 **Báo cáo gồm ba phần: v1 (cổng, mục 1–8), v2 (luật phần bù, Phần 2) và v3 (đa giác cũ từ GADM 4.1, Phần 3 ở cuối, bản cho kết quả).** v1 và v2 giữ nguyên, không sửa, không xoá.
 
-Gói A8 (prompt [17p](17p_agent_prompt_a8_geo_reverse.md), ngày 03/11/2026). Đầu ra chính thức: `data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v1/` (`run_manifest.json` với `stage = STOPPED_AT_GATE`, bốn bảng khả thi). Chẩn đoán hậu nghiệm (chỉ đếm, không chấm): `..._v1_gate_diag/`. Hình học trung gian ở `data/interim/osm/geo_reverse_s4_v1/` và `..._diag_ignore_deletions/` (gitignored, không đưa vào `data/processed`).
+Gói A8 (prompt [17p](prompts/17p_agent_prompt_a8_geo_reverse.md), ngày 03/11/2026). Đầu ra chính thức: `data/processed/evaluation/sprint04/t2_geo_reverse_20261103_v1/` (`run_manifest.json` với `stage = STOPPED_AT_GATE`, bốn bảng khả thi). Chẩn đoán hậu nghiệm (chỉ đếm, không chấm): `..._v1_gate_diag/`. Hình học trung gian ở `data/interim/osm/geo_reverse_s4_v1/` và `..._diag_ignore_deletions/` (gitignored, không đưa vào `data/processed`).
 
 ## Phần 1 — v1: có cải thiện không
 

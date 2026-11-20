@@ -1,6 +1,6 @@
 # 74a. C1 giai đoạn 1: dò nguồn và chọn tài liệu
 
-**Ngày:** 15/11/2026. Phạm vi: [74p](74p_agent_prompt_c1_scouting.md), căn cứ [74](74_c1_rural_external_declaration.md). Dừng ở danh mục và chọn mẫu. Chưa chép, chưa chạy hệ, chưa chấm.
+**Ngày:** 15/11/2026. Phạm vi: [74p](prompts/74p_agent_prompt_c1_scouting.md), căn cứ [74](74_c1_rural_external_declaration.md). Dừng ở danh mục và chọn mẫu. Chưa chép, chưa chạy hệ, chưa chấm.
 
 ## 1. Kết quả
 
@@ -59,7 +59,7 @@ Mọi số/ngày/trang/ước lượng dưới đây lấy từ [sources.csv](..
 
 Thực thi [115_select_c1_sources.py](../../../scripts/115_select_c1_sources.py). Chỉ nhận tài liệu DOWNLOADED có cả has_old_ward_basis=YES và has_new_address=YES. C1-GOV loại Hà Nội và TP.HCM; C1-BANK loại các ngân hàng đã dùng theo 74; không chọn THON.
 
-C1-GOV giữ mọi tài liệu đủ cổng của tối đa **8 tỉnh**. Nếu vượt: phân tầng Bắc/Trung/Nam theo tỉnh mới, chia suất đều, chuyển suất dư theo thứ tự Bắc/Trung/Nam, rồi rút bằng seed **20261115**. C1-BANK tối đa **2 ngân hàng**, giữ mọi tài liệu đủ cổng của ngân hàng được chọn. Giới hạn/seed theo [74p](74p_agent_prompt_c1_scouting.md); bảng tỉnh và cách chia suất nằm trong script.
+C1-GOV giữ mọi tài liệu đủ cổng của tối đa **8 tỉnh**. Nếu vượt: phân tầng Bắc/Trung/Nam theo tỉnh mới, chia suất đều, chuyển suất dư theo thứ tự Bắc/Trung/Nam, rồi rút bằng seed **20261115**. C1-BANK tối đa **2 ngân hàng**, giữ mọi tài liệu đủ cổng của ngân hàng được chọn. Giới hạn/seed theo [74p](prompts/74p_agent_prompt_c1_scouting.md); bảng tỉnh và cách chia suất nằm trong script.
 
 Quy ước kỹ thuật bổ sung: phụ lục trên **50 trang** được coi là dài và rút **25 trang/tài liệu**, reset cùng seed cho từng tài liệu; tài liệu ngắn hơn giữ toàn bộ. 74 chưa quy định ngưỡng/cỡ rút này. Lần hiện tại chỉ chọn tài liệu **28 trang**, nên quy ước không làm thay đổi mẫu.
 

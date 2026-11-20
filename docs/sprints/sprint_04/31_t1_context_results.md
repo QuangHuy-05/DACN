@@ -1,7 +1,7 @@
 # 31. A1 — T1-PIPE-CTX: gỡ tên phường trùng giữa hai hệ bằng ngữ cảnh
 
 **Ngày chạy:** 21/10/2026. **Run:** `data/processed/evaluation/sprint04/t1_context_20261021_v1/`. **Mã:** `src/evaluation/t1_context.py`, `scripts/85_run_t1_context.py`, `tests/test_t1_context.py`.
-**Phạm vi:** khối A1 của [17h](17h_agent_prompts_improve_batch1.md). Tập tổng hợp và Data 06 là stress track; mọi số trên test Sprint 3 là `POST_HOC_SECONDARY`. Không có gì được chọn bằng test.
+**Phạm vi:** khối A1 của [17h](prompts/17h_agent_prompts_improve_batch1.md). Tập tổng hợp và Data 06 là stress track; mọi số trên test Sprint 3 là `POST_HOC_SECONDARY`. Không có gì được chọn bằng test.
 
 ## 1. Trạng thái và kết luận
 

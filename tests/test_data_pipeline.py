@@ -35,6 +35,16 @@ from src.data.test_assisted_annotation import (
 )
 
 
+class Sprint5ResolutionContractTests(unittest.TestCase):
+    def test_one_ward_set_is_a_single_answer(self):
+        from src.evaluation.s5_resolution_layer import answer_signature, single_key
+        key = ["tỉnh giả định", "huyện mẫu", "xã mẫu"]
+        set_answer = dict(answered=0, key=None, set_keys=[key], set_size=1)
+        direct_answer = dict(answered=1, key=key, set_keys=[], set_size=0)
+        self.assertEqual(single_key(set_answer), key)
+        self.assertEqual(answer_signature(set_answer), answer_signature(direct_answer))
+
+
 class FakeElement:
     def __init__(self, element_id, timestamp, tags, visible=True):
         self.id = element_id

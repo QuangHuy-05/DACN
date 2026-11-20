@@ -1,0 +1,5 @@
+﻿system,system_correct_default_correct,system_correct_default_wrong,system_wrong_default_correct,system_wrong_default_wrong,single_answer_rows
+PRIMARY-v3,71,102,9,17,199
+PRIMARY+S1,75,103,8,17,203
+DEFAULT-MAIN,189,0,0,279,468
+REF-A18,46,73,4,17,140

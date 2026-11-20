@@ -2,7 +2,7 @@
 
 **Ngày lập:** 13/10/2026 (tuần 8/15 của đề cương). **Khung thời gian:** tuần 8–11, theo lịch của tài liệu 05 v2. Hạn 18–20/10 chỉ là hạn của Sprint 4, không phải hạn của Nhóm 1 hay của đồ án (chủ dự án xác nhận 13/10).
 **Nguồn yêu cầu:** mục 2, Nhóm 1 của [05_project_review_and_remaining_tasks.md](05_project_review_and_remaining_tasks.md).
-**Prompt cho agent:** [07_agent_prompts_group1.md](07_agent_prompts_group1.md).
+**Prompt cho agent:** [07_agent_prompts_group1.md](prompts/07_agent_prompts_group1.md).
 
 Mọi con số ở mục 1 được đo trực tiếp trên repo ngày 13/10 (lệnh đọc CSV/JSONL, không chạy mô hình). Các điểm là suy luận hoặc đề xuất được ghi rõ.
 

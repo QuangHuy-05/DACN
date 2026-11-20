@@ -1,0 +1,52 @@
+{
+  "stage": "completed",
+  "package": "S3 one-time external evaluation",
+  "input_sha256": {
+    "data/interim/sprint05/s3/candidates.csv": "b9a8cb7fc2848f16d5aa93fd1b2932b216e6373a12eea629aafc5152d510ae7a",
+    "data/interim/sprint05/s3/prepared_v1/candidates_parsed.csv": "5682da4f3aa1bfc8d7fb73a0a44371b84837e76b19d80c8535345846b5497a24",
+    "data/interim/sprint05/s3/prepared_v1/label_free_counts.json": "46ee166cabe5e5cfbb40385a6fffac44c151b3c66f9d11b6e64d33d597848ae2",
+    "data/interim/sprint05/s3/prepared_v1/sha256.json": "ae6b49cb874cf391fb32e5b6926fd176c33a08bd6ab13c6f37a6746ecfec4ced",
+    "data/interim/sprint05/s3/answers_v1/frozen_outcomes_without_gold.json": "683fad623b0a26fac044f3f0dd15b67469730185e0d8de9356a5622be20bf47f",
+    "data/interim/sprint05/s3/answers_v1/counts.json": "1ce70e9cd11a6d4726b40c52c06165b83d603ba65042d485bc38224e0888396a",
+    "data/interim/sprint05/s3/answers_v1/manifest.json": "bb8c5a34ebe8ea743bf8dc6fa00c40a05ccc1af1cbcd94a18b320ce3bfe73340",
+    "data/interim/sprint05/s3/answers_v1/sha256.json": "54eb058c8ceae4ba13a09c96751b72bd018de46f102b7952005730c87c65f1a6",
+    "data/interim/osm/s3_streets_s5_v1/streets.csv": "d3ff3715abc5cac23530aeebaed25bab25b294a0f73af89e1f479d3ecd055752",
+    "data/interim/osm/s3_streets_s5_v1/build_report.json": "d2fb54c81720e43570087884697c51009484096a119baec8ba6be47e715ab276",
+    "data/interim/annotation/sprint05/s3_s5_v1/gold_check_v1/check_rows.csv": "a1caf8631e4117a662fd69ef4b5da79534fae6d5a8bffd24e7057ba8392e72f8",
+    "data/interim/annotation/sprint05/s3_s5_v1/gold_check_v1/manifest.json": "d0b248aef9a79cdd20ad13e53b198078716392e18a92a127d3c13b901ad50be5",
+    "data/interim/annotation/sprint05/s3_s5_v1/gold_check_v1/s3_gold_check_result.csv": "d5b29bcf3eb553e165cb53566fe535218e65d0c78b3f2e854d682ecca8bb6011"
+  },
+  "source_sha256": {
+    "scripts/121_run_t2_s3.py": "a1375a369134012070dbc85bd926a2489cc507cac7d0503d9a7f25fdee58ffe6",
+    "tests/test_t2_s3.py": "78ab1e2945a3cf1078e4153498468d933833564e37db5358f3e55c228b98e490"
+  },
+  "parameters": {
+    "cluster": "new_ward_code",
+    "bootstrap_resamples": 10000,
+    "seed": 20261014,
+    "sign_flip_resamples": 100000,
+    "C2": "sets >=2 in both numerator and denominator"
+  },
+  "gold_check": {
+    "rows": 337,
+    "DUNG": 337,
+    "method": "owner preliminary review; coordinator filled DUNG; no per-row ticking"
+  },
+  "scored_rows": 468,
+  "systems": [
+    "PRIMARY-v3",
+    "PRIMARY+S1",
+    "DEFAULT-MAIN",
+    "REF-A18"
+  ],
+  "output_sha256": {
+    "metrics.json": "4fa9ae5ee6bd31681d5e73c2b7749d3f0b2c5cdb9737c5b9885dd098aaceffb5",
+    "tables/s3_ambiguity.csv": "e787779fef81cde73c9171d6519f0404f52c6b3fd0e1e018a031c2aa6cc2819e",
+    "tables/s3_b0_strata.csv": "06639e01bd8b6d4c8b6f7c71231fd4222413f768ac8c4001f8b9615715b94ce2",
+    "tables/s3_comparison.csv": "b8cc7fbb938cf766a85b7f6062614de8ce642cd7fec37b8b107ec9daf921b9c1",
+    "tables/s3_criteria.csv": "c494991b512d958675f4c172b2a2c662f7cf3af076987cdb3a507e09829b6061",
+    "tables/s3_subsets.csv": "27540e68ba2ba795cc96b7dd5298748bf8c3ad40d9f615fc96e03127820586ab",
+    "tables/s3_systems.csv": "5001bfe073aa77d79ce7925429f4cb637d52f29e83219f1c543b5a6fdfb60656",
+    "tables/s3_value_added.csv": "ee7a7d7781c5b829dd0521ad5e55c353d3bd4fc9d83a78bdda293b993f3ba47e"
+  }
+}

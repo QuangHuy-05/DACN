@@ -1,0 +1,3 @@
+﻿system,reference,rows,delta_info_rows,p_info_rows,delta_answered,p_answered,delta_correct,p_correct,delta_errors,p_errors
+PRIMARY,REF-A18,546,86,0.000010,42,0.000010,42,0.000010,0,1.000000
+PRIMARY,DEFAULT-MAIN,546,-245,0.000010,-359,0.000010,-82,0.000020,-277,0.000010

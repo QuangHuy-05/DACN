@@ -1,6 +1,6 @@
 # Báo cáo 44 — A12: kết hợp lớp bằng chứng không đạt tiêu chí cải thiện so với INDEX+GEOM; đầu lọc LEN-SHARE giảm lỗi im lặng 24 → 8 nhưng độ phủ giảm 0,630 → 0,458, VOTE thêm 26 câu trả lời đúng với cùng 24 lỗi, cả hai có CI cụm chạm 0; POINT và HN không sửa được lỗi nào trong 24 lỗi
 
-Gói A12 (prompt [17q](17q_agent_prompt_a12_layer_combination.md), ngày 04/11/2026). Run: `data/processed/evaluation/sprint04/t2_geo_combo_20261104_v1/` (`stage = completed`, 91 giây, RSS 0,41 GiB). Mã: `src/evaluation/t2_geo_combo.py`, `scripts/93_run_t2_geo_combo.py`, `tests/test_t2_geo_combo.py`. Không ghi trung gian mới (thư mục `data/interim/osm/geo_combo_s4_v1/` không cần dùng); toạ độ và hình học chỉ nằm trong bộ nhớ, `data/processed` chỉ có số đếm, mã phường, tên đơn vị và `ID_Node`.
+Gói A12 (prompt [17q](prompts/17q_agent_prompt_a12_layer_combination.md), ngày 04/11/2026). Run: `data/processed/evaluation/sprint04/t2_geo_combo_20261104_v1/` (`stage = completed`, 91 giây, RSS 0,41 GiB). Mã: `src/evaluation/t2_geo_combo.py`, `scripts/93_run_t2_geo_combo.py`, `tests/test_t2_geo_combo.py`. Không ghi trung gian mới (thư mục `data/interim/osm/geo_combo_s4_v1/` không cần dùng); toạ độ và hình học chỉ nằm trong bộ nhớ, `data/processed` chỉ có số đếm, mã phường, tên đơn vị và `ID_Node`.
 
 ## 1. Có cải thiện không
 

@@ -1,0 +1,703 @@
+\documentclass[aspectratio=169, 9pt]{beamer}
+
+% ==============================================================================
+% HCMUT BEAMER PREAMBLE - BÁO CÁO CUỐI SPRINT 4 (16:9, CHẾ ĐỘ BÁO CÁO TIẾN ĐỘ)
+% Preamble, màu và footer giữ như Sprint 3; fonts và assets dùng chung qua đường
+% dẫn tương đối, không sao chép.
+% ==============================================================================
+\newcommand{\reportdate}{Tháng 11/2026} % Chủ dự án sửa ngày báo cáo tại đây
+
+\usepackage{fontspec}
+\setsansfont{Montserrat}[
+  Path = ../../sprint_03/presentation_v1/fonts/ ,
+  Extension = .ttf ,
+  UprightFont = *-Regular ,
+  BoldFont = *-Bold ,
+  ItalicFont = *-Italic ,
+  BoldItalicFont = *-BoldItalic ,
+  Ligatures = TeX
+]
+\newfontfamily\titlefont{OpenSans}[
+  Path = ../../sprint_03/presentation_v1/fonts/ ,
+  Extension = .ttf ,
+  UprightFont = *-Regular ,
+  BoldFont = *-Bold ,
+  ItalicFont = *-Italic ,
+  BoldItalicFont = *-BoldItalic ,
+  Ligatures = TeX
+]
+\graphicspath{{../../sprint_03/presentation_v1/}}
+
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta,positioning,calc,fit,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Color Palette - Authentic HCMUT Deep Navy
+\definecolor{bkblue}{RGB}{11, 59, 96}         % #0B3B60 Deep Navy Banner
+\definecolor{bkdarkblue}{RGB}{7, 40, 68}      % #072844 Darker Navy Footline
+\definecolor{bkgray}{RGB}{120, 130, 140}      % Muted Gray for Secondary Info
+\definecolor{tableheader}{RGB}{235, 243, 250}  % Light Blue Header
+\definecolor{alertred}{RGB}{180, 40, 40}       % Academic Alert Red
+\definecolor{accentgreen}{RGB}{20, 120, 60}    % Academic Verified Green
+% Màu thêm cho hình của báo cáo tiến độ
+\definecolor{noteink}{RGB}{62, 72, 82}         % Chú thích nhỏ, đủ tương phản trên nền trắng
+\definecolor{statusamber}{RGB}{150, 95, 0}     % Trạng thái đang làm
+\definecolor{barmuted}{RGB}{176, 190, 203}     % Cột nền, không phải cột cần chú ý
+\definecolor{barmid}{RGB}{74, 134, 178}        % Chuỗi thứ hai của biểu đồ nhóm
+% Năm thành phần địa chỉ trên hình trước/sau
+\definecolor{cSoNha}{RGB}{253, 232, 200}
+\definecolor{cDuong}{RGB}{214, 232, 247}
+\definecolor{cPhuong}{RGB}{212, 239, 220}
+\definecolor{cQuan}{RGB}{248, 214, 214}
+\definecolor{cTinh}{RGB}{230, 222, 245}
+
+% Itemize Settings
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamerfont{normal text}{size=\fontsize{9pt}{11.5pt}\selectfont}
+\setbeamercolor{structure}{fg=bkblue}
+\setbeamertemplate{itemize item}{\scriptsize\raisebox{0.15ex}{$\bullet$}}
+\setbeamertemplate{itemize subitem}{\scriptsize\raisebox{0.15ex}{$\circ$}}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+
+% Background template
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{assets/bg_template.jpg}%
+}
+
+% Frametitle Template: Deep Navy Banner with Open Sans Regular 14.3pt (Unbolded)
+\setbeamercolor{frametitle}{bg=bkblue,fg=white}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4.2ex,dp=1.5ex,leftskip=1ex]{frametitle}%
+    \hspace{0.5cm}{\titlefont\fontsize{14.3pt}{17pt}\selectfont\color{white}\insertframetitle}%
+  \end{beamercolorbox}%
+}
+
+% Footline Template: Montserrat Regular 6pt (Unbolded), 3 columns + BK logo space
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.1ex,dp=0.8ex,center]{author in head/foot}%
+      \color{white}\fontsize{6pt}{7.5pt}\selectfont Nguyễn Quang Tùng, Nguyễn Quang Huy (HCMUT)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.1ex,dp=0.8ex,center]{title in head/foot}%
+      \color{white}\fontsize{6pt}{7.5pt}\selectfont Báo cáo cuối Sprint 4
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.1ex,dp=0.8ex,right]{date in head/foot}%
+      \color{white}\fontsize{6pt}{7.5pt}\selectfont \reportdate \hspace*{1.2em}
+      \insertframenumber{} / \inserttotalframenumber \hspace*{3.8em}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+\setbeamercolor{author in head/foot}{bg=bkdarkblue,fg=white}
+\setbeamercolor{title in head/foot}{bg=bkblue,fg=white}
+\setbeamercolor{date in head/foot}{bg=bkdarkblue,fg=white}
+
+% ------------------------------------------------------------------------------
+% Macro dùng chung của báo cáo tiến độ
+% ------------------------------------------------------------------------------
+\newcommand{\ra}{\ensuremath{\rightarrow}}
+\newcommand{\lr}{\ensuremath{\leftrightarrow}}
+\newcommand{\nghiala}[1]{%
+  \par\noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{8.8pt}{11pt}\selectfont\textbf{\color{bkblue}Kết luận:} #1}}\par}
+\newcommand{\chuthich}[1]{%
+  \par\noindent{\fontsize{7.2pt}{9pt}\selectfont\color{noteink}#1\par}}
+\newcommand{\statuschip}[2]{%
+  \tikz[baseline=(c.base)]\node[fill=#1,text=white,rounded corners=1.5pt,
+    inner xsep=3pt,inner ysep=1.5pt,font=\fontsize{6.6pt}{7pt}\selectfont\bfseries](c){#2};}
+\newcommand{\blockhead}[2]{%
+  \tikz\node[fill=#1,text=white,minimum width=\linewidth,minimum height=0.56cm,inner sep=2pt,
+    font=\fontsize{9pt}{11pt}\selectfont\bfseries,align=center]{#2};}
+
+\pgfplotsset{
+  bklegend/.style={legend image code/.code={\fill[##1] (0cm,-0.08cm) rectangle (0.28cm,0.1cm);}},
+  bkbars/.style={
+    ybar, ymin=0, hide y axis, axis x line*=bottom,
+    x axis line style={bkgray}, xtick style={draw=none},
+    xtick=data, xticklabel style={align=center,font=\fontsize{7.6pt}{9.2pt}\selectfont},
+    point meta=explicit symbolic,
+    nodes near coords={\pgfplotspointmeta},
+    every node near coord/.append style={font=\fontsize{10pt}{12pt}\selectfont\bfseries,color=black},
+  },
+}
+
+\begin{document}
+
+% ==============================================================================
+% 01. BÌA
+% ==============================================================================
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{assets/bg_title.jpg}%
+}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vspace{-0.1cm}
+  \begin{columns}
+    \begin{column}{0.8\textwidth}
+      \fontsize{7.5pt}{9.5pt}\selectfont\textbf{\color{bkblue} ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC BÁCH KHOA --- KHOA KH\&KT MÁY TÍNH}
+    \end{column}
+    \begin{column}{0.2\textwidth}
+      \raggedleft \includegraphics[height=0.8cm]{assets/bk_logo.png}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.45cm}
+  \begin{center}
+    {\titlefont\fontsize{13.5pt}{17pt}\selectfont\color{bkblue} Chuẩn hóa và Phân giải Địa chỉ Tiếng Việt qua\\Thay đổi Địa giới Hành chính 2025}\\[0.15cm]
+    {\fontsize{8pt}{10.5pt}\selectfont\color{bkdarkblue}\textit{Vietnamese Address Parsing and Resolution across an Administrative Temporal Boundary}}\\[0.25cm]
+    {\fontsize{9.5pt}{12pt}\selectfont\textbf{Báo cáo Cuối Sprint 4}}\\[0.4cm]
+    {\fontsize{8pt}{10.5pt}\selectfont
+    \textbf{Giảng viên hướng dẫn:} Quản Thành Thơ\\[0.18cm]
+    \textbf{Sinh viên thực hiện:}\\[0.05cm]
+    Nguyễn Quang Tùng --- 2313817\hspace{1.2cm}Nguyễn Quang Huy --- 2311202\\[0.35cm]
+    \textbf{Thành phố Hồ Chí Minh, \reportdate}
+    }
+  \end{center}
+
+  \vspace{0.2cm}
+  \begin{center}
+    \tiny\textbf{\color{bkblue} ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH \hspace{0.5cm} TRƯỜNG ĐẠI HỌC BÁCH KHOA}
+  \end{center}
+\end{frame}
+}
+
+% ==============================================================================
+% 02. PHÂN CÔNG SPRINT 4
+% ==============================================================================
+\begin{frame}{Phân công nhiệm vụ Sprint 4}
+  \vspace{-0.1cm}
+  {\fontsize{8.6pt}{11.2pt}\selectfont
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \rowcolor{tableheader}
+    \textbf{Nguyễn Quang Tùng (2313817) --- Dữ liệu \& Gán nhãn} & \textbf{Nguyễn Quang Huy (2311202) --- Mô hình \& Thực nghiệm} \\
+    \midrule
+    $\bullet$ Nguồn văn bản hành chính TB729, TB243 & $\bullet$ Ánh xạ hai chiều cũ\lr mới \\
+    \addlinespace[8pt]
+    $\bullet$ Tập ứng viên 562 mẫu & $\bullet$ Nhận biết hệ cũ/mới/lai \\
+    \addlinespace[8pt]
+    $\bullet$ Pilot và guideline & $\bullet$ Đo độ tin cậy, thí nghiệm giả thuyết \\
+    \addlinespace[8pt]
+    $\bullet$ Gán lặp đo độ ổn định & $\bullet$ Hệ ánh xạ mới\ra cũ và đánh giá ngoài \\
+    \addlinespace[8pt]
+    $\bullet$ Track địa chỉ cơ quan & $\bullet$ Demo, đặc tả so hai địa chỉ \\
+    \addlinespace[8pt]
+    $\bullet$ Chép và kiểm các bộ đánh giá ngoài (phụ lục ngân hàng) & $\bullet$ Chương kết quả \\
+    \bottomrule
+  \end{tabularx}
+  }
+\end{frame}
+
+% ==============================================================================
+% 03. BÀI TOÁN
+% ==============================================================================
+\begin{frame}[t]{Bối cảnh và bài toán nghiên cứu}
+  \vspace{0.05cm}
+  {\fontsize{8.6pt}{11pt}\selectfont Từ 01/07/2025: bỏ cấp huyện, nhiều xã/phường cũ gộp thành một đơn vị mới; từ địa chỉ mới cần khôi phục đơn vị hành chính cũ.}
+  \par\vspace{0.14cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      cell/.style={rounded corners=2pt,minimum height=0.66cm,inner sep=1pt,align=center,
+        font=\fontsize{7.7pt}{9.4pt}\selectfont},
+      head/.style={font=\fontsize{6.8pt}{8pt}\selectfont,text=noteink},
+      rowlab/.style={font=\fontsize{7.6pt}{9pt}\selectfont\bfseries,text=bkblue,anchor=east,align=right}]
+    \def\cA{0.00}\def\cB{1.80}\def\cC{4.475}\def\cD{7.30}\def\cE{10.025}
+    \node[head] at (\cA,1.92) {Số nhà};
+    \node[head] at (\cB,1.92) {Đường};
+    \node[head] at (\cC,1.92) {Phường};
+    \node[head] at (\cD,1.92) {Quận};
+    \node[head] at (\cE,1.92) {Tỉnh/thành};
+    \node[rowlab] at (-0.62,1.4) {Sau\\01/07/2025};
+    \node[cell,fill=cSoNha,minimum width=1.0cm] at (\cA,1.4) {12C};
+    \node[cell,fill=cDuong,minimum width=2.4cm] at (\cB,1.4) {Phố Hàng Cót};
+    \node[cell,fill=cPhuong,minimum width=2.75cm] (ph2) at (\cC,1.4) {Phường Hoàn Kiếm};
+    \node[cell,draw=alertred,dashed,minimum width=2.7cm,text=alertred] (q2) at (\cD,1.4) {(không còn)};
+    \node[cell,fill=cTinh,minimum width=2.55cm] at (\cE,1.4) {Thành phố Hà Nội};
+    \node[rowlab] at (-0.62,0) {Trước\\01/07/2025};
+    \node[cell,fill=cSoNha,minimum width=1.0cm] at (\cA,0) {12C};
+    \node[cell,fill=cDuong,minimum width=2.4cm] at (\cB,0) {Phố Hàng Cót};
+    \node[cell,fill=cPhuong,minimum width=2.75cm] (ph1) at (\cC,0) {Phường Hàng Mã};
+    \node[cell,fill=cQuan,minimum width=2.7cm] (q1) at (\cD,0) {Quận Hoàn Kiếm};
+    \node[cell,fill=cTinh,minimum width=2.55cm] at (\cE,0) {Hà Nội};
+    \draw[-{Latex[length=2mm]},thick,alertred] (ph2) -- node[right,font=\fontsize{7.2pt}{8.6pt}\selectfont\bfseries,text=alertred] {phường cũ nào?} (ph1);
+    \draw[-{Latex[length=2mm]},thick,accentgreen] (q2) -- node[right,font=\fontsize{7.2pt}{8.6pt}\selectfont\bfseries,text=accentgreen] {khôi phục quận cũ} (q1);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      stp/.style={rounded corners=2pt,fill=bkblue,text=white,minimum width=2.9cm,text width=2.75cm,minimum height=1.02cm,
+        align=center,font=\fontsize{8.2pt}{10pt}\selectfont},
+      later/.style={rounded corners=2pt,draw=bkblue,dashed,fill=white,text=bkblue,minimum width=2.9cm,text width=2.75cm,minimum height=1.02cm,
+        align=center,font=\fontsize{8.2pt}{10pt}\selectfont},
+      go/.style={-{Latex[length=2mm]},thick,bkblue}]
+    \node[stp] (a) at (0,0) {\textbf{Tách thành phần}\\(T0)};
+    \node[stp] (b) at (3.5,0) {\textbf{Nhận biết hệ}\\cũ/mới/lai (T1)};
+    \node[stp,draw=alertred,line width=1.4pt] (c) at (7.0,0) {\textbf{Ánh xạ cũ\lr mới}\\(T2)};
+    \node[later] (d) at (10.5,0) {\textbf{So hai địa chỉ} (T3)\\{\fontsize{6.8pt}{8.4pt}\selectfont đặc tả, làm ở đồ án tốt nghiệp}};
+    \draw[go] (a) -- (b); \draw[go] (b) -- (c); \draw[go] (c) -- (d);
+    \node[font=\fontsize{7pt}{8.4pt}\selectfont\bfseries,text=alertred] at (7.0,-0.85) {trọng tâm Sprint này: chiều mới\ra cũ};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.05cm}
+  \chuthich{Ví dụ lấy từ dữ liệu OpenStreetMap công khai. Màu tương ứng với từng thành phần địa chỉ.}
+\end{frame}
+
+% ==============================================================================
+% 04. VIỆC ĐÃ HOÀN THÀNH
+% ==============================================================================
+\begin{frame}[t]{Tổng quan công việc đã hoàn thành}
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \blockhead{bkblue}{Thực nghiệm và đánh giá}\par\vspace{0.04cm}
+      {\fontsize{8.2pt}{10.4pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{3pt}
+        \item Chuẩn so sánh ánh xạ cho cả hai chiều cũ\lr mới
+        \item Hệ mới\ra cũ: trả lời một phường, một tập 2--3 phường hoặc từ chối
+        \item Kiểm tra cuối trên hai tập ngoài mới
+        \item Kiểm 7/9 giả thuyết và thí nghiệm
+        \item Baseline Deepparse không huấn luyện
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \blockhead{bkblue}{Dữ liệu}\par\vspace{0.04cm}
+      {\fontsize{8.2pt}{10.4pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{3pt}
+        \item 5 bộ đánh giá ngoài có đáp án độc lập với OSM
+        \item Tập ứng viên 562 mẫu, không trùng corpus cũ
+        \item Hướng dẫn gán nhãn v1\ra v3; độ ổn định một người gán: F1 0,835, Kappa T1 0,891
+        \item Hai văn bản hành chính: 126 và 161 đơn vị
+        \item Đa giác phường cũ mốc 2025 (9.302 khóa)
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% 05. KẾT QUẢ: CHUỖI CẢI THIỆN ĐỘ PHỦ THÔNG TIN
+% ==============================================================================
+\begin{frame}[t]{Ánh xạ địa chỉ mới sang cũ: độ phủ thông tin}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[bkbars, width=8.9cm, height=4.7cm, bar width=0.98cm, ymax=0.8,
+            enlarge x limits=0.12, xtick={1,2,3,4,5},
+            xticklabels={{Chỉ mục\\địa chỉ OSM\\(Data 07)},{+ hình học\\đường\\(Data 07)},{Hệ trước\\(ngân hàng\\thứ hai)},{Hệ chính\\(tập\\dự trữ)},{Hệ chính\\(Vietcombank)}}]
+          \addplot[fill=barmuted,draw=none,bar shift=0pt] coordinates {(1,0.433)[0,433] (2,0.630)[0,630] (3,0.401)[0,401]};
+          \addplot[fill=bkblue,draw=none,bar shift=0pt] coordinates {(4,0.569)[0,569] (5,0.551)[0,551]};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \vspace{0.05cm}
+      {\fontsize{8.2pt}{10.4pt}\selectfont
+      \textbf{\color{bkblue}Độ phủ thông tin}
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Tỷ lệ dòng nhận một phường hoặc một tập 2--3 phường
+        \item Luật mặc định luôn trả lời nhưng chỉ đúng 0,077
+        \item Thêm từ chối: lỗi im lặng giảm 554\ra 24 trên Data 07
+        \item Hệ chính đạt khoảng 0,55--0,57 trên hai tập ngoài
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.12cm}
+  \nghiala{Bổ sung bằng chứng hình học và vị trí nâng độ phủ thông tin từ 0,433 lên khoảng 0,55--0,57; độ chính xác câu trả lời đơn của hệ chính ở mức khoảng 0,90 trên hai tập ngoài.}
+  \vspace{0.04cm}
+  \chuthich{Lỗi im lặng: trả lời sai mà không kèm cảnh báo. Các cột thuộc những tập khác nhau (Data 07 từ OSM; các tập ngoài là phụ lục ngân hàng), nên đọc như chuỗi cải thiện, không phải so sánh trực tiếp. Cột nền xám là các hệ trước.}
+\end{frame}
+
+% ==============================================================================
+% 06. KẾT QUẢ: ĐỘ CHÍNH XÁC TRÊN HAI TẬP NGOÀI
+% ==============================================================================
+\begin{frame}[t]{Ánh xạ địa chỉ mới sang cũ: độ chính xác}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[ybar, width=8.4cm, height=4.4cm, bar width=0.5cm, ymin=0, ymax=440,
+            hide y axis, axis x line*=bottom, x axis line style={bkgray}, xtick style={draw=none},
+            xtick=data, xticklabel style={align=center,font=\fontsize{7.2pt}{8.8pt}\selectfont},
+            enlarge x limits=0.15, xtick={1,2,3,4},
+            xticklabels={{Hệ trước\\(Data 07)},{Hệ trước\\(ngân hàng\\thứ hai)},{Hệ chính\\(tập\\dự trữ)},{Hệ chính\\(Vietcombank)}},
+            nodes near coords, every node near coord/.append style={font=\fontsize{8.4pt}{10pt}\selectfont\bfseries,color=black},
+            legend style={at={(0.5,1.02)},anchor=south,draw=none,fill=none,legend columns=2,font=\fontsize{7.4pt}{9pt}\selectfont},
+            bklegend]
+          \addplot[fill=bkblue,draw=none] coordinates {(1,354) (2,127) (3,264) (4,170)};
+          \addplot[fill=alertred,draw=none] coordinates {(1,24) (2,11) (3,28) (4,17)};
+          \legend{Câu đơn đúng, Câu đơn sai}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \vspace{0.05cm}
+      {\fontsize{8.1pt}{10.2pt}\selectfont
+      \textbf{\color{bkblue}Hai tập kiểm tra cuối}
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Độ chính xác câu đơn: 0,904 (tập dự trữ), 0,909 (Vietcombank)
+        \item So hệ trước: +128 dòng có thông tin, +48 câu đúng, +4 lỗi (tập dự trữ)
+        \item Vietcombank: +86 dòng, +42 câu đúng, không thêm lỗi
+        \item Tập 2--3 phường chứa đáp án trong 0,93--0,97 số trường hợp
+        \item Đúng ở 157/292 câu đơn mà luật mặc định sai; ngược lại 11
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \nghiala{Hệ chính đạt độ chính xác câu đơn khoảng 0,90, ổn định giữa hai tập ngoài; tập dự trữ đạt 5/5 tiêu chí khai báo trước, Vietcombank đạt 4/5 (tập chứa đáp án 0,932 thấp hơn ngưỡng 0,95).}
+  \vspace{0.04cm}
+  \chuthich{Hai tập kiểm tra cuối được người kiểm xác nhận sơ bộ; cả hai cùng loại nguồn (phụ lục ngân hàng) và nghiêng về địa chỉ đô thị. Số trên cột là số câu đơn đúng và sai.}
+\end{frame}
+
+% ==============================================================================
+% 07. KẾT QUẢ: TẦNG XÃ/PHƯỜNG
+% ==============================================================================
+\begin{frame}[t]{Phân tích kết quả theo loại đơn vị và cấu trúc địa chỉ}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[bkbars, width=8.2cm, height=4.5cm, bar width=1.05cm, ymax=0.85,
+            enlarge x limits=0.15, xtick={1,2,3,4},
+            xticklabels={{Xã},{Phường},{Có\\tên đường},{Không có\\tên đường}}]
+          \addplot[fill=alertred,draw=none,bar shift=0pt] coordinates {(1,0.357)[0,357]};
+          \addplot[fill=bkblue,draw=none,bar shift=0pt] coordinates {(2,0.635)[0,635] (3,0.699)[0,699]};
+          \addplot[fill=alertred,draw=none,bar shift=0pt] coordinates {(4,0.228)[0,228]};
+        \end{axis}
+      \end{tikzpicture}
+      \par\vspace{-0.05cm}
+      {\fontsize{7.2pt}{9pt}\selectfont\color{noteink}\hspace{0.6cm}Độ phủ thông tin theo tầng, tập Vietcombank}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \vspace{0.05cm}
+      {\fontsize{8.1pt}{10.2pt}\selectfont
+      \textbf{\color{bkblue}Tập Vietcombank}
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Tầng xã: 42/42 câu đơn đúng nhưng độ phủ chỉ 0,357
+        \item Địa chỉ xã chỉ chiếm 30,8\% tập, nên chưa đại diện cho nông thôn
+        \item Có tên đường: độ phủ 0,699; không có tên đường: 0,228
+        \item Tập dự trữ: 23\% địa chỉ không có tên đường
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.14cm}
+  \nghiala{Câu trả lời ở tầng xã đáng tin nhưng hiếm; địa chỉ không có tên đường là nơi hệ hiện nay thiếu bằng chứng, cần nguồn dữ liệu mới.}
+  \vspace{0.04cm}
+  \chuthich{Số câu đơn ở tầng xã nhỏ (42 câu), nên 42/42 chưa đủ để khẳng định độ chính xác tuyệt đối. Cột đỏ: tầng có độ phủ thấp.}
+\end{frame}
+
+% ==============================================================================
+% 08. DỮ LIỆU ĐÁNH GIÁ NGOÀI
+% ==============================================================================
+\begin{frame}[t]{Bộ dữ liệu đánh giá độc lập}
+  \vspace{0.05cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      lab/.style={anchor=east,font=\fontsize{7.8pt}{9.4pt}\selectfont,text width=4.2cm,align=right},
+      cnt/.style={anchor=west,font=\fontsize{8pt}{9.6pt}\selectfont\bfseries},
+      bar/.style={rounded corners=1pt,minimum height=0.46cm,inner sep=0pt,anchor=west}]
+    \def\s{0.0078}
+    \node[lab] at (0,2.5) {Bảng trụ sở xã/phường mới};
+    \node[bar,fill=bkblue,minimum width=41*\s cm] at (0.15,2.5) {}; \node[cnt] at (0.25+41*\s,2.5) {41/41};
+    \node[lab] at (0,1.9) {Phụ lục ngân hàng thứ nhất};
+    \node[bar,fill=bkblue,minimum width=152*\s cm] at (0.15,1.9) {}; \node[cnt] at (0.25+152*\s,1.9) {152/152};
+    \node[lab] at (0,1.3) {Phụ lục ngân hàng thứ hai};
+    \node[bar,fill=bkblue,minimum width=266*\s cm] at (0.15,1.3) {}; \node[cnt] at (0.25+266*\s,1.3) {266/266};
+    \node[lab] at (0,0.7) {Tập dự trữ (ngân hàng)};
+    \node[bar,fill=statusamber,minimum width=600*\s cm] at (0.15,0.7) {}; \node[cnt] at (0.25+600*\s,0.7) {600/600};
+    \node[lab] at (0,0.1) {Phụ lục Vietcombank};
+    \node[bar,fill=statusamber,minimum width=670*\s cm] at (0.15,0.1) {}; \node[cnt] at (0.25+670*\s,0.1) {670/670};
+    \node[font=\fontsize{7pt}{8.4pt}\selectfont,text=noteink,anchor=west] at (0.15,-0.5) {Số dòng đáp án đã kiểm / số dòng cần kiểm};
+    \fill[bkblue] (0.15,-1.05) rectangle (0.4,-0.9); \node[anchor=west,font=\fontsize{7pt}{8.4pt}\selectfont] at (0.45,-0.975) {kiểm mù đầy đủ};
+    \fill[statusamber] (3.0,-1.05) rectangle (3.25,-0.9); \node[anchor=west,font=\fontsize{7pt}{8.4pt}\selectfont] at (3.3,-0.975) {xác nhận sơ bộ};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.05cm}
+  {\fontsize{8.3pt}{10.4pt}\selectfont
+  \begin{itemize}
+    \setlength{\itemsep}{2.5pt}
+    \item Đáp án lấy từ văn bản hành chính, không từ OSM; mỗi bộ chấm một lần rồi trở thành tập phát triển
+    \item Mọi dòng được kiểm đều khớp đáp án; hệ mới cần một tập ngoài khác để kiểm
+  \end{itemize}
+  }
+  \vspace{0.05cm}
+  \nghiala{Năm bộ dữ liệu độc lập với OSM cho phép kiểm tra hệ ngoài dữ liệu dùng để xây dựng; chất lượng kiểm đáp án ở hai bộ cuối mới ở mức sơ bộ.}
+  \vspace{0.04cm}
+  \chuthich{Các phụ lục ngân hàng cùng loại nguồn và nghiêng về địa chỉ đô thị; kết quả chưa thể suy rộng cho nông thôn.}
+\end{frame}
+
+% ==============================================================================
+% 09. T0 / T1
+% ==============================================================================
+\begin{frame}[t]{Tách thành phần địa chỉ và nhận diện hệ quy chiếu}
+  \vspace{0.02cm}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[bkbars, width=6.9cm, height=4.4cm, bar width=1.05cm, ymax=1.2,
+            enlarge x limits=0.2, xtick={1,2,3},
+            xticklabels={{Luật},{PhoBERT\\CRF},{Deepparse\\không huấn\\luyện}}]
+          \addplot[fill=barmuted,draw=none,bar shift=0pt] coordinates {(1,0.9112)[0,9112]};
+          \addplot[fill=bkblue,draw=none,bar shift=0pt] coordinates {(2,0.9843)[0,9843]};
+          \addplot[fill=alertred,draw=none,bar shift=0pt] coordinates {(3,0.3051)[0,3051]};
+        \end{axis}
+      \end{tikzpicture}
+      \par\vspace{-0.05cm}
+      {\fontsize{7.2pt}{9pt}\selectfont\color{noteink}\hspace{0.4cm}F1 tách thành phần (T0)}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \vspace{0.05cm}
+      {\fontsize{8.1pt}{10.2pt}\selectfont
+      \textbf{\color{bkblue}Tách thành phần (T0)}
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Mô hình đề xuất không phân biệt được với PhoBERT-CRF: 0,9783 $\pm$ 0,0111 so với 0,9787 $\pm$ 0,0030 (ba lần huấn luyện)
+        \item Deepparse không huấn luyện: F1 0,3051
+      \end{itemize}
+      \vspace{0.1cm}
+      \textbf{\color{bkblue}Nhận biết hệ (T1)}
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Luật tra bảng vẫn tốt nhất, độ chính xác 0,9219
+        \item Luật từ chối khi tên trùng hai hệ không giúp trên dữ liệu thật
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \nghiala{Học sâu phù hợp cho bước tách thành phần; ở nhận biết hệ, tri thức hành chính có cấu trúc chưa bị mô hình học vượt qua.}
+  \vspace{0.04cm}
+  \chuthich{Số đo hậu nghiệm trên tập test đã xem từ Sprint 3. Chưa đủ căn cứ phân biệt không đồng nghĩa với tương đương. Số của Deepparse là của cấu hình cộng ánh xạ khóa trên 5 nhãn được hỗ trợ, không phải đánh giá chung về Deepparse.}
+\end{frame}
+
+% ==============================================================================
+% 10. KỸ THUẬT: LUỒNG XỬ LÝ T2 MỚI -> CŨ
+% ==============================================================================
+\begin{frame}[t]{Phương pháp ánh xạ địa chỉ mới sang cũ}
+  \vspace{0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \centering
+      {\fontsize{8pt}{10pt}\selectfont\textbf{\color{bkblue}Vì sao bài toán khó}}\par\vspace{0.1cm}
+      \begin{tikzpicture}[
+          old/.style={rounded corners=2pt,fill=cQuan,minimum width=1.6cm,minimum height=0.44cm,
+            font=\fontsize{7.2pt}{8.8pt}\selectfont,inner sep=1pt},
+          new/.style={rounded corners=2pt,fill=bkblue,text=white,minimum width=1.6cm,minimum height=1.0cm,
+            align=center,font=\fontsize{7.6pt}{9.4pt}\selectfont\bfseries}]
+        \node[old] (a) at (0,1.9) {Hàng Mã};
+        \node[old] (b) at (0,1.35) {Hàng Bạc};
+        \node[old] (c) at (0,0.8) {Hàng Đào};
+        \node[old] (d) at (0,0.25) {Hàng Bồ};
+        \node[font=\fontsize{6.6pt}{8pt}\selectfont\bfseries,text=alertred] at (0.3,-0.25) {và các phường cũ khác};
+        \node[new] (n) at (2.3,1.08) {Phường\\Hoàn Kiếm};
+        \foreach \x in {a,b,c,d}{\draw[-{Latex[length=1.5mm]},bkgray] (\x.east) -- (n.west);}
+      \end{tikzpicture}
+      \par\vspace{0.15cm}
+      {\fontsize{7.8pt}{9.8pt}\selectfont\raggedright
+      Một phường mới nhận nhiều phường cũ. Tỷ lệ khóa ánh xạ tới đúng một đích: \textbf{95,3\%} với khóa cũ, \textbf{4,1\%} với khóa mới.\par}
+    \end{column}
+    \begin{column}{0.66\textwidth}
+      \centering
+      {\fontsize{8pt}{10pt}\selectfont\textbf{\color{bkblue}Luồng xử lý của hệ chính}}\par\vspace{0.05cm}
+      \begin{tikzpicture}[
+          st/.style={rounded corners=2pt,fill=bkblue,text=white,minimum height=0.55cm,text width=7.2cm,align=left,
+            font=\fontsize{7.2pt}{8.8pt}\selectfont,inner xsep=5pt},
+          so/.style={rounded corners=2pt,draw=bkblue,fill=tableheader,text=black,minimum height=0.55cm,text width=7.2cm,align=left,
+            font=\fontsize{7.2pt}{8.8pt}\selectfont,inner xsep=5pt},
+          oo/.style={rounded corners=2pt,fill=tableheader,minimum height=0.55cm,text width=2.2cm,align=center,
+            font=\fontsize{7.4pt}{8.8pt}\selectfont,inner xsep=2pt},
+          go/.style={-{Latex[length=1.5mm]},thick,bkblue},
+          num/.style={circle,fill=bkblue,text=white,font=\fontsize{6.6pt}{7pt}\selectfont\bfseries,minimum size=0.42cm,inner sep=0pt}]
+        \node[so] (s0) at (0,3.9) {Địa chỉ hệ mới đã tách thành phần};
+        \node[st] (s1) at (0,3.12) {Tập ứng viên: các phường cũ theo bảng sáp nhập};
+        \node[st] (s2) at (0,2.34) {Bỏ phiếu: chỉ mục OSM, hình học đường $\cap$ đa giác cũ};
+        \node[st] (s3) at (0,1.56) {Tên đơn vị cũ còn trong chuỗi (chặn tên dự án)};
+        \node[st] (s4) at (0,0.78) {Vị trí đối tượng có tên trong OSM};
+        \node[st] (s5) at (0,0) {Thu nhỏ tập theo tỷ lệ độ dài đường};
+        \foreach \n/\l in {s2/1,s3/2,s4/3,s5/4}{\node[num] at ([xshift=-0.28cm]\n.west) {\l};}
+        \foreach \a/\b in {s0/s1,s1/s2,s2/s3,s3/s4,s4/s5}{\draw[go] (\a.south) -- (\b.north);}
+        \node[oo,draw=accentgreen,thick] (oa) at (-2.55,-0.85) {Một phường};
+        \node[oo,draw=accentgreen,thick] (ob) at (0,-0.85) {Tập 2--3 phường};
+        \node[oo,draw=alertred,thick] (oc) at (2.55,-0.85) {Từ chối};
+        \foreach \x in {oa,ob,oc}{\draw[go] (s5.south) -- (\x.north);}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.04cm}
+  \chuthich{Mỗi bước dùng thêm một loại bằng chứng; địa chỉ không đủ bằng chứng được từ chối thay vì trả lời đoán.}
+\end{frame}
+
+% ==============================================================================
+% 11. KỸ THUẬT: PHƯƠNG PHÁP ĐÁNH GIÁ
+% ==============================================================================
+\begin{frame}[t]{Quy trình đánh giá}
+  \vspace{0.08cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      bx/.style={rounded corners=2pt,fill=bkblue,text=white,minimum width=2.2cm,text width=2.05cm,minimum height=1.25cm,
+        align=center,font=\fontsize{7.6pt}{9.2pt}\selectfont},
+      lt/.style={rounded corners=2pt,draw=bkblue,dashed,fill=white,text=bkblue,minimum width=2.2cm,text width=2.05cm,minimum height=1.25cm,
+        align=center,font=\fontsize{7.6pt}{9.2pt}\selectfont},
+      go/.style={-{Latex[length=1.8mm]},thick,bkblue}]
+    \node[bx] (a) at (0,0) {\textbf{Khai báo}\\tiêu chí trước khi chấm};
+    \node[bx] (b) at (2.75,0) {\textbf{Đóng băng}\\câu trả lời kèm mã băm};
+    \node[bx] (c) at (5.5,0) {\textbf{Người kiểm}\\mù đáp án};
+    \node[bx] (d) at (8.25,0) {\textbf{Chấm một lần}\\khoảng tin cậy theo cụm};
+    \node[lt] (e) at (11.0,0) {\textbf{Tập đã dùng}\\thành tập phát triển};
+    \foreach \a/\b in {a/b,b/c,c/d,d/e}{\draw[go] (\a) -- (\b);}
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.12cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Thước đo}\par\vspace{0.03cm}
+      {\fontsize{8.2pt}{10.2pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item Độ chính xác của câu trả lời đơn
+        \item Tỷ lệ tập 2--3 phường chứa đáp án
+        \item Độ phủ thông tin: tỷ lệ dòng có câu trả lời
+        \item Lỗi im lặng: câu sai không kèm cảnh báo
+      \end{itemize}
+      }
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \blockhead{bkblue}{Nguyên tắc}\par\vspace{0.03cm}
+      {\fontsize{8.2pt}{10.2pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item Hệ chỉ đọc địa chỉ mới, không thấy đáp án
+        \item Khoảng tin cậy bootstrap theo cụm
+        \item Mỗi tập ngoài chỉ dùng một lần
+        \item Kết quả âm được ghi lại
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.5cm}
+  \nghiala{Khai báo trước, đóng băng và kiểm mù hạn chế việc điều chỉnh hệ theo đáp án, nên số đo trên tập ngoài đáng tin hơn số đo trên tập phát triển.}
+\end{frame}
+
+% ==============================================================================
+% 12. KHÓ KHĂN VÀ KẾT QUẢ ÂM
+% ==============================================================================
+\begin{frame}[t]{Hạn chế và các hướng tiếp cận chưa đạt}
+  \vspace{0.03cm}
+  {\fontsize{7.8pt}{9.6pt}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.1cm}}
+    \rowcolor{tableheader}
+    \textbf{Khó khăn} & \textbf{Cách xử lý đã thử} & \textbf{Trạng thái} \\
+    \midrule
+    Đường đi qua nhiều phường cũ, thiếu điểm neo số nhà & Dùng mốc ngõ/hẻm theo quy định đánh số nhà (TT 08/2024/TT-BXD) & \statuschip{alertred}{Âm}\ câu mới đúng 0,836, dưới 0,90 \\
+    Tín hiệu hiện có không phân biệt phường lân cận trong tập & Thử mô hình xác suất hiệu chỉnh & \statuschip{alertred}{Âm}\ cổng khả thi trượt: chọn đúng 33--60\% \\
+    Địa chỉ không có tên đường (23\% tập dự trữ) & Dùng tên thôn của địa chỉ khác làm điểm neo & \statuschip{alertred}{Âm}\ cổng trượt, dưới 30 dòng \\
+    Đa giác GADM lệch mốc, cùng tên khác lãnh thổ & Ghép đa giác theo nghị quyết UBTVQH (74 trường hợp) & \statuschip{statusamber}{Một phần}\ các tỉnh khác chưa chép \\
+    Quần thể đánh giá lệch về đô thị & Tìm nguồn có địa chỉ nông thôn & \statuschip{statusamber}{Chưa đạt}\ tầng xã 30,8\% \\
+    \bottomrule
+  \end{tabularx}
+  }
+  \vspace{0.08cm}
+  \nghiala{Các thử nghiệm đổi luật trên cùng bằng chứng (ngưỡng, kết hợp phiếu, trục đường, chẵn/lẻ, chặn chỉ mục) không tăng kết quả; giới hạn hiện nay chủ yếu do dữ liệu, không do thiếu tinh chỉnh.}
+  \vspace{0.04cm}
+  \chuthich{Thông báo trụ sở xã của các tỉnh không có cột địa chỉ cũ nên không dùng làm tập kiểm tra có đáp án. Cổng khả thi là điều kiện đặt trước; hướng không qua cổng không được chấm.}
+\end{frame}
+
+% ==============================================================================
+% 13. KẾ HOẠCH SPRINT 5
+% ==============================================================================
+\begin{frame}[t]{Kế hoạch Sprint 5}
+  \vspace{0.08cm}
+  \begin{columns}[T]
+    \begin{column}{0.92\textwidth}
+      \blockhead{bkblue}{Ánh xạ và dữ liệu hành chính}\par\vspace{0.03cm}
+      {\fontsize{8.3pt}{10.4pt}\selectfont
+      \begin{itemize}
+        \setlength{\itemsep}{2.5pt}
+        \item Bốn cải thiện không cần nguồn mới, đã khai báo trước và đang thực hiện:
+        \begin{itemize}
+          \setlength{\itemsep}{1pt}
+          \item khôi phục khớp tên đường
+          \item dùng vị trí đối tượng và tòa nhà trong OSM
+          \item mốc ngõ ở chế độ chặt
+          \item hạ cấp câu đơn có rủi ro cao
+        \end{itemize}
+        \item Bảng nghị quyết sắp xếp các tỉnh còn lại
+        \item Danh mục thôn \ra{} xã cũ
+        \item Tập kiểm tra ngoài có địa chỉ nông thôn (cần được cho phép)
+      \end{itemize}
+      }
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \par\noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{8.8pt}{11pt}\selectfont\textbf{\color{bkblue}Sản phẩm dự kiến:} kết quả đã khai báo trước của bốn cải thiện và bảng nguồn hành chính mở rộng.}}\par
+  \vspace{0.1cm}
+  \chuthich{Các việc cần nguồn dữ liệu mới chỉ bắt đầu khi được phép sử dụng nguồn đó.}
+\end{frame}
+
+% ==============================================================================
+% 14. PHÂN CÔNG SPRINT 5
+% ==============================================================================
+\begin{frame}{Phân công nhiệm vụ Sprint 5}
+  \vspace{-0.1cm}
+  {\fontsize{8.6pt}{11.2pt}\selectfont
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \rowcolor{tableheader}
+    \textbf{Nguyễn Quang Tùng (2313817) --- Dữ liệu \& Gán nhãn} & \textbf{Nguyễn Quang Huy (2311202) --- Mô hình \& Thực nghiệm} \\
+    \midrule
+    $\bullet$ Tìm và chép nguồn có địa chỉ nông thôn kèm đáp án & $\bullet$ Bốn cải thiện ánh xạ mới\ra cũ đã khai báo \\
+    \addlinespace[8pt]
+    $\bullet$ Chép bảng nghị quyết sắp xếp các tỉnh còn lại & $\bullet$ Mô hình xác suất hiệu chỉnh cho tập trả lời \\
+    \addlinespace[8pt]
+    $\bullet$ Danh mục thôn \ra{} xã cũ & $\bullet$ Đánh giá trên tập kiểm tra ngoài mới \\
+    \addlinespace[8pt]
+    $\bullet$ Hoàn tất gán track và đo đồng thuận hai người & $\bullet$ Cập nhật chương kết quả và slide bảo vệ \\
+    \bottomrule
+  \end{tabularx}
+  }
+\end{frame}
+
+% ==============================================================================
+% 14. KẾT LUẬN
+% ==============================================================================
+\begin{frame}[t]{Kết luận}
+  \vspace{0.1cm}
+  {\fontsize{8.8pt}{11.4pt}\selectfont
+  \begin{itemize}
+    \setlength{\itemsep}{5pt}
+    \item Ánh xạ mới\ra cũ đạt độ chính xác câu đơn khoảng 0,90 và trả lời có thông tin cho khoảng 55--57\% địa chỉ trên hai tập kiểm tra ngoài.
+    \item Trả lời dạng tập là đóng góp vững nhất: tập 2--3 phường chứa đáp án trong 0,93--0,97 số trường hợp.
+    \item Giới hạn chủ yếu do dữ liệu: thiếu điểm neo số nhà và địa chỉ nông thôn không có tên đường; muốn tăng tiếp cần nguồn dữ liệu mới.
+  \end{itemize}
+  }
+  \vspace{0.15cm}
+  \chuthich{Hai tập kiểm tra cuối được xác nhận sơ bộ; cùng loại nguồn (phụ lục ngân hàng); quần thể đô thị; tập Vietcombank không đạt tiêu chí về tập chứa đáp án.}
+  \vspace{0.55cm}
+  \begin{center}
+    {\titlefont\fontsize{14pt}{17pt}\selectfont\color{bkblue}Nhóm em xin cảm ơn thầy đã lắng nghe và góp ý.}
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -5,7 +5,7 @@
 - TÓM TẮT: chỉ đọc tóm tắt hoặc trích đoạn của công cụ tìm kiếm, chưa đọc toàn văn;
 - SUY LUẬN: nhận định của phiên này, không có trong nguồn.
 
-**Bối cảnh:** chiều mới → cũ của Data 07 đang ở mốc A2: 24 lỗi im lặng khi trả lời 43,3% số địa chỉ ([33](33_t2_reverse_results.md)). Gói A7 cho thấy cả 24 lỗi có phường cũ đúng không xuất hiện trong chỉ mục địa chỉ ([41](41_t2_reverse_v2_results.md)). Gói A8 ([17p](17p_agent_prompt_a8_geo_reverse.md)) đang thử hai hướng đầu tiên dưới đây.
+**Bối cảnh:** chiều mới → cũ của Data 07 đang ở mốc A2: 24 lỗi im lặng khi trả lời 43,3% số địa chỉ ([33](33_t2_reverse_results.md)). Gói A7 cho thấy cả 24 lỗi có phường cũ đúng không xuất hiện trong chỉ mục địa chỉ ([41](41_t2_reverse_v2_results.md)). Gói A8 ([17p](prompts/17p_agent_prompt_a8_geo_reverse.md)) đang thử hai hướng đầu tiên dưới đây.
 
 ## 1. Các nguồn đã tìm và kết quả
 

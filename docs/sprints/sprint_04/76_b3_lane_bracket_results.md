@@ -4,7 +4,7 @@
 
 ## Ghi trước khi nối đáp án
 
-Áp dụng [75](75_b3_lane_bracket_declaration.md) và [75p](75p_agent_prompt_b3.md). Giữ các tham số đã khai báo. Chưa chấm trong giai đoạn này.
+Áp dụng [75](75_b3_lane_bracket_declaration.md) và [75p](prompts/75p_agent_prompt_b3.md). Giữ các tham số đã khai báo. Chưa chấm trong giai đoạn này.
 
 Hàm thuần và test tổng hợp được viết, chạy trước runner không nhãn. Bằng chứng: `data/interim/agent_logs/b3_pure_tests.log`. Test cả runner, ngăn truy cập `gold`, `gold_status`, `outcomes`, nằm trong `b3_targeted_tests.log` cùng thư mục.
 

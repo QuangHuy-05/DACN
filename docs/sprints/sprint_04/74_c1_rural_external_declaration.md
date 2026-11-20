@@ -57,3 +57,26 @@
 - Thông báo trụ sở xã chỉ có khoảng một dòng mỗi xã, và trụ sở thường đặt tại trụ sở cũ của một xã thành phần, nên có thể lệch về xã cũ "chính" (DEFAULT-MAIN có thể đúng nhiều hơn ở bộ ngân hàng).
 - Ngân hàng tự ánh xạ phường mới, có thể là đích mặc định [R-47].
 - Chép bằng đọc ảnh nếu tài liệu là bản quét (máy không có OCR).
+
+## 9. Sửa đổi 1 (15/11/2026): hệ, tiêu chí và thứ tự cho phần Vietcombank — ghi trước khi chạy bất kỳ hệ nào trên C1
+
+**Bối cảnh:** dò nguồn [74a](74a_c1_source_scouting.md) không tìm được thông báo trụ sở xã nào có căn cứ xã cũ; chỉ phụ lục Vietcombank 2221/QĐ-VCB-TCNS đạt. Đã chép bằng đọc ảnh toàn bộ 28 trang: `data/interim/annotation/sprint04/c1_rural_s4_v1/vcb_transcription.csv`, **670 dòng thô**, SHA-256 `315260c9…38cb` (ghép bốn phần p01_07, p08_14, p15_21, p22_28); 1 dòng `UNCLEAR` (chữ bị cắt trong bản gốc); 2 dòng gán STT vì ô nguồn in `#N/A`. Điều phối đã đối chiếu ảnh trang 5 (8/8 dòng) và trang 17 (7/7 dòng, trang rút bằng seed 20261115), khớp từng chữ. Chưa chạy hệ, chưa tách đáp án. Prompt chép: [74q](prompts/74q_agent_prompt_c1_vcb_transcription.md).
+
+**Hệ (đóng băng, không chọn lại):**
+- **PRIMARY:** đúng hệ đã chấm ở A24 ([65](65_a24_final_reserve_declaration.md) mục 2 và 6; [66](66_a24_final_reserve_results.md)): VOTE-AXIS + B1-BLOCK + vị trí X1 + tập X3b, đa giác v6, tham số đóng băng của A24 (`tau = 0,15`). Không chọn lại tham số trên tập phát triển gộp 1.930 dòng; mọi gói sau A24 (B3, N10, N1) đều âm hoặc chưa hiện thực nên **không** vào hệ.
+- **Đối chiếu (mô tả):** DEFAULT-MAIN; REF-A18 (như A24). Báo thêm PRIMARY+S1 (tập 1 phường tính là câu đơn) theo [73](73_n1_design_synthesis.md), chỉ mô tả.
+
+**Tách, đáp án, bộ lọc:** như A24 (bộ tách `src/evaluation/t2_external_bank.py`, luật đáp án và bộ lọc của A19/A24 không đổi). `OVERLAP_USED_SET` mở rộng: bỏ địa điểm trùng với TB729, A15, A19, **A24**. Dòng `UNCLEAR` vẫn đưa vào kiểm mù; người kiểm ghi bản sửa nếu đọc được (luật Sửa đổi 1 của 65 mục 7).
+
+**Tiêu chí:** giữ C1–C5 của 65 mục 3 (C4 so REF-A18). Thêm (mô tả, khai báo trước): độ phủ thông tin và độ chính xác theo tầng **xã / phường** (loại đơn vị mới) và tầng **có đường / không đường**; ba thước đo bổ sung của B0 (`g`, bảng 2×2 so DEFAULT-MAIN, phân tầng).
+
+**Cỡ mẫu và luật dừng (sửa mục 3):** C1 hiện chỉ có một nguồn (C1-BANK). Bước tiếp theo đếm **không nhãn** số dòng bộ chính và tỷ lệ tầng xã. Nếu bộ chính ≥ 450 dòng: đủ cỡ mẫu. Tỷ lệ tầng xã < 40% thì **không** chặn chấm, nhưng ghi giới hạn "chưa đạt mục tiêu nông thôn"; quyết định có chờ thêm nguồn hay không thuộc về chủ dự án trước khi chạy hệ.
+
+**Thứ tự bắt buộc:** (1) dựng `candidates.csv` và đếm không nhãn (bộ chính ước tính, tầng); (2) chủ dự án quyết chấm với một nguồn hay chờ thêm nguồn; (3) chạy hệ không nhãn, lưu câu trả lời kèm SHA-256; (4) gói kiểm mù, chủ dự án **tick từng dòng**; (5) chấm một lần.
+
+## 10. Sửa đổi 2 (16/11/2026): ghi lệch so với khai báo, sau review báo cáo 79
+
+1. **Kiểm mù:** mục 4 và mục 9 ghi "tick từng dòng". Thực tế chủ dự án duyệt sơ bộ toàn bộ gói và xác nhận đúng; điều phối điền 670/670 `DUNG` (quyết định 25 của [24](24_owner_decisions_20261015.md)). Ghi trước khi chấm.
+2. **Danh sách kiểm phủ cả 670 dòng** vì DEFAULT-MAIN được đưa vào hợp các hệ khai báo (A24 không có DEFAULT-MAIN trong hợp); chỉ còn 11 dòng ngẫu nhiên thay vì 20. Lệch an toàn (kiểm nhiều hơn).
+3. **Bộ loại rò rỉ của PRIMARY chỉ dùng phía địa chỉ mới**, khác A24 (A24 dùng cả cặp số nhà, đường của địa chỉ cũ), do yêu cầu "không đọc old_text" ở bước câu trả lời. Reviewer đo độ nhạy: 2 câu đơn đúng của PRIMARY thành tập chứa đáp án; kết luận C1–C5 không đổi.
+4. **Bộ tách đáp án không nhận viết tắt "TP.HCM"**: 27/58 dòng `GOLD_NOT_IN_TABLE` là TP.HCM viết tắt. Đúng bộ tách đã khai báo nên không sửa sau chấm; ghi là giới hạn (bộ chính thiếu khoảng 27 dòng TP.HCM). Tập sau thêm "HCM" vào bí danh tỉnh trước khi chấm.

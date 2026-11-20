@@ -513,13 +513,13 @@
     <div class="header-top">
       <h1 id="page-title">T2 mới → cũ: theo dõi các gói thử nghiệm</h1>
       <span class="updated-badge has-tip" title="Ngày cập nhật của t2_tracker.json (schema v1)">
-        Cập nhật: <span id="updated-date">2026-11-15</span>
+        Cập nhật: <span id="updated-date">2026-11-20</span>
       </span>
     </div>
     <div class="fixed-notice">
       Ghi chú cố định: A15, TB729, A19 nay là tập phát triển; chỉ tập dự trữ là kiểm tra ngoài.
     </div>
-    <p class="header-note">Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng.</p>
+    <p class="header-note">Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. Gói S5-S1 có nguồn tại docs/sprints/sprint_05/05_s1_results.md.</p>
     <div class="legend-bar">
       <strong>Quy ước màu:</strong>
       <span class="legend-item"><span class="swatch correct"></span> Đúng (xanh lá)</span>
@@ -578,6 +578,14 @@
 <article class="static-pkg-card" data-pkg-id="B1" data-kind="method"><strong>B1</strong> (2026-11-15, Báo cáo 71) — Cổng đếm mốc ngõ/hẻm và số xuyệt (không nhãn) [GATE_PASS] | Điểm yếu: Cùng đa giác cũ chỉ xét hai điểm mốc; 50/170 dòng kẹp cách &gt; 100 số | Nguyên nhân: dữ liệu: điểm neo số nhà thưa</article>
 <article class="static-pkg-card" data-pkg-id="A24-DIAG" data-kind="method"><strong>A24-DIAG</strong> (2026-11-15, Báo cáo 72) — Chẩn đoán từng dòng A24 (hậu nghiệm) và cổng N10a, N10b [N10A_N10B_GATE_FAIL] | Điểm yếu: Chẩn đoán trên tập đã xem đáp án | Nguyên nhân: dữ liệu: tập phát triển ít trùng đường/thôn giữa các dòng</article>
 <article class="static-pkg-card" data-pkg-id="B3" data-kind="method"><strong>B3</strong> (2026-11-15, Báo cáo 76) — Mốc ngõ/hẻm, luật kẹp giữa (khai báo 75) [NEGATIVE] | Điểm yếu: D2 trượt: độ chính xác câu mới 0,836 &lt; 0,90; 11/11 lỗi từ cặp hai mốc ngõ (hậu nghiệm) | Nguyên nhân: dữ liệu: số ngõ trên OSM không luôn khớp số nhà mặt đường (giả thuyết, chưa kiểm)</article>
+<article class="static-pkg-card" data-pkg-id="N1-GATES" data-kind="method"><strong>N1-GATES</strong> (2026-11-15, Báo cáo 77) — Cổng khả thi N1 (G1–G6) trên tập phát triển gộp [G3_FAIL_SET_CALIBRATION_ONLY] | Điểm yếu: Trong tập của PRIMARY, tín hiệu hiện có chọn đúng top-1 chỉ 33–60% | Nguyên nhân: dữ liệu: bằng chứng hiện có không phân biệt được các phường lân cận trong tập</article>
+<article class="static-pkg-card" data-pkg-id="C1-VCB" data-kind="evaluation"><strong>C1-VCB</strong> (2026-11-16, Báo cáo 79) — Kiểm tra ngoài C1 Vietcombank: chấm PRIMARY một lần (bộ chính 546 dòng / 408 cụm; đếm không nhãn ở 78) [4_PASS_C2_FAIL] | Điểm yếu: C2 trượt: tập ≥ 2 chứa đáp án 96/103 = 0,932 [0,880; 0,978] (&lt; 0,95); kiểm mù là xác nhận sơ bộ; nguồn một ngân hàng; tầng xã 0,308 | Nguyên nhân: đánh giá: tập tạo C2 trượt dù độ chính xác đơn đạt; chưa có tập nông thôn đủ lớn</article>
+<article class="static-pkg-card" data-pkg-id="REVIEW-80" data-kind="method"><strong>REVIEW-80</strong> (2026-11-16, Báo cáo 80) — Rà soát cấu trúc hệ PRIMARY: điểm yếu và hướng cải thiện (phiên Gemini, chỉ đọc tài liệu) [REFERENCE] | Điểm yếu: Đề xuất 7 hướng, chưa chạy; một phần dựa số tóm tắt của điều phối | Nguyên nhân: không áp dụng: tài liệu tham khảo cho vòng A1–A4</article>
+<article class="static-pkg-card" data-pkg-id="A2" data-kind="method"><strong>A2</strong> (2026-11-16, Báo cáo 82) — A2: khôi phục khớp tên đường (khai báo 81), chấm trên 5 bộ phát triển (2.476 dòng) [NEGATIVE] | Điểm yếu: C1 gộp trượt (đơn mới 34/41); thêm 7 lỗi; không đổi câu cũ nào | Nguyên nhân: dữ liệu: khớp duy nhất chỉ 60/209 dòng mục tiêu</article>
+<article class="static-pkg-card" data-pkg-id="A4" data-kind="method"><strong>A4</strong> (2026-11-16, Báo cáo 82) — A4: mốc ngõ B3 hai biến thể NARROW và STRICT [NEGATIVE] | Điểm yếu: NARROW: tập mới chứa đáp án 6/7 (&lt; 0,95); STRICT: C1 chỉ 3 câu đơn mới (&lt; 10) | Nguyên nhân: dữ liệu: số mốc ngõ qua cổng quá ít</article>
+<article class="static-pkg-card" data-pkg-id="A3" data-kind="method"><strong>A3</strong> (2026-11-16, Báo cáo 82) — A3: quét đường ẩn và định vị POI/toà nhà OSM [NEGATIVE] | Điểm yếu: Đơn mới 57/71 (dưới 0,90 ở mọi bộ); thêm 14 lỗi; tập mới trúng 49/53; Δ thông tin +124 ở 103 cụm | Nguyên nhân: dữ liệu: định vị POI/toà nhà OSM thưa, lỗi dồn ở đô thị</article>
+<article class="static-pkg-card" data-pkg-id="A1" data-kind="method"><strong>A1</strong> (2026-11-17, Báo cáo 82) — A1: hạ cấp câu đơn rủi ro bằng logit có hiệu chỉnh (đơn → tập) [NEGATIVE] | Điểm yếu: Hạ cấp 158 câu đơn, tập trúng 150/158 = 0,949 (&lt; 0,95, C3 trượt); C5 trượt (ECE đã trừ bias 0,0322 &gt; M0 0,0280); hạ cấp nhầm 126 câu đơn đúng; lỗi đơn 79 → 47 | Nguyên nhân: đánh giá: hiệu chỉnh không đủ chính xác để đổi lấy mất câu đơn đúng</article>
+<article class="static-pkg-card" data-pkg-id="S5-S1" data-kind="method"><strong>S5-S1</strong> (2026-11-20, Báo cáo S5-05) — Sprint 5 S1: v7 từ nghị quyết nhập toàn bộ, thay khớp tên v6 [NEGATIVE] | Điểm yếu: Tập phát triển đã dùng nhiều vòng; GADM có thể lệch mốc. Trượt: C2 | Nguyên nhân: Hợp đủ đa giác thành phần theo X6b; giữ nguyên tham số A24 và cổng chất lượng hình học</article>
     </div>
   </section>
 
@@ -676,8 +684,8 @@
 {
   "schema_version": 1,
   "title": "T2 mới → cũ: theo dõi các gói thử nghiệm",
-  "updated": "2026-11-15",
-  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng.",
+  "updated": "2026-11-20",
+  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. Gói S5-S1 có nguồn tại docs/sprints/sprint_05/05_s1_results.md.",
   "datasets": [
     {
       "id": "DATA07",
@@ -752,6 +760,26 @@
       "role": "selection_dev",
       "label_source": "văn bản/phụ lục + người kiểm",
       "source": "70"
+    },
+    {
+      "id": "C1_VCB",
+      "name": "C1 Vietcombank (phụ lục 2221, 28 trang)",
+      "rows": 546,
+      "clusters": 408,
+      "role": "external_test_used",
+      "label_source": "văn bản/phụ lục + người kiểm sơ bộ",
+      "note": "Bộ chính từ 670 dòng thô; tầng xã 168/546 = 0,308 (< mục tiêu 0,40); nay là tập phát triển",
+      "source": "79"
+    },
+    {
+      "id": "DEV_5",
+      "name": "Năm bộ phát triển (TB729, A15, A19, A24, C1) cho vòng A1–A4",
+      "rows": 2476,
+      "clusters": 860,
+      "role": "selection_dev",
+      "label_source": "văn bản/phụ lục + người kiểm",
+      "note": "PRIMARY-v2 = PRIMARY+S1 (932/853/79, tập ≥ 2: 469/488, thông tin 1.420); A1–A4 đều NEGATIVE; không còn tập kiểm tra sạch",
+      "source": "82"
     }
   ],
   "packages": [
@@ -1649,6 +1677,400 @@
       ],
       "weakness": "D2 trượt: độ chính xác câu mới 0,836 < 0,90; 11/11 lỗi từ cặp hai mốc ngõ (hậu nghiệm)",
       "cause": "dữ liệu: số ngõ trên OSM không luôn khớp số nhà mặt đường (giả thuyết, chưa kiểm)"
+    },
+    {
+      "id": "N1-GATES",
+      "date": "2026-11-15",
+      "report": "77",
+      "title": "Cổng khả thi N1 (G1–G6) trên tập phát triển gộp",
+      "kind": "method",
+      "verdict": "G3_FAIL_SET_CALIBRATION_ONLY",
+      "results": [],
+      "gate": {
+        "G1_street_rows_discriminative": "1115/1391",
+        "G2_rows": 433,
+        "G2_clusters": 231,
+        "G3_groups_top1": [
+          "2/6",
+          "5/15",
+          "12/20"
+        ],
+        "G4_flagged_errors": "34/58",
+        "G5_max_cluster_share": 0.0088,
+        "G6_basis_extracted": "8703/8838",
+        "feature_split_disagree": "6/236",
+        "source": "77"
+      },
+      "weakness": "Trong tập của PRIMARY, tín hiệu hiện có chọn đúng top-1 chỉ 33–60%",
+      "cause": "dữ liệu: bằng chứng hiện có không phân biệt được các phường lân cận trong tập"
+    },
+    {
+      "id": "C1-VCB",
+      "date": "2026-11-16",
+      "report": "79",
+      "title": "Kiểm tra ngoài C1 Vietcombank: chấm PRIMARY một lần (bộ chính 546 dòng / 408 cụm; đếm không nhãn ở 78)",
+      "kind": "evaluation",
+      "verdict": "4_PASS_C2_FAIL",
+      "results": [
+        {
+          "dataset": "C1_VCB",
+          "system": "PRIMARY (v6)",
+          "answered": 187,
+          "correct": 170,
+          "errors": 17,
+          "acc_ci": [
+            0.864,
+            0.949
+          ],
+          "set_rows": 103,
+          "set_hits": 96,
+          "set_hit_ci": [
+            0.88,
+            0.978
+          ],
+          "set1_rows": 11,
+          "set1_hits": 10,
+          "info_coverage": 0.551,
+          "source": "79"
+        },
+        {
+          "dataset": "C1_VCB",
+          "system": "REF-A18 (v4)",
+          "answered": 145,
+          "correct": 128,
+          "errors": 17,
+          "acc_ci": [
+            0.826,
+            0.934
+          ],
+          "set_rows": 70,
+          "set_hits": 69,
+          "info_coverage": 0.394,
+          "source": "79"
+        },
+        {
+          "dataset": "C1_VCB",
+          "system": "PRIMARY+S1",
+          "answered": 198,
+          "correct": 180,
+          "errors": 18,
+          "acc_ci": [
+            0.866,
+            0.948
+          ],
+          "set_rows": 103,
+          "set_hits": 96,
+          "info_coverage": 0.551,
+          "source": "79"
+        },
+        {
+          "dataset": "C1_VCB",
+          "system": "DEFAULT-MAIN",
+          "answered": 546,
+          "correct": 252,
+          "errors": 294,
+          "acc_ci": [
+            0.418,
+            0.507
+          ],
+          "source": "79"
+        }
+      ],
+      "gold_check": {
+        "checked": 670,
+        "correct": 670,
+        "total_to_check": 670,
+        "note": "chủ dự án duyệt sơ bộ; điều phối điền, không tick từng dòng (quyết định 25)"
+      },
+      "criteria": [
+        {
+          "id": "C1",
+          "rule": "cận dưới CI độ chính xác đơn ≥ 0,80",
+          "value": 0.909,
+          "ci_low": 0.864,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C2",
+          "rule": "tập ≥ 2 chứa đáp án ≥ 0,95, cận dưới CI ≥ 0,90",
+          "value": 0.932,
+          "ci_low": 0.88,
+          "verdict": "FAIL"
+        },
+        {
+          "id": "C3",
+          "rule": "độ phủ thông tin ≥ 0,45",
+          "value": 0.551,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C4",
+          "rule": "so REF-A18: Δ dòng có thông tin > 0 (p < 0,05), Δ lỗi ≤ 10% Δ đúng",
+          "value": 86,
+          "delta_correct": 42,
+          "delta_errors": 0,
+          "verdict": "PASS"
+        },
+        {
+          "id": "C5",
+          "rule": "≥ 150 câu đơn",
+          "value": 187,
+          "verdict": "PASS"
+        }
+      ],
+      "weakness": "C2 trượt: tập ≥ 2 chứa đáp án 96/103 = 0,932 [0,880; 0,978] (< 0,95); kiểm mù là xác nhận sơ bộ; nguồn một ngân hàng; tầng xã 0,308",
+      "cause": "đánh giá: tập tạo C2 trượt dù độ chính xác đơn đạt; chưa có tập nông thôn đủ lớn"
+    },
+    {
+      "id": "REVIEW-80",
+      "date": "2026-11-16",
+      "report": "80",
+      "title": "Rà soát cấu trúc hệ PRIMARY: điểm yếu và hướng cải thiện (phiên Gemini, chỉ đọc tài liệu)",
+      "kind": "method",
+      "verdict": "REFERENCE",
+      "results": [],
+      "weakness": "Đề xuất 7 hướng, chưa chạy; một phần dựa số tóm tắt của điều phối",
+      "cause": "không áp dụng: tài liệu tham khảo cho vòng A1–A4"
+    },
+    {
+      "id": "A2",
+      "date": "2026-11-16",
+      "report": "82",
+      "title": "A2: khôi phục khớp tên đường (khai báo 81), chấm trên 5 bộ phát triển (2.476 dòng)",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_5",
+          "system": "PRIMARY+S1",
+          "answered": 932,
+          "correct": 853,
+          "errors": 79,
+          "set_rows": 488,
+          "set_hits": 469,
+          "source": "82"
+        },
+        {
+          "dataset": "DEV_5",
+          "system": "PRIMARY+A2+S1",
+          "answered": 973,
+          "correct": 887,
+          "errors": 86,
+          "set_rows": 503,
+          "set_hits": 484,
+          "source": "82"
+        },
+        {
+          "dataset": "DEV_5",
+          "system": "A2 (câu đơn mới)",
+          "answered": 41,
+          "correct": 34,
+          "errors": 7,
+          "source": "82"
+        }
+      ],
+      "gate": {
+        "unique_matches": 60,
+        "threshold": 30,
+        "targets": 209,
+        "source": "82"
+      },
+      "weakness": "C1 gộp trượt (đơn mới 34/41); thêm 7 lỗi; không đổi câu cũ nào",
+      "cause": "dữ liệu: khớp duy nhất chỉ 60/209 dòng mục tiêu"
+    },
+    {
+      "id": "A4",
+      "date": "2026-11-16",
+      "report": "82",
+      "title": "A4: mốc ngõ B3 hai biến thể NARROW và STRICT",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_5",
+          "system": "STRICT (câu đơn mới)",
+          "answered": 14,
+          "correct": 14,
+          "errors": 0,
+          "source": "82"
+        }
+      ],
+      "gate": {
+        "narrow_rows": 33,
+        "strict_rows": 68,
+        "strict_c1_rows": 20,
+        "source": "82"
+      },
+      "weakness": "NARROW: tập mới chứa đáp án 6/7 (< 0,95); STRICT: C1 chỉ 3 câu đơn mới (< 10)",
+      "cause": "dữ liệu: số mốc ngõ qua cổng quá ít"
+    },
+    {
+      "id": "A3",
+      "date": "2026-11-16",
+      "report": "82",
+      "title": "A3: quét đường ẩn và định vị POI/toà nhà OSM",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_5",
+          "system": "PRIMARY+A3+S1",
+          "answered": 1003,
+          "correct": 910,
+          "errors": 93,
+          "set_rows": 541,
+          "set_hits": 518,
+          "source": "82"
+        },
+        {
+          "dataset": "DEV_5",
+          "system": "A3 (câu đơn mới)",
+          "answered": 71,
+          "correct": 57,
+          "errors": 14,
+          "source": "82"
+        }
+      ],
+      "gate": {
+        "matches": 230,
+        "threshold": 30,
+        "source": "82"
+      },
+      "weakness": "Đơn mới 57/71 (dưới 0,90 ở mọi bộ); thêm 14 lỗi; tập mới trúng 49/53; Δ thông tin +124 ở 103 cụm",
+      "cause": "dữ liệu: định vị POI/toà nhà OSM thưa, lỗi dồn ở đô thị"
+    },
+    {
+      "id": "A1",
+      "date": "2026-11-17",
+      "report": "82",
+      "title": "A1: hạ cấp câu đơn rủi ro bằng logit có hiệu chỉnh (đơn → tập)",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_5",
+          "system": "PRIMARY+S1",
+          "answered": 932,
+          "correct": 853,
+          "errors": 79,
+          "set_rows": 488,
+          "set_hits": 469,
+          "source": "82"
+        },
+        {
+          "dataset": "DEV_5",
+          "system": "A1",
+          "answered": 774,
+          "correct": 727,
+          "errors": 47,
+          "set_rows": 646,
+          "set_hits": 619,
+          "source": "82"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "C1",
+          "rule": "Δ lỗi đơn ≤ −6, trải ≥ 5 cụm",
+          "value": "−32 (29 cụm)",
+          "verdict": "PASS"
+        },
+        {
+          "id": "C2",
+          "rule": "U tăng",
+          "value": "+162",
+          "verdict": "PASS"
+        },
+        {
+          "id": "C3",
+          "rule": "tập hạ cấp chứa đáp án ≥ 0,95",
+          "value": 0.949,
+          "verdict": "FAIL"
+        },
+        {
+          "id": "C4",
+          "rule": "độ phủ thông tin không giảm",
+          "value": "Δ 0",
+          "verdict": "PASS"
+        },
+        {
+          "id": "C5",
+          "rule": "ECE trừ thiên lệch ≤ 0,05, không hơn M0, quá tự tin vùng đơn ≤ 0,03",
+          "value": "0,0322 (M0 0,0280)",
+          "verdict": "FAIL"
+        }
+      ],
+      "weakness": "Hạ cấp 158 câu đơn, tập trúng 150/158 = 0,949 (< 0,95, C3 trượt); C5 trượt (ECE đã trừ bias 0,0322 > M0 0,0280); hạ cấp nhầm 126 câu đơn đúng; lỗi đơn 79 → 47",
+      "cause": "đánh giá: hiệu chỉnh không đủ chính xác để đổi lấy mất câu đơn đúng"
+    },
+    {
+      "id": "S5-S1",
+      "date": "2026-11-20",
+      "report": "S5-05",
+      "source": "docs/sprints/sprint_05/05_s1_results.md",
+      "title": "Sprint 5 S1: v7 từ nghị quyết nhập toàn bộ, thay khớp tên v6",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "results": [
+        {
+          "dataset": "DEV_5",
+          "system": "PRIMARY+S1 (v6)",
+          "rows": 2476,
+          "answered": 932,
+          "correct": 853,
+          "errors": 79,
+          "set_rows": 488,
+          "set_hits": 469,
+          "coverage": 0.3764135702746365,
+          "info_coverage": 0.5735056542810986,
+          "source": "docs/sprints/sprint_05/05_s1_results.md"
+        },
+        {
+          "dataset": "DEV_5",
+          "system": "PRIMARY+S1 (v7)",
+          "rows": 2476,
+          "answered": 955,
+          "correct": 881,
+          "errors": 74,
+          "set_rows": 522,
+          "set_hits": 503,
+          "coverage": 0.385702746365105,
+          "info_coverage": 0.5965266558966075,
+          "source": "docs/sprints/sprint_05/05_s1_results.md"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "S1-C1",
+          "rule": "Câu đơn mới đúng ≥ 0,90",
+          "value": "29/29",
+          "verdict": "PASS",
+          "source": "docs/sprints/sprint_05/05_s1_results.md"
+        },
+        {
+          "id": "S1-C2",
+          "rule": "Tập mới ≥ 2 phường chứa đáp án ≥ 0,95",
+          "value": "39/42",
+          "verdict": "FAIL",
+          "source": "docs/sprints/sprint_05/05_s1_results.md"
+        },
+        {
+          "id": "S1-C3",
+          "rule": "Δ thông tin ≥ 15, trải ≥ 5 cụm",
+          "value": "+57; 13 cụm",
+          "verdict": "PASS",
+          "source": "docs/sprints/sprint_05/05_s1_results.md"
+        },
+        {
+          "id": "S1-C4",
+          "rule": "Lỗi đơn mới sinh ≤ lỗi được sửa trên câu cũ đổi",
+          "value": "0 / 5",
+          "verdict": "PASS",
+          "source": "docs/sprints/sprint_05/05_s1_results.md"
+        }
+      ],
+      "weakness": "Tập phát triển đã dùng nhiều vòng; GADM có thể lệch mốc. Trượt: C2",
+      "cause": "Hợp đủ đa giác thành phần theo X6b; giữ nguyên tham số A24 và cổng chất lượng hình học"
     }
   ],
   "failure_buckets": [
@@ -1826,7 +2248,7 @@
     },
     {
       "id": "B2",
-      "title": "N1: điểm rủi ro hiệu chỉnh + tập conformal (tổng hợp 73; chỉ chạy cổng G1–G6 trước)",
+      "title": "N1: G3 trượt; chỉ còn nhánh tập + hiệu chỉnh (chờ duyệt khai báo)",
       "phase": 4,
       "needs_permission": false,
       "status": "PROPOSED",
@@ -1858,8 +2280,56 @@
     },
     {
       "id": "C1",
-      "title": "Tập kiểm tra ngoài mới có địa chỉ nông thôn (khai báo nháp 74)",
+      "title": "Tập kiểm tra ngoài C1 Vietcombank: PRIMARY đạt C1, C3–C5, trượt C2 (0,932); chưa có tập nông thôn lớn",
       "phase": 4,
+      "needs_permission": true,
+      "status": "DONE",
+      "targets": "W7"
+    },
+    {
+      "id": "N1G",
+      "title": "N1 cổng G1–G6: G3 trượt, không làm nhánh câu đơn mới",
+      "phase": 4,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W4"
+    },
+    {
+      "id": "A2P",
+      "title": "A2 khôi phục khớp tên đường",
+      "phase": 5,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W5"
+    },
+    {
+      "id": "A4P",
+      "title": "A4 mốc ngõ NARROW/STRICT",
+      "phase": 5,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W3"
+    },
+    {
+      "id": "A3P",
+      "title": "A3 quét đường ẩn, định vị POI/toà nhà",
+      "phase": 5,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W2"
+    },
+    {
+      "id": "A1P",
+      "title": "A1 hạ cấp câu đơn bằng logit hiệu chỉnh",
+      "phase": 5,
+      "needs_permission": false,
+      "status": "NEGATIVE",
+      "targets": "W4"
+    },
+    {
+      "id": "NEWSRC",
+      "title": "Nguồn kiểm tra ngoài mới (PRIMARY-v2 = PRIMARY+S1 chưa có tập sạch)",
+      "phase": 5,
       "needs_permission": true,
       "status": "PROPOSED",
       "targets": "W7"

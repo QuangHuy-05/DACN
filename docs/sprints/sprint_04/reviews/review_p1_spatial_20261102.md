@@ -1,6 +1,6 @@
 # Review độc lập gói P1: đối chiếu đa giác phường mới trên Data 07 (02/11/2026)
 
-Hợp đồng: [17m](../17m_agent_prompt_spatial_t2.md) + Khối chung của [07](../07_agent_prompts_group1.md); quyết định 13 của [24](../24_owner_decisions_20261015.md). Quy trình 8 bước theo [07b](../07b_reviewer_prompt_group1.md) và [17b](../17b_reviewer_prompt_group2_group3.md). Người review chỉ đọc, chỉ tạo file này. Không gọi mạng, không cài gì, dùng git của Windows. Script kiểm tra nằm ngoài repo (scratchpad của phiên review).
+Hợp đồng: [17m](../prompts/17m_agent_prompt_spatial_t2.md) + Khối chung của [07](../prompts/07_agent_prompts_group1.md); quyết định 13 của [24](../24_owner_decisions_20261015.md). Quy trình 8 bước theo [07b](../prompts/07b_reviewer_prompt_group1.md) và [17b](../prompts/17b_reviewer_prompt_group2_group3.md). Người review chỉ đọc, chỉ tạo file này. Không gọi mạng, không cài gì, dùng git của Windows. Script kiểm tra nằm ngoài repo (scratchpad của phiên review).
 
 ## 1. Phán quyết
 

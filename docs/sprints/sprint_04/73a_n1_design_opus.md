@@ -1,6 +1,6 @@
 # 73a. Thiết kế N1 cho T2 mới → cũ: điểm rủi ro hiệu chỉnh và tập conformal (phiên Opus)
 
-**Ngày:** 15/11/2026. **Đề bài:** [73p](73p_brief_n1_calibrated_risk.md). **Vai:** Opus (Claude Opus 5.5, high), viết độc lập; không đọc `73b`.
+**Ngày:** 15/11/2026. **Đề bài:** [73p](prompts/73p_brief_n1_calibrated_risk.md). **Vai:** Opus (Claude Opus 5.5, high), viết độc lập; không đọc `73b`.
 **Tính chất:** chỉ thiết kế. Không chạy mã, không đọc `data/raw`, `data/interim`, gold.
 
 **Mức kiểm:**

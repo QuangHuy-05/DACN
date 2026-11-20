@@ -1,6 +1,6 @@
 # 73. Tổng hợp thiết kế N1 (điểm rủi ro hiệu chỉnh + tập conformal) cho T2 mới → cũ
 
-**Ngày:** 15/11/2026. **Người viết:** phiên điều phối (Claude Opus 5.5, medium). **Nguồn:** đề bài [73p](73p_brief_n1_calibrated_risk.md); báo cáo độc lập [73a](73a_n1_design_opus.md) (Opus 5.5 high) và [73b](73b_n1_design_gemini.md) (Gemini 4 Argon High); phản biện chéo [73c](73c_critique_opus_on_gemini.md) (Opus về 73b) và [73d](73d_critique_gemini_on_opus.md) (Gemini về 73a). Quyết định 21, 22 của [24](24_owner_decisions_20261015.md).
+**Ngày:** 15/11/2026. **Người viết:** phiên điều phối (Claude Opus 5.5, medium). **Nguồn:** đề bài [73p](prompts/73p_brief_n1_calibrated_risk.md); báo cáo độc lập [73a](73a_n1_design_opus.md) (Opus 5.5 high) và [73b](73b_n1_design_gemini.md) (Gemini 4 Argon High); phản biện chéo [73c](73c_critique_opus_on_gemini.md) (Opus về 73b) và [73d](73d_critique_gemini_on_opus.md) (Gemini về 73a). Quyết định 21, 22 của [24](24_owner_decisions_20261015.md).
 
 **Tính chất:** tổng hợp thiết kế, chưa phải khai báo trước. Chưa chạy gì. Mọi dự báo là SUY LUẬN.
 

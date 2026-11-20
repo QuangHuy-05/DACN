@@ -19,7 +19,7 @@ prompt trên dữ liệu thật, mở phiên hiện thực và phiên review, đ
 4. docs/sprints/sprint_04/05_project_review_and_remaining_tasks.md (mục 2 nhóm 2–3) và 04_step1_decision_and_protocol_amendment.md
    (quyết định nguồn, nhánh SCOPED_PARTIAL, hướng tới holdout).
 5. docs/sprints/sprint_04/02_s4_protocol_v1.md (protocol dữ liệu Sprint 4: gán một người, gán lặp 168 giờ, cổng holdout).
-6. docs/sprints/sprint_04/07_agent_prompts_group1.md (Khối chung) và 07b_reviewer_prompt_group1.md — mẫu prompt hiện thực
+6. docs/sprints/sprint_04/prompts/07_agent_prompts_group1.md (Khối chung) và 07b_reviewer_prompt_group1.md — mẫu prompt hiện thực
    và review đã dùng ở Nhóm 1; tái dùng Khối chung và quy trình review 8 bước cho các gói mới.
 7. Đề cương: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 5–7 (giả thuyết, metric, phân chia ĐACN/ĐATN, lộ trình).
 
@@ -27,7 +27,7 @@ VÒNG LẶP CHO MỖI GÓI (đã dùng và hiệu quả ở Nhóm 1)
 1. Rà prompt của gói TRÊN DỮ LIỆU THẬT trước khi mở phiên: chạy kiểm tra để xác nhận mọi số, đường dẫn, chữ ký hàm mà
    prompt nêu. Ở Nhóm 1, bước này bắt được giả định sai ở gần như mọi gói (ví dụ một thiết kế chỉ còn 8/800 dòng dữ liệu).
    Ghi số đã đo vào mục "SỰ THẬT ĐÃ KIỂM" của prompt; yêu cầu agent tái lập chúng trước khi làm.
-2. Viết khối prompt của gói vào một file prompt mới cho Nhóm 2–3 (ví dụ docs/sprints/sprint_04/17_agent_prompts_group2_group3.md,
+2. Viết khối prompt của gói vào một file prompt mới cho Nhóm 2–3 (ví dụ docs/sprints/sprint_04/prompts/17_agent_prompts_group2_group3.md,
    tái dùng Khối chung của file 07 và cập nhật mốc test), commit, rồi mở phiên hiện thực.
 3. Phiên hiện thực: Sonnet 5.5 mức high cho gói đã đặc tả kỹ; Opus 5.5 cho gói thiết kế (G3-2 đặc tả T3).
    Phiên review: Opus 5.5 mức medium, prompt dựa trên 07b, chỉ được tạo đúng một file review trong

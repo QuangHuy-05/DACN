@@ -22,7 +22,7 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [04](04_step1_decision_and_protocol_amendment.md) | Bước 1: phạm vi, quyền nguồn (decision log v2) và Amendment A1. | Hiện hành (ngày tháng của A1 thay bởi A3) |
 | [05](05_project_review_and_remaining_tasks.md) | Rà soát toàn dự án, phản biện và việc còn lại. | Tham khảo |
 | [06](06_group1_science_gap_plan.md) | Kế hoạch chi tiết Nhóm 1; mục 7 là lịch điều phối. | Xong |
-| [07](07_agent_prompts_group1.md), [07b](07b_reviewer_prompt_group1.md) | Prompt agent hiện thực và agent review Nhóm 1 (Khối chung dùng lại cho Nhóm 2–3). | Hiện hành |
+| [07](prompts/07_agent_prompts_group1.md), [07b](prompts/07b_reviewer_prompt_group1.md) | Prompt agent hiện thực và agent review Nhóm 1 (Khối chung dùng lại cho Nhóm 2–3). | Hiện hành |
 | [08](08_amendment_a2_group1_scope.md) | Amendment A2: đưa T2 baseline, thống kê hậu nghiệm và đa seed vào Nhóm 1. | Đã duyệt |
 
 ### Nhóm 1 — lấp khoảng trống khoa học (13–15/10/2026)
@@ -42,14 +42,14 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 |---|---|---|
 | [15](15_group2_group3_plan.md) | Kế hoạch Nhóm 2 (dữ liệu) và Nhóm 3 (đóng sản phẩm). | Hiện hành |
 | [16](16_orchestrator_kickoff_group2_group3.md) | Prompt khởi động phiên điều phối Nhóm 2–3. | Đã dùng |
-| [17](17_agent_prompts_group2_group3.md), [17b](17b_reviewer_prompt_group2_group3.md) | Prompt agent hiện thực (G2-6, G3-2) và prompt review Nhóm 2–3. | Đã dùng |
-| [17c](17c_agent_prompts_batch2.md) | Prompt đợt 2: G2-2, G3-3, G2-7a. | Đã dùng |
-| [17d](17d_agent_prompt_g3_1.md) | Prompt G3-1 phần 1: chương kết quả LaTeX. | Đã dùng |
-| [17e](17e_agent_prompts_batch3.md) | Prompt đợt 3: G2-2b, G2-5a, G2-4a; đính chính TB729 có địa chỉ cũ. | Đã dùng |
-| [17f](17f_agent_prompt_g2_3_pilot_package.md) | Prompt G2-3a: gói pilot 19 mẫu. | Đã dùng |
-| [17g](17g_agent_prompt_g2_3b_pilot_qa.md) | Prompt G2-3b: QA export pilot. | Đã dùng |
-| [17h](17h_agent_prompts_improve_batch1.md) | Prompt cải thiện đợt 1: A1 (T1 ngữ cảnh), A3 (Tầng 2 neural). | Đã dùng |
-| [17i](17i_agent_prompts_improve_batch2.md) | Prompt cải thiện đợt 2: A2 (T2 mới→cũ), B1 (chương kết quả phần 2). | Đã dùng |
+| [17](prompts/17_agent_prompts_group2_group3.md), [17b](prompts/17b_reviewer_prompt_group2_group3.md) | Prompt agent hiện thực (G2-6, G3-2) và prompt review Nhóm 2–3. | Đã dùng |
+| [17c](prompts/17c_agent_prompts_batch2.md) | Prompt đợt 2: G2-2, G3-3, G2-7a. | Đã dùng |
+| [17d](prompts/17d_agent_prompt_g3_1.md) | Prompt G3-1 phần 1: chương kết quả LaTeX. | Đã dùng |
+| [17e](prompts/17e_agent_prompts_batch3.md) | Prompt đợt 3: G2-2b, G2-5a, G2-4a; đính chính TB729 có địa chỉ cũ. | Đã dùng |
+| [17f](prompts/17f_agent_prompt_g2_3_pilot_package.md) | Prompt G2-3a: gói pilot 19 mẫu. | Đã dùng |
+| [17g](prompts/17g_agent_prompt_g2_3b_pilot_qa.md) | Prompt G2-3b: QA export pilot. | Đã dùng |
+| [17h](prompts/17h_agent_prompts_improve_batch1.md) | Prompt cải thiện đợt 1: A1 (T1 ngữ cảnh), A3 (Tầng 2 neural). | Đã dùng |
+| [17i](prompts/17i_agent_prompts_improve_batch2.md) | Prompt cải thiện đợt 2: A2 (T2 mới→cũ), B1 (chương kết quả phần 2). | Đã dùng |
 | [18](18_amendment_a3_schedule_shift.md) | Amendment A3: dời lịch dữ liệu sang 16/11, giữ mọi cổng. | Đã duyệt 15/10; đính chính sau duyệt 21/10 ở cuối file |
 | [24](24_owner_decisions_20261015.md) | Quyết định của chủ dự án: phạm vi nội bộ, kết quả âm, Deepparse, VQA/E4, pilot, gán lặp, `khac_type`, ngân sách track. | Hiện hành (cập nhật đến 20/10) |
 
@@ -84,20 +84,20 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [31](31_t1_context_results.md) | A1: T1-PIPE-CTX gỡ tên phường trùng hai hệ bằng ngữ cảnh. | NEGATIVE_RESULT (đổi sai 11/11 mẫu cu tên trùng trên test) |
 | [32](32_tier2_h3_e1_results.md) | A3: Tầng 2 neural của H3/E1 trên 6 checkpoint `LOCAL_CPU_RETRAINED`. | Xong, review; H3 phủ cả neural, E1 giữ PARTLY_SUPPORTED |
 | [33](33_t2_reverse_results.md) | A2: T2 mới→cũ bằng tên đường và từ chối (risk–coverage). | PARTLY_SUPPORTED: lỗi im lặng 554 → 24/600 khi trả lời 43,3%, chỉ trên Data 07 |
-| [35](35_deepparse_zs_results.md) | A5: Deepparse không huấn luyện (DP-ZS-FT); prompt [17k](17k_agent_prompt_deepparse_zs.md), [review](reviews/review_a5_deepparse_20261102.md). | Xong, review; F1 0,3051 (5 nhãn), 0,2984 (11 nhãn), `POST_HOC_SECONDARY` |
-| [36](36_t2_spatial_results.md) | P1: đa giác phường mới từ OSM thô, T2 cũ→mới ORACLE bằng toạ độ; prompt [17m](17m_agent_prompt_spatial_t2.md), [review](reviews/review_p1_spatial_20261102.md). | Xong, review; khớp 599/600 và 21/21 nhưng là độ khớp nội bộ OSM, "một phần" chưa giải quyết |
+| [35](35_deepparse_zs_results.md) | A5: Deepparse không huấn luyện (DP-ZS-FT); prompt [17k](prompts/17k_agent_prompt_deepparse_zs.md), [review](reviews/review_a5_deepparse_20261102.md). | Xong, review; F1 0,3051 (5 nhãn), 0,2984 (11 nhãn), `POST_HOC_SECONDARY` |
+| [36](36_t2_spatial_results.md) | P1: đa giác phường mới từ OSM thô, T2 cũ→mới ORACLE bằng toạ độ; prompt [17m](prompts/17m_agent_prompt_spatial_t2.md), [review](reviews/review_p1_spatial_20261102.md). | Xong, review; khớp 599/600 và 21/21 nhưng là độ khớp nội bộ OSM, "một phần" chưa giải quyết |
 | [38](38_intra_annotator_results.md) | Độ ổn định của một người gán, vòng 1 so với vòng 2 (30 mẫu). | F1 trùng span 0,835 [0,761; 0,902], T1 Kappa 0,891; Kappa token chưa đo được (2 span cắt giữa từ) |
-| [40](40_t1_abstain_results.md) | A6: T1-PIPE từ chối khi tên trùng hai hệ; prompt [17o](17o_agent_prompts_a6_a7.md). | Cải thiện theo tiêu chí trên dữ liệu sinh; test thật: mất 11 câu đúng, tránh 1 lỗi; không dùng làm mặc định |
-| [41](41_t2_reverse_v2_results.md) | A7: T2 mới→cũ chọn ngoài fold, dải số nhà, margin; prompt [17o](17o_agent_prompts_a6_a7.md). | NEGATIVE_RESULT: không hệ nào hơn ABSTAIN (24 lỗi im lặng) |
-| [42](42_t2_geo_reverse_results.md) | A8: T2 mới→cũ bằng hình học đường và crosswalk building; prompt [17p](17p_agent_prompt_a8_geo_reverse.md). | v1, v2 dừng ở cổng (OSM thiếu đa giác phường cũ); v3 với GADM 4.1: INDEX+GEOM độ phủ 0,433 → 0,630 với cùng 24 lỗi im lặng (IMPROVED ở L2, L1) |
+| [40](40_t1_abstain_results.md) | A6: T1-PIPE từ chối khi tên trùng hai hệ; prompt [17o](prompts/17o_agent_prompts_a6_a7.md). | Cải thiện theo tiêu chí trên dữ liệu sinh; test thật: mất 11 câu đúng, tránh 1 lỗi; không dùng làm mặc định |
+| [41](41_t2_reverse_v2_results.md) | A7: T2 mới→cũ chọn ngoài fold, dải số nhà, margin; prompt [17o](prompts/17o_agent_prompts_a6_a7.md). | NEGATIVE_RESULT: không hệ nào hơn ABSTAIN (24 lỗi im lặng) |
+| [42](42_t2_geo_reverse_results.md) | A8: T2 mới→cũ bằng hình học đường và crosswalk building; prompt [17p](prompts/17p_agent_prompt_a8_geo_reverse.md). | v1, v2 dừng ở cổng (OSM thiếu đa giác phường cũ); v3 với GADM 4.1: INDEX+GEOM độ phủ 0,433 → 0,630 với cùng 24 lỗi im lặng (IMPROVED ở L2, L1) |
 | [43](43_research_t2_new_to_old.md) | Research hướng cải thiện T2 mới→cũ (12 nhóm nguồn). | Hai hướng ưu tiên đã thử ở A8; cần nguồn ranh giới cũ ngoài OSM |
-| [44](44_t2_geo_combo_results.md) | A12: T2 mới→cũ kết hợp lớp bằng chứng và đầu lọc; prompt [17q](17q_agent_prompt_a12_layer_combination.md). | Kết quả âm: CONSENSUS 275 / 8 lỗi, VOTE 404 / 24, CI cụm chạm 0; POINT và HN không sửa lỗi nào trong 24 lỗi |
+| [44](44_t2_geo_combo_results.md) | A12: T2 mới→cũ kết hợp lớp bằng chứng và đầu lọc; prompt [17q](prompts/17q_agent_prompt_a12_layer_combination.md). | Kết quả âm: CONSENSUS 275 / 8 lỗi, VOTE 404 / 24, CI cụm chạm 0; POINT và HN không sửa lỗi nào trong 24 lỗi |
 | [45](45_t2_hn_axis_results.md) | A13: trục đường cho đường đôi/nhánh rẽ để lớp HN chạy; HN-VETO, HN-OVERRIDE. | Kết quả âm: HN qua cổng 37 → 47 dòng, không mâu thuẫn INDEX+GEOM ở dòng nào; HN-OVERRIDE 390 / 24, CI chạm 0 |
 | [46](46_t2_tb729_external_results.md) | A14: hệ T2 mới→cũ đóng băng trên Data 07, chấm trên bảng trụ sở TB729 (đáp án không từ OSM); mục 3a kiểm đáp án, mục 3b phụ lục hậu nghiệm A14b. | LEN-SHARE không chuyển giao; độ chính xác khi trả lời 0,83–0,93 (Data 07: 0,94–0,98) trên 41 dòng được trả lời, 6 dòng sai chung; đáp án 41/41 đúng khi người kiểm; độ phủ 14–20% |
 | [47](47_research_t2_external_plan.md) | Research và kế hoạch sau A13, A14: chẩn đoán, nguồn đáp án ngoài mới (thông báo đổi địa chỉ chi nhánh ngân hàng), lớp thôn → xã cũ. | P0 xong (kiểm đáp án, A14b); P1–P3 chờ chủ dự án cho phép nguồn |
 | [48](48_a15_bank_external_declaration.md) | A15: khai báo trước chấm bộ kiểm tra ngoài thứ hai (phụ lục đổi địa chỉ chi nhánh Techcombank, VIB), hệ đóng băng từ A14; Sửa đổi 1 (08/11) thêm hệ A17 và kiểm bổ sung. | Khai báo; đã chấm (49) |
 | [49](49_a15_bank_external_results.md) | A15: kết quả trên 331 dòng, 194 phường, nhiều tỉnh; đáp án người kiểm 152/152 đúng. | Không phân biệt được với Data 07, mọi hệ `UNDERPOWERED`; LEN-SHARE có chuyển giao (bác H-A15-1); GEOM 43/43; VOTE-AXIS+B1 111/101/10 (độ phủ 0,335); DEFAULT-MAIN 0,351 cho thấy Data 07 lệch phân bố |
-| [17r](17r_agent_prompt_research_t2_layers.md) | Prompt cho agent research các lớp bằng chứng T2 mới→cũ. | Đã dùng cho báo cáo 50 |
+| [17r](prompts/17r_agent_prompt_research_t2_layers.md) | Prompt cho agent research các lớp bằng chứng T2 mới→cũ. | Đã dùng cho báo cáo 50 |
 | [50](50_research_t2_new_to_old_layers.md) | Research (agent): lớp bằng chứng và 5 phương án kết hợp M1–M8. | PA1–PA5; được đánh giá ở 51 |
 | [51](51_t2_new_to_old_model_proposal.md) | Đánh giá báo cáo 50 và đề xuất kiến trúc T2-REV-POS (khối bằng chứng + vị trí + từ chối). | Đề xuất; lớp chẵn/lẻ bị bác ở 52 |
 | [52](52_a16_parity_side_results.md) | A16: lớp chẵn/lẻ → bên đường (P2), tên đơn vị cũ trong chuỗi (B1), đếm GADM 7a. | P2 kết quả âm; B1 +14/14 TB729 (người kiểm 14/14) |
@@ -116,17 +116,26 @@ Mỗi báo cáo gói có bản review độc lập tương ứng trong [reviews/
 | [65](65_a24_final_reserve_declaration.md) | A24: khai báo trước kiểm tra cuối T2 mới → cũ trên toàn bộ 74 trang dự trữ (46 V + 28 S = 972 dòng thô); hệ chính trên đa giác v6. | Đã chép 74 trang, đóng băng tham số, xuất gói kiểm mù; Sửa đổi 1 (mục 7: tập 1 phường, xử lý dòng SAI) duyệt trước kiểm mù; kiểm mù 600/600 đúng (xác nhận sơ bộ); kết quả ở [66](66_a24_final_reserve_results.md) |
 | [66](66_a24_final_reserve_results.md) | A24: chấm một lần trên 875 dòng / 533 cụm của 74 trang dự trữ (run `t2_a24_final_reserve_20261110_v2`; `_v1` có CI của C2 vượt 1, đã sửa). | Đạt C1–C5: PRIMARY 292/264/28, độ chính xác 0,904 [0,869; 0,936]; tập ≥ 2 phường 175/181 = 0,967 [0,938; 0,990]; độ phủ thông tin 0,569; so REF-A18 +128 dòng có thông tin (p < 0,0001), +48 đúng, +4 lỗi; cùng nguồn với A19, quần thể đô thị; A24 thành tập phát triển |
 | [67](67_t2_technique_review_vietnamese_fit.md) | Rà soát kỹ thuật T2 hai chiều, độ phù hợp tiếng Việt và quy định (một phiên, chỉ đọc); đề xuất P-NEW-1…6. | Tài liệu tham khảo; một số số không có nguồn, xem đối chiếu ở [69](69_t2_next_round_plan.md) |
-| [67b](67b_t2_technique_review_vietnamese_fit_independent.md) | Rà soát độc lập cùng chủ đề (prompt [67p](67p_agent_prompt_t2_technique_review.md)); đề xuất N1…N9. | Tài liệu tham khảo cho kế hoạch [69](69_t2_next_round_plan.md) |
-| [68p](68p_handoff_prompt_next_session.md) | Prompt bàn giao phiên cũ. | Đã được thay bằng prompt điều phối ngày 12/11/2026 |
+| [67b](67b_t2_technique_review_vietnamese_fit_independent.md) | Rà soát độc lập cùng chủ đề (prompt [67p](prompts/67p_agent_prompt_t2_technique_review.md)); đề xuất N1…N9. | Tài liệu tham khảo cho kế hoạch [69](69_t2_next_round_plan.md) |
+| [68p](prompts/68p_handoff_prompt_next_session.md) | Prompt bàn giao phiên cũ. | Đã được thay bằng prompt điều phối ngày 12/11/2026 |
 | [69](69_t2_next_round_plan.md) | Kế hoạch vòng sau cho T2 mới → cũ: đối chiếu 67/67b (kiểm số với báo cáo gốc), gói B0–B5, cổng đếm, tiêu chí khai báo trước, tập phát triển gộp 1.930 dòng, tập kiểm tra ngoài mới C1. | B0, B1 duyệt (quyết định 20); cả bốn đề xuất sau A24 duyệt 15/11 (quyết định 21); Phụ lục A: hướng N10 (cặp đã kiểm làm điểm neo), cả hai cổng trượt ([72](72_a24_row_diagnosis.md)) |
-| [70](70_b0_dev_pooled_v2.md) | B0: dump A24 (v6, v4), kiểm tái lập, tập phát triển gộp 4 bộ, ba thước đo bổ sung (prompt [70p](70p_agent_prompt_b0_b1_sol.md), Codex, lần chạy 4–5). | Tái lập khớp hoàn toàn báo cáo 66 (0 dòng lệch); tập gộp 1.930 dòng / 795 cụm; trên câu đơn A24, hệ đúng mà DEFAULT-MAIN sai 157/292; tầng không đường độ phủ 37/240 |
+| [70](70_b0_dev_pooled_v2.md) | B0: dump A24 (v6, v4), kiểm tái lập, tập phát triển gộp 4 bộ, ba thước đo bổ sung (prompt [70p](prompts/70p_agent_prompt_b0_b1_sol.md), Codex, lần chạy 4–5). | Tái lập khớp hoàn toàn báo cáo 66 (0 dòng lệch); tập gộp 1.930 dòng / 795 cụm; trên câu đơn A24, hệ đúng mà DEFAULT-MAIN sai 157/292; tầng không đường độ phủ 37/240 |
 | [71](71_b1_lane_anchor_gate.md) | B1: cổng đếm không nhãn mốc ngõ/hẻm (Điều 7 TT 08/2024/TT-BXD). | `GATE_PASS`: 170 dòng kẹp hai phía; trần cho B3 97 dòng cùng đa giác cũ (64 cụm), 75 khi khoảng số ≤ 100, 57 khi ≤ 50 |
 | [72](72_a24_row_diagnosis.md) | Chẩn đoán từng dòng A24 (hậu nghiệm), A19 cùng định nghĩa; cổng N10a, N10b. | 377/875 dòng không thông tin: không tên đường 203, thiếu đa giác cũ 50, không hình học 38, đường ngoài phường mới 39, khác 47; N10a 16 dòng, N10b 29 dòng, cả hai < 30: `GATE_FAIL` |
-| [73p](73p_brief_n1_calibrated_risk.md) | Đề bài nghiên cứu kép thiết kế N1 (điểm rủi ro hiệu chỉnh + tập conformal); báo cáo [73a](73a_n1_design_opus.md) (Opus), [73b](73b_n1_design_gemini.md) (Gemini), phản biện [73c](73c_critique_opus_on_gemini.md). | Tổng hợp ở [73](73_n1_design_synthesis.md), phản biện ngược [73d](73d_critique_gemini_on_opus.md): hai phiên hội tụ, so PRIMARY+S1 dự báo +8 đến +9 câu đúng (xác suất đạt +15 khoảng 20–25%); chỉ chạy cổng G1–G6 trước |
-| [74](74_c1_rural_external_declaration.md) | Khai báo trước giai đoạn 0 (nháp) tập kiểm tra ngoài mới C1 có địa chỉ nông thôn: thông báo trụ sở xã và phụ lục ngân hàng chưa dùng. | Duyệt 15/11 (quyết định 22); dò nguồn ở [74a](74a_c1_source_scouting.md) (prompt [74p](74p_agent_prompt_c1_scouting.md)): thông báo trụ sở xã không có cột địa chỉ cũ; chỉ Vietcombank đạt (khoảng 448 dòng thô) |
-| [75](75_b3_lane_bracket_declaration.md) | B3: khai báo trước mốc ngõ/hẻm và luật kẹp giữa (prompt [75p](75p_agent_prompt_b3.md)); mục 8 Sửa đổi 1 ghi 4 lệch đặc tả trước chấm. | Kết quả ở [76](76_b3_lane_bracket_results.md) |
+| [73p](prompts/73p_brief_n1_calibrated_risk.md) | Đề bài nghiên cứu kép thiết kế N1 (điểm rủi ro hiệu chỉnh + tập conformal); báo cáo [73a](73a_n1_design_opus.md) (Opus), [73b](73b_n1_design_gemini.md) (Gemini), phản biện [73c](73c_critique_opus_on_gemini.md). | Tổng hợp ở [73](73_n1_design_synthesis.md), phản biện ngược [73d](73d_critique_gemini_on_opus.md): hai phiên hội tụ, so PRIMARY+S1 dự báo +8 đến +9 câu đúng (xác suất đạt +15 khoảng 20–25%); chỉ chạy cổng G1–G6 trước |
+| [74](74_c1_rural_external_declaration.md) | Khai báo trước giai đoạn 0 (nháp) tập kiểm tra ngoài mới C1 có địa chỉ nông thôn: thông báo trụ sở xã và phụ lục ngân hàng chưa dùng. | Duyệt 15/11 (quyết định 22); dò nguồn ở [74a](74a_c1_source_scouting.md) (prompt [74p](prompts/74p_agent_prompt_c1_scouting.md)): thông báo trụ sở xã không có cột địa chỉ cũ; chỉ Vietcombank đạt (khoảng 448 dòng thô) |
+| [75](75_b3_lane_bracket_declaration.md) | B3: khai báo trước mốc ngõ/hẻm và luật kẹp giữa (prompt [75p](prompts/75p_agent_prompt_b3.md)); mục 8 Sửa đổi 1 ghi 4 lệch đặc tả trước chấm. | Kết quả ở [76](76_b3_lane_bracket_results.md) |
 | [76](76_b3_lane_bracket_results.md) | B3: chấm trên tập phát triển gộp 1.930 dòng. | `NEGATIVE`: 67 câu mới, 56 đúng (0,836 [0,747; 0,921] < 0,90); B3+S1 so PRIMARY+S1 +53 đúng / +11 lỗi; 11/11 lỗi từ cặp hai mốc ngõ (hậu nghiệm); không vào hệ cho C1 |
-| [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
+| [77](77_n1_gates.md) | Cổng khả thi N1 G1–G6 (prompt [77p](prompts/77p_agent_prompt_n1_gates.md)). | G1, G2, G4, G5, G6 qua; **G3 trượt** (top-1 trong tập PRIMARY: 2/6, 5/15, 12/20): bỏ nhánh câu đơn mới, chỉ còn nhánh tập + hiệu chỉnh |
+| [74q](prompts/74q_agent_prompt_c1_vcb_transcription.md) | Prompt chép bản đọc ảnh phụ lục Vietcombank cho C1. | Đã chép 670 dòng thô; số đếm ở [78](78_c1_vcb_label_free.md) |
+| [78](78_c1_vcb_label_free.md) | C1 Vietcombank: đếm không nhãn bước (1) của [74 mục 9](74_c1_rural_external_declaration.md) (prompt [78p](prompts/78p_agent_prompt_c1_answers_goldcheck.md)). | 670 dòng thô, 659 khớp bảng, bộ chính tối đa 657; tầng xã 197/657 = 29,98% (< 40%) |
+| [79](79_c1_vcb_external_results.md) | C1 Vietcombank: chấm PRIMARY một lần trên 546 dòng / 408 cụm (prompt [79p](prompts/79p_agent_prompt_c1_score.md)). | C1, C3, C4, C5 PASS; C2 FAIL (tập ≥ 2 chứa đáp án 96/103 = 0,932 [0,880; 0,978]); PRIMARY 187/170/17, độ phủ thông tin 0,551; kiểm mù là xác nhận sơ bộ |
+| [80](80_primary_review_gemini.md) | Rà soát cấu trúc hệ PRIMARY: điểm yếu và hướng cải thiện (phiên Gemini, chỉ đọc tài liệu). | Tài liệu tham khảo; 7 hướng chưa chạy |
+| [81](81_a1_a4_declaration.md) | Khai báo trước gói A1–A4 (A2 khôi phục khớp tên đường, A4 mốc ngõ, A3 quét đường ẩn/POI, A1 hạ cấp câu đơn; prompt [81p](prompts/81p_agent_prompt_a1_a4.md)). | Khai báo trước khi chấm; kết quả ở [82](82_a1_a4_results.md) |
+| [82](82_a1_a4_results.md) | Kết quả gói A1–A4 trên năm bộ phát triển (2.476 dòng). | A2, A4, A3, A1 đều NEGATIVE; PRIMARY-v2 = PRIMARY+S1 (932/853/79); A3 câu đơn mới 57/71; A1 hạ cấp 158, tập trúng 150/158 (< 0,95) |
+| [83](83_sprint4_final_summary_for_slides.md) | Tổng kết Sprint 4 cho slide báo cáo cuối Sprint (so với Sprint 3); thư mục `presentation_v2/` chứa bản trình chiếu. | Tài liệu tổng hợp |
+| [84p](prompts/84p_handoff_t2_next_session.md) | Prompt bàn giao cho phiên T2 kế tiếp. | Tài liệu vận hành |
+| [39](39_track_qa.md) | A3: bộ QA export track, đọc `khac_type`; prompt [17n](prompts/17n_agent_prompt_track_qa.md). | Xong, review của điều phối; chờ export track đầu tiên |
 | [37](37_owner_task_guide_20261102.md) | Hướng dẫn từng bước các việc của chủ dự án (vòng 2, track, thu dữ liệu ngoài). | Tài liệu vận hành |
 
 ### Khác

@@ -1,0 +1,5 @@
+﻿system,subset,rows,clusters,answered,correct,silent_errors,coverage,accepted_accuracy,accepted_ci_low,accepted_ci_high,clusters_with_answers,set_rows,set_hits,set_hit_rate,set_hit_ci_low,set_hit_ci_high,mean_set_size,set1_rows,set1_hits,informative_coverage,informative_coverage_excl_set1,informative_correct_rate,power_flag
+PRIMARY,main,546,408,187,170,17,0.342500,0.909100,0.863868,0.949440,148,103,96,0.932000,0.880000,0.978022,2.282000,11,10,0.551300,0.531100,0.916900,ADEQUATE
+REF-A18,main,546,408,145,128,17,0.265600,0.882800,0.825806,0.933824,119,70,69,0.985700,0.951802,1.000000,2.371000,0,0,0.393800,0.393800,0.916300,UNDERPOWERED
+DEFAULT-MAIN,main,546,408,546,252,294,1.000000,0.461500,0.417696,0.506591,408,0,0,,,,,0,0,1.000000,1.000000,0.461500,ADEQUATE
+PRIMARY+S1,main,546,408,198,180,18,0.362600,0.909100,0.865739,0.948191,157,103,96,0.932000,0.880000,0.978022,2.282000,0,0,0.551300,0.551300,0.916900,ADEQUATE
