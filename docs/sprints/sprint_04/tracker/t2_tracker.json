@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "title": "T2 mới → cũ: theo dõi các gói thử nghiệm",
-  "updated": "2026-11-20",
-  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. Gói S5-S1 có nguồn tại docs/sprints/sprint_05/05_s1_results.md.",
+  "updated": "2026-11-22",
+  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. S5-B1 có ba gold chưa rà soát; các khoảng không phải nhãn đã xác nhận.",
   "datasets": [
     {
       "id": "DATA07",
@@ -1388,6 +1388,23 @@
       ],
       "weakness": "Tập phát triển đã dùng nhiều vòng; GADM có thể lệch mốc. Trượt: C2",
       "cause": "Hợp đủ đa giác thành phần theo X6b; giữ nguyên tham số A24 và cổng chất lượng hình học"
+    },
+    {
+      "id": "S5-B1",
+      "date": "2026-11-22",
+      "report": "S5-17",
+      "source": "docs/sprints/sprint_05/17_b1_results.md",
+      "title": "Sprint 5 B1: crosswalk topo v8 so với v6",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "criteria": [
+        {"id": "B1-C1", "rule": "Câu đơn mới đúng ≥ 0,90", "value": "10–11/18", "verdict": "FAIL", "source": "docs/sprints/sprint_05/17_b1_results.md"},
+        {"id": "B1-C2", "rule": "Tập mới chứa đáp án ≥ 0,95", "value": "18–20/21", "verdict": "UNKNOWN", "source": "docs/sprints/sprint_05/17_b1_results.md"},
+        {"id": "B1-C3", "rule": "Δ thông tin ≥ 15, trải ≥ 5 cụm", "value": "+12; 8 cụm", "verdict": "FAIL", "source": "docs/sprints/sprint_05/17_b1_results.md"},
+        {"id": "B1-C4", "rule": "Lỗi mới sinh ≤ lỗi được sửa", "value": "5 / 0", "verdict": "FAIL", "source": "docs/sprints/sprint_05/17_b1_results.md"}
+      ],
+      "weakness": "Ba câu trả lời S3 mới chưa có gold rà soát; C1 và C2 chỉ có khoảng. C1, C3, C4 trượt cả khi ba dòng đúng.",
+      "cause": "Thử nghiệm trên sáu nguồn phát triển; xử lý phép chiếu được khai báo trước khi đóng băng v8."
     }
   ],
   "failure_buckets": [

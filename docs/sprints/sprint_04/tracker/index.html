@@ -513,13 +513,13 @@
     <div class="header-top">
       <h1 id="page-title">T2 mới → cũ: theo dõi các gói thử nghiệm</h1>
       <span class="updated-badge has-tip" title="Ngày cập nhật của t2_tracker.json (schema v1)">
-        Cập nhật: <span id="updated-date">2026-11-20</span>
+        Cập nhật: <span id="updated-date">2026-11-22</span>
       </span>
     </div>
     <div class="fixed-notice">
       Ghi chú cố định: A15, TB729, A19 nay là tập phát triển; chỉ tập dự trữ là kiểm tra ngoài.
     </div>
-    <p class="header-note">Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. Gói S5-S1 có nguồn tại docs/sprints/sprint_05/05_s1_results.md.</p>
+    <p class="header-note">Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. S5-B1 có ba gold chưa rà soát; các khoảng không phải nhãn đã xác nhận.</p>
     <div class="legend-bar">
       <strong>Quy ước màu:</strong>
       <span class="legend-item"><span class="swatch correct"></span> Đúng (xanh lá)</span>
@@ -586,6 +586,7 @@
 <article class="static-pkg-card" data-pkg-id="A3" data-kind="method"><strong>A3</strong> (2026-11-16, Báo cáo 82) — A3: quét đường ẩn và định vị POI/toà nhà OSM [NEGATIVE] | Điểm yếu: Đơn mới 57/71 (dưới 0,90 ở mọi bộ); thêm 14 lỗi; tập mới trúng 49/53; Δ thông tin +124 ở 103 cụm | Nguyên nhân: dữ liệu: định vị POI/toà nhà OSM thưa, lỗi dồn ở đô thị</article>
 <article class="static-pkg-card" data-pkg-id="A1" data-kind="method"><strong>A1</strong> (2026-11-17, Báo cáo 82) — A1: hạ cấp câu đơn rủi ro bằng logit có hiệu chỉnh (đơn → tập) [NEGATIVE] | Điểm yếu: Hạ cấp 158 câu đơn, tập trúng 150/158 = 0,949 (&lt; 0,95, C3 trượt); C5 trượt (ECE đã trừ bias 0,0322 &gt; M0 0,0280); hạ cấp nhầm 126 câu đơn đúng; lỗi đơn 79 → 47 | Nguyên nhân: đánh giá: hiệu chỉnh không đủ chính xác để đổi lấy mất câu đơn đúng</article>
 <article class="static-pkg-card" data-pkg-id="S5-S1" data-kind="method"><strong>S5-S1</strong> (2026-11-20, Báo cáo S5-05) — Sprint 5 S1: v7 từ nghị quyết nhập toàn bộ, thay khớp tên v6 [NEGATIVE] | Điểm yếu: Tập phát triển đã dùng nhiều vòng; GADM có thể lệch mốc. Trượt: C2 | Nguyên nhân: Hợp đủ đa giác thành phần theo X6b; giữ nguyên tham số A24 và cổng chất lượng hình học</article>
+<article class="static-pkg-card" data-pkg-id="S5-B1" data-kind="method"><strong>S5-B1</strong> (2026-11-22, Báo cáo S5-17) — Sprint 5 B1: crosswalk topo v8 so với v6 [NEGATIVE] | Điểm yếu: Ba câu trả lời S3 mới chưa có gold rà soát; C1 và C2 chỉ có khoảng. C1, C3, C4 trượt cả khi ba dòng đúng. | Nguyên nhân: Thử nghiệm trên sáu nguồn phát triển; xử lý phép chiếu được khai báo trước khi đóng băng v8.</article>
     </div>
   </section>
 
@@ -684,8 +685,8 @@
 {
   "schema_version": 1,
   "title": "T2 mới → cũ: theo dõi các gói thử nghiệm",
-  "updated": "2026-11-20",
-  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/sprint_04/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. Gói S5-S1 có nguồn tại docs/sprints/sprint_05/05_s1_results.md.",
+  "updated": "2026-11-22",
+  "note": "Chỉ số đếm, tỷ lệ và mã gói. Không chứa địa chỉ (repo PUBLIC). Mỗi số có trường source trỏ về báo cáo trong docs/sprints/. Số đơn: answered / correct / errors. info_coverage = (đơn + tập) / số dòng. S5-B1 có ba gold chưa rà soát; các khoảng không phải nhãn đã xác nhận.",
   "datasets": [
     {
       "id": "DATA07",
@@ -2071,6 +2072,47 @@
       ],
       "weakness": "Tập phát triển đã dùng nhiều vòng; GADM có thể lệch mốc. Trượt: C2",
       "cause": "Hợp đủ đa giác thành phần theo X6b; giữ nguyên tham số A24 và cổng chất lượng hình học"
+    },
+    {
+      "id": "S5-B1",
+      "date": "2026-11-22",
+      "report": "S5-17",
+      "source": "docs/sprints/sprint_05/17_b1_results.md",
+      "title": "Sprint 5 B1: crosswalk topo v8 so với v6",
+      "kind": "method",
+      "verdict": "NEGATIVE",
+      "criteria": [
+        {
+          "id": "B1-C1",
+          "rule": "Câu đơn mới đúng ≥ 0,90",
+          "value": "10–11/18",
+          "verdict": "FAIL",
+          "source": "docs/sprints/sprint_05/17_b1_results.md"
+        },
+        {
+          "id": "B1-C2",
+          "rule": "Tập mới chứa đáp án ≥ 0,95",
+          "value": "18–20/21",
+          "verdict": "UNKNOWN",
+          "source": "docs/sprints/sprint_05/17_b1_results.md"
+        },
+        {
+          "id": "B1-C3",
+          "rule": "Δ thông tin ≥ 15, trải ≥ 5 cụm",
+          "value": "+12; 8 cụm",
+          "verdict": "FAIL",
+          "source": "docs/sprints/sprint_05/17_b1_results.md"
+        },
+        {
+          "id": "B1-C4",
+          "rule": "Lỗi mới sinh ≤ lỗi được sửa",
+          "value": "5 / 0",
+          "verdict": "FAIL",
+          "source": "docs/sprints/sprint_05/17_b1_results.md"
+        }
+      ],
+      "weakness": "Ba câu trả lời S3 mới chưa có gold rà soát; C1 và C2 chỉ có khoảng. C1, C3, C4 trượt cả khi ba dòng đúng.",
+      "cause": "Thử nghiệm trên sáu nguồn phát triển; xử lý phép chiếu được khai báo trước khi đóng băng v8."
     }
   ],
   "failure_buckets": [

@@ -20,3 +20,8 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [10a](10a_research_boundaries.md), [10b](10b_research_rural.md), [10c](10c_research_calibration.md), [10d](10d_research_parsing_t1_t3.md) | Research: ranh giới cũ; nông thôn; tập trả lời có đảm bảo; T0/T1/T3 và nhãn |
 | [11_research_existing_tools.md](11_research_existing_tools.md) | Khảo sát công cụ chuyển đổi địa chỉ hiện có (VNPost, VietMap, TrackAsia, thư viện mã nguồn mở) |
 | [12_a3_geometry_speedup.md](12_a3_geometry_speedup.md) | A3 tăng tốc hình học: tương đương 2.476/2.476 dòng, nhanh khoảng 1,6–1,9 lần |
+| [13_a1_honest_evaluation.md](13_a1_honest_evaluation.md) | A1: theo nguồn, không kém hơn, meta-analysis (gộp câu đơn 0,905, tập 0,952), công suất |
+| [14_a2_declaration.md](14_a2_declaration.md) | Khai báo A2: tập trả lời có đảm bảo theo tầng bằng chứng, LOSO |
+| [15_a2_results.md](15_a2_results.md) | A2: NEGATIVE (độ phủ −0,049 > 0,03); câu đơn 0,911, tập 0,960, lỗi 104 → 83 |
+| [16_b1_declaration.md](16_b1_declaration.md) | Khai báo B1: crosswalk topo với đa giác 3.321 xã mới (cắt, loại lệch mốc, bù phần thiếu) |
+| [17_b1_results.md](17_b1_results.md) | B1: NEGATIVE (câu đơn mới ≤ 11/18, +12 thông tin, 5 lỗi mới / 0 sửa) |

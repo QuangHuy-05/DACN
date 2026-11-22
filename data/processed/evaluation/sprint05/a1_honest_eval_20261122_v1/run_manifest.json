@@ -1,0 +1,25 @@
+{
+  "stage": "partial",
+  "created_utc": "2026-11-22T12:21:59.160511+00:00",
+  "input_sha256": {
+    "data/interim/sprint05/s1/development_v7/metrics.json": "af8d2f3be74544d96e0711bb3de6ea847fbd4d64eda4f748a93aa09450f3f370",
+    "data/interim/sprint05/s1/development_v7/scored_rows.json": "64bf7e1d004c35c70b36770f0a2a08d5e150e5751f62e9824e31467ec6484e0f",
+    "data/processed/evaluation/sprint04/t2_a24_final_reserve_20261110_v2/tables/a24_main.csv": "057f032294bb9bf335dae24f122c57834f20bb92f528805e54b38f6e86e38407",
+    "data/processed/evaluation/sprint04/t2_a24_final_reserve_20261110_v2/run_manifest.json": "bd82de1b8e044c48a731b570a7af3e7f85244dcdd31974af9d2243751862b0a0",
+    "data/processed/evaluation/sprint04/t2_c1_vcb_external_20261116_v1/tables/c1_main.csv": "1f6a484ff1402dcd894a14086b7303afc11506cb4b3bac34137bd2da289c499d",
+    "data/processed/evaluation/sprint04/t2_c1_vcb_external_20261116_v1/run_manifest.json": "fe635d4150647d36b307e7af4eb1de1a9288a2e8ae4b08d4d1748fb096d3b69c",
+    "data/processed/evaluation/sprint05/t2_s3_bank_external_20261121_v1/tables/s3_subsets.csv": "27540e68ba2ba795cc96b7dd5298748bf8c3ad40d9f615fc96e03127820586ab",
+    "data/processed/evaluation/sprint05/t2_s3_bank_external_20261121_v1/run_manifest.json": "81033a6c84a4de24844050080c87a829d929518cee778d41f8b4aef3f84755cd",
+    "data/processed/evaluation/sprint04/t2_a24_final_reserve_20261110_v2/tables/a24_subsets.csv": "a51a4aeedcc80b33fb9c9ac1574d3c2b3460e6572b2cdcbefa2fad5bd80ecfb3"
+  },
+  "code_sha256": {
+    "scripts/123_eval_honest.py": "45e9772f40b3f1965f2c648855881e7cc1aa8c128cd2f1c2db787484faf86809",
+    "src/evaluation/s5_meta.py": "5179075c20b85f55af1de98a5e3225084dbb5ab1b5e90e9e1c4db3d71d586177"
+  },
+  "output_sha256": {
+    "metrics.json": "172b2f61865feb21c404cc0e279a647ddb92c4d11b01a67aa9de7f999da657dd",
+    "tables/by_source.csv": "e6ab20fff57a0fdae99dc1bb00185fc178210858dd9d321695675b3c725e7bab"
+  },
+  "no_rescoring": true,
+  "noninferiority": "post hoc one-sided Wilson; exploratory only"
+}
