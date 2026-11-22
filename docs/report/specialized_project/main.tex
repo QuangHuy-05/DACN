@@ -1,0 +1,69 @@
+% =====================================================================
+%  BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH -- BẢN NHÁP
+%  Chuẩn hóa và phân giải địa chỉ tiếng Việt qua ranh giới thời gian hành chính
+%  Biên dịch (Windows, chạy trong PowerShell): latexmk -pdf -outdir=build main.tex
+% =====================================================================
+\documentclass[vietnamese,final]{hcmut-thesis}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage[nameinlink]{cleveref}   % dùng \Cref{} thay cho \ref{}
+
+% ---------------------------------------------------------------------
+%  Thông tin báo cáo
+% ---------------------------------------------------------------------
+\reporttype{Đồ án chuyên ngành}
+\title{Chuẩn hóa và phân giải địa chỉ tiếng Việt qua ranh giới thời gian hành chính}
+\stumajor{Khoa học Máy tính}
+\reporttime{tháng 12/2026}
+
+\supervisor{
+  TS.~Quản Thành Thơ
+}
+\stuname{
+  \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
+    Nguyễn Quang Tùng & -- 2313817 \\
+    Nguyễn Quang Huy & -- 2311202 \\
+  \end{tabular}
+}
+
+% Lệnh tự định nghĩa
+\newcommand*{\sysname}[1]{\textsc{#1}}
+
+\begin{document}
+\coverpage%
+
+\frontmatter%
+\include{chapters/front/declaration}
+\include{chapters/front/acknowledgements}
+\include{chapters/front/abstract}
+\include{chapters/front/workload}
+
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+\mainmatter%
+\counterwithin{equation}{chapter}
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+
+\include{chapters/main/01-introduction}
+\include{chapters/main/02-background}
+\include{chapters/main/03-methodology}
+\include{chapters/main/04-implementation}
+\include{chapters/main/05-evaluation}
+\include{chapters/main/06-conclusion}
+
+\bibliographystyle{plain}
+\bibliography{refs/references,refs/ch2,refs/ch3,refs/ch4,refs/ch5}
+
+\appendix
+\include{chapters/back/appendix-a}
+\include{chapters/back/appendix-b}
+
+\end{document}

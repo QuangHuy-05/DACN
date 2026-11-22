@@ -1,0 +1,333 @@
+\chapter{Cơ sở lý thuyết và các nghiên cứu liên quan}
+\label{chap:background}
+
+\begin{quote}\itshape
+Chương này trình bày bối cảnh hành chính của đồ án (đợt cải cách năm 2025 và cấu trúc bất đối xứng của ánh xạ giữa hai hệ đơn vị), các khái niệm nền, rồi khảo sát năm nhánh nghiên cứu liên quan: phân tích địa chỉ, gazetteer thời gian và crosswalk ranh giới, liên kết bản ghi theo thời gian cùng so khớp địa chỉ, dự đoán có chọn lọc và conformal, và đánh giá ngoài. Phần cuối nêu các khoảng trống mà đồ án nhắm tới. Phần lớn tài liệu quốc tế được nhóm đọc ở mức trang tóm tắt; những chỗ chưa đọc toàn văn được ghi rõ.
+\end{quote}
+
+\section{Cải cách hành chính năm 2025}
+\label{sec:bg-reform}
+
+\subsection{Nội dung cải cách}
+
+Từ ngày 01/07/2025, hệ thống đơn vị hành chính Việt Nam chuyển từ ba cấp (tỉnh, quận/huyện, phường/xã) sang hai cấp (tỉnh, phường/xã). Số tỉnh thành giảm từ 63 xuống 34, cấp quận/huyện không còn, đồng thời nhiều phường, xã được sáp nhập, một số bị tách phần lãnh thổ. % nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.1; AGENTS.md mục 6
+Hệ quả trực tiếp là dữ liệu địa chỉ của Việt Nam trong nhiều năm tới sẽ tồn tại đồng thời ở hai hệ quy chiếu: địa chỉ viết theo đơn vị trước cải cách (gọi là hệ cũ), địa chỉ viết theo đơn vị sau cải cách (hệ mới), và các chuỗi trộn lẫn cả hai (địa chỉ lai). Chuỗi lai thường xuất hiện khi người dùng chỉ cập nhật một phần, ví dụ ghi tên phường mới nhưng vẫn giữ tên quận cũ.
+
+Điều kiện nghiên cứu ở đây khác với phần lớn tài liệu gazetteer lịch sử. Mốc thay đổi được quy định bằng văn bản pháp quy với ngày hiệu lực xác định và bảng chuyển đổi chính thức, nên không phải ước đoán thời điểm một địa danh bắt đầu hay ngừng được dùng. % nguồn: đề cương mục 2.3
+Đồ án khai thác đúng đặc điểm này: ranh giới thời gian là một điểm gián đoạn đã biết, và vấn đề còn lại nằm ở cấu trúc ánh xạ giữa hai hệ.
+
+\subsection{Bảng nguồn và đồ thị ánh xạ}
+
+Nguồn chuẩn về quan hệ đơn vị cũ và mới trong đồ án là bảng sáp nhập phường/xã công khai, gồm 10.602 dòng. % nguồn: data/reference/administrative_units/vietnam-sap-nhap-phuong-xa.csv (đọc bằng pandas, dtype=str: shape 10602 x 9)
+Mỗi dòng là một cạnh đầy đủ ``tỉnh cũ, quận/huyện cũ, phường/xã cũ $\rightarrow$ tỉnh mới, phường/xã mới''. Việc khoá đơn vị cũ luôn gồm cả ba cấp là cần thiết vì tên phường, xã trùng nhau rất phổ biến giữa các huyện và tỉnh. Sau khi loại năm chuyển đổi phi nguyên tử (năm huyện đảo chuyển thành đặc khu, được báo cáo riêng), đồ thị gồm 10.597 cạnh nguyên tử nối 10.035 khoá cũ với 3.316 khoá mới. % nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md, mục 8
+Theo bậc trong đồ thị, mỗi cạnh được phân loại thành bốn quan hệ: $1$-$1$ (loại C), $1$-$N$ (loại A), $N$-$1$ (loại B) và $M$-$N$ (loại M). \Cref{tab:bg-graph} tóm tắt các con số.
+
+\begin{table}[htbp]
+\centering
+\caption{Đồ thị ánh xạ phường/xã cũ và mới (bảng sáp nhập công khai).}
+\label{tab:bg-graph}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Chỉ số & Giá trị \\
+\midrule
+Dòng của bảng nguồn & 10.602 \\
+Cạnh nguyên tử & 10.597 \\
+Khoá đơn vị cũ (tỉnh, quận/huyện, phường/xã) & 10.035 \\
+Khoá đơn vị mới & 3.316 \\
+Cạnh theo quan hệ B / M / C / A & 9.432 / 1.030 / 132 / 3 \\
+Khoá cũ có đúng một đích (giải tất định cũ $\rightarrow$ mới) & 9.564 (95,3\%) \\
+Khoá mới có đúng một nguồn (giải tất định mới $\rightarrow$ cũ) & 135 (4,1\%) \\
+Số phường/xã cũ trung bình trên một khoá mới (tối đa) & 3,20 (15) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md, mục 8 (số dòng 10.602 đếm trực tiếp từ bảng nguồn)
+
+\subsection{Tính bất đối xứng của ánh xạ}
+
+\Cref{tab:bg-graph} cho thấy một tính chất cấu trúc quan trọng: 95,3\% khoá cũ có đúng một đích ở hệ mới, trong khi chỉ 4,1\% khoá mới có đúng một nguồn ở hệ cũ. % nguồn: docs/sprints/sprint_04/14_group1_summary.md, giả thuyết H3 và mục c.1; 09_t2_baseline_results.md, mục 8
+Nguyên nhân là phần lớn cạnh thuộc quan hệ B (nhiều đơn vị cũ nhập vào một đơn vị mới): một phường mới trung bình gộp 3,20 phường cũ, nhiều nhất 15. Quan hệ một đơn vị cũ tách sang nhiều đơn vị mới gần như chỉ xuất hiện ở loại M (1.030 cạnh), còn loại A chỉ có 3 cạnh. Do đó, chiều cũ $\rightarrow$ mới phần lớn là tra bảng, còn chiều mới $\rightarrow$ cũ về bản chất là bài toán chọn một phần tử từ tập ứng viên, và cần thêm bằng chứng (tên đường, số nhà, hình học) để thu hẹp tập ấy. Trần chính xác của một luật chọn đích cố định cho mỗi khoá là 94,7\% ở chiều cũ $\rightarrow$ mới nhưng chỉ 31,3\% ở chiều mới $\rightarrow$ cũ. % nguồn: 09_t2_baseline_results.md, mục 8
+Đây là tính chất của cải cách, không phải độ khó của một mô hình cụ thể, và là lý do đồ án xem chiều mới $\rightarrow$ cũ là bài toán trọng tâm.
+
+\subsection{Bốn tình huống mơ hồ}
+
+Từ cấu trúc trên, đề cương xác định bốn tình huống mơ hồ không gian và thời gian (\Cref{tab:bg-situations}). Tình huống C (địa chỉ lai) là loại ``bẩn'' nhất vì chuỗi không nhất quán nội tại, nên không hệ tra bảng nào xử lý được nếu không nhận ra chuỗi thuộc hệ nào. Tình huống D (trùng danh pháp giữa hai hệ nhưng trỏ tới phạm vi khác nhau) nguy hiểm nhất vì khớp chuỗi cho kết quả sai mà không có dấu hiệu cảnh báo. % nguồn: đề cương mục 1.2
+
+\begin{table}[htbp]
+\centering
+\caption{Bốn tình huống mơ hồ của đề tài.}
+\label{tab:bg-situations}
+\small
+\begin{tabularx}{\textwidth}{@{}cXX@{}}
+\toprule
+Ký hiệu & Tình huống & Nhu cầu thực tế \\
+\midrule
+A & Cũ sang mới: địa chỉ hệ cũ cần ánh xạ sang hệ mới; một đơn vị cũ có thể tách thành nhiều đơn vị mới & Chuyển đổi cơ sở dữ liệu khách hàng \\
+B & Mới về cũ: địa chỉ hệ mới cần tra ngược; một đơn vị mới gộp từ nhiều đơn vị cũ & Tra cứu hồ sơ đất đai, hộ tịch, sổ sách lưu trữ \\
+C & Địa chỉ lai: cập nhật một phần, ví dụ tên phường mới kèm quận cũ & Nhập liệu trong giai đoạn chuyển tiếp \\
+D & Trùng danh pháp: tên đơn vị giống nhau ở hai hệ nhưng phạm vi khác nhau & Khớp chuỗi cho kết quả sai mà không cảnh báo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.2
+
+Một phép đo trên tập cặp ánh xạ gồm 600 mẫu minh họa nguy cơ ở tình huống D: ở chiều mới $\rightarrow$ cũ, nhóm có tên phường trùng giữa hai hệ chiếm 23,5\% số dòng và trong nhóm ấy luật mặc định tạo ra lỗi im lặng ở 63,1\% trường hợp. % nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md, mục 7 (bảng nhóm D); tập cặp là Data 07 do pipeline của đồ án dựng
+Chi tiết phương pháp và thiết lập đo được trình bày ở Chương~\ref{chap:evaluation}.
+
+\section{Các khái niệm nền}
+\label{sec:bg-concepts}
+
+\paragraph{Phân tích địa chỉ (address parsing).} Bài toán gán nhãn chuỗi: tách một chuỗi địa chỉ tự do thành các span có nhãn theo một lược đồ hành chính. Thường được mô hình hoá bằng gán nhãn chuỗi (sequence labeling) hoặc trích span. Lược đồ của đồ án có 11 nhãn: số nhà, tên đường, ngõ/hẻm, toà nhà/căn hộ, phường/xã, quận/huyện (chỉ hệ cũ), tỉnh/thành, mốc định vị, hướng đi, ghi chú và nhãn khác. % nguồn: AGENTS.md mục 6; đề cương mục 3.1
+
+\paragraph{Phân giải địa danh (toponym resolution, geoparsing).} Bước tiếp sau phân tích: ánh xạ địa danh đã tách sang một thực thể duy nhất trong gazetteer, kèm mã đơn vị và toạ độ.
+
+\paragraph{Gazetteer thời gian.} Cơ sở tri thức về địa danh, trong đó mỗi tên gọi, kiểu thực thể, phạm vi không gian và quan hệ đều gắn một khoảng thời gian hiệu lực thay vì chỉ lưu trạng thái hiện hành \cite{gazetteers2025review,chgis_datamodel}. Gazetteer của đồ án ghi hai bản chụp quanh mốc 01/07/2025 cùng các cạnh ánh xạ giữa chúng, chưa phải mô hình khoảng hiệu lực pháp lý đầy đủ. % nguồn: docs/sprints/sprint_04/22_demo_readme.md (giới hạn gazetteer)
+
+\paragraph{Liên kết bản ghi theo thời gian (temporal record linkage).} Bài toán xác định hai bản ghi ở hai thời điểm khác nhau có cùng trỏ tới một thực thể hay không, khi giá trị thuộc tính của thực thể đổi theo thời gian \cite{li2011linking}. Trong đề tài, giai đoạn sau (T3) hỏi hai địa chỉ viết theo hai hệ khác nhau có trỏ tới cùng một địa điểm vật lý hay không.
+
+\paragraph{Lỗi im lặng (silent error).} Hệ thống trả một kết quả có vẻ hợp lệ nhưng sai và không phát tín hiệu cảnh báo nào. Đây là kiểu lỗi nguy hiểm nhất ở tình huống D vì người dùng không có cách nhận biết. Trong báo cáo này, một hệ được xem là an toàn hơn nếu chuyển các ca không chắc thành đầu ra từ chối hoặc đầu ra dạng tập có thể kiểm.
+
+\paragraph{Dự đoán có chọn lọc (selective prediction).} Bộ phân loại được phép từ chối trả lời để đổi lấy rủi ro thấp hơn trên phần được trả lời. Hai đại lượng chính là độ phủ (tỉ lệ mẫu được trả lời) và rủi ro vùng chọn (tỉ lệ sai trong vùng được trả lời); đường risk--coverage là tập các cặp này khi dịch ngưỡng \cite{geifman2017selective,geifman2019selectivenet}. Cách chọn ngưỡng có bảo đảm xác suất (cận nhị thức, \cite{clopper1934use}) được xem lại ở \Cref{sec:bg-conformal}.
+
+\paragraph{Trả lời dạng tập (set-valued prediction).} Thay vì một nhãn, hệ trả về một tập nhỏ ứng viên được cam kết chứa đáp án với xác suất mục tiêu. Với tra ngược mới $\rightarrow$ cũ, một tập hai hoặc ba phường cũ là câu trả lời trung thực hơn một phường được đoán.
+
+\paragraph{Conformal prediction.} Họ phương pháp xây tập dự đoán có bảo đảm phủ biên dựa trên một điểm không phù hợp (nonconformity score) được tính trên tập hiệu chuẩn, miễn là dữ liệu hiệu chuẩn và dữ liệu mới có thể hoán đổi được \cite{vovk2005algorithmic,angelopoulos2021gentle}. Tính hợp lệ chỉ đòi hỏi điểm số được cố định trước khi nhìn dữ liệu hiệu chuẩn, nên có thể dùng điểm số do luật tất định tạo ra thay vì mô hình học. % nguồn: docs/sprints/sprint_05/10c_research_calibration.md, mục 1
+
+\section{Phân tích và phân giải địa chỉ}
+\label{sec:bg-parsing}
+
+\subsection{Các hướng tiếp cận hiện có}
+
+\Cref{tab:bg-parsing} tổng hợp các công trình phân tích địa chỉ liên quan, kèm hạn chế khi áp vào bối cảnh Việt Nam.
+
+\begin{table}[htbp]
+\centering
+\caption{Các công trình phân tích và phân giải địa chỉ liên quan.}
+\label{tab:bg-parsing}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.9cm}p{3.1cm}X@{}}
+\toprule
+Công trình & Kiến trúc, ngôn ngữ & Hạn chế với bối cảnh Việt Nam \\
+\midrule
+libpostal \cite{libpostal} & CRF và perceptron trung bình; đa quốc gia & Cần tiền/hậu xử lý nặng; không phát triển được parser mới từ tài liệu; chưa thử trên địa chỉ Việt \\
+Deepparse \cite{beauchemin2023deepparse} & BiLSTM tagger; huấn luyện cho hàng chục nước & Việt Nam không nằm trong danh sách huấn luyện; lược đồ 8 nhãn không có cấp phường/xã \\
+Yassine và cộng sự \cite{yassine2021zeroshot} & LSTM, attention, domain adversarial; chuyển giao zero-shot & Địa chỉ thiếu trường làm hiệu năng tụt nhiều; bảng theo nước chưa lấy được \\
+Yin, Li, Goldberg \cite{yin2023chatgpt} & BiLSTM-CRF, transformer, GPT-3 few-shot; địa chỉ Mỹ & GPT-3 few-shot thấp hơn mô hình huấn luyện; chưa có số trên tiếng Việt \\
+So sánh mô hình tiền huấn luyện cho tiếng Thổ \cite{turkish2023address} & BERT, DistilBERT, ELECTRA, RoBERTa & Mô hình đơn ngữ nhỉnh hơn đa ngữ; tiền lệ cho ngôn ngữ ít tài nguyên \\
+GTBERT-Pointer \cite{gtbert2025pointer} & BERT, gazetteer adapter, type adapter, global pointer; tiếng Trung & Cập nhật động chỉ ghi đè gazetteer, không phiên bản hoá; không phân biệt được hệ quy chiếu \\
+CHTopoNER \cite{chtoponer2023} & NER kết hợp máy trạng thái hữu hạn; tiếng Trung & Dùng ràng buộc cây hành chính, nhưng không có chiều thời gian \\
+Hu và cộng sự (IJGIS 2026; GeoExT 2025) & LLM 7B tinh chỉnh kèm geocoder; LLM với RAG; tiếng Anh & Bộ dữ liệu lịch sử WOTR là ngoại lệ phương pháp không thắng; xếp hạng ứng viên chỉ dùng độ tương đồng chuỗi và dân số \\
+Masis và O'Connor \cite{masis2025geoparser} & Geoparser kết hợp bộ suy luận LLM; tiếng Anh & Tự nêu hạn chế một tập dữ liệu, một ngôn ngữ \\
+Tarannum và cộng sự \cite{tarannum2026llm} & LLM theo prompt, lược đồ 17 trường, có bước kiểm tra & Báo độ chính xác ``cao'' nhưng không nêu mô hình, ngôn ngữ hay số \\
+vietnamadminunits \cite{vietnamadminunits} & Luật, tra bảng; tiếng Việt & Chỉ hỗ trợ chiều cũ $\rightarrow$ mới; đơn vị cũ tách nhiều đơn vị mới được giải bằng cờ mặc định; không có benchmark \\
+vnaddress \cite{vnaddress2022} & Sửa chính tả, sắp lại thứ tự, thêm tiền tố & Không có số đo; không nhắc cải cách 2025 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 2.2; docs/sprints/sprint_05/10d_research_parsing_t1_t3.md, mục 1a. Các mục chỉ đọc qua trang tóm tắt hoặc model card, chưa đọc toàn văn.
+
+Có ba nhận xét. Thứ nhất, các công trình phân tích địa chỉ đều được xây cho hệ hành chính ổn định; chưa công trình nào có khái niệm thời gian ở tầng mô hình, nghĩa là mô hình không biết chuỗi đang dùng hệ cũ hay mới. Thứ hai, hướng ổn định nhất trong các tài liệu là bộ mã hoá đơn ngữ kết hợp ràng buộc từ cây hành chính (CHTopoNER với máy trạng thái, mô hình chuẩn hoá có giải mã bị ràng buộc theo tỉnh \cite{qox2025vnaddress}, bộ mã hoá tiếng Thổ \cite{turkish2023address}). Thứ ba, về LLM cho tác vụ parsing đơn lẻ, đề cương dẫn lại hai công trình cho thấy tinh chỉnh toàn tham số mô hình 7 tỉ tham số có chi phí cao, còn prompting với GPT-3 vẫn thua mô hình nền BERT; đây là căn cứ chọn bộ mã hoá cho tầng phân tích. % nguồn: đề cương mục 2.2, trang 3--4. Đây là nhận định lấy lại từ đề cương, chưa kiểm lại toàn văn công trình gốc
+Trong phạm vi khảo sát của nhóm, không tìm thấy công trình đã công bố đánh giá LLM tổng quát cho tách địa chỉ tiếng Việt. % nguồn: 10d_research_parsing_t1_t3.md, mục 1a (kết luận)
+
+\subsection{Địa chỉ tiếng Việt}
+
+Về tiếng Việt, khảo sát tài liệu không tìm thấy công trình học thuật nào về phân tích hoặc chuẩn hoá địa chỉ; các công trình chuẩn hoá văn bản tiếng Việt hiện có (ViLexNorm, ViSoLex) nhắm vào từ vựng mạng xã hội. % nguồn: đề cương mục 2.5, G1
+Các công cụ cộng đồng gần nhất là bộ chuyển đổi cũ $\rightarrow$ mới \cite{undertheseanlp2025address} và mô hình chuẩn hoá ký tự cho địa chỉ 34 tỉnh \cite{qox2025vnaddress}; cả hai đều tập trung vào chiều cũ $\rightarrow$ mới, chọn đích mặc định khi đơn vị cũ bị tách, không dùng tên đường hay số nhà, và không công bố số đo trên bộ dữ liệu có chú thích. % nguồn: docs/sprints/sprint_04/43_research_t2_new_to_old.md, mục 1 (S11); 10d, mục 1a. Mô hình qox chỉ nêu ``coverage 79,3\%'', không có F1
+Một mô hình thẻ BIO tinh chỉnh từ PhoBERT trên Hugging Face có mức tin cậy thấp (dữ liệu không rõ nguồn, số liệu mâu thuẫn) và nhóm không dùng làm đối chứng. % nguồn: 10d, mục 1a
+
+Điều này cho thấy hai đặc điểm của đề tài: chưa có benchmark công khai để so sánh, và chưa có baseline đã công bố cho riêng tiếng Việt. Vì vậy phải tự xây dữ liệu có chú thích và các hệ cơ sở (luật, CRF, Deepparse, PhoBERT-CRF). Khi dùng Deepparse không tinh chỉnh trên địa chỉ tiếng Việt, F1 đo được chỉ khoảng 0,305, so với 0,984 của PhoBERT-CRF được huấn luyện trên dữ liệu của đồ án. % nguồn: 10d, đầu tệp (số nội bộ: Deepparse zero-shot 0,305; PhoBERT-CRF 0,9843, test T0 100 mẫu/446 span — docs/sprints/sprint_03/49); AGENTS.md mục 9
+Phép so sánh này chỉ mang tính chỉ báo vì tập kiểm tra T0 chỉ có 100 mẫu (446 span).
+
+\section{Gazetteer thời gian, ranh giới lịch sử và crosswalk}
+\label{sec:bg-gazetteer}
+
+\subsection{Gazetteer có chiều thời gian}
+
+Các khảo sát về gazetteer số nêu yêu cầu ghi nhận thời gian trong mọi thành phần: tên, kiểu, phạm vi không gian, quan hệ và thuộc tính đều gắn khoảng hiệu lực, kèm nhãn hiện hành, đã cũ hoặc dự kiến \cite{gazetteers2025review}. % nguồn: đề cương mục 2.3; 10d, mục 1b
+Khó khăn cốt lõi ở nghiên cứu lịch sử là xác định thời điểm một địa danh bắt đầu hay ngừng được gọi bằng một tên. Ví dụ, CHGIS ghi mỗi lần đổi tên hay đổi ranh giới thành một thể hiện lịch sử riêng với ngày bắt đầu và kết thúc \cite{chgis_datamodel}. Gazetteer thời gian châu Âu phân biệt năm loại thay đổi (lập mới, sáp nhập, tách, đổi tên, đổi quan hệ cha-con) và dùng ``change bridge'' để nối các thể hiện \cite{bernard2024temporal}. % nguồn: 10d, mục 1b (chỉ đọc qua tóm tắt; tên bài chưa đối chiếu)
+Cách chia này tương ứng với phân loại chuyển đổi nguyên tử và phi nguyên tử trong gazetteer của đồ án. Với địa chỉ lịch sử, Cura và cộng sự chấm điểm ứng viên bằng khớp chuỗi mờ, khớp thời gian mờ, mức chi tiết và độ chính xác vị trí \cite{cura2017historical}; một công trình khác đặt geocoding lịch sử như bài toán liên kết thực thể tới toponym và dùng cây cấp hành chính để khử nhập nhằng \cite{geocoding2024srw}.
+
+Bối cảnh Việt Nam không có khó khăn xác định mốc, nhưng có khó khăn khác: các nhánh trên cung cấp mô hình dữ liệu mà không cung cấp phương pháp học máy; khoảng cách thời gian được dùng như một đại lượng liên tục thay vì chuỗi cải cách rời rạc. % nguồn: đề cương mục 2.3; 10d, mục 1c (kết luận)
+Về hai hệ địa chỉ cùng tồn tại, kinh nghiệm của Hàn Quốc (địa chỉ theo lô đất và theo tên đường dùng song song) cho thấy chuyển đổi một-một không bảo đảm, giống ca địa chỉ lai và ánh xạ không đầy đủ ở đồ án; nguồn đọc được không mô tả thuật toán chi tiết. % nguồn: 10d, mục 1b. Chưa tìm được công trình về chuẩn hoá địa chỉ sau cải cách Pháp 2015 hay Indonesia; kết luận ``không có'' chỉ từ một lượt tìm
+
+\subsection{Crosswalk giữa hai phiên bản ranh giới}
+
+Trong địa lý dân số, ánh xạ giữa hai phiên bản ranh giới hành chính được gọi là crosswalk. Cách chuẩn không phải ánh xạ một đáp án mà là ánh xạ có trọng số: mỗi cặp (đơn vị cũ, đơn vị mới) mang một trọng số suy ra từ đặc trưng ở mức nhỏ hơn \cite{nhgis_crosswalks,ferrara2024crosswalk}. % nguồn: docs/sprints/sprint_04/43_research_t2_new_to_old.md, mục 1 (S1); 10a, mục 3
+Ba điểm có giá trị với đồ án:
+\begin{itemize}
+  \item \emph{Trọng số theo công trình tốt hơn theo diện tích.} So sánh các cách nội suy vùng cho thấy trọng số theo mật độ đích, tinh chỉnh bằng dấu chân công trình, cho kết quả tốt nhất \cite{zoraghein2018areal}; dữ liệu công trình và điểm quan tâm của OpenStreetMap đã được dùng làm dữ liệu phụ \cite{bakillah2014dasymetric}. Rủi ro là độ đầy đủ công trình OSM không đều giữa các đô thị, kể cả ở Đông Nam Á. % nguồn: 43, mục 1 (S2, S4, S5); S5 chỉ đọc tóm tắt, Herfort et al. 2023 và Biljecki 2020 không đưa vào danh mục tham khảo
+  \item \emph{Biên được vẽ lại chính xác hơn tạo giao cắt giả.} Khi chồng hai phiên bản ranh giới, sai lệch của đường biên sinh ra các mảnh giả; Schroeder đề xuất dùng quan hệ topo đã biết làm ràng buộc \cite{schroeder2016tiger}. Trong đồ án, bảng sáp nhập đóng vai quan hệ topo đã biết khi cắt đa giác cũ, và hiện tượng này tương ứng một nhóm lỗi quan sát được khi tên phường khớp nhưng ranh giới đã đổi. % nguồn: 10a, mục 3 (dòng Schroeder 2016: ``23/58 lỗi ở đa giác khớp tên nhưng ranh giới đổi'')
+  \item \emph{Trình bày độ tin cậy.} Các lookup kiểu ``best fit'' của cơ quan thống kê Anh kèm tỉ lệ phần trăm khớp; cách này gợi ý đầu ra mới $\rightarrow$ cũ nên kèm mức tin thay vì một nhãn đơn. % nguồn: 43, mục 3 (hướng 3, nguồn S6 chỉ đọc tóm tắt)
+\end{itemize}
+
+Về nguồn ranh giới, khảo sát của nhóm không tìm thấy nguồn công khai nào có đa giác cấp xã toàn quốc ở gần mốc 30/06/2025. Đa giác cấp xã mới có trên kho mã cộng đồng với giấy phép chưa rõ, và các bộ biên giới quốc tế (geoBoundaries, HDX) không có cấp xã; GADM 4.1 là nguồn công khai duy nhất có đa giác cấp xã trước sáp nhập nhưng cấm phát hành lại, nên đa giác dẫn xuất chỉ dùng nội bộ. % nguồn: docs/sprints/sprint_05/10a_research_boundaries.md, mục 1--2; AGENTS.md mục 9
+Khả năng dựng đa giác xã cũ từ lịch sử OpenStreetMap vẫn chưa được kiểm độ phủ.
+
+\subsection{Chiều mới sang cũ trong các công cụ hiện có}
+
+Các công cụ mở tìm thấy đều làm chiều cũ $\rightarrow$ mới: bộ chuyển đổi của cộng đồng tiếng Việt chỉ chuyển cũ $\rightarrow$ mới, chọn đích mặc định ở phường bị chia và không dùng tên đường hay số nhà \cite{undertheseanlp2025address}; thư viện vietnamadminunits không hỗ trợ chiều ngược; các trang tra cứu sau sáp nhập của bưu chính và thương mại đều tra cũ $\rightarrow$ mới; kinh nghiệm quốc tế (Nhật Bản) cũng tập trung vào chiều này. % nguồn: 43_research_t2_new_to_old.md, mục 1 (S10--S12), mục 2
+Theo phạm vi tìm kiếm của nhóm, không có công cụ hay bài báo giải sẵn bài toán ``địa chỉ mới đến cấp nhà $\rightarrow$ phường cũ'' cho Việt Nam. % nguồn: 43, mục 2, kết luận 1; mức kiểm phần lớn là tóm tắt
+
+\section{Liên kết bản ghi theo thời gian và so khớp địa chỉ}
+\label{sec:bg-linkage}
+
+\subsection{Liên kết bản ghi theo thời gian}
+
+Khác với liên kết bản ghi truyền thống vốn coi khác biệt giữa các bản ghi của cùng một thực thể là lỗi hoặc biến thể, temporal record linkage nhắm vào các thực thể có giá trị thuộc tính thay đổi theo thời gian. Mô hình chính là time decay, trong đó xác suất đổi giá trị của thuộc tính là hàm của khoảng thời gian trôi qua; Li và cộng sự (PVLDB 2011) học decay cho từng thuộc tính, trong đó decay của địa chỉ là kết quả chính và decay của tên gần bằng không \cite{li2011linking}. Các mô hình phụ gồm mutation (xác suất một giá trị tái xuất hiện) và transition (chuyển đổi giá trị phức tạp), và một hướng dùng hồi quy để dự đoán decay cho từng nhóm thuộc tính \cite{hu2017regression}. % nguồn: đề cương mục 2.4; tên bài chưa đối chiếu
+
+Hạn chế đối với bài toán Việt Nam: các mô hình trên giả định thay đổi diễn ra dần và ngẫu nhiên, nên xác suất thay đổi tăng theo thời gian. Sáp nhập năm 2025 là thay đổi gián đoạn, đồng loạt, có ngày hiệu lực xác định; xác suất không suy giảm dần mà nhảy bậc tại một mốc, nên mô hình decay không phù hợp. Vì vậy đồ án thay mô hình xác suất theo thời gian bằng ánh xạ tất định trên đồ thị kèm phân giải theo ngữ cảnh. % nguồn: đề cương mục 2.4 và 4.2
+
+\subsection{So khớp địa chỉ}
+
+Với T3, cần so khớp hai địa chỉ ở hai hệ. Các công trình hiện có (\Cref{tab:bg-matching}) đều làm trên một thời điểm.
+
+\begin{table}[htbp]
+\centering
+\caption{Các hướng so khớp địa chỉ và thực thể.}
+\label{tab:bg-matching}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}Xp{3.2cm}@{}}
+\toprule
+Công trình & Nội dung & Ghi chú \\
+\midrule
+Duarte, Oliveira \cite{duarte2023siamese} & Bi-encoder siamese kèm bước xếp hạng; địa chỉ Bồ Đào Nha & Hơn 95\% ở mức cửa nhà; nhanh hơn BM25 4,5 lần trên GPU \\
+GeoRoBERTa \cite{georoberta2023} & RoBERTa cho khớp ngữ nghĩa, tăng cường tri thức địa lý; vùng nói tiếng Pháp & Chưa đọc số \\
+Khớp địa chỉ tiếng Anh \cite{matching2024english} & So nhiều phương pháp, gồm kiến trúc đáp-hội-thoại & Chưa đọc số \\
+Geo-Encoder, MGEO \cite{mgeo2023} & Bi-encoder khớp và xếp hạng địa lý tiếng Trung; căn chỉnh thực thể và gán thẻ yếu tố & Một tập, một ngôn ngữ \\
+TriBERTa, Machop \cite{tribert2024,machop2022} & Biểu diễn thực thể bằng triplet loss; siamese cho entity matching & Gợi ý cho bước blocking; không riêng địa chỉ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% nguồn: docs/sprints/sprint_05/10d_research_parsing_t1_t3.md, mục 1c (đọc qua trang tóm tắt)
+
+Trong phạm vi khảo sát, không có bộ dữ liệu khớp địa chỉ công khai đi kèm cặp theo thời gian, cũng không có công trình tích hợp gazetteer thời gian vào so khớp địa chỉ bằng mô hình học; phần gần nhất là geocoding lịch sử, nhưng nó dùng khoảng cách thời gian chứ không dùng chuỗi cải cách. % nguồn: 10d, mục 1c, đoạn cuối
+Một khung không học (chiếu hai địa chỉ về cùng hệ qua bảng tra, blocking theo tỉnh đích, so khớp mờ số nhà và tên đường) là hướng khả thi nhưng có rủi ro vòng luẩn quẩn nếu cặp dương được sinh từ chính bảng tra, và chưa có nhãn người cho T3. % nguồn: 10d, mục 3 (P3) và đề xuất; T3 chưa hiện thực trong đồ án
+Vì vậy trong báo cáo này T3 chỉ được nêu ở mức đặc tả và định hướng.
+
+\subsection{Phân loại hệ quy chiếu}
+
+Nhóm không tìm thấy công trình nào đặt bài toán phân loại một chuỗi địa chỉ là thuộc hệ cũ, hệ mới hay lai như một bài toán phân loại. % nguồn: 10d, mục 1b (``chưa tìm thấy không bằng không tồn tại'')
+Phần gần nhất là các công trình về chuẩn hoá địa chỉ khi có hai hệ đánh địa chỉ cùng tồn tại và các công trình về nhiễu nhãn phụ thuộc lớp, cần thiết vì nhãn lai của dữ liệu sinh có thể trùng nguyên văn một địa chỉ cũ hợp lệ, tức không phân biệt được bằng văn bản \cite{northcutt2021confident}. % nguồn: 10d, mục 2, ý ba
+Vì lý do này, thước đo cho lớp lai phải kèm số mẫu thật của lớp và khoảng tin cậy; nếu không, chỉ số có thể gây hiểu nhầm.
+
+\section{Dự đoán có chọn lọc, conformal và đánh giá ngoài}
+\label{sec:bg-conformal}
+
+\subsection{Từ chối có kiểm soát và bảo đảm rủi ro}
+
+Phân loại có từ chối cho phép chọn ngưỡng để đạt rủi ro mục tiêu với xác suất cao và đánh giá bằng đường risk--coverage \cite{geifman2017selective,geifman2019selectivenet}. Cách chọn ngưỡng của phương pháp này dựa trên cận nhị thức như Clopper--Pearson \cite{clopper1934use}. Learn-then-Test (LTT) và tập dự đoán kiểm soát rủi ro tổng quát hoá ý tưởng này: mỗi tham số được xem là một giả thuyết rủi ro, kiểm bằng p-giá trị nhị thức trên chuỗi tham số cố định để tránh trả giá bội khi chọn nhiều lần \cite{angelopoulos2021ltt,bates2021rcps}. Bảo đảm của LTT có dạng xác suất $1-\delta$ cho rủi ro, còn conformal risk control bảo đảm rủi ro kỳ vọng \cite{angelopoulos2022risk}. % nguồn: docs/sprints/sprint_05/10c_research_calibration.md, mục 2--3
+
+\subsection{Conformal prediction và các giả định}
+
+\Cref{tab:bg-conformal} liệt kê các phương pháp được khảo sát cùng điều kiện áp dụng. Điểm chung: mọi bảo đảm đều là bảo đảm biên (trung bình trên rút mẫu hiệu chuẩn), trừ LTT và tập kiểm soát rủi ro có xác suất $1-\delta$; và mọi bảo đảm đều giả định dòng hiệu chuẩn và dòng mới hoán đổi được. % nguồn: 10c, mục 1--2
+
+\begin{table}[htbp]
+\centering
+\caption{Phương pháp conformal và kiểm soát rủi ro, kèm giả định.}
+\label{tab:bg-conformal}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}Xp{3.6cm}@{}}
+\toprule
+Phương pháp & Giả định chính & Liên quan tới T2 mới $\rightarrow$ cũ \\
+\midrule
+Split conformal \cite{vovk2005algorithmic,angelopoulos2021gentle} & Hoán đổi được; phủ biên $\ge 1-\alpha$ & Nền tảng; điểm số có thể là hạng trong thứ tự luật \\
+Mondrian, điều kiện theo lớp \cite{vovk2005algorithmic,vovk2012conditional} & Hoán đổi được trong từng tầng & Tầng theo họ bằng chứng; tầng nhỏ phải gộp \\
+Bảo đảm điều kiện theo nhóm \cite{gibbs2023conditional} & Nhóm hữu hạn cho trước & Theo tỉnh hay tầng; không bảo đảm cho nguồn mới \\
+Weighted conformal, dịch chuyển hiệp biến \cite{tibshirani2019conformal} & $P(Y\mid X)$ không đổi; biết tỉ số mật độ & Hợp nếu đặc trưng rời rạc; vô hiệu nếu dịch chuyển khái niệm \\
+Conformal ngoài hoán đổi \cite{barber2023beyond} & Ước được độ lệch TV giữa nguồn & Cho cận mất phủ; thường bảo thủ \\
+Conformal risk control \cite{angelopoulos2022risk} & Hoán đổi được; hàm mất đơn điệu & Rủi ro kỳ vọng; chọn $k$ tập \\
+Learn-then-Test, RCPS \cite{angelopoulos2021ltt,bates2021rcps} & Hoán đổi được; chuỗi tham số cố định & Bảo đảm xác suất cao trên tập nhỏ \\
+Dữ liệu cụm, hai tầng \cite{dunn2022twolayer} & Hoán đổi được ở mức cụm & Phù hợp vì nhiều dòng chung mã phường mới \\
+Conformal thích nghi \cite{gibbs2021adaptive} & Chuỗi thời gian liên tục & Không hợp: không có dòng chảy thời gian \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% nguồn: docs/sprints/sprint_05/10c_research_calibration.md, mục 2
+
+Có hai điểm cần lưu ý. Một là tính hợp lệ chỉ đòi hỏi điểm số cố định trước khi xem dữ liệu hiệu chuẩn, nên luật tất định đủ thứ tự mịn có thể làm điểm số. Hai là dịch chuyển giữa các nguồn (ví dụ giữa các ngân hàng, vốn có quy ước ghi địa chỉ riêng) phá vỡ giả định hoán đổi; không phương pháp nào tránh được điều này mà không thêm giả định hoặc chừa biên, và nếu dịch chuyển là khái niệm thì việc đặt lại trọng số theo tầng không có tác dụng. % nguồn: 10c, mục 1 và mục 2 (hàng weighted conformal)
+
+\subsection{Đánh giá ngoài và cỡ mẫu}
+
+Báo cáo nguồn của nhóm về hiệu chuẩn nhấn mạnh ba hệ quả cho cách đánh giá: % nguồn: 10c, mục 1, mục 5
+\begin{itemize}
+  \item \emph{Công suất thống kê của tập nhỏ.} Phân biệt độ chính xác câu đơn 0,87 với mục tiêu 0,90 cần khoảng 670 câu đơn nếu so với một giá trị tham chiếu, và khoảng 1.400 câu mỗi nhóm nếu so hai mẫu độc lập; một nguồn có 199 câu đơn chỉ có công suất khoảng 0,35. Đây là ước lượng bằng xấp xỉ chuẩn của báo cáo nguồn, chưa kiểm bằng mô phỏng.
+  \item \emph{Đổi tuyên bố từ ``đạt'' sang ``không kém hơn có biên''.} Ngưỡng 0,90 hay 0,95 giữ làm mục tiêu, còn tiêu chí đạt/trượt là cận dưới khoảng tin cậy so với biên, kiểm trên cùng dòng bằng kiểm định ghép cặp (McNemar chính xác hoặc hoán vị theo cụm) để tận dụng công suất cao hơn so sánh hai mẫu độc lập.
+  \item \emph{Đơn vị cụm.} Nhiều dòng chung mã phường mới; mọi khoảng tin cậy và kiểm định tính theo cụm, và một dòng đại diện mỗi cụm cho cận nhị thức. Tổng hợp nhiều nguồn độc lập bằng mô hình hiệu ứng ngẫu nhiên \cite{dersimonian1986meta} cho khoảng dự đoán rất rộng khi chỉ có ba nguồn, và chỉ có nghĩa từ khoảng năm đến sáu nguồn trở lên.
+\end{itemize}
+Quy tắc đánh giá của đồ án đã khai báo tiêu chí trước, đóng băng câu trả lời kèm mã băm trước khi đọc đáp án, dùng người kiểm mù đáp án và chấm mỗi tập ngoài đúng một lần; sau đó tập trở thành tập phát triển. % nguồn: docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md, mục 3 (slide kỹ thuật 2); AGENTS.md mục 9
+Việc chọn cải thiện trên chính tập phát triển và chấm lại trên tập mới có thể gây thiên lệch chọn, tách biệt với dịch chuyển nguồn; hiệu chuẩn bằng LTT trên nửa độc lập là cách giảm tỉ lệ chấp nhận cải thiện giả. % nguồn: 10c, mục 1 và mục 4 (P3). Đây là đề xuất của báo cáo nguồn, chưa chạy trong đồ án; được nêu như hướng phát triển
+
+Cuối cùng, chất lượng nhãn khi chỉ một người gán là một giới hạn đánh giá riêng. Học với nhãn nhiễu (Confident Learning) ước phân phối chung giữa nhãn cho và nhãn thật, nhưng được thiết kế cho phân loại và cần điều chỉnh cho gán nhãn span \cite{northcutt2021confident}. % nguồn: 10d, mục 1d. Độ ổn định của một người gán F1 0,835, Kappa T1 0,891 (docs/sprints/sprint_04/83, mục 1)
+Độ đồng thuận giữa hai người thật vẫn chưa đo trong đồ án, nên các số độ chính xác được báo cáo với tư cách đo trên nhãn của một người gán.
+
+\section{Các ứng dụng và công cụ hiện có}
+\label{sec:bg-tools}
+
+Sau ngày 01/07/2025, nhiều cơ quan, doanh nghiệp và cộng đồng mã nguồn mở đã phát hành công cụ tra cứu hoặc chuyển đổi địa chỉ giữa hai hệ. Chúng tôi khảo sát các công cụ này qua tài liệu công khai của chúng (ngày 21/11/2026). Với công cụ đóng (web, API trả phí), chúng tôi chỉ đọc tài liệu, chưa chạy thử. Các ô ghi ``không nêu'' nghĩa là tài liệu không nói tới, không phải bằng chứng công cụ không làm. \Cref{tab:bg-tools} tóm tắt các công cụ đã kiểm tận trang.
+% nguồn: docs/sprints/sprint_05/11_research_existing_tools.md, mục 1 (chỉ các mục [F])
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các công cụ hiện có cho tra cứu và chuyển đổi địa chỉ sau sắp xếp năm 2025.}
+  \label{tab:bg-tools}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}p{3.2cm}p{1.9cm}p{2.2cm}Xp{2.3cm}@{}}
+    \toprule
+    \textbf{Công cụ} & \textbf{Loại} & \textbf{Chiều} & \textbf{Khi một đơn vị có nhiều đích} & \textbf{Đánh giá công bố} \\
+    \midrule
+    Bưu điện Việt Nam~\cite{tool_vnpost_viettimes} & Web, app, API & Hai chiều (theo bài báo) & Không nêu; chọn từ danh sách tỉnh/xã & Không (nêu CSDL hơn 23 triệu địa chỉ) \\
+    VietMap Migrate API~\cite{tool_vietmap_migrate} & API & Hai chiều & Trả một kết quả; chiều mới $\to$ cũ bắt buộc kèm toạ độ gần & Không \\
+    TrackAsia Convert API~\cite{tool_trackasia_convert} & API & Hai chiều & Trả mảng kết quả, không có điểm tin cậy; toạ độ tuỳ chọn & Một ca doanh nghiệp ẩn danh \\
+    Giao Hàng Nhanh~\cite{tool_ghn} & Đặt đơn & Nhận cả hai hệ & Không nêu & Không \\
+    vietnamadminunits~\cite{tool_vietnamadminunits} & Thư viện & Cũ $\to$ mới & Chọn một đích mặc định; nếu có toạ độ thì lấy đa giác chứa điểm & Không \\
+    underthesea~\cite{tool_underthesea_address} & Thư viện & Cũ $\to$ mới & 1.033 bản ghi bị tách: chọn một xã mặc định; tài liệu tự ghi cần geocoding & 13 kiểm thử đơn vị \\
+    vn-address-normalizer~\cite{tool_qox_normalizer} & Mô hình & Chuẩn hoá về hệ mới & Có trường tin cậy, từ chối khi chưa chắc & ``Phủ 79,3\% biến thể'' \\
+    viet-address-v2~\cite{tool_vietaddress_v2} & Mô hình tách & Không áp dụng & Không áp dụng & Macro F1 0,766 \\
+    Vietmap Live~\cite{tool_vietmap_live} & App bản đồ & Hiển thị hai bản đồ & Không nêu & Không \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+% nguồn: docs/sprints/sprint_05/11_research_existing_tools.md, mục 1
+
+\paragraph{Những gì công cụ hiện có làm tốt.} Các công cụ đã có bảng ánh xạ cấp xã giữa hai hệ, tên đã chuẩn hoá và mã bưu chính. Chúng phục vụ nhanh qua API, xử lý Excel hàng loạt và giao diện thân thiện, cập nhật theo nghị quyết mới, và trả kết quả cho mọi địa chỉ. Một số công cụ đã tính tới việc tách phường bằng toạ độ: vietnamadminunits dùng geocoding rồi khớp đa giác xã mới; VietMap và TrackAsia nhận toạ độ gợi ý.
+
+\paragraph{Những gì tài liệu của chúng chưa nêu.}
+\begin{itemize}
+  \item \textbf{Chiều mới $\to$ cũ dưới cấp phường.} Chỉ VietMap, TrackAsia và Bưu điện Việt Nam nêu có chiều này, và không tài liệu nào mô tả cách xử lý khi một phường mới gộp nhiều phường cũ.
+  \item \textbf{Đa đích.} Nơi có nói thì đều chọn một đích mặc định. Không công cụ nào trả tập ứng viên kèm lý do, hay từ chối có kiểm soát.
+  \item \textbf{Lỗi im lặng và đánh giá.} Không công cụ nào công bố tỷ lệ trả sai không cảnh báo, hay độ chính xác trên một tập kiểm tra độc lập theo từng loại ánh xạ.
+  \item \textbf{Nhận biết hệ quy chiếu.} Không công cụ nào có lớp ``lai''; việc nhận cả hai hệ chỉ là điều kiện đầu vào, không phải bài toán phân loại có đo.
+\end{itemize}
+% nguồn: docs/sprints/sprint_05/11_research_existing_tools.md, mục 2
+
+Kết luận của khảo sát dùng để định vị đồ án, không để so sánh định lượng: chúng tôi chưa chạy các công cụ trên cùng tập kiểm tra của đồ án, nên không tuyên bố đồ án ``hơn'' các công cụ thương mại. Điểm khác biệt và định hướng tiếp theo được trình bày ở \Cref{sec:dacn-datn}.
+
+\section{Tổng kết khoảng trống và vị trí của đồ án}
+\label{sec:bg-gaps}
+
+\Cref{tab:bg-gaps} liệt kê các khoảng trống rút ra từ khảo sát, kèm cách đồ án tiếp cận. Các nhãn G1--G5 lấy từ đề cương; ngoài ra có một khoảng trống bổ sung về đánh giá ngoài (G6) do khảo sát bổ sung ở \Cref{sec:bg-conformal}.
+
+\begin{table}[htbp]
+\centering
+\caption{Khoảng trống nghiên cứu và vị trí của đồ án.}
+\label{tab:bg-gaps}
+\small
+\begin{tabularx}{\textwidth}{@{}cXX@{}}
+\toprule
+Mã & Khoảng trống & Cách đồ án tiếp cận \\
+\midrule
+G1 & Thiếu dữ liệu: không có công trình học thuật hay benchmark chuẩn cho phân tích, chuẩn hoá địa chỉ tiếng Việt & Xây bộ benchmark có nguồn truy xuất được, lược đồ 11 nhãn, nhãn hệ quy chiếu \\
+G2 & Gazetteer adapter và type adapter của GTBERT-Pointer chưa được kiểm chứng trên tiếng Việt & Mô hình đề xuất có mặt nạ T0/T1; kết quả không phân biệt được với PhoBERT-CRF ở T0 và âm ở T1 \\
+G3 & Kiểu lỗi chưa đo: đơn vị ánh xạ tới nhiều đơn vị ở hệ kia được giải bằng heuristic mặc định, chưa ai đo tỉ lệ lỗi im lặng & Đo bất đối xứng hai chiều và lỗi im lặng; đề xuất đầu ra đơn/tập/từ chối cho chiều mới $\rightarrow$ cũ \\
+G4 & Hiệu năng trên mốc định vị và đường sá yếu hơn đơn vị hành chính, số mẫu đánh giá ít hơn & Báo cáo theo tầng nhãn; hạn chế nêu rõ ở chương đánh giá \\
+G5 & Hai nhánh gazetteer thời gian và liên kết bản ghi không giao nhau: một bên có mô hình dữ liệu không có phương pháp học, bên kia có phương pháp học nhưng giả định thay đổi liên tục & Gazetteer đa phiên bản với ánh xạ tất định tại mốc gián đoạn, kết hợp phân loại hệ quy chiếu \\
+G6 & Đánh giá ngoài: bảo đảm conformal/rủi ro giả định hoán đổi, dịch chuyển giữa nguồn chưa đo; tập nhỏ khó kiểm mục tiêu & Giao thức mù, chấm một lần, CI theo cụm, báo cáo theo nguồn; hiệu chuẩn LTT là hướng tiếp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 2.5 (G1--G5); G6 là khoảng trống bổ sung của báo cáo này, dựa trên docs/sprints/sprint_05/10c_research_calibration.md; kết quả đối chiếu ở docs/sprints/sprint_04/14_group1_summary.md (H5, H3)
+
+Từ khảo sát, vị trí của đồ án có thể tóm lại như sau. Ở các nhánh hiện có, phân tích địa chỉ giải bài toán trên hệ ổn định; gazetteer thời gian có mô hình dữ liệu nhưng chưa có phương pháp học; liên kết bản ghi theo thời gian có phương pháp học nhưng giả định thay đổi liên tục; conformal cho bảo đảm nhưng dựa trên hoán đổi được. Đồ án kết nối các nhánh này cho một bối cảnh có mốc thay đổi gián đoạn đã biết: gazetteer đa phiên bản, phân loại hệ quy chiếu và ánh xạ hai chiều với đầu ra có thể từ chối. Ở mức kết luận, đồ án không tuyên bố mô hình đề xuất vượt các hệ cơ sở: ở T0 hai mô hình không phân biệt được trên tập nhỏ, và ở T1 luật gazetteer tốt hơn mô hình đề xuất; đóng góp chính nằm ở dữ liệu có nguồn, đo bất đối xứng, và thiết kế đầu ra cho chiều mới $\rightarrow$ cũ. % nguồn: docs/sprints/sprint_04/14_group1_summary.md (T0: 0,9783 ± 0,0111 so với 0,9787 ± 0,0030; T1: HEUR-JW 0,9219, DYN 0,719); AGENTS.md mục 9
+
+Các giới hạn của chính khảo sát cần được nêu. Phần lớn tài liệu quốc tế chỉ được đọc ở mức tóm tắt hoặc model card; nhiều dòng trong các bảng trên ghi ``chưa đọc số'' vì trang tóm tắt không có, không có nghĩa bài không có số. Kết luận ``không tìm thấy công trình'' dựa trên một lượt tìm kiếm và không bằng ``không tồn tại''; riêng các kết luận về cải cách hành chính ở Pháp, Indonesia và các quốc gia khác chưa được tìm sâu. Giấy phép của một số bộ dữ liệu và công cụ được nêu trong báo cáo nguồn chưa được kiểm tra lại và cần xác minh trước khi dùng làm cơ sở. % nguồn: 10a, mục 5; 10d, mục 4

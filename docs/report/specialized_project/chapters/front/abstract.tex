@@ -1,0 +1,11 @@
+\begin{preface}{Tóm tắt}
+  Từ ngày 01/07/2025, Việt Nam sắp xếp lại đơn vị hành chính: số tỉnh giảm từ 63 xuống 34, cấp huyện bị bỏ và nhiều xã, phường được gộp lại. Dữ liệu địa chỉ vì thế tồn tại đồng thời ở hai hệ quy chiếu. Chiều ánh xạ từ địa chỉ mới về địa chỉ cũ đặc biệt khó, vì một phường mới gộp từ nhiều phường cũ, và các công cụ tra bảng hiện có dễ trả về kết quả sai mà không cảnh báo.
+
+  Đồ án xây dựng các thành phần nền cho bốn bài toán: tách thành phần địa chỉ (T0), nhận biết hệ quy chiếu cũ/mới/lai (T1), ánh xạ hai chiều (T2) và đối sánh địa chỉ qua thời gian (T3, ở mức đặc tả). Chúng tôi xây dựng gazetteer hành chính đa phiên bản, bảng ánh xạ nguyên tử, đa giác phường cũ mốc năm 2025, và sáu bộ kiểm tra ngoài có đáp án độc lập với OpenStreetMap. Trọng tâm là một hệ ánh xạ mới $\to$ cũ kết hợp chỉ mục địa chỉ OpenStreetMap, hình học đường giao đa giác phường cũ, tên đơn vị cũ trong chuỗi và vị trí đối tượng có tên. Khi bằng chứng không đủ, hệ trả lời dạng tập 2--3 phường hoặc từ chối. Hệ được đánh giá bằng giao thức khai báo trước, đóng băng câu trả lời, kiểm mù đáp án và chấm một lần.
+
+  Kết quả: PhoBERT-CRF đạt F1 0,9843 cho T0; luật tra bảng đạt độ chính xác 0,9219 cho T1. Với T2 mới $\to$ cũ, luật mặc định chỉ đúng 0,077; hệ đề xuất đạt độ chính xác câu trả lời đơn 0,904 và 0,909 trên hai tập kiểm tra ngoài, trả lời có thông tin cho 55--57\% địa chỉ, và tập trả lời chứa đáp án trong 93--97\% trường hợp. Đồ án cũng báo cáo các kết quả âm và giới hạn: các tập ngoài nghiêng về đô thị, địa chỉ không có tên đường còn khó, và khả năng chuyển giao sang nguồn mới cần được củng cố.
+  % nguồn: docs/sprints/sprint_03/49; docs/sprints/sprint_04/14, 66, 79; docs/sprints/sprint_05/08
+
+  \vspace{1em}
+  \noindent\textbf{Từ khóa:} phân tích địa chỉ, gazetteer thời gian, sắp xếp đơn vị hành chính, dự đoán có chọn lọc, tiếng Việt.
+\end{preface}

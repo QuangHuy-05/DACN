@@ -1,0 +1,69 @@
+\chapter{Kết quả bổ sung}
+\label{app:additional}
+
+\section{Chiều mới $\rightarrow$ cũ trên benchmark 07: bằng chứng đường và từ chối có chọn lọc}
+\label{sec:app-reverse}
+
+\Cref{tab:app-reverse} bổ sung cho Mục~\ref{sec:eval-t2}. Bằng chứng lấy từ ảnh chụp OpenStreetMap trước ngày 01/07/2025, trong đó mỗi phần tử mang nhãn hành chính cũ; chỉ các dòng không thuộc benchmark 07 (theo mã phần tử và theo cặp số nhà--tên đường) được đưa vào chỉ mục, còn 8.706 dòng. Hệ chỉ nhận địa chỉ mới; ứng viên là các phường cũ đổ vào phường mới (trung bình 9,07 ứng viên mỗi dòng).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{T2 mới $\rightarrow$ cũ trên benchmark 07 (600 cặp, phân đoạn đúng, chuẩn hóa mức cao nhất). CI bootstrap theo cụm phường mới (23 cụm).}
+\label{tab:app-reverse}
+\begin{tabular}{@{}l c c c r@{}}
+\toprule
+Hệ & Độ chính xác [CI] & Độ phủ & Chính xác khi TL & Lỗi im lặng \\
+\midrule
+\sysname{STRICT} & 0,000 & 0,000 & -- & 0 \\
+\sysname{DEFAULT-MAIN} & 0,077 [0,040; 0,224] & 1,000 & 0,077 & 554 \\
+Chỉ mục đường, không từ chối & 0,560 [0,487; 0,723] & 1,000 & 0,560 & 264 \\
+Chỉ mục đường, từ chối & 0,393 [0,335; 0,438] & 0,433 & 0,908 [0,829; 0,958] & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/report/chapter_results.tex bảng t2rev; docs/sprints/sprint_04/33_t2_reverse_results.md
+
+Phép phân tách hai phần đóng góp như sau. Nếu hệ dùng bằng chứng đường mà vẫn trả lời mọi dòng, độ chính xác tăng 0,483 so với luật mặc định (CI [+0,364; +0,611]) và lỗi im lặng giảm từ 554 xuống 264. Nếu hệ này chỉ trả lời cùng tỷ lệ 43,3\% số dòng bằng cách từ chối ngẫu nhiên, vẫn còn khoảng 114 lỗi im lặng. Vậy việc giảm từ 554 xuống khoảng 114 thuộc về bằng chứng đường, còn giảm từ khoảng 114 xuống 24 thuộc về việc từ chối đúng các dòng mà tên đường không thuần về một ứng viên. Khi chỉ trả lời các dòng bằng chứng thuần, độ chính xác khi trả lời giữ khoảng 0,90 đến 0,93; nhận thêm các dòng có đường đi qua nhiều phường cũ thì tụt nhanh (ở độ phủ 0,582 chỉ còn 0,745 với 89 lỗi im lặng). Khi loại thêm toàn bộ tập OpenStreetMap nơi benchmark 07 được lấy mẫu để kiểm rò rỉ hàng xóm, độ chính xác của hệ không từ chối giảm từ 0,560 xuống 0,405 nhưng độ chính xác khi trả lời của hệ từ chối có chọn lọc gần như giữ nguyên (0,890), nên một phần bằng chứng đến từ hàng xóm cùng đợt sửa. Kết quả chỉ đúng trên benchmark 07: tập hẹp (23 phường mới), lệch về Hà Nội, và đáp án khớp nhãn do người đóng góp OpenStreetMap gắn; độ chính xác khi trả lời nên đọc là cận trên.
+% nguồn: docs/report/chapter_results.tex mục "Chiều mới→cũ: chọn bằng tên đường và từ chối có chọn lọc" (số đọc nguyên từ docs/sprints/sprint_04/33_t2_reverse_results.md)
+
+\section{T1 với checkpoint huấn luyện lại cục bộ}
+\label{sec:app-t1local}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{T1, ba seed huấn luyện lại trên CPU cục bộ (trung bình $\pm$ độ lệch chuẩn, mô tả). Hai cột sau là tập stress tổng hợp.}
+\label{tab:app-t1local}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+Hệ & Test: độ chính xác & Stress hỗn hợp: acc. & Stress lai: recall \\
+\midrule
+DYN, ngưỡng cố định & 0,740 $\pm$ 0,092 & 0,541 $\pm$ 0,090 & 0,048 $\pm$ 0,084 \\
+DYN, argmax (chẩn đoán) & 0,880 $\pm$ 0,018 & 0,609 $\pm$ 0,019 & 0,074 $\pm$ 0,126 \\
+\sysname{T1-PIPE} (span PhoBERT-CRF) & 0,969 $\pm$ 0,000 & 0,494 $\pm$ 0,005 & 0,295 $\pm$ 0,000 \\
+Đầu tuyến tính, CLS đóng băng & 0,849 $\pm$ 0,018 & 0,752 $\pm$ 0,004 & 0,242 $\pm$ 0,142 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/report/chapter_results.tex bảng t1local
+
+\section{Độ nhạy của T2 cũ $\rightarrow$ mới với mức chuẩn hóa tên}
+\label{sec:app-norm}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Luật mặc định, chiều cũ $\rightarrow$ mới, 600 cặp, theo ba mức chuẩn hóa tên.}
+\label{tab:app-norm}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Mức & Khớp khóa & Độ chính xác & Không khớp (có cảnh báo) & Lỗi im lặng \\
+\midrule
+Chuỗi thô & 5 & 0,008 & 595 & 0 \\
+Chuẩn hóa của bảng & 535 & 0,860 & 65 & 19 \\
+Thêm alias đã kiểm chứng & 600 & 0,965 & 0 & 21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/report/chapter_results.tex bảng t2norm

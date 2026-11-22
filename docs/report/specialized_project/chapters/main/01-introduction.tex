@@ -1,0 +1,86 @@
+\chapter{Giới thiệu}
+\label{chap:introduction}
+
+\noindent
+\textit{Chương này trình bày bối cảnh của đợt sắp xếp đơn vị hành chính năm 2025, phát biểu bốn bài toán T0--T3, mục tiêu, phạm vi và các đóng góp chính của đồ án.}
+
+\section{Lý do chọn đề tài}
+\label{sec:motivation}
+
+Địa chỉ là cầu nối giữa dữ liệu văn bản và không gian địa lý. Nó là đầu vào bắt buộc của giao vận, thương mại điện tử, đăng ký hành chính và ứng cứu khẩn cấp. Địa chỉ do người Việt nhập vào thường thiếu trường, viết tắt không nhất quán (``TP.HCM'', ``TPHCM'', ``HCM''), hoặc mô tả bằng mốc (``gần cầu'', ``đối diện chợ'').
+
+Từ ngày 01/07/2025, Việt Nam sắp xếp lại đơn vị hành chính trên diện rộng: số tỉnh, thành giảm từ 63 xuống 34, cấp huyện bị bỏ, và nhiều xã, phường được gộp thành một đơn vị mới. Hệ quả là trong nhiều năm tới, dữ liệu địa chỉ sẽ tồn tại đồng thời ở hai hệ quy chiếu hành chính; một chuỗi địa chỉ còn có thể trộn cả hai.
+% nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.1
+
+Chiều ánh xạ từ địa chỉ cũ sang địa chỉ mới phần lớn là tất định, vì mỗi phường cũ thường thuộc trọn một phường mới. Chiều ngược lại khó hơn nhiều: một phường mới gộp từ nhiều phường cũ, nên từ địa chỉ mới không suy ra ngay được phường cũ. Trên bảng sáp nhập chuẩn, 95,3\% khoá cũ có đúng một đích, trong khi chỉ 4,1\% khoá mới có đúng một nguồn.
+% nguồn: docs/sprints/sprint_04/14_group1_summary.md (T2 baseline); docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md, mục 3
+Nhu cầu tra ngược lại rất thực tế: hồ sơ đất đai, hộ tịch, sổ sách lưu trữ và cơ sở dữ liệu khách hàng đều ghi theo hệ cũ. Các công cụ hiện có cho tiếng Việt chỉ dựa trên tra bảng và chọn đích mặc định khi một đơn vị có nhiều đích, nên dễ trả về kết quả sai mà không có dấu hiệu cảnh báo (lỗi im lặng).
+
+\section{Phát biểu bài toán}
+\label{sec:problem}
+
+\textbf{Đầu vào} là một chuỗi địa chỉ tiếng Việt tự do, có thể thiếu trường, viết tắt, sai chính tả, mô tả bằng mốc, và viết theo hệ cũ, hệ mới hoặc lai. Đồ án đặt ra bốn bài toán:
+\begin{itemize}
+  \item \textbf{T0 -- Tách thành phần:} gán nhãn các đoạn (span) của chuỗi theo lược đồ 11 nhãn: số nhà, tên đường, ngõ/hẻm, toà nhà/căn hộ, phường/xã, quận/huyện (chỉ hệ cũ), tỉnh/thành, mốc định vị, hướng đi, ghi chú, khác.
+  \item \textbf{T1 -- Nhận biết hệ quy chiếu:} phân loại chuỗi vào một trong ba lớp \{cũ, mới, lai\}.
+  \item \textbf{T2 -- Ánh xạ hai chiều:} trả về đơn vị hành chính ở hệ đích, theo cả chiều cũ $\to$ mới và mới $\to$ cũ.
+  \item \textbf{T3 -- Đối sánh qua thời gian:} cho hai bản ghi địa chỉ viết theo hai hệ khác nhau, xác định chúng có cùng một địa điểm hay không. Trong đồ án chuyên ngành, T3 chỉ dừng ở đặc tả.
+\end{itemize}
+
+Bốn tình huống mơ hồ cốt lõi được tóm tắt ở \Cref{tab:situations}. Tình huống B (mới về cũ) là trọng tâm thực nghiệm của đồ án, vì đây là chiều khó và có nhu cầu thực tế.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Bốn tình huống mơ hồ không gian -- thời gian.}
+  \label{tab:situations}
+  \begin{tabularx}{\textwidth}{@{}lXX@{}}
+    \toprule
+    \textbf{Ký hiệu} & \textbf{Tình huống} & \textbf{Ví dụ nhu cầu} \\
+    \midrule
+    A & Cũ sang mới; một đơn vị cũ có thể tách thành nhiều đơn vị mới & Chuyển đổi cơ sở dữ liệu khách hàng \\
+    B & Mới về cũ; một đơn vị mới gộp từ nhiều đơn vị cũ & Tra cứu hồ sơ đất đai, hộ tịch, lưu trữ \\
+    C & Địa chỉ lai, ví dụ tên phường mới kèm quận cũ & Nhập liệu trong giai đoạn chuyển tiếp \\
+    D & Tên trùng nhau giữa hai hệ nhưng chỉ hai vùng khác nhau & Khớp chuỗi cho kết quả sai, không cảnh báo \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+% nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.2
+
+Ví dụ: địa chỉ ``12C Hàng Cót, phường Hoàn Kiếm, Thành phố Hà Nội'' (lấy từ dữ liệu OpenStreetMap công khai) sau ngày 01/07/2025 không còn cấp quận. Để khôi phục địa chỉ cũ, hệ thống phải xác định địa chỉ này thuộc phường cũ nào trong các phường đã gộp vào phường Hoàn Kiếm mới (ở đây là phường Hàng Mã), rồi khôi phục quận Hoàn Kiếm.
+
+\section{Mục tiêu}
+\label{sec:objectives}
+
+\begin{enumerate}
+  \item Xây dựng bộ dữ liệu đánh giá địa chỉ tiếng Việt có nguồn truy xuất được: dữ liệu có nhãn cho T0, T1, T2 và các bộ kiểm tra ngoài có đáp án độc lập với OpenStreetMap.
+  \item Xây dựng gazetteer hành chính đa phiên bản, trong đó mỗi đơn vị mang khoảng thời gian hiệu lực, cùng bảng ánh xạ nguyên tử giữa hai hệ.
+  \item Thiết lập các hệ cơ sở có kiểm chứng cho T0, T1 và T2, gồm luật, CRF, PhoBERT-CRF và mô hình có nhận biết phiên bản.
+  \item Xây dựng hệ ánh xạ mới $\to$ cũ biết từ chối và trả lời dạng tập, đánh giá bằng giao thức kiểm tra ngoài nghiêm ngặt.
+  \item Kiểm chứng các giả thuyết nghiên cứu nêu trong đề cương.
+\end{enumerate}
+
+\section{Phạm vi}
+\label{sec:scope}
+
+\textbf{Trong phạm vi:} chuỗi địa chỉ dân dụng và thương mại tại Việt Nam, thuộc một trong hai hệ hành chính trước và sau ngày 01/07/2025; nguồn dữ liệu công khai (OpenStreetMap, văn bản hành chính, phụ lục công bố của ngân hàng) và dữ liệu sinh tổng hợp có nhãn rõ ràng.
+
+\textbf{Ngoài phạm vi:} nhận dạng ký tự từ ảnh, địa chỉ nước ngoài, các đợt thay đổi địa giới trước năm 2019, định tuyến giao hàng và dữ liệu cá nhân của khách hàng. T3 chỉ đặc tả; mô hình phân giải dùng mô hình ngôn ngữ lớn ở tầng hai để lại cho đồ án tốt nghiệp.
+
+\section{Đóng góp}
+\label{sec:contributions}
+
+\begin{enumerate}
+  \item \textbf{Đo lần đầu bài toán ánh xạ mới $\to$ cũ} bằng giao thức kiểm tra ngoài: khai báo tiêu chí trước, đóng băng câu trả lời kèm mã băm, kiểm mù đáp án, chấm một lần, khoảng tin cậy bootstrap theo cụm. Luật mặc định chỉ đúng 0,077 trên tập ánh xạ hai chiều; hệ đề xuất đạt độ chính xác câu trả lời đơn 0,904 và 0,909 trên hai tập kiểm tra ngoài, với độ phủ thông tin 0,569 và 0,551.
+  % nguồn: docs/sprints/sprint_04/14_group1_summary.md; 66_a24_final_reserve_results.md; 79_c1_vcb_external_results.md
+  \item \textbf{Hệ ánh xạ biết từ chối và trả lời dạng tập:} khi bằng chứng không đủ, hệ trả về tập 2--3 phường cũ hoặc từ chối thay vì đoán. Tập trả lời chứa đáp án trong 93--97\% trường hợp trên các tập ngoài.
+  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md
+  \item \textbf{Dữ liệu và gazetteer:} bảng ánh xạ nguyên tử phân loại cạnh theo bậc (1--1, 1--N, N--1, M--N); đa giác phường cũ mốc 2025 dựng từ GADM và các nghị quyết của Uỷ ban Thường vụ Quốc hội; sáu bộ kiểm tra ngoài có đáp án độc lập với OpenStreetMap.
+  \item \textbf{Hệ cơ sở cho T0 và T1:} PhoBERT-CRF đạt F1 0,9843 trên tập test T0; luật tra bảng gazetteer đạt độ chính xác 0,9219 cho T1.
+  % nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md
+  \item \textbf{Báo cáo trung thực các kết quả âm,} giúp khoanh vùng giới hạn hiện nay chủ yếu nằm ở dữ liệu chứ không ở việc tinh chỉnh luật.
+\end{enumerate}
+
+\section{Cấu trúc báo cáo}
+\label{sec:structure}
+
+Phần còn lại của báo cáo được tổ chức như sau. \Cref{chap:background} trình bày cơ sở lý thuyết và các nghiên cứu liên quan. \Cref{chap:methodology} mô tả dữ liệu, các phương pháp cho T0--T2 và giao thức đánh giá. \Cref{chap:implementation} trình bày thiết kế và hiện thực hệ thống. \Cref{chap:evaluation} báo cáo kết quả thực nghiệm, các giả thuyết và kết quả âm. \Cref{chap:conclusion} tổng kết, nêu hạn chế và hướng phát triển.

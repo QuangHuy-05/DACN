@@ -16,3 +16,7 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [07_s3_label_free.md](07_s3_label_free.md) | S3 không nhãn: bộ chính 468, câu trả lời đóng băng, gói kiểm mù 337 dòng |
 | [08_s3_results.md](08_s3_results.md) | Chấm S3 một lần: PRIMARY-v3 đạt C1, C3, C5; trượt C2 (0,935) và C4 (−5 đúng, +1 lỗi so PRIMARY+S1) |
 | [09_cleanup_20261121.md](09_cleanup_20261121.md) | Dọn dẹp: xoá 7,2 GB lấy lại được, chuyển prompt Sprint 4 vào prompts/ |
+| [10_project_review_and_improvement_plan.md](10_project_review_and_improvement_plan.md) | Duyệt dự án: kết quả khả quan, 8 điểm yếu, research, phương án A1–A5, B1–B4, C1–C3 |
+| [10a](10a_research_boundaries.md), [10b](10b_research_rural.md), [10c](10c_research_calibration.md), [10d](10d_research_parsing_t1_t3.md) | Research: ranh giới cũ; nông thôn; tập trả lời có đảm bảo; T0/T1/T3 và nhãn |
+| [11_research_existing_tools.md](11_research_existing_tools.md) | Khảo sát công cụ chuyển đổi địa chỉ hiện có (VNPost, VietMap, TrackAsia, thư viện mã nguồn mở) |
+| [12_a3_geometry_speedup.md](12_a3_geometry_speedup.md) | A3 tăng tốc hình học: tương đương 2.476/2.476 dòng, nhanh khoảng 1,6–1,9 lần |

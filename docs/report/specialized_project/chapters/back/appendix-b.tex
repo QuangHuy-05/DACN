@@ -1,0 +1,24 @@
+\chapter{Mã nguồn và khả năng tái lập}
+\label{app:source-code}
+
+\noindent
+Mã nguồn của đồ án được công bố tại:
+\begin{center}
+  \url{https://github.com/QuangHuy-05/DACN}
+\end{center}
+
+\section*{Tổ chức kho mã}
+\begin{itemize}
+  \item \texttt{scripts/}: các bước của pipeline, đánh số theo thứ tự thực hiện; mỗi script ghi mô tả ở đầu tệp.
+  \item \texttt{src/}: mã nguồn dùng chung (trích OpenStreetMap, sinh dữ liệu, gazetteer, mô hình, đánh giá, demo).
+  \item \texttt{tests/}: kiểm thử hồi quy.
+  \item \texttt{docs/sprints/}: khai báo trước, báo cáo kết quả từng gói thực nghiệm và quyết định của nhóm.
+  \item \texttt{data/processed/}: tập benchmark và kết quả đánh giá tổng hợp (chỉ số đếm).
+\end{itemize}
+
+\section*{Tái lập}
+\begin{itemize}
+  \item Mọi thao tác lấy mẫu dùng seed cố định; mọi đầu vào và câu trả lời đóng băng có mã băm SHA-256 trong manifest của từng lượt chạy.
+  \item Mỗi lượt chấm kiểm mã băm trước khi đọc đáp án và từ chối ghi đè kết quả đã có.
+  \item Dữ liệu thô (OpenStreetMap full-history, văn bản hành chính, phụ lục ngân hàng) và dữ liệu trung gian chứa địa chỉ không được đưa vào kho mã công khai. Đa giác dẫn xuất từ GADM không được phát hành lại theo điều khoản của nguồn.
+\end{itemize}

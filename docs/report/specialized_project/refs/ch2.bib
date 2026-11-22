@@ -1,0 +1,437 @@
+% Tài liệu tham khảo chương 2
+% Nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf; docs/sprints/sprint_05/10a-10d; docs/sprints/sprint_04/43_research_t2_new_to_old.md
+% Quy ước: chỉ ghi các trường có trong nguồn của repo; trường chưa xác minh được để trống, không suy đoán.
+% Phần lớn tài liệu mới chỉ được đọc qua trang tóm tắt (xem mục "Chưa kiểm được" của các báo cáo nguồn).
+
+% ---------- Phân tích địa chỉ ----------
+@misc{beauchemin2023deepparse,
+  author       = {Beauchemin, David and Yassine, Marouane},
+  title        = {Deepparse: A State-of-the-Art Deep Learning Multinational Address Parser},
+  year         = {2023},
+  howpublished = {ACL Anthology, NLP-OSS 2023},
+  note         = {\url{https://aclanthology.org/2023.nlposs-1.3}; arXiv:2311.11846}
+}
+
+@misc{yassine2021zeroshot,
+  author       = {Yassine, Marouane and others},
+  title        = {Multinational Address Parsing: A Zero-Shot Evaluation},
+  year         = {2021},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2112.04008}
+}
+
+@misc{yin2023chatgpt,
+  author       = {Yin and Li and Goldberg},
+  title        = {Is {ChatGPT} a game changer for geocoding},
+  year         = {2023},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2310.14360}
+}
+
+@misc{turkish2023address,
+  key          = {turkish2023address},
+  title        = {Comparison of Pre-trained Language Models for Turkish Address Parsing},
+  year         = {2023},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2306.13947}
+}
+
+@misc{tarannum2026llm,
+  author       = {Tarannum and others},
+  title        = {A System for Name and Address Parsing with {LLMs}},
+  year         = {2026},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2601.18014}
+}
+
+@misc{gtbert2025pointer,
+  key          = {gtbert2025pointer},
+  title        = {{GTBERT-Pointer}},
+  year         = {2025},
+  howpublished = {International Journal of Digital Earth},
+  note         = {Tên bài theo đề cương; chưa đối chiếu thông tin tác giả}
+}
+
+@misc{masis2025geoparser,
+  author       = {Masis and O'Connor},
+  title        = {Geoparser kết hợp bộ suy luận LLM},
+  year         = {2025},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2510.08741; tên bài chưa đối chiếu}
+}
+
+@misc{chtoponer2023,
+  key          = {chtoponer2023},
+  title        = {Non-standard {Chinese} address parsing ({CHTopoNER} kết hợp máy trạng thái hữu hạn động)},
+  year         = {2023},
+  howpublished = {Applied Sciences 13(17), 9855},
+  note         = {\url{https://mdpi.com/2076-3417/13/17/9855}}
+}
+
+@misc{libpostal,
+  author       = {{OpenVenues}},
+  title        = {libpostal: international street address parsing and normalization},
+  howpublished = {GitHub},
+  note         = {\url{https://github.com/openvenues/libpostal}}
+}
+
+@misc{vnaddress2022,
+  key          = {vnaddress2022},
+  title        = {vnaddress (PyPI), bản 1.0.5},
+  year         = {2022},
+  howpublished = {PyPI},
+  note         = {\url{https://pypi.org/project/vnaddress/}}
+}
+
+@misc{vietnamadminunits,
+  author       = {tranngocminhhieu},
+  title        = {vietnamadminunits},
+  year         = {2025},
+  howpublished = {GitHub},
+  note         = {\url{https://github.com/tranngocminhhieu/vietnamadminunits}}
+}
+
+@misc{qox2025vnaddress,
+  author       = {qox},
+  title        = {vn-address-normalizer},
+  howpublished = {Hugging Face},
+  note         = {\url{https://huggingface.co/qox/vn-address-normalizer}}
+}
+
+@misc{undertheseanlp2025address,
+  author       = {{undertheseanlp}},
+  title        = {address (bộ chuyển đổi địa chỉ cũ sang mới)},
+  howpublished = {Hugging Face},
+  note         = {\url{https://huggingface.co/undertheseanlp/address}}
+}
+
+% ---------- Gazetteer thời gian, ranh giới lịch sử, crosswalk ----------
+@misc{cura2017historical,
+  author       = {Cura and others},
+  title        = {Historical collaborative geocoding},
+  year         = {2017},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:1703.07138}
+}
+
+@misc{bernard2024temporal,
+  author       = {Bernard and others},
+  title        = {Gazetteer thời gian châu Âu với các loại thay đổi và ``change bridge''},
+  year         = {2024},
+  howpublished = {EKAW 2024},
+  note         = {\url{https://www.lre.epita.fr/dload/papers/bernard.24.ekaw.pdf}; tên bài chưa đối chiếu}
+}
+
+@misc{geocoding2024srw,
+  key          = {geocoding2024srw},
+  title        = {Geocoding lịch sử như bài toán toponym resolution},
+  year         = {2024},
+  howpublished = {ACL Student Research Workshop 2024},
+  note         = {\url{https://aclanthology.org/2024.acl-srw.33.pdf}; chưa đọc toàn văn}
+}
+
+@misc{chgis_datamodel,
+  key          = {chgis_datamodel},
+  title        = {{CHGIS}: mô hình dữ liệu thời gian},
+  howpublished = {Harvard University, CHGIS},
+  note         = {\url{https://chgis.fas.harvard.edu/work/docs/papers/v2_chgis_data_model.pdf}}
+}
+
+@misc{gazetteers2025review,
+  key          = {gazetteers2025review},
+  title        = {Digital gazetteers: review and prospects},
+  year         = {2025},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2507.08553}
+}
+
+@misc{schroeder2016tiger,
+  author       = {Schroeder},
+  title        = {Improving {TIGER}, Hidden Costs: The Uncertain Correspondence of 1990 and 2010 {U.S.} Census Geography},
+  year         = {2016},
+  howpublished = {AutoCarto},
+  note         = {\url{https://cartogis.org/docs/proceedings/2016/Schroeder.pdf}}
+}
+
+@misc{ferrara2024crosswalk,
+  author       = {Ferrara and Testa and Zhou},
+  title        = {New Area- and Population-Based Geographic Crosswalks for {U.S.} Counties and Congressional Districts, 1790--2020},
+  year         = {2024},
+  howpublished = {NBER Working Paper 32206},
+  note         = {\url{https://nber.org/system/files/working_papers/w32206/w32206.pdf}}
+}
+
+@misc{zoraghein2018areal,
+  author       = {Zoraghein and Leyk},
+  title        = {Nội suy vùng (areal interpolation) có tinh chỉnh dasymetric bằng dấu chân công trình},
+  year         = {2018},
+  howpublished = {GIScience \& Remote Sensing},
+  note         = {PMC6936759; tên bài chưa đối chiếu}
+}
+
+@misc{bakillah2014dasymetric,
+  author       = {Bakillah and others},
+  title        = {Dasymetric bằng công trình và POI của {OpenStreetMap}},
+  year         = {2014},
+  howpublished = {International Journal of Geographical Information Science 28(9)},
+  note         = {tên bài chưa đối chiếu}
+}
+
+@misc{nhgis_crosswalks,
+  key          = {nhgis_crosswalks},
+  title        = {{NHGIS} geographic crosswalks},
+  howpublished = {IPUMS NHGIS},
+  note         = {\url{https://www.nhgis.org/geographic-crosswalks}}
+}
+
+% ---------- Liên kết bản ghi theo thời gian, so khớp địa chỉ ----------
+@misc{li2011linking,
+  author       = {Li, Pei and others},
+  title        = {Mô hình time decay cho liên kết bản ghi theo thời gian},
+  year         = {2011},
+  howpublished = {PVLDB},
+  note         = {Tên bài chưa đối chiếu; theo đề cương mục 2.4}
+}
+
+@misc{hu2017regression,
+  author       = {Hu and others},
+  title        = {Decay dựa trên hồi quy cho liên kết bản ghi theo thời gian},
+  year         = {2017},
+  howpublished = {PAKDD},
+  note         = {Tên bài chưa đối chiếu; theo đề cương mục 2.4}
+}
+
+@misc{duarte2023siamese,
+  author       = {Duarte and Oliveira},
+  title        = {Improving Address Matching using Siamese Transformer Networks},
+  year         = {2023},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2307.02300}
+}
+
+@misc{georoberta2023,
+  key          = {georoberta2023},
+  title        = {{GeoRoBERTa} cho khớp ngữ nghĩa địa chỉ},
+  year         = {2023},
+  howpublished = {DARLI-AP 2023},
+  note         = {CEUR Vol-3379; tên bài chưa đối chiếu}
+}
+
+@misc{matching2024english,
+  key          = {matching2024english},
+  title        = {Methods for Matching English Language Addresses},
+  year         = {2024},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2403.12092}
+}
+
+@misc{mgeo2023,
+  key          = {mgeo2023},
+  title        = {Geo-Encoder / {MGEO}: khớp và xếp hạng địa lý tiếng Trung},
+  year         = {2023},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2309.01606; tên bài chưa đối chiếu}
+}
+
+@misc{tribert2024,
+  key          = {tribert2024},
+  title        = {{TriBERTa}},
+  year         = {2024},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2411.10629}
+}
+
+@misc{machop2022,
+  key          = {machop2022},
+  title        = {{Machop}},
+  year         = {2022},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2206.04853}
+}
+
+@misc{northcutt2021confident,
+  author       = {Northcutt and Jiang},
+  title        = {Confident Learning: Estimating Uncertainty in Dataset Labels},
+  year         = {2019},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:1911.00068}
+}
+
+% ---------- Dự đoán có chọn lọc, conformal, thống kê ----------
+@book{vovk2005algorithmic,
+  author       = {Vovk, V. and Gammerman, A. and Shafer, G.},
+  title        = {Algorithmic Learning in a Random World},
+  publisher    = {Springer},
+  year         = {2005},
+  doi          = {10.1007/b106715}
+}
+
+@misc{vovk2012conditional,
+  author       = {Vovk, V.},
+  title        = {Conditional validity of inductive conformal predictors},
+  year         = {2012},
+  howpublished = {ACML},
+  note         = {arXiv:1209.2673}
+}
+
+@misc{tibshirani2019conformal,
+  author       = {Tibshirani, R. J. and Barber, R. F. and Cand{\`e}s, E. and Ramdas, A.},
+  title        = {Conformal Prediction Under Covariate Shift},
+  year         = {2019},
+  howpublished = {NeurIPS},
+  note         = {arXiv:1904.06019}
+}
+
+@misc{angelopoulos2021gentle,
+  author       = {Angelopoulos, A. N. and Bates, S.},
+  title        = {A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification},
+  year         = {2021},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2107.07511}
+}
+
+@misc{barber2023beyond,
+  author       = {Barber, R. F. and Cand{\`e}s, E. J. and Ramdas, A. and Tibshirani, R. J.},
+  title        = {Conformal prediction beyond exchangeability},
+  year         = {2023},
+  howpublished = {Annals of Statistics},
+  note         = {arXiv:2202.13415}
+}
+
+@misc{angelopoulos2022risk,
+  author       = {Angelopoulos, A. N. and Bates, S. and Fisch, A. and Lei, L. and Schuster, T.},
+  title        = {Conformal Risk Control},
+  year         = {2022},
+  howpublished = {ICLR 2024},
+  note         = {arXiv:2208.02814}
+}
+
+@misc{angelopoulos2021ltt,
+  author       = {Angelopoulos, A. N. and Bates, S. and Cand{\`e}s, E. J. and Jordan, M. I. and Lei, L.},
+  title        = {Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control},
+  year         = {2021},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2110.01052}
+}
+
+@misc{bates2021rcps,
+  author       = {Bates, S. and Angelopoulos, A. and Lei, L. and Malik, J. and Jordan, M.},
+  title        = {Distribution-Free, Risk-Controlling Prediction Sets},
+  year         = {2021},
+  howpublished = {Journal of the ACM},
+  note         = {arXiv:2101.02703}
+}
+
+@misc{gibbs2023conditional,
+  author       = {Gibbs, I. and Cherian, J. J. and Cand{\`e}s, E. J.},
+  title        = {Conformal Prediction With Conditional Guarantees},
+  year         = {2023},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2305.12616}
+}
+
+@misc{dunn2022twolayer,
+  author       = {Dunn, R. and Wasserman, L. and Ramdas, A.},
+  title        = {Distribution-Free Prediction Sets for Two-Layer Hierarchical Models},
+  year         = {2022},
+  howpublished = {Journal of the American Statistical Association},
+  note         = {arXiv:1809.07441}
+}
+
+@misc{gibbs2021adaptive,
+  author       = {Gibbs, I. and Cand{\`e}s, E.},
+  title        = {Adaptive Conformal Inference Under Distribution Shift},
+  year         = {2021},
+  howpublished = {arXiv preprint},
+  note         = {arXiv:2106.00170}
+}
+
+@misc{geifman2017selective,
+  author       = {Geifman, Y. and El-Yaniv, R.},
+  title        = {Selective Classification for Deep Neural Networks},
+  year         = {2017},
+  howpublished = {NeurIPS},
+  note         = {arXiv:1705.08500}
+}
+
+@misc{geifman2019selectivenet,
+  author       = {Geifman, Y. and El-Yaniv, R.},
+  title        = {{SelectiveNet}},
+  year         = {2019},
+  howpublished = {ICML 2019, PMLR 97},
+  note         = {\url{https://proceedings.mlr.press/v97/geifman19a}}
+}
+
+@article{clopper1934use,
+  author       = {Clopper, C. J. and Pearson, E. S.},
+  title        = {The use of confidence or fiducial limits illustrated in the case of the binomial},
+  journal      = {Biometrika},
+  volume       = {26},
+  pages        = {404--413},
+  year         = {1934},
+  doi          = {10.1093/biomet/26.4.404}
+}
+
+@article{dersimonian1986meta,
+  author       = {DerSimonian, R. and Laird, N.},
+  title        = {Meta-analysis in clinical trials},
+  journal      = {Controlled Clinical Trials},
+  volume       = {7},
+  pages        = {177--188},
+  year         = {1986},
+  doi          = {10.1016/0197-2456(86)90046-2}
+}
+
+% ---- Công cụ hiện có (khảo sát 21/11/2026, docs/sprints/sprint_05/11_research_existing_tools.md) ----
+@misc{tool_vnpost_viettimes,
+  title        = {Cách dễ dàng để tìm, xác định đơn vị hành chính mới từ địa chỉ cũ (công cụ chuyển đổi địa chỉ của Bưu điện Việt Nam)},
+  howpublished = {\url{https://viettimes.vn/cach-de-dang-de-tim-xac-dinh-don-vi-hanh-chinh-moi-tu-dia-chi-cu-post187150.html}},
+  note         = {Báo Viettimes; truy cập 21/11/2026}
+}
+@misc{tool_vietmap_migrate,
+  author       = {{VietMap}},
+  title        = {Migrate Address API v3},
+  howpublished = {\url{https://maps.vietmap.vn/docs/migrate-address/migrate-address-docs/}},
+  note         = {Tài liệu API; truy cập 21/11/2026}
+}
+@misc{tool_trackasia_convert,
+  author       = {{TrackAsia}},
+  title        = {Address Convert API v2},
+  howpublished = {\url{https://docs.track-asia.com/api-integration/convert/v2/}},
+  note         = {Tài liệu API; truy cập 21/11/2026}
+}
+@misc{tool_ghn,
+  author       = {{Giao Hàng Nhanh}},
+  title        = {Hướng dẫn khách hàng tạo đơn hàng khi áp dụng đơn vị hành chính mới vào địa chỉ lấy, giao, trả},
+  howpublished = {\url{https://ghn.vn/blogs/tin-tuc-ghn/giaohangnhanh-huong-dan-khach-hang-tao-don-hang-khi-ap-dung-don-vi-hanh-chinh-moi-vao-dia-chi-lay-giao-tra}},
+  note         = {Truy cập 21/11/2026}
+}
+@misc{tool_vietnamadminunits,
+  author       = {Tran Ngoc Minh Hieu},
+  title        = {vietnamadminunits: Vietnamese administrative units before and after 2025},
+  howpublished = {\url{https://github.com/tranngocminhhieu/vietnamadminunits}},
+  note         = {Thư viện Python, giấy phép MIT; truy cập 21/11/2026}
+}
+@misc{tool_underthesea_address,
+  author       = {{Underthesea}},
+  title        = {convert\_address và mô hình undertheseanlp/address},
+  howpublished = {\url{https://huggingface.co/undertheseanlp/address}},
+  note         = {Truy cập 21/11/2026}
+}
+@misc{tool_qox_normalizer,
+  author       = {{qox}},
+  title        = {vn-address-normalizer},
+  howpublished = {\url{https://huggingface.co/qox/vn-address-normalizer}},
+  note         = {Mô hình Hugging Face, MIT; truy cập 21/11/2026}
+}
+@misc{tool_vietaddress_v2,
+  author       = {{open-thienhang-com}},
+  title        = {viet-address-v2},
+  howpublished = {\url{https://huggingface.co/open-thienhang-com/viet-address-v2}},
+  note         = {Mô hình PhoBERT, Apache-2.0; truy cập 21/11/2026}
+}
+@misc{tool_vietmap_live,
+  title        = {Vietmap Live cập nhật bản đồ hành chính mới},
+  howpublished = {\url{https://vnexpress.net/vietmap-live-cap-nhat-ban-do-hanh-chinh-moi-4913420.html}},
+  note         = {Báo VnExpress, 15/07/2025; truy cập 21/11/2026}
+}
