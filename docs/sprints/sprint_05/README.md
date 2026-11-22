@@ -25,3 +25,5 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [15_a2_results.md](15_a2_results.md) | A2: NEGATIVE (độ phủ −0,049 > 0,03); câu đơn 0,911, tập 0,960, lỗi 104 → 83 |
 | [16_b1_declaration.md](16_b1_declaration.md) | Khai báo B1: crosswalk topo với đa giác 3.321 xã mới (cắt, loại lệch mốc, bù phần thiếu) |
 | [17_b1_results.md](17_b1_results.md) | B1: NEGATIVE (câu đơn mới ≤ 11/18, +12 thông tin, 5 lỗi mới / 0 sửa) |
+| [18_a4_declaration.md](18_a4_declaration.md), [19_a4_results.md](19_a4_results.md) | A4: phân tầng nhãn Lai T1; phần lớn nhãn Lai của dữ liệu sinh đọc được như một hệ |
+| [20_a5_declaration.md](20_a5_declaration.md), [21_a5_results.md](21_a5_results.md) | A5: T3 bản luật; precision 1,000, recall 0,330, 62% không xác định |

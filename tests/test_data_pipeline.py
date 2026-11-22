@@ -1294,5 +1294,24 @@ class Sprint4PilotReviewTests(unittest.TestCase):
                 read_package(root)
 
 
+class Sprint5StrataIntegrationTests(unittest.TestCase):
+    def test_exact_gazetteer_chain_and_unmatched_component(self):
+        from types import SimpleNamespace
+        from src.evaluation.s5_lai_strata import StrataTagger, INDISTINGUISHABLE, UNRESOLVED
+
+        province = SimpleNamespace(entity_id="p", level="province", system="moi", parent_id="",
+                                   canonical_name="province")
+        ward = SimpleNamespace(entity_id="w", level="ward", system="moi", parent_id="p",
+                               canonical_name="ward")
+        gazetteer = SimpleNamespace(
+            entities={"p": province, "w": ward},
+            forms={"province": {"province": {"p"}}, "ward": {"ward": {"w"}}, "district": {}},
+            _core=lambda text: text.strip(), _unit_kind=lambda text: None, _valid=lambda e: True,
+        )
+        tagger = StrataTagger(gazetteer)
+        self.assertEqual(tagger.tag("street, ward, province"), INDISTINGUISHABLE)
+        self.assertEqual(tagger.tag("street, unknown, province"), UNRESOLVED)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,24 @@
+{
+  "status": "STRATA_FROZEN_BEFORE_LABEL_JOIN",
+  "frozen_at_utc": "2026-11-22T13:24:04.340372+00:00",
+  "tag_sha256": "fda8baca2f94512ef3fe6031f6227a471e788fffc8ad93832a1aa2a5fc650610",
+  "declaration_sha256": "389714cb77b9ee2fb7080417205d05331d6aa3538628665d4a58c7ad680c6615",
+  "text_inputs_sha256": {
+    "synth_eval": "ec617dd07e77e6be5c15f0ddc9dc9fa72280df6fc46be5291465ef57ea34614d",
+    "data06": "75e7fb4775bd3c5a39619671c4d51a8a8ce3c41db653cad4b47713500400a9a4",
+    "s3_test": "5bb64cec25623ce9ff2d2625f65683e28f197bff679c3c9781da3e3e20c4179f"
+  },
+  "gazetteer_sha256": {
+    "entities.csv": "90676aa996b760cce243f3032796a32febbb6ed7534fd3a93ef2a1dac070a666",
+    "aliases.csv": "0147a68673990da0233586e11e2a423348eb1fc4f6140fbe68ef6219a79e6c06",
+    "edges.csv": "f42c59d63254a243422b62cf5857b17d0dba995affb8180ee75373b19f4d43eb",
+    "non_atomic_transitions.csv": "91fecdfa064e82e2dff07d5d22c64df597897bc4d4371d7fadda2fa6a12cc853"
+  },
+  "wp2_manifest_sha256": "89f22168f5e40d924feb830d1e3d4ddfd612720bbaa4d91ad7ad2012553dc38d",
+  "gold_sha256": "ab8bafd274bd1aeff73c527c071b7566ca71238ecb9a4ab1038a225cbdb75f39",
+  "predictions_sha256": "a1dae726a7909d908d42734c1b81c28261670b96ba472cd1363dfeca0069dc12",
+  "code_sha256": {
+    "scripts/127_t1_lai_strata.py": "dd0d5d819deafe02a914f50c7bd4f913c97a408c1739584a50c51710cb5c6580",
+    "src/evaluation/s5_lai_strata.py": "3fbf026698eb4b08d1e5b6a20a387b0de85eacb9bd997b070486ceb0ac71eae1"
+  }
+}

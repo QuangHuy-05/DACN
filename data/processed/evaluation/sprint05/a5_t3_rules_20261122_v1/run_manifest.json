@@ -1,0 +1,54 @@
+{
+  "status": "MEASURED_ONCE_ON_USED_SETS",
+  "created_utc": "2026-11-22T13:33:30.666108+00:00",
+  "seed": 20261122,
+  "declaration_sha256": "a440849be3bdc3f08327ebdc751b52fc8eadff7d92a82972ee95e974604a7022",
+  "positives": 2944,
+  "dropped_missing_text": {},
+  "capacity": {
+    "a": 941318,
+    "b": 630,
+    "c": 224,
+    "d": 1800
+  },
+  "quota": {
+    "a": 1045,
+    "b": 630,
+    "c": 224,
+    "d": 1045
+  },
+  "shortfall": 0,
+  "overall": {
+    "n": 5888,
+    "positive": 2944,
+    "negative": 2944,
+    "tp": 972,
+    "fp": 0,
+    "fn": 1972,
+    "separated_positive": 129,
+    "unknown_positive": 1843,
+    "unknown_negative": 1802,
+    "unknown": 3645,
+    "correct_negative": 1142,
+    "precision": 1.0,
+    "recall": 0.33016304347826086,
+    "f1": 0.4964249233912155,
+    "unknown_rate": 0.6190557065217391
+  },
+  "input_sha256": {
+    "tb729": "f2d784ada75aebe3ae97f7cc59119de5bf6a102ca684bc0e217314f55f071405",
+    "a15": "d285c32261217fdb39700581fc28a6c3627c7dd92970e81711d87d4813522cd6",
+    "a19": "53e275c86193089d67365a0dc5ead6fb47abefc03d5ff3c841e5e7ca31f42d9b",
+    "a24": "5a161c65b28e350a1420b60ce261077be8fc6feba3a478bdaf1f49518eba8190",
+    "c1": "20958714cc50bcd69e2cd5c888f6368d42ad7f912737f32db03f654e72301e9f",
+    "s3": "b9a8cb7fc2848f16d5aa93fd1b2932b216e6373a12eea629aafc5152d510ae7a",
+    "dev_rows": "64bf7e1d004c35c70b36770f0a2a08d5e150e5751f62e9824e31467ec6484e0f",
+    "s3_rows": "9c6623f36167446909aed9b88b0fe26d06cfc54589d433cc7b1ae061fe27b748"
+  },
+  "private_results_sha256": "c78be611dd234f60ce49ee13fc216fb422b6c99ef93ac789997726ee794eb94c",
+  "code_sha256": {
+    "scripts/128_t3_rule_baseline.py": "f18a4cd013356071a309d0ff0ae1c7bf334fb5a361787b7b2f7d5980a0340c0f",
+    "src/evaluation/s5_t3_rules.py": "3b4d5ddea62b6e995d12ac0b3cf31d9c5dda50bdad8f2732f1a7533a19d56e2b"
+  },
+  "note": "HEUR-JW resources read from --heur-repo because the Windows worktree has CRLF-altered gazetteer JSON."
+}
