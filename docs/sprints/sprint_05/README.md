@@ -27,3 +27,6 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [17_b1_results.md](17_b1_results.md) | B1: NEGATIVE (câu đơn mới ≤ 11/18, +12 thông tin, 5 lỗi mới / 0 sửa) |
 | [18_a4_declaration.md](18_a4_declaration.md), [19_a4_results.md](19_a4_results.md) | A4: phân tầng nhãn Lai T1; phần lớn nhãn Lai của dữ liệu sinh đọc được như một hệ |
 | [20_a5_declaration.md](20_a5_declaration.md), [21_a5_results.md](21_a5_results.md) | A5: T3 bản luật; precision 1,000, recall 0,330, 62% không xác định |
+| [22_weakness_analysis.md](22_weakness_analysis.md) | Phân tích điểm yếu hệ chính và so sánh sáu môi trường |
+| [23_research_synthesis_and_plan.md](23_research_synthesis_and_plan.md), [23a](23a_research_gemini_hydrogen.md) | Research Gemini Hydrogen: 7 phương án, soát với các hướng đã thử, kế hoạch G0–G4 |
+| [24_g0_gates.md](24_g0_gates.md) | G0 cổng không nhãn: PA2a qua (32 câu đơn), PA2b trượt (0), PA3 trượt (29/30) |
