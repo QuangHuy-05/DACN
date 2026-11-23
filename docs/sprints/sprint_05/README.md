@@ -30,3 +30,5 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [22_weakness_analysis.md](22_weakness_analysis.md) | Phân tích điểm yếu hệ chính và so sánh sáu môi trường |
 | [23_research_synthesis_and_plan.md](23_research_synthesis_and_plan.md), [23a](23a_research_gemini_hydrogen.md) | Research Gemini Hydrogen: 7 phương án, soát với các hướng đã thử, kế hoạch G0–G4 |
 | [24_g0_gates.md](24_g0_gates.md) | G0 cổng không nhãn: PA2a qua (32 câu đơn), PA2b trượt (0), PA3 trượt (29/30) |
+| [25_o0_download.md](25_o0_download.md), [26_o1_gates.md](26_o1_gates.md) | Tải Overture + Open Buildings; cổng O1: Overture lặp OSM (loại), toà nhà qua cổng (79 dòng) |
+| [27_g1_bld_declaration.md](27_g1_bld_declaration.md), [28_g1_bld_results.md](28_g1_bld_results.md) | G1-BLD: NEGATIVE; mật độ toà nhà chọn đúng chỉ khoảng 0,70 |

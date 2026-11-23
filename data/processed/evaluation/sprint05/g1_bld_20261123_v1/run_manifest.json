@@ -1,0 +1,7 @@
+{
+ "features_sha256": "784933b8af480446e7eb1b97c2f614ee4b59c873b28a2502b9feabd796678d50",
+ "decisions_sha256": "a18ac0bc284e43605293aedec621450fc6f7e374ecb726938e0dc7e0bfbd2820",
+ "answers_sha256": "8ff7a85903bc6fe9b416a99b27f5927ca74e071a6830a4f4b93de0c2a1088893",
+ "metrics_counts_sha256": "28bf7f30e50834a1ab916e00c326e60ec48aebf7229ca38dc4a7579b3325eb5e",
+ "note": "counts only; no addresses, keys, or coordinates"
+}
