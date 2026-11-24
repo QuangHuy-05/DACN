@@ -36,3 +36,4 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [30_llm0_runtime.md](30_llm0_runtime.md) | Runtime LLM cục bộ: Qwen2.5-7B Q4, llama-server, 7–9 token/giây |
 | [31_llm1_declaration.md](31_llm1_declaration.md), [32_llm1_results.md](32_llm1_results.md) | LLM1 tầng hai: NEGATIVE (V-RAG 0,778; V-KNOW 0,32–0,38) |
 | [33_cv1_declaration.md](33_cv1_declaration.md), [34_cv1_results.md](34_cv1_results.md) | CV1: H1 PhoBERT NEGATIVE (0,875); H2 tập 4–5 phường SUPPORTED (71/71, độ phủ 0,574 → khoảng 0,60) |
+| [35_modes_declaration.md](35_modes_declaration.md), [36_modes_results.md](36_modes_results.md) | So sánh ba chế độ: M1 0,601 / M2 0,633 / M3 0,668 độ phủ; luật chọn M3 (đạt sát ngưỡng) |
