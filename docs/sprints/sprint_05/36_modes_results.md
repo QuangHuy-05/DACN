@@ -116,3 +116,13 @@ Chúng tôi so sánh ba chế độ vận hành của bước ánh xạ địa c
 - Khoảng dự báo meta chỉ dựa trên k = 5 nguồn và τ² = 0 do ít dữ liệu.
 - M1 bỏ H2 trên dòng cần đường do H1 tách, nên M1 không phải "M2 trừ H1" ở mức từng dòng; số dòng này nằm trong M2 − M1 (+78 dòng).
 - S3 không có H1/H2 nên không vào so sánh; V-RAG trên S3 xem báo cáo 32.
+
+## Quyết định sau chấm (24/11/2026)
+
+Luật chọn ở mục 3 của [35](35_modes_declaration.md) chọn **M3**. Chủ dự án chọn **M2 làm chế độ mặc định** (quyết định 35 của [24](../sprint_04/24_owner_decisions_20261015.md)), M3 giữ làm chế độ tuỳ chọn.
+
+Lý do lệch: luật đã khai báo chỉ xét độ chính xác toàn hệ và độ phủ, không xét tiện ích ròng. Phần M3 thêm so với M2 đến hoàn toàn từ tầng LLM, chỉ đúng 69/88 = 0,784; tiện ích ròng U giảm từ 134 (M2) xuống 32 (M3); A15 (0,899) và C1 (0,896) xuống dưới ngưỡng hoà vốn 0,90. Độ chính xác toàn hệ 0,903 của M3 đạt là do phần mới bị pha loãng bởi các câu đơn cũ.
+
+Luật và mọi số ở trên giữ nguyên; đây là lệch có chủ đích, được ghi lại. Khi dùng M3, mỗi câu trả lời từ tầng LLM phải gắn nhãn nguồn và độ tin cậy riêng (khoảng 0,78 trên tập phát triển).
+
+**Hệ T2 mới → cũ mặc định (M2):** PRIMARY+S1 `v6` → bộ tách PhoBERT-CRF (H1) → tập 4–5 phường (H2). Trên năm nguồn phát triển: độ phủ thông tin 0,633 [0,610; 0,655] (trước 0,574), câu đơn 0,914 [0,895; 0,932], tập ≥ 2 chứa đáp án 0,962, tiện ích ròng 134. Bằng chứng phát triển; cần một tập kiểm tra ngoài mới để xác nhận.
