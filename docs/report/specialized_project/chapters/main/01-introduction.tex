@@ -24,7 +24,7 @@ Nhu cầu tra ngược lại rất thực tế: hồ sơ đất đai, hộ tịc
   \item \textbf{T0 -- Tách thành phần:} gán nhãn các đoạn (span) của chuỗi theo lược đồ 11 nhãn: số nhà, tên đường, ngõ/hẻm, toà nhà/căn hộ, phường/xã, quận/huyện (chỉ hệ cũ), tỉnh/thành, mốc định vị, hướng đi, ghi chú, khác.
   \item \textbf{T1 -- Nhận biết hệ quy chiếu:} phân loại chuỗi vào một trong ba lớp \{cũ, mới, lai\}.
   \item \textbf{T2 -- Ánh xạ hai chiều:} trả về đơn vị hành chính ở hệ đích, theo cả chiều cũ $\to$ mới và mới $\to$ cũ.
-  \item \textbf{T3 -- Đối sánh qua thời gian:} cho hai bản ghi địa chỉ viết theo hai hệ khác nhau, xác định chúng có cùng một địa điểm hay không. Trong đồ án chuyên ngành, T3 chỉ dừng ở đặc tả.
+  \item \textbf{T3 -- Đối sánh qua thời gian:} cho hai bản ghi địa chỉ viết theo hai hệ khác nhau, xác định chúng có cùng một địa điểm hay không. Trong đồ án chuyên ngành, T3 có đặc tả và một hệ cơ sở bằng luật.
 \end{itemize}
 
 Bốn tình huống mơ hồ cốt lõi được tóm tắt ở \Cref{tab:situations}. Tình huống B (mới về cũ) là trọng tâm thực nghiệm của đồ án, vì đây là chiều khó và có nhu cầu thực tế.
@@ -64,7 +64,7 @@ Ví dụ: địa chỉ ``12C Hàng Cót, phường Hoàn Kiếm, Thành phố H�
 
 \textbf{Trong phạm vi:} chuỗi địa chỉ dân dụng và thương mại tại Việt Nam, thuộc một trong hai hệ hành chính trước và sau ngày 01/07/2025; nguồn dữ liệu công khai (OpenStreetMap, văn bản hành chính, phụ lục công bố của ngân hàng) và dữ liệu sinh tổng hợp có nhãn rõ ràng.
 
-\textbf{Ngoài phạm vi:} nhận dạng ký tự từ ảnh, địa chỉ nước ngoài, các đợt thay đổi địa giới trước năm 2019, định tuyến giao hàng và dữ liệu cá nhân của khách hàng. T3 chỉ đặc tả; mô hình phân giải dùng mô hình ngôn ngữ lớn ở tầng hai để lại cho đồ án tốt nghiệp.
+\textbf{Ngoài phạm vi:} nhận dạng ký tự từ ảnh, địa chỉ nước ngoài, các đợt thay đổi địa giới trước năm 2019, định tuyến giao hàng và dữ liệu cá nhân của khách hàng. Mô hình học cho T3 và tầng hai dùng mô hình ngôn ngữ lớn (mới thử nghiệm sơ bộ) để lại cho đồ án tốt nghiệp.
 
 \section{Đóng góp}
 \label{sec:contributions}

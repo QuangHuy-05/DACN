@@ -1,0 +1,24 @@
+{
+  "status": "MEASURED_ONCE_ON_USED_SETS",
+  "created_utc": "2026-11-24T16:25:34.068940+00:00",
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261014,
+    "cluster": "source|old_row"
+  },
+  "pairs": 5888,
+  "span_status": {
+    "ok": 11763,
+    "abstain": 13
+  },
+  "declaration_sha256": "251744fb7826d17404a38613e9419466eb60988cdddd677e9181d1d30ab680ad",
+  "a5_pairs_sha256": "c78be611dd234f60ce49ee13fc216fb422b6c99ef93ac789997726ee794eb94c",
+  "a5_metrics_sha256": "0224058a90cfb3daabd04f0ccbec96c7641d310a2e82084c86c8f6ba5d71300a",
+  "pcrf_spans_sha256": "1f362d5374b3deb55d35f77a97ba6e6f81c438740e540cbab3dccc072ffaaaa0",
+  "private_results_sha256": "c1a63b64f1a264290e517cc41ab901cc94eaf7009e84664336f607add84cb25e",
+  "code_sha256": {
+    "scripts/136_t3_pcrf.py": "d85d5612b07595d52a8b685f56456fe6f7cc30185659b51149c64f3e29f6a7f1",
+    "src/evaluation/s5_t3_pcrf.py": "bb91b350b57043c732ea7a0641e8bd5427d6b114072a2dea84100edb2572fd91",
+    "src/evaluation/s5_t3_rules.py": "3b4d5ddea62b6e995d12ac0b3cf31d9c5dda50bdad8f2732f1a7533a19d56e2b"
+  }
+}

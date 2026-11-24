@@ -13,8 +13,10 @@
   % nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md; docs/sprints/sprint_04/14_group1_summary.md
   \item \textbf{T1:} luật tra bảng gazetteer vẫn tốt nhất (độ chính xác 0,9219). Tri thức hành chính có cấu trúc chưa bị mô hình học vượt qua.
   \item \textbf{T2 cũ $\to$ mới:} độ chính xác 0,965, phản ánh cấu trúc tất định của cải cách.
-  \item \textbf{T2 mới $\to$ cũ} (đóng góp chính): từ luật mặc định đúng 0,077 lên hệ đề xuất có độ chính xác câu trả lời đơn khoảng 0,90 trên hai tập kiểm tra ngoài (0,904 và 0,909), trả lời có thông tin cho 55--57\% địa chỉ, và tập 2--3 phường chứa đáp án trong 93--97\% trường hợp.
-  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md
+  \item \textbf{T2 mới $\to$ cũ} (đóng góp chính): từ luật mặc định đúng 0,077 lên hệ đề xuất có độ chính xác câu trả lời đơn khoảng 0,90 trên hai tập kiểm tra ngoài (0,904 và 0,909), trả lời có thông tin cho 55--57\% địa chỉ, và tập 2--3 phường chứa đáp án trong 93--97\% trường hợp. Gộp sáu nguồn, độ chính xác câu đơn là 0,905 và tỷ lệ tập chứa đáp án 0,952.
+  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md; 13_a1_honest_evaluation.md; 36_modes_results.md; 21_a5_results.md
+  \item \textbf{Chế độ vận hành:} chế độ mặc định (cân bằng, thêm bộ tách tên đường) đạt độ phủ 0,633 với độ chính xác câu đơn 0,914 trên năm tập phát triển, so với độ phủ nền 0,574; chế độ an toàn cho ít lỗi nhất, còn chế độ độ phủ cao (0,668) không được chọn làm mặc định vì phần thêm chỉ đúng 0,784.
+  \item \textbf{T3 bản luật} lần đầu được đo: precision 1,000, recall 0,330 trên cặp dựng từ sáu nguồn.
 \end{itemize}
 
 Đóng góp vững nhất là cách tiếp cận \emph{biết từ chối và trả lời dạng tập}, cùng giao thức đánh giá ngoài nghiêm ngặt. Giao thức này cho phép báo cáo kết quả có thể tin cậy, kể cả các kết quả âm.
@@ -32,7 +34,10 @@
   % nguồn: docs/sprints/sprint_05/08_s3_results.md; 10c_research_calibration.md
   \item \textbf{Kiểm mù sơ bộ.} Đáp án của hai tập ngoài lớn nhất được xác nhận sơ bộ toàn bộ thay vì đối chiếu từng dòng.
   \item \textbf{Dữ liệu nhãn T0 và T1.} Tập test T0 nhỏ; việc gán nhãn do một người thực hiện, độ đồng thuận giữa hai người chưa đo. Nhãn lớp lai của dữ liệu sinh có nhiều chuỗi trùng nguyên văn địa chỉ cũ hợp lệ.
-  \item \textbf{T3} mới dừng ở đặc tả.
+  \item \textbf{Dữ liệu mở đã chạm trần.} Overture lặp lại OpenStreetMap (98,2\% tên đường trùng), mật độ toà nhà chọn đúng chỉ khoảng 0,70, và mô hình ngôn ngữ 7 tỷ tham số không có tri thức về phường cũ (chọn đúng 0,32--0,38; có truy xuất 0,778). Muốn tăng độ phủ thêm cần nguồn mới có thông tin độc lập, không phải thêm luật trên cùng bằng chứng.
+  % nguồn: docs/sprints/sprint_05/26_o1_gates.md; 28_g1_bld_results.md; 32_llm1_results.md
+  \item \textbf{Số của chế độ mặc định là bằng chứng phát triển.} Năm tập dùng để so sánh ba chế độ đều đã dùng để xây hệ; cần một tập ngoài mới để xác nhận độ phủ 0,633.
+  \item \textbf{T3} mới có bản luật cơ sở (recall 0,330) trên cặp dựng tổng hợp, chưa có mô hình học và cặp người dùng thật.
 \end{itemize}
 
 \section{Khác biệt của đồ án chuyên ngành và định hướng đồ án tốt nghiệp}
@@ -46,7 +51,7 @@
   \item \textbf{Đo chiều mới $\to$ cũ dưới cấp phường trên tập ngoài.} Hệ đạt độ chính xác câu trả lời đơn khoảng 0,90 với độ phủ thông tin 55--57\%, trong khi luật chọn đích mặc định chỉ đúng 0,077 trên tập ánh xạ hai chiều. Con số 0,077 cho thấy cách ``chọn một đích mặc định'' mà các thư viện hiện có dùng rất dễ sai ở chiều này. Tuy nhiên, chúng tôi chưa chạy các thư viện đó trên cùng tập nên chưa so trực tiếp.
   \item \textbf{Ba kiểu trả lời:} một phường, tập 2--3 phường, hoặc từ chối. Tập ứng viên và từ chối có kiểm soát không xuất hiện trong tài liệu của công cụ nào đã khảo sát.
   \item \textbf{Báo cáo lỗi im lặng, độ phủ và khoảng tin cậy}, chứ không chỉ một con số độ chính xác; mỗi tập ngoài được khai báo trước và chấm một lần.
-  \item \textbf{Phủ các bài toán liên quan:} tách thành phần 11 nhãn (T0), nhận biết hệ cũ/mới/lai (T1) có đo, và đặc tả đối sánh qua thời gian (T3).
+  \item \textbf{Phủ các bài toán liên quan:} tách thành phần 11 nhãn (T0), nhận biết hệ cũ/mới/lai (T1) có đo, và đặc tả cùng hệ cơ sở bằng luật cho đối sánh qua thời gian (T3: precision 1,000, recall 0,346).
 \end{enumerate}
 
 Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được nêu rõ. Chúng trả kết quả cho mọi địa chỉ, trong khi hệ của đồ án từ chối khoảng 43--45\% số dòng. Chúng phủ toàn quốc ở chiều cũ $\to$ mới cấp xã, có giao diện, API sản phẩm, xử lý hàng loạt, và cập nhật liên tục theo nghị quyết. Một số có kho dữ liệu địa điểm lớn hơn nhiều so với chỉ mục OpenStreetMap mà đồ án dùng; ví dụ Bưu điện Việt Nam nêu cơ sở dữ liệu hơn 23 triệu địa chỉ. Đồ án hiện mới có bản demo dòng lệnh.
@@ -68,8 +73,8 @@ Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được 
     T0 & Hệ cơ sở đầy đủ; PhoBERT-CRF F1 0,9843; mô hình có nhận biết phiên bản ngang PhoBERT-CRF & Mô hình đề xuất với adapter gazetteer đa phiên bản; tập test lớn hơn, có tập ngoài miền; mốc so sánh với mô hình ngôn ngữ lớn \\
     T1 & Luật tra bảng 0,9219; mô hình học yếu ở lớp lai & Làm sạch nhãn lớp lai; phân loại đến cấp trường; đo trên dữ liệu lai thật \\
     T2 mới $\to$ cũ & Hệ luật trên bằng chứng; đơn/tập/từ chối; kiểm tra trên các tập ngoài ngân hàng & Tập trả lời có \emph{đảm bảo} (hiệu chuẩn conformal theo tầng bằng chứng); đối chiếu đa giác cũ với đa giác xã mới; trọng số mật độ toà nhà; danh mục thôn; tập ngoài có địa chỉ nông thôn, đủ công suất \\
-    Tầng hai & Chưa hiện thực & Phân giải dùng ngữ cảnh: mô hình ngôn ngữ lớn với danh sách ứng viên từ gazetteer và chuỗi geocoder, đo lại trên cùng tập \\
-    T3 & Chỉ đặc tả & Hiện thực: bản luật dựa trên gazetteer làm hệ cơ sở, rồi mô hình học; xây bộ cặp địa chỉ theo thời gian \\
+    Tầng hai & Thử nghiệm sơ bộ LLM 7B cục bộ: chưa đạt (RAG đóng đúng 0,778; tri thức mô hình 0,32--0,38) & Phân giải dùng ngữ cảnh: mô hình ngôn ngữ lớn với danh sách ứng viên từ gazetteer và chuỗi geocoder, đo lại trên cùng tập \\
+    T3 & Đặc tả và hệ cơ sở bằng luật (precision 1,000, recall 0,346) & Hiện thực: bản luật dựa trên gazetteer làm hệ cơ sở, rồi mô hình học; xây bộ cặp địa chỉ theo thời gian \\
     Dữ liệu nhãn & Một người gán; độ ổn định một người & Người gán thứ hai, đo độ đồng thuận giữa hai người; phát hành gold \\
     Hệ thống & Demo dòng lệnh & API và đóng gói triển khai; giữ khác biệt cốt lõi là trả tập ứng viên kèm lý do \\
     So sánh & Định vị qua tài liệu công khai & Chạy thử một số công cụ hiện có trên tập phát triển để so sánh định lượng (khi được phép) \\

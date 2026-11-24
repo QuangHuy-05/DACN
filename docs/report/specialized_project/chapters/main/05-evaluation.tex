@@ -2,7 +2,7 @@
 \label{chap:evaluation}
 
 \begin{quote}\itshape
-Chương này trình bày thiết lập thực nghiệm và kết quả của ba bài toán T0 (tách thành phần địa chỉ), T1 (phân loại hệ quy chiếu) và T2 (ánh xạ đơn vị hành chính hai chiều). Ở bài toán T0, mô hình PhoBERT kết hợp CRF đạt F1 0,9843 trên tập test, hơn rõ hai hệ cơ sở; mô hình đề xuất không phân biệt được với nó. Ở T1, luật dựa trên gazetteer (0,9219) vượt mô hình học (0,7188), và mô hình học không nhận ra lớp địa chỉ lai. Ở T2, chiều cũ $\rightarrow$ mới gần như tất định (0,965), còn chiều mới $\rightarrow$ cũ chỉ đạt 0,077 với luật mặc định; hệ chính trả lời một phường, một tập hai đến ba phường hoặc từ chối, đạt độ chính xác câu đơn khoảng 0,90 trên hai tập ngoài đầu tiên và 0,869 trên tập ngoài thứ ba. Chương nêu cả các kết quả âm và giới hạn về dữ liệu, công suất thống kê và cách kiểm đáp án.
+Chương này trình bày thiết lập thực nghiệm và kết quả của ba bài toán T0 (tách thành phần địa chỉ), T1 (phân loại hệ quy chiếu) và T2 (ánh xạ đơn vị hành chính hai chiều). Ở bài toán T0, mô hình PhoBERT kết hợp CRF đạt F1 0,9843 trên tập test, hơn rõ hai hệ cơ sở; mô hình đề xuất không phân biệt được với nó. Ở T1, luật dựa trên gazetteer (0,9219) vượt mô hình học (0,7188), và mô hình học không nhận ra lớp địa chỉ lai. Ở T2, chiều cũ $\rightarrow$ mới gần như tất định (0,965), còn chiều mới $\rightarrow$ cũ chỉ đạt 0,077 với luật mặc định; hệ chính trả lời một phường, một tập hai đến ba phường hoặc từ chối, đạt độ chính xác câu đơn khoảng 0,90 trên hai tập ngoài đầu tiên và 0,869 trên tập ngoài thứ ba; gộp sáu nguồn cho 0,905. Chế độ vận hành mặc định (cân bằng) nâng độ phủ thông tin từ 0,574 lên 0,633 với độ chính xác câu đơn 0,914 trên tập phát triển, còn dữ liệu mở bổ sung (Overture, mật độ toà nhà, mô hình ngôn ngữ cục bộ) không cho thêm. Chương nêu cả các kết quả âm và giới hạn về dữ liệu, công suất thống kê và cách kiểm đáp án.
 \end{quote}
 
 \section{Thiết lập thực nghiệm}
@@ -184,6 +184,9 @@ Mốc đa số (hệ cũ) & 0,734 [0,590; 0,921] & 0,282 & 0/5 \\
 \textbf{Điểm yếu mà tập test không đo được.} Trên tập stress tổng hợp, \sysname{HEUR-JW} chỉ đạt độ chính xác 0,498 và recall lớp lai 0,295, vì tên phường trùng ở hai hệ; cả năm mẫu lai của tập test đều không có tên trùng. Hai nỗ lực khắc phục đều cho kết quả âm và được trình bày ở Mục~\ref{sec:eval-negative}.
 % nguồn: docs/sprints/sprint_04/31_t1_context_results.md; docs/sprints/sprint_04/40_t1_abstain_results.md; docs/report/chapter_results.tex mục "Stress track"
 
+	extbf{Nhãn lai của dữ liệu sinh.} Phân tầng hậu nghiệm theo bằng chứng của chuỗi cho thấy phần lớn mẫu mang nhãn lai không có tên đơn vị riêng của một hệ: ở benchmark 06, 406/580 mẫu lai thuộc tầng chỉ có chuỗi phường--huyện--tỉnh cũ hợp lệ theo cha trong gazetteer, tức văn bản đọc được như một địa chỉ cũ nguyên vẹn; ở tập tổng hợp đánh giá có 536 mẫu lai thuộc tầng này. Ở tầng này \sysname{HEUR-JW} có F1 lớp lai 0,011 (tập tổng hợp) và 0,000 (benchmark 06), so với 0,846 ở tầng có tên riêng một hệ. Do đó điểm yếu lớp lai của luật phần nào do nhãn của dữ liệu sinh, không hoàn toàn do hệ; trên test, 4/5 mẫu lai thuộc tầng có tên riêng và \sysname{PROPOSED-DYN} vẫn không nhận đúng mẫu nào. Phân tích này mô tả, không sửa nhãn và không kết luận về địa chỉ lai do người viết.
+% nguồn: docs/sprints/sprint_05/19_a4_results.md mục 1--3
+
 \section{Kết quả bài toán T2 cũ $\rightarrow$ mới và chuỗi cải thiện mới $\rightarrow$ cũ}
 \label{sec:eval-t2}
 
@@ -330,6 +333,46 @@ Hai quy luật lặp lại ở cả hai tập. Địa chỉ không có tên đư
 So với luật mặc định, giá trị gia tăng rõ ràng. Trên tập dự trữ, trong 292 câu đơn của hệ chính có 157 câu hệ đúng mà luật mặc định sai, chỉ 11 câu ngược lại. Trên S3, luật mặc định chỉ đúng 189 trên 468 dòng (0,4038), còn hệ chính đúng 173 trên 199 câu đơn; ở Vietcombank luật mặc định đúng 252 trên 546 dòng (0,462).
 % nguồn: docs/sprints/sprint_04/70_b0_dev_pooled_v2.md mục ghép cặp A24 (107/157/11/17); docs/sprints/sprint_04/72_a24_row_diagnosis.md; docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 5; docs/sprints/sprint_05/08_s3_results.md; docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 3
 
+\subsection{Gộp các tập ngoài}
+\label{sec:eval-meta}
+
+Để không dựa vào một tập duy nhất, chúng tôi gộp sáu nguồn bằng mô hình hiệu ứng ngẫu nhiên (DerSimonian--Laird trên logit, khoảng tin cậy Hartung--Knapp). Phân tích này hậu nghiệm và chỉ mô tả: phương sai nhị thức không hiệu chỉnh cụm, hệ khác nhau giữa các nguồn, và ba nguồn đầu đã dùng để phát triển hệ cuối. Độ chính xác câu đơn gộp là 0,905 (CI 95\% [0,878; 0,927], khoảng dự báo [0,869; 0,932]); tỷ lệ tập chứa đáp án gộp là 0,952 ([0,928; 0,969]). Chỉ với ba nguồn sau, ước lượng là 0,894 ([0,830; 0,936]) và 0,946 ([0,862; 0,980]) nhưng khoảng dự báo rất rộng ([0,619; 0,978]) vì chỉ có ba nguồn. Mức không đồng nhất thấp ($I^2 = 0{,}07$ cho câu đơn). Với biên không kém hơn khai báo hậu nghiệm 0,85, cận dưới Wilson một phía đạt ở năm trong sáu nguồn và chưa đạt ở bộ S3 (0,825). Về công suất, phân biệt 0,90 với 0,87 cần khoảng 670 câu đơn, nhiều hơn mọi tập riêng lẻ.
+% nguồn: docs/sprints/sprint_05/13_a1_honest_evaluation.md (bảng gộp hiệu ứng ngẫu nhiên, không kém hơn hậu nghiệm, công suất)
+
+\section{Tăng độ phủ và các chế độ vận hành}
+\label{sec:eval-modes}
+
+Sau các kiểm tra ngoài, chúng tôi thử tăng độ phủ thông tin bằng hai lớp thêm: bộ tách tên đường PhoBERT-CRF cho dòng chưa có đường trong chỉ mục, cùng việc trả tập 4--5 phường khi bằng chứng không thu hẹp hơn; và một tầng mô hình ngôn ngữ cục bộ có bằng chứng truy xuất. Từ đó có ba chế độ vận hành, so sánh trên năm nguồn phát triển (2.476 dòng; hệ nền độ phủ 0,574). \Cref{tab:modes} cho kết quả. Tiện ích ròng $U$ bằng số câu đơn đúng trừ chín lần số câu đơn sai, thể hiện giả định rằng một lỗi im lặng đắt gấp chín lần một câu đúng.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ba chế độ vận hành của T2 mới $\rightarrow$ cũ, gộp năm nguồn phát triển (2.476 dòng; CI cụm 95\%).}
+\label{tab:modes}
+\begin{tabularx}{\textwidth}{@{}l c c c c c@{}}
+\toprule
+Chế độ & Độ phủ & Độ chính xác câu đơn & Tập chứa đáp án & Lỗi đơn & $U$ \\
+\midrule
+An toàn & 0,601 [0,578; 0,624] & 0,915 [0,896; 0,933] & 0,966 & 79 & 142 \\
+Cân bằng (mặc định) & 0,633 [0,610; 0,655] & 0,914 [0,895; 0,932] & 0,962 & 83 & 134 \\
+Độ phủ cao & 0,668 [0,647; 0,690] & 0,903 [0,884; 0,921] & 0,962 & 102 & 32 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% nguồn: docs/sprints/sprint_05/36_modes_results.md mục 3.1, 4; độ phủ nền 0,574 từ 34_cv1_results.md
+
+Chế độ an toàn chỉ thêm tập 4--5 phường; chế độ cân bằng thêm bộ tách tên đường; chế độ độ phủ cao thêm tầng mô hình ngôn ngữ. Cả ba đều thỏa ba điều kiện khai báo trước (độ chính xác mỗi nguồn không dưới 0,88; tập chứa đáp án gộp không dưới 0,95; cận dưới khoảng dự báo không dưới 0,85). Luật chọn theo độ phủ gộp sẽ chọn chế độ độ phủ cao, nhưng phần tăng so với chế độ cân bằng hoàn toàn từ tầng mô hình ngôn ngữ, đúng 69/88 câu đơn thêm (0,784), làm $U$ giảm từ 134 xuống 32 và đưa hai nguồn xuống dưới 0,90 (0,899 và 0,896). Vì luật đã khai báo không xét tiện ích ròng, chủ dự án chọn \textbf{chế độ cân bằng làm mặc định}, giữ chế độ độ phủ cao như tùy chọn có gắn nhãn nguồn và độ tin cậy riêng; sự lệch khỏi luật được ghi lại. Độ phủ mặc định tăng từ 0,574 lên 0,633 với độ chính xác câu đơn 0,914. Đây là bằng chứng phát triển trên năm nguồn đã dùng để xây hệ, chưa phải kiểm tra ngoài; cần một tập ngoài mới để xác nhận.
+% nguồn: docs/sprints/sprint_05/36_modes_results.md mục 5 và "Quyết định sau chấm"
+
+\section{Kết quả T3 bản luật}
+\label{sec:eval-t3}
+
+T3 được đo lần đầu bằng một bản luật dựa trên gazetteer, chạy một lần, không tinh chỉnh. Bộ cặp gồm 2.944 cặp dương (cùng địa điểm theo nguồn) và 2.944 cặp âm dựng tổng hợp bằng cách ghép địa chỉ cũ với địa chỉ mới khác, từ sáu nguồn ngoài. Luật bảo thủ: trả \emph{khớp}, \emph{không khớp} hoặc \emph{không xác định}. Toàn bộ, precision đạt 1,000 (972 khớp đúng, không khớp nhầm nào trên cặp âm) và recall 0,330 (F1 0,496); 62,6\% cặp dương rơi vào không xác định, chủ yếu do thiếu thành phần (đường hoặc số nhà). Recall khác nhau nhiều theo nguồn, từ 0,007 (Vietcombank, nhiều địa chỉ xã không có đường hay số nhà) đến 0,506. Precision cao phản ánh tính bảo thủ của luật và loại cặp âm dựng; chưa có cặp khó thật như cùng tòa nhà khác phường cũ. Đây là hệ cơ sở, không phải đánh giá T3 hoàn chỉnh.
+% nguồn: docs/sprints/sprint_05/21_a5_results.md mục 1--5
+
+Thay bộ tách luật bằng PhoBERT-CRF, giữ nguyên luật so khớp, làm recall giảm còn 0,149, vì khoảng 65\% chuỗi mỗi phía không có trường số nhà sau khi tách (nguyên nhân chưa kiểm từng dòng); bản kết hợp (dùng PhoBERT-CRF, lùi về bộ tách luật khi thiếu trường) đạt recall 0,346, F1 0,515, precision vẫn 1,000. Nút thắt của T3 bản luật là tách đủ số nhà và tên đường ở cả hai phía.
+% nguồn: docs/sprints/sprint_05/38_a5b_results.md
+
 \section{Giả thuyết và thí nghiệm}
 \label{sec:eval-hypotheses}
 
@@ -380,12 +423,16 @@ Mô hình xác suất hiệu chỉnh để chọn một phường trong tập & 
 Bốn gói cải thiện không cần nguồn mới: khôi phục khớp tên đường; mốc ngõ chặt; định vị đối tượng ẩn; hạ cấp câu đơn rủi ro & Cả bốn trượt. Ví dụ khôi phục tên đường: câu mới đúng 34/41; quét đường ẩn: 57/71; hạ cấp rủi ro: trúng 150/158 nhưng không đạt tiêu chí & Câu mới thêm lỗi nhiều hơn ngưỡng cho phép \\
 Lớp đa giác theo nghị quyết sắp xếp đơn vị & Tăng 57 dòng có thông tin nhưng tập mới chỉ trúng 39/42 (0,929), dưới 0,95; kết luận âm trên tập phát triển & Tập mới trúng thấp hơn ngưỡng khai báo \\
 Lớp đa giác theo nghị quyết, chỉ giữ câu đơn mới và bỏ tập mới sinh ra (chọn hậu nghiệm trên tập phát triển) & Không chuyển giao sang S3: số câu đúng $-$5, lỗi +1 & Chọn hậu nghiệm, thêm lỗi \\
+Tầng dữ liệu mở Overture (đường ngoài OSM) & Chỉ 24 dòng có đoạn đường cùng tên, dưới cổng 30; 98,2\% tên đường OSM có trong Overture và không đoạn có tên nào có nguồn ngoài OSM & Overture lặp lại OSM, không thêm thông tin độc lập \\
+Mật độ toà nhà chọn phường trong tập & Chọn đúng 55/79 (0,696) ở ngưỡng 0,80; không ngưỡng nào đạt 0,91 trong kiểm giữ-một-nguồn, nên không nâng dòng nào & Mật độ toà nhà dọc đường không đủ phân biệt các phường lân cận \\
+Mô hình ngôn ngữ 7 tỷ tham số, tri thức riêng (không truy xuất) & Chọn đúng 0,320--0,378 tùy ngưỡng; không ngưỡng nào đạt 0,91 & Mô hình không biết địa lý phường cũ \\
+Mô hình ngôn ngữ có truy xuất (RAG đóng) & Thêm 135 câu đơn nhưng chỉ đúng 0,778 (105/135); độ chính xác toàn hệ giảm quá 0,01 ở 5/6 nguồn & Câu thêm sai khoảng một phần năm \\
 Luật ngữ cảnh gỡ tên phường trùng (T1) & Recall lớp lai 0,295 $\rightarrow$ 0,903 trên tập tổng hợp nhưng độ chính xác trên test giảm 0,922 $\rightarrow$ 0,750 & Luật khớp cách sinh dữ liệu, sai trên địa chỉ hệ cũ thật \\
 Từ chối khi tên phường trùng hai hệ (T1) & Lỗi im lặng giảm 631 $\rightarrow$ 162 nhưng độ phủ giảm mạnh; recall lớp lai không đổi & Không phục hồi được lớp lai \\
 \bottomrule
 \end{tabularx}
 \end{table}
-% nguồn: docs/sprints/sprint_04/76_b3_lane_bracket_results.md (mốc ngõ 56/67, 0,8358); docs/sprints/sprint_04/77_n1_gates.md (G3: 2/6; 5/15; 12/20); docs/sprints/sprint_04/72_a24_row_diagnosis.md mục 4 (29 dòng); docs/sprints/sprint_04/82_a1_a4_results.md (A2 34/41, A3 57/71, A1 150/158); docs/sprints/sprint_05/05_s1_results.md (39/42; +57); docs/sprints/sprint_05/08_s3_results.md (C4); docs/sprints/sprint_04/31_t1_context_results.md; docs/sprints/sprint_04/40_t1_abstain_results.md
+% nguồn: docs/sprints/sprint_04/76_b3_lane_bracket_results.md (mốc ngõ 56/67, 0,8358); docs/sprints/sprint_04/77_n1_gates.md (G3: 2/6; 5/15; 12/20); docs/sprints/sprint_04/72_a24_row_diagnosis.md mục 4 (29 dòng); docs/sprints/sprint_04/82_a1_a4_results.md (A2 34/41, A3 57/71, A1 150/158); docs/sprints/sprint_05/05_s1_results.md (39/42; +57); docs/sprints/sprint_05/08_s3_results.md (C4); docs/sprints/sprint_04/31_t1_context_results.md; docs/sprints/sprint_04/40_t1_abstain_results.md; docs/sprints/sprint_05/26_o1_gates.md; 28_g1_bld_results.md; 32_llm1_results.md
 
 Kết quả của luật ngữ cảnh ở T1 là bài học phương pháp đáng ghi nhận: một cải thiện lớn trên dữ liệu sinh bằng cùng bộ sinh với tập huấn luyện có thể là ảo, và một rào chắn ``không giảm recall'' kiểm trên tập phát triển chỉ có 8 mẫu hệ cũ đã không phát hiện được tác hại trên tập thật.
 
