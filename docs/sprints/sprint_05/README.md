@@ -32,3 +32,7 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [24_g0_gates.md](24_g0_gates.md) | G0 cổng không nhãn: PA2a qua (32 câu đơn), PA2b trượt (0), PA3 trượt (29/30) |
 | [25_o0_download.md](25_o0_download.md), [26_o1_gates.md](26_o1_gates.md) | Tải Overture + Open Buildings; cổng O1: Overture lặp OSM (loại), toà nhà qua cổng (79 dòng) |
 | [27_g1_bld_declaration.md](27_g1_bld_declaration.md), [28_g1_bld_results.md](28_g1_bld_results.md) | G1-BLD: NEGATIVE; mật độ toà nhà chọn đúng chỉ khoảng 0,70 |
+| [29_cv0_gates.md](29_cv0_gates.md) | CV0 cổng tăng độ phủ: PhoBERT 91 dòng, tập 4–5 phường 69 dòng |
+| [30_llm0_runtime.md](30_llm0_runtime.md) | Runtime LLM cục bộ: Qwen2.5-7B Q4, llama-server, 7–9 token/giây |
+| [31_llm1_declaration.md](31_llm1_declaration.md), [32_llm1_results.md](32_llm1_results.md) | LLM1 tầng hai: NEGATIVE (V-RAG 0,778; V-KNOW 0,32–0,38) |
+| [33_cv1_declaration.md](33_cv1_declaration.md), [34_cv1_results.md](34_cv1_results.md) | CV1: H1 PhoBERT NEGATIVE (0,875); H2 tập 4–5 phường SUPPORTED (71/71, độ phủ 0,574 → khoảng 0,60) |

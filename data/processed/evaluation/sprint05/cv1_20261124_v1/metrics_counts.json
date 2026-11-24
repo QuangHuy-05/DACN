@@ -1,0 +1,454 @@
+{
+  "stage": "CV1_SCORED",
+  "answer_sha256": "56fc91f1d64e15e2ee3a61289f0754d3c3915c6c2299ec389207ee7df1e9e48a",
+  "by_source": {
+    "tb729": {
+      "rows": 188,
+      "clusters": 124,
+      "coverage_before": {
+        "informative": 85,
+        "scored": 188,
+        "coverage": 0.4521276595744681
+      },
+      "coverage_after_h1": {
+        "informative": 85,
+        "scored": 188,
+        "coverage": 0.4521276595744681
+      },
+      "coverage_after_h1_h2": {
+        "informative": 92,
+        "scored": 188,
+        "coverage": 0.48936170212765956
+      },
+      "accuracy_before": {
+        "single": 72,
+        "correct": 68,
+        "accuracy": 0.9444444444444444
+      },
+      "accuracy_after": {
+        "single": 72,
+        "correct": 68,
+        "accuracy": 0.9444444444444444
+      },
+      "h1": {
+        "gained": 0,
+        "gain_clusters": 0,
+        "new_single": 0,
+        "new_single_correct": 0,
+        "new_single_rate": null,
+        "new_set23": 0,
+        "new_set23_hit": 0,
+        "new_set23_rate": null,
+        "set_size_hist": {}
+      },
+      "h2": {
+        "gained": 7,
+        "gain_clusters": 6,
+        "hit": 7,
+        "hit_rate": 1.0,
+        "g_mean": 0.8639527501987592,
+        "size_hist": {
+          "4": 6,
+          "5": 1
+        },
+        "k_hist": {
+          "8": 3,
+          "7": 2,
+          "9": 1,
+          "6": 1
+        }
+      },
+      "lost_information": 0,
+      "changed_existing": 0
+    },
+    "a15": {
+      "rows": 331,
+      "clusters": 194,
+      "coverage_before": {
+        "informative": 235,
+        "scored": 331,
+        "coverage": 0.7099697885196374
+      },
+      "coverage_after_h1": {
+        "informative": 239,
+        "scored": 331,
+        "coverage": 0.7220543806646526
+      },
+      "coverage_after_h1_h2": {
+        "informative": 253,
+        "scored": 331,
+        "coverage": 0.7643504531722054
+      },
+      "accuracy_before": {
+        "single": 159,
+        "correct": 146,
+        "accuracy": 0.9182389937106918
+      },
+      "accuracy_after": {
+        "single": 160,
+        "correct": 147,
+        "accuracy": 0.91875
+      },
+      "h1": {
+        "gained": 4,
+        "gain_clusters": 4,
+        "new_single": 1,
+        "new_single_correct": 1,
+        "new_single_rate": 1.0,
+        "new_set23": 3,
+        "new_set23_hit": 3,
+        "new_set23_rate": 1.0,
+        "set_size_hist": {
+          "0": 1,
+          "2": 3
+        }
+      },
+      "h2": {
+        "gained": 14,
+        "gain_clusters": 11,
+        "hit": 14,
+        "hit_rate": 1.0,
+        "g_mean": 0.9228581667930685,
+        "size_hist": {
+          "4": 11,
+          "5": 3
+        },
+        "k_hist": {
+          "6": 2,
+          "12": 3,
+          "8": 3,
+          "9": 3,
+          "5": 2,
+          "7": 1
+        }
+      },
+      "lost_information": 0,
+      "changed_existing": 0
+    },
+    "a19": {
+      "rows": 536,
+      "clusters": 365,
+      "coverage_before": {
+        "informative": 301,
+        "scored": 536,
+        "coverage": 0.5615671641791045
+      },
+      "coverage_after_h1": {
+        "informative": 322,
+        "scored": 536,
+        "coverage": 0.6007462686567164
+      },
+      "coverage_after_h1_h2": {
+        "informative": 332,
+        "scored": 536,
+        "coverage": 0.6194029850746269
+      },
+      "accuracy_before": {
+        "single": 186,
+        "correct": 172,
+        "accuracy": 0.9247311827956989
+      },
+      "accuracy_after": {
+        "single": 195,
+        "correct": 179,
+        "accuracy": 0.9179487179487179
+      },
+      "h1": {
+        "gained": 21,
+        "gain_clusters": 21,
+        "new_single": 9,
+        "new_single_correct": 7,
+        "new_single_rate": 0.7777777777777778,
+        "new_set23": 12,
+        "new_set23_hit": 11,
+        "new_set23_rate": 0.9166666666666666,
+        "set_size_hist": {
+          "0": 7,
+          "1": 2,
+          "2": 10,
+          "3": 2
+        }
+      },
+      "h2": {
+        "gained": 10,
+        "gain_clusters": 9,
+        "hit": 10,
+        "hit_rate": 1.0,
+        "g_mean": 0.8158700563780059,
+        "size_hist": {
+          "4": 6,
+          "5": 4
+        },
+        "k_hist": {
+          "6": 2,
+          "7": 2,
+          "12": 2,
+          "9": 1,
+          "8": 2,
+          "5": 1
+        }
+      },
+      "lost_information": 0,
+      "changed_existing": 0
+    },
+    "a24": {
+      "rows": 875,
+      "clusters": 533,
+      "coverage_before": {
+        "informative": 498,
+        "scored": 875,
+        "coverage": 0.5691428571428572
+      },
+      "coverage_after_h1": {
+        "informative": 528,
+        "scored": 875,
+        "coverage": 0.6034285714285714
+      },
+      "coverage_after_h1_h2": {
+        "informative": 554,
+        "scored": 875,
+        "coverage": 0.6331428571428571
+      },
+      "accuracy_before": {
+        "single": 317,
+        "correct": 287,
+        "accuracy": 0.9053627760252366
+      },
+      "accuracy_after": {
+        "single": 331,
+        "correct": 299,
+        "accuracy": 0.9033232628398792
+      },
+      "h1": {
+        "gained": 30,
+        "gain_clusters": 30,
+        "new_single": 14,
+        "new_single_correct": 12,
+        "new_single_rate": 0.8571428571428571,
+        "new_set23": 16,
+        "new_set23_hit": 13,
+        "new_set23_rate": 0.8125,
+        "set_size_hist": {
+          "0": 10,
+          "2": 10,
+          "3": 6,
+          "1": 4
+        }
+      },
+      "h2": {
+        "gained": 26,
+        "gain_clusters": 15,
+        "hit": 26,
+        "hit_rate": 1.0,
+        "g_mean": 0.806264823768902,
+        "size_hist": {
+          "5": 7,
+          "4": 19
+        },
+        "k_hist": {
+          "6": 6,
+          "8": 3,
+          "9": 5,
+          "5": 4,
+          "12": 4,
+          "7": 4
+        }
+      },
+      "lost_information": 0,
+      "changed_existing": 0
+    },
+    "c1": {
+      "rows": 546,
+      "clusters": 408,
+      "coverage_before": {
+        "informative": 301,
+        "scored": 546,
+        "coverage": 0.5512820512820513
+      },
+      "coverage_after_h1": {
+        "informative": 322,
+        "scored": 546,
+        "coverage": 0.5897435897435898
+      },
+      "coverage_after_h1_h2": {
+        "informative": 336,
+        "scored": 546,
+        "coverage": 0.6153846153846154
+      },
+      "accuracy_before": {
+        "single": 198,
+        "correct": 180,
+        "accuracy": 0.9090909090909091
+      },
+      "accuracy_after": {
+        "single": 206,
+        "correct": 188,
+        "accuracy": 0.912621359223301
+      },
+      "h1": {
+        "gained": 21,
+        "gain_clusters": 21,
+        "new_single": 8,
+        "new_single_correct": 8,
+        "new_single_rate": 1.0,
+        "new_set23": 13,
+        "new_set23_hit": 13,
+        "new_set23_rate": 1.0,
+        "set_size_hist": {
+          "0": 8,
+          "2": 10,
+          "3": 3
+        }
+      },
+      "h2": {
+        "gained": 14,
+        "gain_clusters": 8,
+        "hit": 14,
+        "hit_rate": 1.0,
+        "g_mean": 0.8530953863812556,
+        "size_hist": {
+          "4": 9,
+          "5": 5
+        },
+        "k_hist": {
+          "7": 4,
+          "8": 1,
+          "6": 2,
+          "9": 1,
+          "12": 4,
+          "5": 2
+        }
+      },
+      "lost_information": 0,
+      "changed_existing": 0
+    }
+  },
+  "pooled": {
+    "rows": 2476,
+    "clusters": 860,
+    "coverage_before": {
+      "informative": 1420,
+      "scored": 2476,
+      "coverage": 0.5735056542810986
+    },
+    "coverage_after_h1": {
+      "informative": 1496,
+      "scored": 2476,
+      "coverage": 0.6042003231017771
+    },
+    "coverage_after_h1_h2": {
+      "informative": 1567,
+      "scored": 2476,
+      "coverage": 0.632875605815832
+    },
+    "accuracy_before": {
+      "single": 932,
+      "correct": 853,
+      "accuracy": 0.9152360515021459
+    },
+    "accuracy_after": {
+      "single": 964,
+      "correct": 881,
+      "accuracy": 0.9139004149377593
+    },
+    "h1": {
+      "gained": 76,
+      "gain_clusters": 71,
+      "new_single": 32,
+      "new_single_correct": 28,
+      "new_single_rate": 0.875,
+      "new_set23": 44,
+      "new_set23_hit": 40,
+      "new_set23_rate": 0.9090909090909091,
+      "set_size_hist": {
+        "0": 26,
+        "2": 33,
+        "1": 6,
+        "3": 11
+      },
+      "new_single_ci": {
+        "method": "cluster_bootstrap_percentile",
+        "alpha": 0.05,
+        "n_resamples": 10000,
+        "n_units": 32,
+        "seed": 20261014,
+        "n_nonfinite_resamples": 0,
+        "n_clusters": 30,
+        "status": "OK",
+        "reason": null,
+        "estimate": 0.875,
+        "ci_low": 0.75,
+        "ci_high": 0.9705882352941176
+      },
+      "new_set23_ci": {
+        "method": "cluster_bootstrap_percentile",
+        "alpha": 0.05,
+        "n_resamples": 10000,
+        "n_units": 44,
+        "seed": 20261014,
+        "n_nonfinite_resamples": 0,
+        "n_clusters": 42,
+        "status": "OK",
+        "reason": null,
+        "estimate": 0.9090909090909091,
+        "ci_low": 0.813953488372093,
+        "ci_high": 0.9782608695652174
+      }
+    },
+    "h2": {
+      "gained": 71,
+      "gain_clusters": 24,
+      "hit": 71,
+      "hit_rate": 1.0,
+      "g_mean": 0.8455296475718783,
+      "size_hist": {
+        "4": 51,
+        "5": 20
+      },
+      "k_hist": {
+        "8": 12,
+        "7": 13,
+        "9": 11,
+        "6": 13,
+        "12": 13,
+        "5": 9
+      },
+      "hit_ci": {
+        "method": "cluster_bootstrap_percentile",
+        "status": "DEGENERATE",
+        "reason": "ALL_UNITS_IDENTICAL",
+        "estimate": 1.0,
+        "ci_low": null,
+        "ci_high": null,
+        "n_units": 71,
+        "seed": 20261014,
+        "n_clusters": 24
+      }
+    },
+    "lost_information": 0,
+    "changed_existing": 0
+  },
+  "criteria": {
+    "CV-C1": false,
+    "CV-C2": false,
+    "CV-C3": true,
+    "CV-C4_H1": true,
+    "CV-C4_H2": true,
+    "CV-C5": true,
+    "C5_drop_by_source": {
+      "tb729": 0.0,
+      "a15": -0.000511,
+      "a19": 0.006782,
+      "a24": 0.00204,
+      "c1": -0.00353
+    },
+    "H1": "NEGATIVE",
+    "H2": "SUPPORTED_ON_DEV"
+  },
+  "ci": {
+    "resamples": 10000,
+    "seed": 20261014,
+    "cluster": "new ward code"
+  },
+  "interpretation": "Development data reused; not external validation"
+}
