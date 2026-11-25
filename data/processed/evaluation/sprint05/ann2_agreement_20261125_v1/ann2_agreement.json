@@ -1,0 +1,755 @@
+{
+  "run_type": "ann2_human_model_agreement",
+  "metric_version": "s5-ann2-v1",
+  "pass_fail_threshold": null,
+  "reference": "owner",
+  "prediction": "codex_blind",
+  "created_at": "2026-11-25T07:21:17.471852+00:00",
+  "sets": {
+    "repeat_round2_30": {
+      "set": "repeat_round2_30",
+      "n_samples": 30,
+      "n_valid": 30,
+      "status_counts": {
+        "valid": 30
+      },
+      "f1_micro": {
+        "precision": 0.8526,
+        "recall": 0.871,
+        "f1": 0.8617,
+        "total_tp": 81,
+        "total_fp": 14,
+        "total_fn": 12
+      },
+      "f1_ci95_bootstrap_by_sample": [
+        0.7892,
+        0.9271
+      ],
+      "bootstrap_B": 10000,
+      "bootstrap_seed": 20261014,
+      "per_label": {
+        "SoNha": {
+          "precision": 0.8421,
+          "recall": 0.9412,
+          "f1": 0.8889,
+          "tp": 16,
+          "fp": 3,
+          "fn": 1,
+          "support": 17
+        },
+        "TenDuong": {
+          "precision": 0.9474,
+          "recall": 0.9474,
+          "f1": 0.9474,
+          "tp": 18,
+          "fp": 1,
+          "fn": 1,
+          "support": 19
+        },
+        "Ngo/Hem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "ToaNha/CanHo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        },
+        "PhuongXa": {
+          "precision": 0.9355,
+          "recall": 0.8788,
+          "f1": 0.9062,
+          "tp": 29,
+          "fp": 2,
+          "fn": 4,
+          "support": 33
+        },
+        "QuanHuyen": {
+          "precision": 0.625,
+          "recall": 0.7143,
+          "f1": 0.6667,
+          "tp": 5,
+          "fp": 3,
+          "fn": 2,
+          "support": 7
+        },
+        "TinhThanh": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        },
+        "MocDinhVi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "HuongDi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "GhiChu": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "support": 0
+        },
+        "Khac": {
+          "precision": 0.8125,
+          "recall": 0.8667,
+          "f1": 0.8387,
+          "tp": 13,
+          "fp": 3,
+          "fn": 2,
+          "support": 15
+        }
+      },
+      "token_kappa": {
+        "kappa": null,
+        "reason": "NOT_MEASURED_TOKEN_ALIGNMENT",
+        "n_items": 325
+      },
+      "token_alignment_error_count": 2,
+      "t1": {
+        "eligible": 19,
+        "agree": 18,
+        "agreement": 0.947368,
+        "kappa": {
+          "kappa": 0.891429,
+          "reason": null,
+          "n_items": 19,
+          "observed_agreement": 0.947368,
+          "expected_agreement": 0.515235
+        },
+        "null_round1_only": 1,
+        "null_round2_only": 8,
+        "null_both": 2,
+        "support_round1": {
+          "cu": 7,
+          "moi": 12,
+          "Lai": 0
+        },
+        "support_round2": {
+          "cu": 6,
+          "moi": 12,
+          "Lai": 1
+        },
+        "disagreement_sample_ids": [
+          "s4c_tb729_p12_r03_s"
+        ]
+      },
+      "identical_span_samples": 19,
+      "token_kappa_excluding_misaligned_samples_posthoc": {
+        "excluded_samples": [
+          "s4c_tb729_p07_r05_o",
+          "s4c_tb729_p12_r03_s"
+        ],
+        "n_samples": 28,
+        "kappa": 0.903677,
+        "reason": null
+      }
+    },
+    "repeat_round1_30": {
+      "set": "repeat_round1_30",
+      "n_samples": 30,
+      "n_valid": 30,
+      "status_counts": {
+        "valid": 30
+      },
+      "f1_micro": {
+        "precision": 0.8737,
+        "recall": 0.9326,
+        "f1": 0.9022,
+        "total_tp": 83,
+        "total_fp": 12,
+        "total_fn": 6
+      },
+      "f1_ci95_bootstrap_by_sample": [
+        0.8404,
+        0.9586
+      ],
+      "bootstrap_B": 10000,
+      "bootstrap_seed": 20261014,
+      "per_label": {
+        "SoNha": {
+          "precision": 0.8421,
+          "recall": 0.9412,
+          "f1": 0.8889,
+          "tp": 16,
+          "fp": 3,
+          "fn": 1,
+          "support": 17
+        },
+        "TenDuong": {
+          "precision": 1.0,
+          "recall": 0.95,
+          "f1": 0.9744,
+          "tp": 19,
+          "fp": 0,
+          "fn": 1,
+          "support": 20
+        },
+        "Ngo/Hem": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "ToaNha/CanHo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        },
+        "PhuongXa": {
+          "precision": 0.9677,
+          "recall": 1.0,
+          "f1": 0.9836,
+          "tp": 30,
+          "fp": 1,
+          "fn": 0,
+          "support": 30
+        },
+        "QuanHuyen": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "tp": 6,
+          "fp": 2,
+          "fn": 0,
+          "support": 6
+        },
+        "TinhThanh": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "MocDinhVi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        },
+        "HuongDi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "GhiChu": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "support": 0
+        },
+        "Khac": {
+          "precision": 0.75,
+          "recall": 0.8571,
+          "f1": 0.8,
+          "tp": 12,
+          "fp": 4,
+          "fn": 2,
+          "support": 14
+        }
+      },
+      "token_kappa": {
+        "kappa": 0.878871,
+        "reason": null,
+        "n_items": 325,
+        "observed_agreement": 0.901538,
+        "expected_agreement": 0.187134,
+        "label_support_round1": {
+          "Khac": 48,
+          "MocDinhVi": 5,
+          "O": 74,
+          "PhuongXa": 91,
+          "QuanHuyen": 18,
+          "SoNha": 30,
+          "TenDuong": 56,
+          "ToaNha/CanHo": 3
+        },
+        "label_support_round2": {
+          "GhiChu": 8,
+          "Khac": 54,
+          "O": 55,
+          "PhuongXa": 94,
+          "QuanHuyen": 25,
+          "SoNha": 34,
+          "TenDuong": 55
+        }
+      },
+      "token_alignment_error_count": 0,
+      "t1": {
+        "eligible": 16,
+        "agree": 16,
+        "agreement": 1.0,
+        "kappa": {
+          "kappa": 1.0,
+          "reason": null,
+          "n_items": 16,
+          "observed_agreement": 1.0,
+          "expected_agreement": 0.507812
+        },
+        "null_round1_only": 4,
+        "null_round2_only": 8,
+        "null_both": 2,
+        "support_round1": {
+          "cu": 7,
+          "moi": 9,
+          "Lai": 0
+        },
+        "support_round2": {
+          "cu": 7,
+          "moi": 9,
+          "Lai": 0
+        },
+        "disagreement_sample_ids": []
+      },
+      "identical_span_samples": 22
+    },
+    "pilot_19": {
+      "set": "pilot_19",
+      "n_samples": 19,
+      "n_valid": 19,
+      "status_counts": {
+        "valid": 19
+      },
+      "f1_micro": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "total_tp": 75,
+        "total_fp": 0,
+        "total_fn": 0
+      },
+      "f1_ci95_bootstrap_by_sample": [
+        1.0,
+        1.0
+      ],
+      "bootstrap_B": 10000,
+      "bootstrap_seed": 20261014,
+      "per_label": {
+        "SoNha": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "support": 19
+        },
+        "TenDuong": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "support": 19
+        },
+        "Ngo/Hem": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "ToaNha/CanHo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "PhuongXa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "support": 19
+        },
+        "QuanHuyen": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "support": 8
+        },
+        "TinhThanh": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "support": 5
+        },
+        "MocDinhVi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "HuongDi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "GhiChu": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "Khac": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1
+        }
+      },
+      "token_kappa": {
+        "kappa": 1.0,
+        "reason": null,
+        "n_items": 255,
+        "observed_agreement": 1.0,
+        "expected_agreement": 0.172165,
+        "label_support_round1": {
+          "Khac": 4,
+          "Ngo/Hem": 8,
+          "O": 38,
+          "PhuongXa": 60,
+          "QuanHuyen": 23,
+          "SoNha": 42,
+          "TenDuong": 57,
+          "TinhThanh": 23
+        },
+        "label_support_round2": {
+          "Khac": 4,
+          "Ngo/Hem": 8,
+          "O": 38,
+          "PhuongXa": 60,
+          "QuanHuyen": 23,
+          "SoNha": 42,
+          "TenDuong": 57,
+          "TinhThanh": 23
+        }
+      },
+      "token_alignment_error_count": 0,
+      "t1": {
+        "eligible": 12,
+        "agree": 12,
+        "agreement": 1.0,
+        "kappa": {
+          "kappa": 1.0,
+          "reason": null,
+          "n_items": 12,
+          "observed_agreement": 1.0,
+          "expected_agreement": 0.555556
+        },
+        "null_round1_only": 0,
+        "null_round2_only": 7,
+        "null_both": 0,
+        "support_round1": {
+          "cu": 8,
+          "moi": 4,
+          "Lai": 0
+        },
+        "support_round2": {
+          "cu": 8,
+          "moi": 4,
+          "Lai": 0
+        },
+        "disagreement_sample_ids": []
+      },
+      "identical_span_samples": 19
+    },
+    "pooled_49_round2_plus_pilot": {
+      "set": "pooled_49_round2_plus_pilot",
+      "n_samples": 49,
+      "n_valid": 49,
+      "status_counts": {
+        "valid": 49
+      },
+      "f1_micro": {
+        "precision": 0.9176,
+        "recall": 0.9286,
+        "f1": 0.9231,
+        "total_tp": 156,
+        "total_fp": 14,
+        "total_fn": 12
+      },
+      "f1_ci95_bootstrap_by_sample": [
+        0.8776,
+        0.9644
+      ],
+      "bootstrap_B": 10000,
+      "bootstrap_seed": 20261014,
+      "per_label": {
+        "SoNha": {
+          "precision": 0.9211,
+          "recall": 0.9722,
+          "f1": 0.9459,
+          "tp": 35,
+          "fp": 3,
+          "fn": 1,
+          "support": 36
+        },
+        "TenDuong": {
+          "precision": 0.9737,
+          "recall": 0.9737,
+          "f1": 0.9737,
+          "tp": 37,
+          "fp": 1,
+          "fn": 1,
+          "support": 38
+        },
+        "Ngo/Hem": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "support": 4
+        },
+        "ToaNha/CanHo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1
+        },
+        "PhuongXa": {
+          "precision": 0.96,
+          "recall": 0.9231,
+          "f1": 0.9412,
+          "tp": 48,
+          "fp": 2,
+          "fn": 4,
+          "support": 52
+        },
+        "QuanHuyen": {
+          "precision": 0.8125,
+          "recall": 0.8667,
+          "f1": 0.8387,
+          "tp": 13,
+          "fp": 3,
+          "fn": 2,
+          "support": 15
+        },
+        "TinhThanh": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "support": 6
+        },
+        "MocDinhVi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "HuongDi": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0
+        },
+        "GhiChu": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "support": 0
+        },
+        "Khac": {
+          "precision": 0.8235,
+          "recall": 0.875,
+          "f1": 0.8485,
+          "tp": 14,
+          "fp": 3,
+          "fn": 2,
+          "support": 16
+        }
+      },
+      "token_kappa": {
+        "kappa": null,
+        "reason": "NOT_MEASURED_TOKEN_ALIGNMENT",
+        "n_items": 580
+      },
+      "token_alignment_error_count": 2,
+      "t1": {
+        "eligible": 31,
+        "agree": 30,
+        "agreement": 0.967742,
+        "kappa": {
+          "kappa": 0.937374,
+          "reason": null,
+          "n_items": 31,
+          "observed_agreement": 0.967742,
+          "expected_agreement": 0.484912
+        },
+        "null_round1_only": 1,
+        "null_round2_only": 15,
+        "null_both": 2,
+        "support_round1": {
+          "cu": 15,
+          "moi": 16,
+          "Lai": 0
+        },
+        "support_round2": {
+          "cu": 14,
+          "moi": 16,
+          "Lai": 1
+        },
+        "disagreement_sample_ids": [
+          "s4c_tb729_p12_r03_s"
+        ]
+      },
+      "identical_span_samples": 38,
+      "token_kappa_excluding_misaligned_samples_posthoc": {
+        "excluded_samples": [
+          "s4c_tb729_p07_r05_o",
+          "s4c_tb729_p12_r03_s"
+        ],
+        "n_samples": 47,
+        "kappa": 0.949374,
+        "reason": null
+      }
+    },
+    "owner_round1_vs_round2_report38": {
+      "f1_micro": {
+        "precision": 0.8172,
+        "recall": 0.8539,
+        "f1": 0.8352,
+        "total_tp": 76,
+        "total_fp": 17,
+        "total_fn": 13
+      },
+      "token_kappa": "NOT_MEASURED_TOKEN_ALIGNMENT",
+      "t1_agreement": 0.954545,
+      "t1_kappa": 0.891089,
+      "source": "intra_annotator_round2_20261102_all_v1/intra_annotator_report.json"
+    }
+  },
+  "disagreement_counts_pooled_round2_plus_pilot": {
+    "by_type": {
+      "label_swap_same_range": 5,
+      "codex_extra_span": 3,
+      "boundary": 6,
+      "codex_missing_span": 1
+    },
+    "by_label_pair": {
+      "TenDuong->SoNha": 1,
+      "None->GhiChu": 2,
+      "PhuongXa->TenDuong": 1,
+      "ToaNha/CanHo->Khac": 1,
+      "SoNha->SoNha": 1,
+      "None->SoNha": 1,
+      "PhuongXa->PhuongXa": 2,
+      "PhuongXa->Khac": 1,
+      "QuanHuyen->QuanHuyen": 2,
+      "TinhThanh->QuanHuyen": 1,
+      "Khac->Khac": 1,
+      "Khac->None": 1
+    }
+  },
+  "disagreement_counts_repeat_round1": {
+    "label_swap_same_range": 4,
+    "codex_extra_span": 6,
+    "boundary": 2
+  },
+  "inputs_sha256": {
+    "data/interim/annotation/sprint05/ann2_codex_20261125/annotations.json": "dbc5a2d17c725e2154c4d672d79973eed13a3c0ef5933f1bd36b81cebf4bc6c4",
+    "data/interim/annotation/sprint04/repeat_round1_export_20261020/project-11-at-2026-10-20-04-11-62b9bb50.json": "397d3899859e953c045bf89f839c4a28742ad071c9b07ac95ca5e5f46230ad57",
+    "data/interim/annotation/sprint04/repeat_round2_export_20261027/project-12-at-2026-11-02-08-20-5bfe9414.json": "13d39ed7514dd502ebe6e3933b737057cede05b07a77799c6c974b303cc49cc6",
+    "data/interim/annotation/sprint04/pilot_export_20261020_v2/project-8-at-2026-10-20-02-57-51cc05e3.json": "56fda68eb49a6101ec0a253ed1fbbf8cfb1c4b11e4bc7e567d4324ce58d32b8b",
+    "data/interim/annotation/sprint04/repeat_round2_20261027_v1/scorer_mapping_both_rounds.csv": "d24dc383733831fba61ea9f85aa67d62e53018452647ce7c9bb34a99b1fdb429"
+  },
+  "code_sha256": {
+    "scripts/138_ann2_agreement.py": "f88410fb940895a5d48e5f4f2112c5032e4fc81fb5ec92779649464879d8f9e5"
+  },
+  "limits": [
+    "human-model agreement, not two-human IAA",
+    "49 samples",
+    "guideline v2 (owner) vs v3 (Codex)"
+  ]
+}

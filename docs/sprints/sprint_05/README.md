@@ -38,3 +38,5 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [33_cv1_declaration.md](33_cv1_declaration.md), [34_cv1_results.md](34_cv1_results.md) | CV1: H1 PhoBERT NEGATIVE (0,875); H2 tập 4–5 phường SUPPORTED (71/71, độ phủ 0,574 → khoảng 0,60) |
 | [35_modes_declaration.md](35_modes_declaration.md), [36_modes_results.md](36_modes_results.md) | So sánh ba chế độ: M1 0,601 / M2 0,633 / M3 0,668 độ phủ; luật chọn M3 (đạt sát ngưỡng) |
 | [37_a5b_declaration.md](37_a5b_declaration.md), [38_a5b_results.md](38_a5b_results.md) | A5b T3 với PhoBERT-CRF: recall 0,149 (kém); kết hợp 0,346 (nhỉnh hơn A5) |
+| [39_t1_gate.md](39_t1_gate.md) | Cổng T1: chỉ 16 mẫu Lai trong train (13 phân biệt được); dùng T1-PIPE làm hệ T1 chính |
+| [40_ann2_agreement.md](40_ann2_agreement.md) | Đồng thuận người – mô hình (Codex gán mù 49 mẫu): F1 span 0,862–0,923, Kappa T1 0,937 |
