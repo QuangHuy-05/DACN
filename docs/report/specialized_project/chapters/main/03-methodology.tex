@@ -112,6 +112,39 @@ Corpus T0 của giai đoạn một gồm 240 mẫu huấn luyện, 60 mẫu phá
 Giai đoạn hai mở rộng nguồn gán nhãn bằng hai văn bản hành chính công khai có số hiệu (thông báo địa chỉ trụ sở cơ quan cấp xã của hai thành phố lớn). Từ đó chúng tôi lập một pool 562 mẫu, trong đó có 14 mẫu pilot, 30 mẫu gán lặp, 516 mẫu track và 2 mẫu bị loại vì trùng nội bộ; không mẫu nào trùng với corpus giai đoạn một. Hướng dẫn gán nhãn được khóa qua ba phiên bản (v1 $\to$ v3); các phiên bản bổ sung quy tắc cho số không có từ chỉ loại, cho trường hợp để trống nhãn hệ quy chiếu khi chuỗi quá mơ hồ, và một ô phân loại phụ cho nhãn \texttt{Khac}. Độ ổn định của một người gán qua hai vòng cách nhau hơn 315 giờ trên 30 mẫu đạt F1 trùng span 0,835 (khoảng tin cậy 95\% [0,761; 0,902]) và Kappa của T1 bằng 0,891. Đây là độ ổn định của một người, không phải độ đồng thuận giữa nhiều người, và các mẫu này chưa được xem là gold đã phát hành.
 % nguồn: docs/sprints/sprint_04/27_candidate_pool.md; docs/sprints/sprint_04/30c_guideline_s4_v3.md; docs/sprints/sprint_04/38_intra_annotator_results.md, mục 1; docs/data_quality.md, mục "Dữ liệu Sprint 4 Nhóm 2--3"
 
+\subsection{Đồng thuận người -- mô hình}
+\label{sec:meth-ann2}
+
+Để có thêm một góc nhìn về độ ổn định của nhãn khi chưa có người gán thứ hai, chúng tôi dùng một mô hình ngôn ngữ lớn làm người gán thứ hai (gán mù): mô hình chỉ nhận chuỗi địa chỉ và bản hướng dẫn gán nhãn, không thấy nhãn của chủ dự án. Mẫu gồm 49 mẫu chủ dự án đã gán: 30 mẫu gán lặp (chọn phân tầng, nhiều mẫu khó) và 19 mẫu pilot rất đơn giản. Số đo là \emph{đồng thuận người -- mô hình}, không phải độ đồng thuận giữa hai người; độ đồng thuận hai người vẫn chưa đo. Thước đo dùng lại mã của phép đo độ ổn định một người: khớp span theo (đầu, cuối, nhãn), Kappa mức token và Kappa T1; khoảng tin cậy bootstrap theo mẫu.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Đồng thuận người -- mô hình và độ ổn định một người (F1 span micro, Kappa T1).}
+\label{tab:ann2}
+\begin{tabular}{@{}l c c c@{}}
+\toprule
+So sánh & Mẫu & F1 span [CI 95\%] & Kappa T1 \\
+\midrule
+Mô hình -- chủ dự án, vòng 2 & 30 & 0,862 [0,789; 0,927] & 0,891 \\
+Mô hình -- chủ dự án, vòng 1 & 30 & 0,902 [0,840; 0,959] & 1,000 \\
+Mô hình -- chủ dự án, pilot & 19 & 1,000 & 1,000 \\
+Gộp (vòng 2 và pilot) & 49 & 0,923 [0,878; 0,964] & 0,937 \\
+\midrule
+Một người, vòng 1 -- vòng 2 & 30 & 0,835 [0,761; 0,902] & 0,891 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/sprints/sprint_05/40_ann2_agreement.md, mục 1 và 2; docs/sprints/sprint_04/38_intra_annotator_results.md (0,835; 0,891)
+
+Đồng thuận người -- mô hình (0,862 và 0,902 trên 30 mẫu gán lặp) không thấp hơn độ ổn định của chính một người qua hai vòng (0,835), và Kappa T1 theo vòng 2 trùng nhau (0,891). Nói cách khác, nhãn không kém ổn định hơn khi đổi người gán; với 30 mẫu và khoảng tin cậy chồng nhau nhiều, đây là kết luận gần đúng, không phải chứng minh. Kết quả pilot (1,000) là suy biến vì không có bất đồng nào, và số gộp 49 mẫu bị kéo lên bởi pilot, nên số đại diện hơn là hai dòng 30 mẫu.
+
+Bất đồng chính gồm: lệch ranh giới một ký tự hoặc khoảng trắng (6 sự kiện), nhầm nhãn giữa \texttt{Khac} và nhãn cấu trúc như \texttt{ToaNha/CanHo}, \texttt{MocDinhVi} (5), và span thừa ở nhãn \texttt{GhiChu} cho cụm chức năng cơ sở (3). Các điểm bất đồng cũng là nơi chủ dự án tự đổi nhãn giữa hai vòng. Từ đó, hướng dẫn gán nhãn được bổ sung ba quy tắc, áp dụng cho các lượt gán sau và không sửa nhãn đã gán: (i) chuỗi có địa chỉ chính kèm địa chỉ cũ trong ngoặc được gán span cho cả hai phần theo hệ riêng, nhãn T1 cấp mẫu là lai; (ii) số nhà có số cũ trong ngoặc tách thành hai span \texttt{SoNha}, không lấy dấu ngoặc; (iii) khu hành chính hoặc khu chức năng gán \texttt{ToaNha/CanHo}.
+% nguồn: docs/sprints/sprint_05/40_ann2_agreement.md, mục 3 (6/5/3 sự kiện); docs/sprints/sprint_05/41_guideline_addendum.md (quy tắc 1--3)
+
+Giới hạn: mô hình đọc hướng dẫn phiên bản mới còn chủ dự án gán theo cấu hình cũ, nên hai bên không cùng hướng dẫn; Kappa mức token không đo được ở vòng 2 và ở số gộp 49 vì hai mẫu có span cắt giữa từ; Kappa T1 dựa trên số mẫu nhỏ (12--31) vì mô hình để trống nhãn hệ ở nhiều mẫu, và lớp lai gần như vắng; chưa có phân xử nhãn cuối.
+% nguồn: docs/sprints/sprint_05/40_ann2_agreement.md, mục 5
+
 \subsection{Các bộ đánh giá ngoài độc lập với OSM}
 \label{sec:meth-external}
 

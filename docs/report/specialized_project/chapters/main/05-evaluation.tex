@@ -171,13 +171,18 @@ Hệ & Độ chính xác [CI 95\%] & Macro-F1 & Lai đúng \\
 Mốc đa số (hệ cũ) & 0,734 [0,590; 0,921] & 0,282 & 0/5 \\
 \sysname{HEUR-JW} & 0,922 [0,837; 0,979] & 0,925 & 5/5 \\
 \sysname{PROPOSED-DYN} & 0,719 [0,542; 0,846] & 0,563 & 0/5 \\
-\sysname{T1-PIPE} dùng span của PhoBERT-CRF hoặc DYN & 0,969 [0,906; 1,000] & 0,982 & 5/5 \\
+\sysname{T1-PIPE} (hệ chính) dùng span của PhoBERT-CRF hoặc DYN & 0,969 [0,906; 1,000] & 0,982 & 5/5 \\
 \bottomrule
 \end{tabular}
 \end{table}
 % nguồn: docs/report/chapter_results.tex bảng t1test; docs/sprints/sprint_03/49_sprint3_final_results.md (HEUR 0,9219; DYN 0,7188)
 
 \textbf{Mô hình đề xuất kém luật.} Độ chính xác của DYN thấp hơn \sysname{HEUR-JW} 0,203 (CI ghép cặp theo cụm [$-$0,389; $-$0,058]). Chẩn đoán trên dự đoán đã đóng băng cho thấy lỗi nằm ở đầu T1 chứ không ở ngưỡng: không mẫu lai nào có lớp lai là lớp xác suất cao nhất (0/5), và F1 của lớp lai bằng 0. Kết quả lặp lại ở ba checkpoint huấn luyện lại (độ chính xác $0{,}740 \pm 0{,}092$, thấp hơn \sysname{HEUR-JW} ở cả ba seed). Giả thuyết H5 (mô hình nhận biết phiên bản vượt trội ở lớp lai) vì thế không được ủng hộ.
+
+\textbf{Hệ T1 chính là \sysname{T1-PIPE}.} Chúng tôi chọn \sysname{T1-PIPE} (span của mô hình tách thành phần, rồi tra gazetteer theo luật) làm hệ T1 chính: độ chính xác 0,969, macro-F1 0,982 trên tập test 64 mẫu, nhận đúng 5/5 mẫu lai. Đầu phân loại học trực tiếp của DYN (0,719) được giữ làm tham chiếu để so sánh, không dùng làm hệ chính.
+
+\textbf{Vì sao không huấn luyện lại đầu T1.} Trong tập huấn luyện (240 mẫu, 206 mẫu có nhãn T1) chỉ có 16 mẫu lai (7,8\%), trong đó 13 mẫu phân biệt được bằng văn bản và gazetteer; tập phát triển có 8 mẫu lai. Ngưỡng khai báo trước là tối thiểu 20 mẫu lai phân biệt được, nên dữ liệu chưa đủ. Đây là thiếu số lượng, không phải nhãn nhiễu: phần lớn mẫu lai phân biệt được, nhưng số mẫu quá ít so với 190 mẫu hệ cũ và hệ mới. Phép đếm chỉ chứng minh dữ liệu ít, không chứng minh huấn luyện lại sẽ sửa được F1 của lớp lai; vì vậy chỉ huấn luyện lại khi có thêm mẫu lai phân biệt được từ nguồn truy xuất được, không sinh nhãn để đạt chỉ tiêu.
+% nguồn: docs/sprints/sprint_05/39_t1_gate.md (16/206 = 7,8\%; 13 phân biệt được; dev 8; ngưỡng 20; 190 mẫu cu/moi); docs/sprints/sprint_05/19_a4_results.md (0,969; macro-F1 0,982)
 
 \textbf{T1 tốt nhất đến từ gazetteer.} Thay span của \sysname{HEUR-JW} bằng span của PhoBERT-CRF hoặc DYN, rồi tra gazetteer, cho 0,969; so với \sysname{HEUR-JW} hiệu +0,047, CI [0,000; 0,103], McNemar $p = 0{,}25$: không phân biệt được trên 64 mẫu. Lợi thế của T1 trên tập này vì vậy đến từ tri thức gazetteer, không từ chất lượng tách span.
 
@@ -451,7 +456,7 @@ Thứ nhất, quy trình đánh giá nhất quán: tiêu chí khai báo trước
   \item \textbf{Kiểm mù sơ bộ.} Ở tập dự trữ, Vietcombank và S3, gói kiểm đáp án được chủ dự án xác nhận sơ bộ chứ không tích từng dòng; sai chép chưa phát hiện vẫn có thể có. Hai tập ngân hàng trước đó được tích từng dòng.
   \item \textbf{Công suất thống kê.} Với 199 câu đơn, sai số chuẩn của độ chính xác là 0,024, và công suất để phân biệt 0,87 với 0,90 chỉ khoảng 0,35; để phân biệt như vậy cần khoảng 670 câu đơn với một mẫu và khoảng 1.400 mỗi nhóm với hai mẫu độc lập. Vì thế sự khác nhau giữa 0,904, 0,909 và 0,869 không nên diễn giải thành xu hướng giảm; kiểm không kém hơn với biên 0,05 cần khoảng 220 câu đơn, và S3 có 199, với cận dưới 0,822. Đây là ước lượng xấp xỉ chuẩn, chưa xác nhận bằng mô phỏng.
   \item \textbf{Tập phát triển đã dùng nhiều lần.} Sau mỗi lần chấm, tập ngoài trở thành tập phát triển; các lựa chọn hệ về sau chịu rủi ro chọn hậu nghiệm, như trường hợp lớp đa giác theo nghị quyết được chọn lại sau khi xem kết quả tập phát triển ở \Cref{sec:eval-negative}.
-  \item \textbf{T0 và T1 trên tập nhỏ.} Test T0 chỉ có 100 mẫu và 446 span; T1 có 64 mẫu và lớp lai chỉ 5 mẫu. Lớp lai trong test, benchmark 06 và tập stress đều sinh từ cùng bộ sinh, nên kết quả trên chúng không chứng minh được tổng quát sang địa chỉ lai do người viết. Đa seed chỉ có ba seed. Corpus test được gán theo quy trình có hỗ trợ và rà soát của người; chưa đo độ đồng thuận giữa hai người.
+  \item \textbf{T0 và T1 trên tập nhỏ.} Test T0 chỉ có 100 mẫu và 446 span; T1 có 64 mẫu và lớp lai chỉ 5 mẫu. Lớp lai trong test, benchmark 06 và tập stress đều sinh từ cùng bộ sinh, nên kết quả trên chúng không chứng minh được tổng quát sang địa chỉ lai do người viết. Đa seed chỉ có ba seed. Corpus test được gán theo quy trình có hỗ trợ và rà soát của người; đã đo đồng thuận người -- mô hình (\Cref{sec:meth-ann2}) nhưng chưa đo độ đồng thuận giữa hai người.
   \item \textbf{Chưa so được với hệ ngoài.} Không có hệ công khai nào giải bài toán T2 mới $\rightarrow$ cũ cho cuộc cải cách 2025 trên cùng dữ liệu, nên so sánh chủ yếu là giữa các phiên bản của hệ đề tài và với luật mặc định. Deepparse là hệ ngoài duy nhất được chạy, ở chế độ không huấn luyện lại. Các con số công bố cho nước khác không so được vì khác ngôn ngữ và khác tập.
 \end{itemize}
 % nguồn: docs/sprints/sprint_05/08_s3_results.md mục So mô tả và giới hạn; docs/sprints/sprint_05/10c_research_calibration.md mục 5.1; docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 1; docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 1; docs/sprints/sprint_04/34_sprint4_summary_for_slides.md; docs/sprints/sprint_05/10d_research_parsing_t1_t3.md

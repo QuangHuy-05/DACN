@@ -11,7 +11,10 @@
 \begin{itemize}
   \item \textbf{T0:} PhoBERT-CRF đạt F1 0,9843 trên tập test. Mô hình có nhận biết phiên bản không phân biệt được với PhoBERT-CRF qua ba lần huấn luyện lại (0,9783 $\pm$ 0,0111 so với 0,9787 $\pm$ 0,0030).
   % nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md; docs/sprints/sprint_04/14_group1_summary.md
-  \item \textbf{T1:} luật tra bảng gazetteer vẫn tốt nhất (độ chính xác 0,9219). Tri thức hành chính có cấu trúc chưa bị mô hình học vượt qua.
+  \item \textbf{T1:} hệ chính là T1-PIPE (span của mô hình tách thành phần cộng luật gazetteer), độ chính xác 0,969 và macro-F1 0,982 trên tập test 64 mẫu; luật tra bảng đạt 0,9219, đầu phân loại học trực tiếp chỉ 0,719 và được giữ làm tham chiếu. Không huấn luyện lại vì tập huấn luyện chỉ có 16 mẫu lai (13 phân biệt được).
+  % nguồn: docs/sprints/sprint_05/19_a4_results.md; docs/sprints/sprint_05/39_t1_gate.md
+  \item \textbf{Nhãn:} đồng thuận người -- mô hình (mô hình ngôn ngữ lớn gán mù 49 mẫu) đạt F1 span gộp 0,923 và Kappa T1 0,937, gần bằng độ ổn định một người (0,835; 0,891). Độ đồng thuận giữa hai người vẫn chưa đo.
+  % nguồn: docs/sprints/sprint_05/40_ann2_agreement.md
   \item \textbf{T2 cũ $\to$ mới:} độ chính xác 0,965, phản ánh cấu trúc tất định của cải cách.
   \item \textbf{T2 mới $\to$ cũ} (đóng góp chính): từ luật mặc định đúng 0,077 lên hệ đề xuất có độ chính xác câu trả lời đơn khoảng 0,90 trên hai tập kiểm tra ngoài (0,904 và 0,909), trả lời có thông tin cho 55--57\% địa chỉ, và tập 2--3 phường chứa đáp án trong 93--97\% trường hợp. Gộp sáu nguồn, độ chính xác câu đơn là 0,905 và tỷ lệ tập chứa đáp án 0,952.
   % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md; 13_a1_honest_evaluation.md; 36_modes_results.md; 21_a5_results.md
@@ -33,7 +36,7 @@
   \item \textbf{Chuyển giao giữa các nguồn.} Trên tập ngoài mới nhất, độ chính xác câu trả lời đơn giảm còn 0,869 và tập chứa đáp án 0,935, dưới mục tiêu 0,95. Một lớp cải thiện tốt trên tập phát triển không lặp lại được trên tập này. Mỗi tập ngoài chỉ có khoảng 200--300 câu trả lời đơn, nên công suất thống kê để phân biệt các mức chênh nhỏ còn thấp.
   % nguồn: docs/sprints/sprint_05/08_s3_results.md; 10c_research_calibration.md
   \item \textbf{Kiểm mù sơ bộ.} Đáp án của hai tập ngoài lớn nhất được xác nhận sơ bộ toàn bộ thay vì đối chiếu từng dòng.
-  \item \textbf{Dữ liệu nhãn T0 và T1.} Tập test T0 nhỏ; việc gán nhãn do một người thực hiện, độ đồng thuận giữa hai người chưa đo. Nhãn lớp lai của dữ liệu sinh có nhiều chuỗi trùng nguyên văn địa chỉ cũ hợp lệ.
+  \item \textbf{Dữ liệu nhãn T0 và T1.} Tập test T0 nhỏ; việc gán nhãn do một người thực hiện, độ đồng thuận giữa hai người chưa đo (mới đo đồng thuận người -- mô hình). Nhãn lớp lai của dữ liệu sinh có nhiều chuỗi trùng nguyên văn địa chỉ cũ hợp lệ.
   \item \textbf{Dữ liệu mở đã chạm trần.} Overture lặp lại OpenStreetMap (98,2\% tên đường trùng), mật độ toà nhà chọn đúng chỉ khoảng 0,70, và mô hình ngôn ngữ 7 tỷ tham số không có tri thức về phường cũ (chọn đúng 0,32--0,38; có truy xuất 0,778). Muốn tăng độ phủ thêm cần nguồn mới có thông tin độc lập, không phải thêm luật trên cùng bằng chứng.
   % nguồn: docs/sprints/sprint_05/26_o1_gates.md; 28_g1_bld_results.md; 32_llm1_results.md
   \item \textbf{Số của chế độ mặc định là bằng chứng phát triển.} Năm tập dùng để so sánh ba chế độ đều đã dùng để xây hệ; cần một tập ngoài mới để xác nhận độ phủ 0,633.
@@ -71,11 +74,11 @@ Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được 
     \textbf{Hạng mục} & \textbf{ĐACN (đã làm)} & \textbf{ĐATN (định hướng) và điểm khác} \\
     \midrule
     T0 & Hệ cơ sở đầy đủ; PhoBERT-CRF F1 0,9843; mô hình có nhận biết phiên bản ngang PhoBERT-CRF & Mô hình đề xuất với adapter gazetteer đa phiên bản; tập test lớn hơn, có tập ngoài miền; mốc so sánh với mô hình ngôn ngữ lớn \\
-    T1 & Luật tra bảng 0,9219; mô hình học yếu ở lớp lai & Làm sạch nhãn lớp lai; phân loại đến cấp trường; đo trên dữ liệu lai thật \\
+    T1 & T1-PIPE 0,969 (luật tra bảng 0,9219); đầu học yếu ở lớp lai (0,719), thiếu mẫu lai để huấn luyện lại & Làm sạch nhãn lớp lai; phân loại đến cấp trường; đo trên dữ liệu lai thật \\
     T2 mới $\to$ cũ & Hệ luật trên bằng chứng; đơn/tập/từ chối; kiểm tra trên các tập ngoài ngân hàng & Tập trả lời có \emph{đảm bảo} (hiệu chuẩn conformal theo tầng bằng chứng); đối chiếu đa giác cũ với đa giác xã mới; trọng số mật độ toà nhà; danh mục thôn; tập ngoài có địa chỉ nông thôn, đủ công suất \\
     Tầng hai & Thử nghiệm sơ bộ LLM 7B cục bộ: chưa đạt (RAG đóng đúng 0,778; tri thức mô hình 0,32--0,38) & Phân giải dùng ngữ cảnh: mô hình ngôn ngữ lớn với danh sách ứng viên từ gazetteer và chuỗi geocoder, đo lại trên cùng tập \\
     T3 & Đặc tả và hệ cơ sở bằng luật (precision 1,000, recall 0,346) & Hiện thực: bản luật dựa trên gazetteer làm hệ cơ sở, rồi mô hình học; xây bộ cặp địa chỉ theo thời gian \\
-    Dữ liệu nhãn & Một người gán; độ ổn định một người & Người gán thứ hai, đo độ đồng thuận giữa hai người; phát hành gold \\
+    Dữ liệu nhãn & Một người gán; độ ổn định một người (F1 0,835) và đồng thuận người -- mô hình (F1 0,923, Kappa T1 0,937); bổ sung ba quy tắc hướng dẫn & Người gán thứ hai, đo độ đồng thuận giữa hai người; phát hành gold \\
     Hệ thống & Demo dòng lệnh & API và đóng gói triển khai; giữ khác biệt cốt lõi là trả tập ứng viên kèm lý do \\
     So sánh & Định vị qua tài liệu công khai & Chạy thử một số công cụ hiện có trên tập phát triển để so sánh định lượng (khi được phép) \\
     \bottomrule

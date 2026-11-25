@@ -40,3 +40,4 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [37_a5b_declaration.md](37_a5b_declaration.md), [38_a5b_results.md](38_a5b_results.md) | A5b T3 với PhoBERT-CRF: recall 0,149 (kém); kết hợp 0,346 (nhỉnh hơn A5) |
 | [39_t1_gate.md](39_t1_gate.md) | Cổng T1: chỉ 16 mẫu Lai trong train (13 phân biệt được); dùng T1-PIPE làm hệ T1 chính |
 | [40_ann2_agreement.md](40_ann2_agreement.md) | Đồng thuận người – mô hình (Codex gán mù 49 mẫu): F1 span 0,862–0,923, Kappa T1 0,937 |
+| [41_guideline_addendum.md](41_guideline_addendum.md) | Phụ lục guideline: ba quy tắc chủ dự án chốt sau phân tích bất đồng |
