@@ -1,0 +1,21 @@
+{
+  "status": "MEASURED_ONCE_ON_USED_SETS",
+  "created_utc": "2026-11-27T10:59:13.358690+00:00",
+  "bootstrap": {
+    "B": 10000,
+    "seed": 20261014,
+    "cluster": "source|old_row"
+  },
+  "pairs": 5888,
+  "span_status": {
+    "ok": 11763,
+    "abstain": 13
+  },
+  "declaration_sha256": "190df7cbe347ab5d89dbf2f5417d97012946c26f6f2e1c8ba64d4328588cae50",
+  "pcrf_spans_sha256": "1f362d5374b3deb55d35f77a97ba6e6f81c438740e540cbab3dccc072ffaaaa0",
+  "private_results_sha256": "d000d58a124dc5a4aea92f5acc3f0b7922c0b1f08834dcdea924070ebd27b288",
+  "code_sha256": {
+    "scripts/139_t3_pcrf_fix.py": "c69c3d778d94cdcea9ef0a29870745f014abdbf687c6c353bfb8a25d6e5864e3",
+    "src/evaluation/s5_t3_pcrf_fix.py": "9b09042a92be0ae15fa5766faca93150ad85fc1224278149f6fd384f5ecd257e"
+  }
+}

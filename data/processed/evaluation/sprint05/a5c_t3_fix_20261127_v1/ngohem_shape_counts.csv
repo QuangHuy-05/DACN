@@ -1,0 +1,14 @@
+﻿kind,pos,sonha,count
+ALLEY_FIRST,after_alley_span,string_has_SoNha,2
+HOUSE_ONLY,after_alley_span,string_no_SoNha,7
+HOUSE_ONLY,head,string_no_SoNha,1264
+HOUSE_ONLY,later,string_has_SoNha,30
+HOUSE_ONLY,later,string_no_SoNha,141
+HOUSE_THEN_ALLEY,head,string_no_SoNha,14
+HOUSE_THEN_ALLEY,later,string_no_SoNha,2
+OTHER,after_alley_span,string_has_SoNha,1
+OTHER,after_alley_span,string_no_SoNha,9
+OTHER,head,string_has_SoNha,2
+OTHER,head,string_no_SoNha,211
+OTHER,later,string_has_SoNha,42
+OTHER,later,string_no_SoNha,41
