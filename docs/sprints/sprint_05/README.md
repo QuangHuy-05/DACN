@@ -43,3 +43,4 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [41_guideline_addendum.md](41_guideline_addendum.md) | Phụ lục guideline: ba quy tắc chủ dự án chốt sau phân tích bất đồng |
 | [42_a5c_declaration.md](42_a5c_declaration.md), [43_a5c_results.md](43_a5c_results.md) | A5c T3: luật ánh xạ span Ngo/Hem dạng số nhà → SoNha; kết hợp recall 0,369, F1 0,539, precision 1,000 |
 | [44_iaa_package_guide.md](44_iaa_package_guide.md) | Gói gán nhãn cho người gán thứ hai (49 mẫu) để đo IAA hai người; script chấm 140 |
+| [45_s4_bidv_declaration.md](45_s4_bidv_declaration.md), [46_s4_bidv_results.md](46_s4_bidv_results.md) | Tập ngoài thứ bảy BIDV (199 cặp, bộ chính 181): M2 câu đơn 0,949 (56/59), phủ 0,580; mô tả, cỡ mẫu nhỏ |

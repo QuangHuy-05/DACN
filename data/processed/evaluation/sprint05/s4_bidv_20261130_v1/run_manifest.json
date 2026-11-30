@@ -1,0 +1,22 @@
+{
+  "stage": "completed",
+  "package": "S4-BIDV one-time external evaluation",
+  "answer_sha256": "cb1dda9b03d74a355b735f25df9e438c96f9589515d080c9c04faea67183badf",
+  "declaration_sha256": "97572da0bcf7285adb5cd1765f56ff3021caabdd512c4f8dd8ea1686f56d5b06",
+  "scored_rows": 181,
+  "parameters": {
+    "cluster": "new ward code (and document as sensitivity)",
+    "bootstrap_resamples": 10000,
+    "seed": 20261014,
+    "accuracy_target": 0.9
+  },
+  "source_sha256": {
+    "scripts/141_s4_bidv.py": "73d2d02f5db6f49ba42a746d1357385ade66b7e74c897b084ecdaa786cb2feed",
+    "src/evaluation/s5_s4_bidv.py": "5fc57b30738cf2d36a921f52e720ff9ef2f81eb19c1f92c1ffaf9a57c9942fbe",
+    "tests/test_s5_s4_bidv.py": "aad32fabcf0577b7057d81033125ff177760aefbc9c0c2025bdf47342658aa5b"
+  },
+  "output_sha256": {
+    "metrics.json": "d60bbdb1d1891e62f061d0c6c0beaa45ec9449f4ad4b02a7f7596571a7c24bba",
+    "tables/s4_bidv_systems.csv": "8511645c31e37422ef7c9e8b271cd1c8d56146faed389237e87c7790d2b7c80b"
+  }
+}
