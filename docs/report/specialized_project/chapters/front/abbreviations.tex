@@ -1,0 +1,92 @@
+% Danh mục từ viết tắt: chỉ gồm các từ viết tắt thực sự xuất hiện trong văn bản báo cáo,
+% xếp theo thứ tự ABC. Nghĩa lấy theo cách dùng trong báo cáo.
+\begin{preface}{Danh mục từ viết tắt}
+\begingroup
+\renewcommand{\thetable}{0.\arabic{table}}% đánh số 0.1 như mẫu (danh mục nằm trước Chương 1)
+\renewcommand{\arraystretch}{1.3}
+\small
+\begin{longtable}{|c|c|p{10.6cm}|}
+  \caption{Danh mục các từ viết tắt có trong báo cáo}\label{tab:abbreviations}\\
+  \hline
+  \textbf{STT} & \textbf{Từ viết tắt} & \textbf{Ý nghĩa} \\ \hline
+  \endfirsthead
+  \hline
+  \textbf{STT} & \textbf{Từ viết tắt} & \textbf{Ý nghĩa} \\ \hline
+  \endhead
+  \hline
+  \multicolumn{3}{r}{(Còn tiếp)} \\
+  \endfoot
+  \hline
+  \endlastfoot
+  1 & API & Application Programming Interface -- Giao diện lập trình ứng dụng. \\ \hline
+  2 & BERT & Bidirectional Encoder Representations from Transformers -- Họ mô hình ngôn ngữ tiền huấn luyện hai chiều; PhoBERT là mô hình thuộc họ này cho tiếng Việt. \\ \hline
+  3 & BiLSTM & Bidirectional Long Short-Term Memory -- LSTM hai chiều, dùng làm bộ gán nhãn chuỗi trong một số công trình liên quan. \\ \hline
+  4 & BIO & Beginning -- Inside -- Outside -- Lược đồ gán thẻ cho từng token (đầu span, bên trong span, ngoài span) dùng cho bài toán T0. \\ \hline
+  5 & BM25 & Best Matching 25 -- Hàm xếp hạng văn bản theo từ khóa, nêu trong phần khảo sát liên quan. \\ \hline
+  6 & C1--C5 & Năm tiêu chí chấp nhận được khai báo trước cho các tập kiểm tra ngoài của T2 mới $\rightarrow$ cũ (độ chính xác câu đơn, tỷ lệ tập chứa đáp án, độ phủ thông tin, so sánh với hệ đối chiếu, cỡ mẫu). \\ \hline
+  7 & CI & Confidence Interval -- Khoảng tin cậy (95\%), tính bằng bootstrap theo mẫu hoặc theo cụm. \\ \hline
+  8 & CLS & Classification token -- Vectơ đặc biệt \texttt{[CLS]} ở đầu chuỗi, dùng cho đầu phân loại T1. \\ \hline
+  9 & CPU & Central Processing Unit -- Bộ xử lý trung tâm. \\ \hline
+  10 & CRF & Conditional Random Field -- Trường ngẫu nhiên có điều kiện, mô hình gán nhãn chuỗi. \\ \hline
+  11 & CRF-INDEP & Hệ cơ sở cho T0: CRF tuyến tính trên đặc trưng thủ công, không dùng mô hình ngôn ngữ tiền huấn luyện (CRF độc lập). \\ \hline
+  12 & CRLF & Carriage Return Line Feed -- Ký tự xuống dòng kiểu Windows; khác biệt CRLF/LF làm \texttt{git} báo tệp bị sửa giả. \\ \hline
+  13 & CSDL & Cơ sở dữ liệu. \\ \hline
+  14 & CSV & Comma-Separated Values -- Tệp văn bản dạng bảng, các cột phân cách bằng dấu phẩy. \\ \hline
+  15 & DEFAULT-MAIN & Hệ cơ sở (luật mặc định) cho T2: luôn trả một đích là đích nhập chủ yếu của khóa nguồn, không cảnh báo. \\ \hline
+  16 & DYN & Tên rút gọn của mô hình đề xuất PROPOSED-DYN. \\ \hline
+  17 & ĐACN & Đồ án chuyên ngành. \\ \hline
+  18 & ĐATN & Đồ án tốt nghiệp. \\ \hline
+  19 & E1--E4 & Bốn thí nghiệm của đề cương, gắn với các giả thuyết H1--H5 (Chương~5). \\ \hline
+  20 & F1 & F1-score -- Trung bình điều hòa của độ chính xác (precision) và độ thu hồi (recall); dùng chấm span T0 và T1. \\ \hline
+  21 & G1--G5 & Nhãn năm khoảng trống nghiên cứu rút ra từ khảo sát trong đề cương. \\ \hline
+  22 & GADM & Database of Global Administrative Areas -- Cơ sở dữ liệu ranh giới hành chính toàn cầu; bản 4.1 dùng để dựng đa giác phường cũ. \\ \hline
+  23 & GPU & Graphics Processing Unit -- Bộ xử lý đồ họa, dùng huấn luyện chính thức mô hình thần kinh. \\ \hline
+  24 & H1--H5 & Năm giả thuyết nghiên cứu của đề cương. \\ \hline
+  25 & HEUR & Heuristic -- Hệ luật tra bảng gazetteer, không huấn luyện. \\ \hline
+  26 & HEUR-JW & Heuristic -- Jaro--Winkler: hệ luật HEUR xếp hạng ứng viên bằng độ tương tự Jaro--Winkler với ngưỡng đã khóa; hệ cơ sở cho T0 và T1. \\ \hline
+  27 & HTML & HyperText Markup Language -- Ngôn ngữ đánh dấu siêu văn bản; định dạng của một thông báo nguồn và của bảng tổng hợp được sinh tự động. \\ \hline
+  28 & ID & Identifier -- Mã định danh (ví dụ mã đối tượng trong OSM). \\ \hline
+  29 & JSON & JavaScript Object Notation -- Định dạng trao đổi dữ liệu dạng văn bản. \\ \hline
+  30 & JSONL & JSON Lines -- Tệp văn bản mà mỗi dòng là một đối tượng JSON. \\ \hline
+  31 & JVM & Java Virtual Machine -- Máy ảo Java, được thư viện tách từ khởi tạo cho mỗi tiến trình Python. \\ \hline
+  32 & LF & Line Feed -- Ký tự xuống dòng kiểu Unix (xem CRLF). \\ \hline
+  33 & LLM & Large Language Model -- Mô hình ngôn ngữ lớn; xuất hiện trong khảo sát liên quan và một thử nghiệm tầng hai cho kết quả âm. \\ \hline
+  34 & LSTM & Long Short-Term Memory -- Mạng nơ-ron hồi quy có bộ nhớ dài--ngắn hạn. \\ \hline
+  35 & LTT & Learn-then-Test -- Phương pháp chọn tham số kiểm soát rủi ro với bảo đảm xác suất $1-\delta$. \\ \hline
+  36 & M2 & Chế độ vận hành ``cân bằng'' của hệ T2 mới $\rightarrow$ cũ, được chọn làm chế độ mặc định. \\ \hline
+  37 & MB & Megabyte -- Đơn vị dung lượng dữ liệu. \\ \hline
+  38 & MiB & Mebibyte -- Đơn vị dung lượng dữ liệu ($2^{20}$ byte). \\ \hline
+  39 & N0--N2 & Ba mức chuẩn hóa chuỗi khi tra bảng T2: N0 so khớp chính xác; N1 chuẩn hóa Unicode, hạ chữ, bỏ khoảng trắng thừa; N2 là N1 cộng bí danh đã kiểm chứng. \\ \hline
+  40 & NER & Named Entity Recognition -- Nhận dạng thực thể có tên. \\ \hline
+  41 & NFC & Normalization Form C -- Dạng chuẩn hóa Unicode tổ hợp. \\ \hline
+  42 & ODbL & Open Database License -- Giấy phép của dữ liệu OpenStreetMap. \\ \hline
+  43 & OSM & OpenStreetMap -- Bản đồ mở do cộng đồng đóng góp; nguồn dữ liệu lịch sử đầy đủ (\texttt{.osh.pbf}) của đồ án. \\ \hline
+  44 & PDF & Portable Document Format -- Định dạng tài liệu, dạng của phần lớn văn bản hành chính nguồn. \\ \hline
+  45 & PhoBERT & Mô hình ngôn ngữ tiền huấn luyện thuộc họ BERT cho tiếng Việt, dùng làm bộ mã hóa cho T0. \\ \hline
+  46 & PhoBERT-CRF & Hệ T0 gồm bộ mã hóa PhoBERT và lớp CRF; hệ cho kết quả tốt nhất trên tập test T0. \\ \hline
+  47 & PRIMARY & Hệ chính cho T2 mới $\rightarrow$ cũ: tập ứng viên theo bảng sáp nhập cùng bốn lớp bằng chứng. \\ \hline
+  48 & PROPOSED-DYN & Mô hình đề xuất cho T0 và T1: PhoBERT, CRF và đầu phân loại T1 ba lớp có ngưỡng cố định (viết tắt DYN). \\ \hline
+  49 & RAG & Retrieval-Augmented Generation -- Sinh văn bản có truy xuất tri thức; thử nghiệm ``RAG đóng'' cho kết quả âm. \\ \hline
+  50 & RCPS & Risk-Controlling Prediction Sets -- Tập dự đoán kiểm soát rủi ro. \\ \hline
+  51 & REF-A18 & Hệ đối chiếu cho T2 mới $\rightarrow$ cũ: phiên bản đời trước của hệ chính, dùng làm mốc so sánh. \\ \hline
+  52 & S3 & Tập kiểm tra ngoài thứ ba của T2 mới $\rightarrow$ cũ, chép từ thông báo của ba ngân hàng (Sprint~5). \\ \hline
+  53 & SHA-256 & Secure Hash Algorithm 256-bit -- Hàm băm mật mã, dùng làm mã băm khóa tệp đầu vào và kết quả đóng băng. \\ \hline
+  54 & STRICT & Hệ cơ sở cho T2: chỉ trả lời khi khóa nguồn có đúng một đích, còn lại từ chối. \\ \hline
+  55 & T0 & Bài toán tách span địa chỉ theo schema 11 nhãn. \\ \hline
+  56 & T1 & Bài toán phân loại hệ quy chiếu của địa chỉ: cũ, mới hoặc lai. \\ \hline
+  57 & T1-FEAT & Cấu hình T1: bộ phân loại softmax trên đặc trưng bề mặt cộng đặc trưng từ gazetteer. \\ \hline
+  58 & T1-PIPE & Hệ T1 chính: span do mô hình T0 dự đoán, sau đó tra gazetteer theo luật. \\ \hline
+  59 & T2 & Bài toán ánh xạ đơn vị hành chính giữa hai hệ trước và sau ngày 01/07/2025, theo hai chiều. \\ \hline
+  60 & T3 & Bài toán đối sánh hai địa chỉ theo thời gian; trong đồ án chỉ ở mức hệ cơ sở bằng luật. \\ \hline
+  61 & T4 & Loại GPU phổ thông trên Kaggle (``Kaggle T4'') dùng cho huấn luyện chính thức của Sprint~3. \\ \hline
+  62 & TB729 & Tập ngoài sớm của T2 mới $\rightarrow$ cũ, dựng từ văn bản hành chính TB729 (Hà Nội). \\ \hline
+  63 & TL & Trả lời -- ``Chính xác khi TL'' là độ chính xác tính trên các dòng hệ đã trả lời (không tính từ chối). \\ \hline
+  64 & TP.HCM & Thành phố Hồ Chí Minh; một dạng viết tắt không nhất quán của địa chỉ do người dùng nhập. \\ \hline
+  65 & TV & Total Variation -- Khoảng cách biến phân toàn phần giữa hai phân phối. \\ \hline
+  66 & UTF-8 & Unicode Transformation Format 8-bit -- Mã hóa ký tự dùng cho các tệp CSV (UTF-8 có BOM). \\ \hline
+  67 & VQA & Visual Question Answering -- Hỏi đáp trên hình ảnh; trong báo cáo là một phần tên bộ hóa đơn tiếng Việt Viet-Receipt-VQA, chỉ dùng ước lượng nhiễu. \\ \hline
+  68 & WKB & Well-Known Binary -- Định dạng nhị phân của hình học trong tệp GeoPackage. \\ \hline
+  69 & WSL & Windows Subsystem for Linux -- Môi trường Linux trên Windows, nơi chạy các script của đồ án. \\
+\end{longtable}
+\endgroup
+\end{preface}

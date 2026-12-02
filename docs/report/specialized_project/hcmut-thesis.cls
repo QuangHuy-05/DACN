@@ -25,6 +25,7 @@
 \RequirePackage{geometry,graphicx,indentfirst,setspace}
 \RequirePackage{tikz}
 \RequirePackage[center]{caption}
+\RequirePackage{lastpage,longtable,array,xcolor}
 
 \RequirePackage{fancyhdr,hyperref}
 \RequirePackage[super,square,sort]{natbib}
@@ -60,8 +61,8 @@
   \newcommand{\@bibtitle}{Tài liệu tham khảo}
   \addto\captionsvietnamese{%
     \renewcommand{\contentsname}{Mục lục}%
-    \renewcommand{\listtablename}{Danh sách bảng}%
-    \renewcommand{\listfigurename}{Danh sách hình vẽ}%
+    \renewcommand{\listtablename}{Danh mục bảng biểu}%
+    \renewcommand{\listfigurename}{Danh mục hình ảnh}%
     \renewcommand{\tablename}{Bảng}%
     \renewcommand{\figurename}{Hình}%
     \renewcommand{\chaptername}{Chương}%
@@ -166,18 +167,99 @@
   urlcolor=blue
 }
 
-% Header / footer
-\renewcommand{\headrulewidth}{0.3pt}
+% Header / footer (theo mẫu khoa: logo + tên trường/khoa, chân trang có "Trang x/N")
+\newcommand{\hcm@dots}{..........................................}
+\setlength{\headheight}{40pt}
+\renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\hcm@header}{%
+  \raisebox{-0.6ex}{\includegraphics[height=0.85cm]{graphics/hcmut.png}}\hspace{0.5em}%
+  \begin{tabular}[c]{@{}l@{}}
+    {\fontsize{8}{10}\selectfont\bfseries Trường Đại Học Bách Khoa - Đại học Quốc gia TP.HCM}\\[2pt]
+    {\fontsize{8}{10}\selectfont\bfseries Khoa Khoa Học \& Kỹ Thuật Máy Tính}
+  \end{tabular}}
+\newcommand{\hcm@footleft}{\fontsize{8}{10}\selectfont Báo cáo Đồ án chuyên ngành - HK1 2026 - 2027}
+\newcommand{\hcm@footright}{\fontsize{8}{10}\selectfont Trang \thepage/\pageref{LastPage}}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[R]{\bfseries\nouppercase\rightmark}
-\fancyfoot[C]{\thepage}
+\fancyhead[L]{\hcm@header}
+\fancyfoot[L]{\hcm@footleft}
+\fancyfoot[R]{\hcm@footright}
+% Trang mở đầu chương (kiểu plain của memoir) dùng cùng đầu/chân trang
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyhead[L]{\hcm@header}%
+  \fancyfoot[L]{\hcm@footleft}%
+  \fancyfoot[R]{\hcm@footright}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+
+% Chú thích bảng/hình: "Bảng 1.1:" đậm, nội dung nghiêng
+\captionsetup{labelfont=bf,textfont=it,labelsep=colon}
 
 % ---------------------------------------------------------------------
-%  Cover page
+%  Kiểu tiêu đề chương: "1   TÊN CHƯƠNG" in hoa, đậm, kẻ ngang bên dưới.
+%  Chương không đánh số (mục lục, danh mục, tài liệu tham khảo): căn giữa, không kẻ.
 % ---------------------------------------------------------------------
+\newif\ifhcm@num
+\newif\ifhcm@appx
+\hcm@numfalse
+\hcm@appxfalse
+\let\hcm@oldappendix\appendix
+\renewcommand{\appendix}{\hcm@oldappendix\hcm@appxtrue}
+
+\makechapterstyle{hcmut}{%
+  \setlength{\beforechapskip}{6pt}%
+  \renewcommand*{\chaptitlefont}{\normalfont\fontsize{20}{24}\selectfont\bfseries}%
+  \renewcommand*{\chapnumfont}{\normalfont\fontsize{20}{24}\selectfont\bfseries}%
+  \renewcommand*{\printchaptername}{}%
+  \renewcommand*{\chapternamenum}{}%
+  \renewcommand*{\printchapternum}{%
+    \hcm@numtrue\chapnumfont
+    \ifhcm@appx\MakeUppercase{\appendixname}\ \fi
+    \thechapter\hspace{0.9em}}%
+  \renewcommand*{\afterchapternum}{}%
+  \renewcommand*{\printchaptertitle}[1]{%
+    \ifhcm@num
+      \chaptitlefont\MakeUppercase{##1}%
+    \else
+      {\centering\chaptitlefont\MakeUppercase{##1}\par}%
+    \fi}%
+  \renewcommand*{\afterchaptertitle}{%
+    \par\nobreak
+    \ifhcm@num
+      \vskip 0.5em\hrule height 0.5pt\vskip 1.4em
+    \else
+      \vskip 0.8em
+    \fi
+    \hcm@numfalse}}
+\chapterstyle{hcmut}
+
+% Mục lục: chương in hoa đậm; danh mục hình/bảng cùng kiểu tiêu đề không đánh số
+\renewcommand{\cftchapterfont}[1]{\bfseries\MakeUppercase{#1}}
+\renewcommand{\cftchapterpagefont}{\bfseries}
+\setlength{\cftbeforechapterskip}{0.9em plus 0.2em}
+
+% ---------------------------------------------------------------------
+%  Cover page (theo mẫu khoa)
+% ---------------------------------------------------------------------
+\if@vietnamese
+  \newcommand{\hcm@reportword}{BÁO CÁO}
+  \newcommand{\hcm@lblcommittee}{HỘI ĐỒNG}
+  \newcommand{\hcm@lblsupervisor}{GVHD}
+  \newcommand{\hcm@lblreviewer}{GVPB}
+\else
+  \newcommand{\hcm@reportword}{REPORT}
+  \newcommand{\hcm@lblcommittee}{COUNCIL}
+  \newcommand{\hcm@lblsupervisor}{SUPERVISOR}
+  \newcommand{\hcm@lblreviewer}{REVIEWER}
+\fi
+% Hội đồng và phản biện để dấu chấm chờ điền nếu chưa đặt
+\renewcommand{\@defcouncil}{\hcm@dots}
+\renewcommand{\@reviewer}{\hcm@dots}
+
 \def\coverpage{
   \pagestyle{empty}
   \large\bfseries
@@ -195,7 +277,7 @@
     );
   \end{tikzpicture}
 
-  \vspace*{-3\baselineskip}
+  \vspace*{-2\baselineskip}
   \begin{center}
     \MakeUppercase{\@upperuniname}
 
@@ -205,53 +287,53 @@
     \vfill
     \includegraphics[scale=0.4]{graphics/hcmut.png}
     \vfill
+    \hcm@reportword
+
+    \vspace{0.6em}
     \MakeUppercase{\@reporttype}
+
+    \vspace{1.0em}
+    {\parbox[c]{0.88\linewidth}{\centering\@title}}
     \vfill
-    {\Large\MakeUppercase{\parbox[c]{0.8\linewidth}{\centering\@title}}}
-    \vfill
-    {\mdseries \@majorlabel: \@stumajor}
+    {\mdseries\MakeUppercase{\@majorlabel}: \MakeUppercase{\@stumajor}}
   \end{center}
   \vfill
-  \hfill\parbox[t]{13cm}{
-    \ifx\@defcouncil\@empty\else
-      \MakeUppercase{\@committeelabel}: \@defcouncil\par
-    \fi
-    \MakeUppercase{\@supervisorlabel}:\par
-    {\mdseries\@supervisor\par}
-    \ifx\@reviewer\@empty\else
-      \MakeUppercase{\@reviewerlabel}:\par
-      {\mdseries\@reviewer\par}
-    \fi
-
-    \hspace*{3cm} ---o0o---\par
-
-    \MakeUppercase{\@studentlabel}:\par
-    {\mdseries\@stuname}
-  }
+  \begin{center}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{@{}p{3.1cm}@{}c@{\hspace{0.8em}}l@{}}
+      \hcm@lblcommittee & : & {\mdseries\@defcouncil} \\
+      \hcm@lblsupervisor & : & {\mdseries\@supervisor} \\
+      \hcm@lblreviewer & : & {\mdseries\@reviewer} \\
+      \multicolumn{3}{c}{---o0o---} \\
+      \@stuname
+    \end{tabular}
+  \end{center}
   \vfill
   \mdseries
   \begin{center}
-    \MakeUppercase{\@reportplace, \@reporttime}
+    \MakeUppercase{\@reportplace}, \@reporttime
   \end{center}
   \normalsize
-  \cleardoublepage
+  \clearpage
 
   \pagestyle{fancy}
 }
 
 % ---------------------------------------------------------------------
-%  Unnumbered front-matter pages (Declaration, Acknowledgements, ...)
+%  Trang đầu báo cáo không đánh số chương (Lời cảm ơn, Lời cam đoan, Tóm tắt, ...)
+%  Tiêu đề in hoa, đậm, căn giữa như mẫu.
 % ---------------------------------------------------------------------
 \providecommand{\phantomsection}{}
-\newenvironment{preface}[1]{
-  \vspace*{\stretch{2}}
-  \thispagestyle{plain}
-  {\noindent \bfseries \Huge #1}%
-  \phantomsection\addcontentsline{toc}{chapter}{#1}
-  \markboth{#1}{#1}
+\newenvironment{preface}[1]{%
+  \thispagestyle{plain}%
+  \markboth{#1}{#1}%
   \begin{center}
+    {\normalfont\fontsize{20}{24}\selectfont\bfseries\MakeUppercase{#1}\par}
   \end{center}
-}{
-  \vspace*{\stretch{5}}
+  \vspace{0.4em}
+}{%
   \clearpage
 }
+
+% Chữ đỏ giữ chỗ cho nội dung nhóm tự điền
+\newcommand{\placeholder}[1]{\textcolor{red}{#1}}

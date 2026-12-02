@@ -1,0 +1,53 @@
+% Sơ đồ kiến trúc và luồng dữ liệu (chương 4). Nạp bằng \input trong 04-implementation.tex.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  store/.style={draw, thick, rounded corners=2pt, align=center, minimum width=3.7cm, minimum height=1.25cm, font=\scriptsize, fill=black!4},
+  scr/.style={draw, rounded corners=2pt, align=center, minimum width=3.7cm, minimum height=1.25cm, font=\scriptsize},
+  rtA/.style={fill=blue!10},
+  rtB/.style={fill=orange!18},
+  rtC/.style={fill=green!15},
+  rtD/.style={fill=red!10},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lg/.style={draw, minimum width=0.45cm, minimum height=0.3cm, inner sep=0pt}
+]
+% Cột 0: nguồn
+\node[store] (raw) at (0,0)    {\texttt{data/raw/} (chỉ đọc)\\OSM lịch sử, hóa đơn};
+\node[store] (ref) at (0,-2.5) {\texttt{data/reference/}\\bảng sáp nhập 2025};
+% Cột 1: xử lý
+\node[scr,rtA] (s1) at (4.4,0)    {01--04: trích OSM,\\lọc hóa đơn, sinh benchmark};
+\node[scr,rtA] (s2) at (4.4,-2.5) {13, 19, 35: gazetteer\\thời gian, kiểm nguồn};
+\node[scr,rtB] (s3a) at (0,-5.0)   {CRF-INDEP\\(huấn luyện, suy luận)};
+\node[scr,rtC] (s3b) at (4.4,-5.0) {30, 32, 33: PhoBERT-CRF,\\mô hình đề xuất};
+\node[scr,rtD] (dp) at (8.8,-5.0)  {87: Deepparse\\(không huấn luyện lại)};
+% Lưu trữ
+\node[store] (int) at (8.8,0)    {\texttt{data/interim/}\\snapshot, gói gán nhãn,\\đa giác dẫn xuất (cục bộ)};
+\node[store] (pro) at (8.8,-2.5) {\texttt{data/processed/}\\benchmark, gazetteer,\\kết quả kèm manifest};
+\node[scr,rtA] (s4) at (4.4,-7.5) {65--121: hệ T1, T2, thống kê,\\chấm một lần, kiểm số 79};
+\node[store] (out) at (8.8,-7.5) {\texttt{docs/}\\báo cáo gói, bảng,\\chương kết quả};
+% Mũi tên
+\draw[arr] (raw) -- (s1);
+\draw[arr] (s1) -- (int);
+\draw[arr] (ref) -- (s2);
+\draw[arr] (s2) -- (pro);
+\draw[arr] (s1.south east) -- ++(0,-0.35) -| (pro.north west);
+% Hai thanh dẫn: processed -> ba nhóm chạy; ba nhóm -> bộ chấm
+\draw (pro.south) -- (8.8,-3.75) -- (0,-3.75);
+\draw[arr] (0,-3.75) -- (s3a.north);
+\draw[arr] (4.4,-3.75) -- (s3b.north);
+\draw[arr] (8.8,-3.75) -- (dp.north);
+\draw (s3a.south) -- (0,-6.15) -- (8.8,-6.15);
+\draw (s3b.south) -- (4.4,-6.15);
+\draw (dp.south) -- (8.8,-6.15);
+\draw[arr] (4.4,-6.15) -- (s4.north);
+\draw[arr] (s4) -- (out);
+% Chú giải bốn môi trường
+\node[font=\scriptsize,anchor=west] at (11.0,-0.1) {Bốn môi trường chạy:};
+\node[lg,rtA,anchor=west] (l1) at (11.0,-0.7) {};
+\node[font=\scriptsize,anchor=west] at ([xshift=1mm]l1.east) {chính (WSL)};
+\node[lg,rtB,anchor=west] (l2) at (11.0,-1.2) {};
+\node[font=\scriptsize,anchor=west] at ([xshift=1mm]l2.east) {CRF (Python 3.11)};
+\node[lg,rtC,anchor=west] (l3) at (11.0,-1.7) {};
+\node[font=\scriptsize,anchor=west] at ([xshift=1mm]l3.east) {nơ-ron};
+\node[lg,rtD,anchor=west] (l4) at (11.0,-2.2) {};
+\node[font=\scriptsize,anchor=west] at ([xshift=1mm]l4.east) {Deepparse};
+\end{tikzpicture}

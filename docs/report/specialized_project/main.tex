@@ -19,35 +19,43 @@
 \reporttype{Đồ án chuyên ngành}
 \title{Chuẩn hóa và phân giải địa chỉ tiếng Việt qua ranh giới thời gian hành chính}
 \stumajor{Khoa học Máy tính}
-\reporttime{tháng 12/2026}
+\reporttime{12/2026}
 
-\supervisor{
-  TS.~Quản Thành Thơ
-}
-\stuname{
-  \begin{tabular}{@{}l@{\hspace{1em}}l@{}}
-    Nguyễn Quang Tùng & -- 2313817 \\
-    Nguyễn Quang Huy & -- 2311202 \\
-  \end{tabular}
+\supervisor{PGS. TS. QUẢN THÀNH THƠ}
+% Hội đồng và GVPB để dấu chấm chờ điền (\defcouncil, \reviewer chưa đặt)
+\stuname{%
+  SVTH1 & : & {\mdseries NGUYỄN QUANG TÙNG (2313817)} \\
+  SVTH2 & : & {\mdseries NGUYỄN QUANG HUY (2311202)} \\
 }
 
 % Lệnh tự định nghĩa
 \newcommand*{\sysname}[1]{\textsc{#1}}
 
+% Đoạn tự giới thiệu đầu chương: in nghiêng, thụt hai bên
+\newenvironment{chapterintro}%
+  {\begin{list}{}{\leftmargin=1.5cm\rightmargin=1.5cm\topsep=0pt}\item\relax\itshape}%
+  {\end{list}\vspace{0.8em}}
+
 \begin{document}
 \coverpage%
+\include{chapters/front/signature}
 
 \frontmatter%
-\include{chapters/front/declaration}
 \include{chapters/front/acknowledgements}
+\include{chapters/front/declaration}
 \include{chapters/front/abstract}
 \include{chapters/front/workload}
 
-\tableofcontents
+\tableofcontents*
 \clearpage
-\listoffigures
+\phantomsection\addcontentsline{toc}{chapter}{Danh mục hình ảnh}
+\listoffigures*
 \clearpage
-\listoftables
+\phantomsection\addcontentsline{toc}{chapter}{Danh mục bảng biểu}
+\listoftables*
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+\include{chapters/front/abbreviations}
 
 \mainmatter%
 \counterwithin{equation}{chapter}
@@ -67,5 +75,6 @@
 \appendix
 \include{chapters/back/appendix-a}
 \include{chapters/back/appendix-b}
+\include{chapters/back/appendix-c}
 
 \end{document}

@@ -1,0 +1,132 @@
+\chapter{Kế hoạch và nhật ký hiện thực}
+\label{app:plan-log}
+
+\begin{chapterintro}
+Phụ lục này trình bày lộ trình các Sprint của đồ án theo thời gian và nhật ký công việc theo từng giai đoạn. Ngày tháng lấy từ hồ sơ trong kho mã (\texttt{docs/sprints}) và lịch sử commit; Sprint~1 chỉ còn kết quả trong hồ sơ lưu trữ, không ghi ngày. Cột phân công theo từng thành viên do nhóm điền.
+\end{chapterintro}
+
+\section{Lộ trình các Sprint}
+
+\Cref{fig:sprint-gantt} cho thấy các Sprint theo trục ngày, từ đầu tháng 9 đến giữa tháng 12 năm 2026. Sprint~4 và Sprint~5 chồng nhau vài ngày vì các gói thực nghiệm T2 của Sprint~4 được đóng trong lúc Sprint~5 đã bắt đầu.
+% nguồn: docs/sprints/sprint_02 (ngày 17--21/09), sprint_03/53 (25/09--05/10), sprint_04/README.md và status_log.md (13/10--21/11), sprint_05/00_sprint5_plan.md (từ 18/11) và git log đến 30/11/2026
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}[x=0.112cm, y=-1.0cm, font=\scriptsize]
+    % Đầu bảng: các tháng (số ngày tính từ 01/09/2026)
+    \foreach \a/\b/\m in {0/30/{Tháng 9}, 30/61/{Tháng 10}, 61/91/{Tháng 11}, 91/105/{Tháng 12}} {
+      \draw[fill=gray!15] (\a,0) rectangle (\b,0.8);
+      \node at ({(\a+\b)/2},0.4) {\m};
+    }
+    % Lưới dọc tại các mốc tháng
+    \foreach \a in {0,30,61,91,105} {\draw[gray!50] (\a,0.8) -- (\a,7.2);}
+    % Sprint 1: không có ngày trong hồ sơ, vẽ nét đứt kết thúc trước 17/09
+    \node[anchor=east, align=right] at (-0.8,1.5) {\textbf{Sprint 1}\\dữ liệu OSM, benchmark};
+    \draw[dashed, thick] (0,1.2) rectangle (16,1.8);
+    \node[anchor=west] at (17,1.5) {hồ sơ không ghi ngày, trước 17/09};
+    % Sprint 2
+    \node[anchor=east, align=right] at (-0.8,2.5) {\textbf{Sprint 2}\\baseline, kiểm toán};
+    \fill[blue!35] (16,2.2) rectangle (21,2.8);
+    \node[anchor=west] at (22,2.5) {17/09--21/09};
+    % Sprint 3
+    \node[anchor=east, align=right] at (-0.8,3.5) {\textbf{Sprint 3}\\T0, T1, gazetteer};
+    \fill[green!45!black!30] (24,3.2) rectangle (35,3.8);
+    \node[anchor=west] at (36,3.5) {25/09--05/10};
+    % Sprint 4
+    \node[anchor=east, align=right] at (-0.8,4.5) {\textbf{Sprint 4}\\độ tin cậy, T2 mới$\rightarrow$cũ};
+    \fill[orange!45] (42,4.2) rectangle (81,4.8);
+    \node[anchor=west] at (82,4.5) {13/10--21/11};
+    % Sprint 5
+    \node[anchor=east, align=right] at (-0.8,5.5) {\textbf{Sprint 5}\\nguồn mới, T3, tập ngoài};
+    \fill[red!35] (77,5.2) rectangle (91,5.8);
+    \node[anchor=west] at (92,5.5) {18/11--30/11};
+    % Viết báo cáo
+    \node[anchor=east, align=right] at (-0.8,6.5) {\textbf{Báo cáo}\\bản nháp, trình bày};
+    \fill[violet!30] (81,6.2) rectangle (105,6.8);
+    \node at (93,6.5) {từ 22/11};
+    \draw[gray!50] (0,7.2) -- (105,7.2);
+  \end{tikzpicture}
+  \caption{Lộ trình các Sprint của đồ án theo thời gian.}
+  \label{fig:sprint-gantt}
+\end{figure}
+
+\section{Nhật ký hiện thực theo giai đoạn}
+
+\Cref{tab:impl-log} liệt kê công việc chính và kết quả theo từng giai đoạn. Hai cột cuối dành cho phân công theo thành viên; nhóm điền sau khi thống nhất.
+% nguồn: docs/sprints/sprint_02/README.md; sprint_03/53_sprint3_end_to_end_report_20261005.md (mục 2) và 49; sprint_04/status_log.md; sprint_05/README.md; git log --date=short
+
+{%
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{5.3cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|}
+  \caption{Nhật ký hiện thực đồ án theo giai đoạn}\label{tab:impl-log}\\
+  \hline
+  \textbf{Giai đoạn} & \textbf{Công việc chính} & \textbf{Kết quả, tài liệu} & \textbf{Nguyễn Quang Tùng} & \textbf{Nguyễn Quang Huy} \\ \hline
+  \endfirsthead
+  \hline
+  \textbf{Giai đoạn} & \textbf{Công việc chính} & \textbf{Kết quả, tài liệu} & \textbf{Nguyễn Quang Tùng} & \textbf{Nguyễn Quang Huy} \\ \hline
+  \endhead
+  \hline
+  \multicolumn{5}{r}{(Còn tiếp)} \\
+  \endfoot
+  \hline
+  \endlastfoot
+  Sprint 1 (không ghi ngày) &
+    Trích snapshot OSM cũ và các cặp thay đổi từ OSM lịch sử; sinh các tập benchmark 01--07 từ bảng sáp nhập hành chính chuẩn &
+    \texttt{scripts/01}--\texttt{04}; \texttt{data\_quality.md} &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  17/09 -- 21/09 (Sprint 2) &
+    Rà soát kế hoạch đánh giá baseline (17/09); đóng băng run \texttt{baseline\_v2} (19/09); kiểm toán baseline (19--20/09); tổng hợp slide Sprint~2 (21/09) &
+    Hồ sơ \texttt{sprint\_02}: báo cáo baseline, dashboard &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  25/09 -- 01/10 (Sprint 3) &
+    Kiểm toán baseline v2/v3 và lập ma trận mô hình (25/09); hướng dẫn gán nhãn span 11 nhãn và pilot gold v1 (29/09); rà soát corpus và gazetteer (30/09); gán lại 68/232 mẫu từ nguồn (01/10) &
+    Pilot gold v1 phát hành 29/09; hướng dẫn gán nhãn (\texttt{sprint\_03}) &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  02/10 -- 03/10 &
+    QA, phân xử và phát hành tập train/dev 240/60; khóa protocol huấn luyện (02/10); tích hợp tokenizer thật, xác minh danh mục hành chính cũ/mới, baseline nhẹ (03/10) &
+    Corpus train/dev v1; gazetteer thời gian một phần &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  04/10 -- 05/10 &
+    Chuẩn bị tập test 100 mẫu có duyệt thủ công; quy trình huấn luyện riêng trên Kaggle; chạy và chấm cuối; chốt Sprint~3 (05/10) &
+    T0 F1: PhoBERT-CRF 0,9843, PROPOSED-DYN 0,9821, HEUR-JW 0,9112 (\texttt{sprint\_03/49}) &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  13/10 -- 15/10 (Sprint 4) &
+    Nhóm 1 (WP0--WP6): chống rò rỉ, T2 hai chiều, T1, khoảng tin cậy, ba seed, giả thuyết H1--H5, ablation ràng buộc, tổng hợp &
+    \texttt{sprint\_04/09}--\texttt{14}; H5 không được ủng hộ, H1 không kiểm được &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  15/10 -- 21/10 &
+    Kế hoạch Nhóm 2--3; chương kết quả LaTeX đầu tiên (từ 18/10); pilot 19 mẫu (gán 20/10); vòng 1 gán lặp 30 mẫu; các gói cải thiện A1--A3 &
+    Pool 562 mẫu (track 516, gán lặp 30); \texttt{docs/report/chapter\_results.tex} &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  02/11 -- 03/11 &
+    Deepparse zero-shot (02/11); đa giác phường mới từ OSM; vòng 2 gán lặp; T1-PIPE có từ chối; tải GADM 4.1 và hệ T2 mới $\rightarrow$ cũ dùng đa giác phường cũ (03/11) &
+    Deepparse F1 0,3051 (5 nhãn); độ ổn định một người F1 0,835, Kappa T1 0,891 &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  04/11 -- 12/11 &
+    Các gói T2 mới $\rightarrow$ cũ: chỉ mục địa chỉ, hình học đường, trục đường; tập ngoài văn bản hành chính (04/11) và ba tập ngân hàng (04--10/11); lớp đa giác theo nghị quyết (10/11); chấm một lần tập dự trữ (12/11) &
+    Tập dự trữ: 292 câu đơn, 264 đúng, 28 lỗi (\texttt{sprint\_04/66}); tracker T2 &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  15/11 -- 21/11 &
+    Thiết kế vòng sau (N1, B3); tập ngoài Vietcombank (C1); gói A1--A4 đều cho kết quả âm; đóng các gói T2 của Sprint~4 (21/11) &
+    C1: 187/170/17, độ phủ thông tin 0,551; \texttt{sprint\_04/79}, \texttt{82} &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  18/11 -- 21/11 (Sprint 5) &
+    Kế hoạch Sprint~5 (18/11); trích 187 điều khoản nghị quyết (S1); tập kiểm tra ngoài thứ ba từ ba ngân hàng, chép 565 dòng, đóng băng câu trả lời, chấm một lần; dọn dẹp kho (21/11) &
+    S1 NEGATIVE theo khai báo; S3 đạt C1, C3, C5, trượt C2 và C4 (\texttt{sprint\_05/05}, \texttt{08}) &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  22/11 -- 25/11 &
+    Rà soát dự án và nghiên cứu bổ sung; phân tích điểm yếu; các cổng không nhãn; chọn chế độ cân bằng làm mặc định (24/11); đồng thuận người -- mô hình, chọn T1-PIPE làm hệ T1 chính (25/11); bản nháp báo cáo &
+    Kappa T1 người -- mô hình 0,937 (\texttt{sprint\_05/40}); bản nháp \texttt{docs/report/specialized\_project} &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  27/11 -- 30/11 &
+    Luật ánh xạ số nhà cho T3 (A5c); gói gán nhãn cho người gán thứ hai; hình minh họa và kiểm số báo cáo; tập ngoài thứ bảy BIDV chấm mô tả (30/11) &
+    T3: precision 1,000, recall 0,369, F1 0,539; M2 trên BIDV 56/59 (\texttt{sprint\_05/43}, \texttt{46}) &
+    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+  Tháng 12/2026 &
+    Hoàn thiện báo cáo đồ án chuyên ngành: trình bày theo mẫu khoa, danh mục, phụ lục &
+    Báo cáo này &
+    \placeholder{[điền]} & \placeholder{[điền]} \\
+\end{longtable}
+}

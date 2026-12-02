@@ -1,6 +1,10 @@
 \chapter{Kết quả bổ sung}
 \label{app:additional}
 
+\begin{chapterintro}
+Phụ lục này gom các kết quả bổ sung được dẫn từ chương thực nghiệm. Nội dung gồm phép tách đóng góp của bằng chứng đường và của việc từ chối trên benchmark 07, kết quả T1 với các checkpoint huấn luyện lại cục bộ và độ nhạy của T2 cũ $\rightarrow$ mới với mức chuẩn hóa tên. Các bảng dùng cùng thước đo như \Cref{chap:evaluation}; phụ lục chỉ thêm công thức giải thích phép tách và các số chi tiết.
+\end{chapterintro}
+
 \section{Chiều mới $\rightarrow$ cũ trên benchmark 07: bằng chứng đường và từ chối có chọn lọc}
 \label{sec:app-reverse}
 
@@ -26,6 +30,14 @@ Chỉ mục đường, từ chối & 0,393 [0,335; 0,438] & 0,433 & 0,908 [0,829
 
 Phép phân tách hai phần đóng góp như sau. Nếu hệ dùng bằng chứng đường mà vẫn trả lời mọi dòng, độ chính xác tăng 0,483 so với luật mặc định (CI [+0,364; +0,611]) và lỗi im lặng giảm từ 554 xuống 264. Nếu hệ này chỉ trả lời cùng tỷ lệ 43,3\% số dòng bằng cách từ chối ngẫu nhiên, vẫn còn khoảng 114 lỗi im lặng. Vậy việc giảm từ 554 xuống khoảng 114 thuộc về bằng chứng đường, còn giảm từ khoảng 114 xuống 24 thuộc về việc từ chối đúng các dòng mà tên đường không thuần về một ứng viên. Khi chỉ trả lời các dòng bằng chứng thuần, độ chính xác khi trả lời giữ khoảng 0,90 đến 0,93; nhận thêm các dòng có đường đi qua nhiều phường cũ thì tụt nhanh (ở độ phủ 0,582 chỉ còn 0,745 với 89 lỗi im lặng). Khi loại thêm toàn bộ tập OpenStreetMap nơi benchmark 07 được lấy mẫu để kiểm rò rỉ hàng xóm, độ chính xác của hệ không từ chối giảm từ 0,560 xuống 0,405 nhưng độ chính xác khi trả lời của hệ từ chối có chọn lọc gần như giữ nguyên (0,890), nên một phần bằng chứng đến từ hàng xóm cùng đợt sửa. Kết quả chỉ đúng trên benchmark 07: tập hẹp (23 phường mới), lệch về Hà Nội, và đáp án khớp nhãn do người đóng góp OpenStreetMap gắn; độ chính xác khi trả lời nên đọc là cận trên.
 % nguồn: docs/report/chapter_results.tex mục "Chiều mới→cũ: chọn bằng tên đường và từ chối có chọn lọc" (số đọc nguyên từ docs/sprints/sprint_04/33_t2_reverse_results.md)
+
+Con số khoảng 114 ở trên được tính từ một phép so sánh với đối chứng ngẫu nhiên. Gọi $E_0$ là số lỗi im lặng của hệ dùng bằng chứng đường nhưng không từ chối, $N$ là số dòng và $\mathrm{Cov}$ là độ phủ của hệ có từ chối chọn lọc:
+\begin{equation}
+  E_{\text{ngẫu nhiên}} \;=\; E_0\cdot \mathrm{Cov} \;=\; (1-\mathrm{Acc}_{\text{toàn}})\,N\,\mathrm{Cov}.
+  \label{eq:app-random}
+\end{equation}
+Trong đó $\mathrm{Acc}_{\text{toàn}}$ là độ chính xác khi hệ trả lời mọi dòng, nên $E_0=(1-\mathrm{Acc}_{\text{toàn}})N$ là số dòng hệ đó trả sai; $\mathrm{Cov}\in[0,1]$ là tỷ lệ dòng được giữ lại. Nếu việc giữ hay bỏ một dòng độc lập với việc dòng đó đúng hay sai (từ chối ngẫu nhiên), mỗi lỗi còn lại với xác suất $\mathrm{Cov}$, nên kỳ vọng số lỗi còn lại là $E_0\cdot\mathrm{Cov}$. Với $E_0=264$ và $\mathrm{Cov}=0{,}433$ ta được khoảng 114. Phần giảm từ 554 xuống khoảng 114 là đóng góp của bằng chứng đường (đổi luật chọn), phần giảm từ khoảng 114 xuống 24 là đóng góp của việc chọn đúng dòng để từ chối, vì hệ thật còn 24 lỗi chứ không phải 114. Số 114 là kỳ vọng dưới giả định độc lập, không phải kết quả của một lần chạy ngẫu nhiên.
+% nguồn: docs/sprints/sprint_04/33_t2_reverse_results.md (264 lỗi, độ phủ 0,433, khoảng 114); bảng tab:app-reverse
 
 \section{T1 với checkpoint huấn luyện lại cục bộ}
 \label{sec:app-t1local}

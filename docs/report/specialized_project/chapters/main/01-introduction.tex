@@ -1,8 +1,9 @@
-\chapter{Giới thiệu}
+\chapter{Giới thiệu đề tài}
 \label{chap:introduction}
 
-\noindent
-\textit{Chương này trình bày bối cảnh của đợt sắp xếp đơn vị hành chính năm 2025, phát biểu bốn bài toán T0--T3, mục tiêu, phạm vi và các đóng góp chính của đồ án.}
+\begin{chapterintro}
+Chương này trình bày bối cảnh của đợt sắp xếp đơn vị hành chính năm 2025, phát biểu bốn bài toán T0--T3 và phạm vi của đồ án. Chương nêu hướng thiết kế lời giải, các hệ cơ sở dùng để so sánh và giao thức đánh giá, tức hai yêu cầu tối thiểu của một nghiên cứu khoa học. Sau đó chương liệt kê mục tiêu và đóng góp. Chương tiếp theo khảo sát cơ sở lý thuyết và các nghiên cứu liên quan để làm rõ khoảng trống mà đồ án nhắm tới.
+\end{chapterintro}
 
 \section{Lý do chọn đề tài}
 \label{sec:motivation}
@@ -48,6 +49,60 @@ Bốn tình huống mơ hồ cốt lõi được tóm tắt ở \Cref{tab:situat
 
 Ví dụ: địa chỉ ``12C Hàng Cót, phường Hoàn Kiếm, Thành phố Hà Nội'' (lấy từ dữ liệu OpenStreetMap công khai) sau ngày 01/07/2025 không còn cấp quận. Để khôi phục địa chỉ cũ, hệ thống phải xác định địa chỉ này thuộc phường cũ nào trong các phường đã gộp vào phường Hoàn Kiếm mới (ở đây là phường Hàng Mã), rồi khôi phục quận Hoàn Kiếm.
 
+\section{Thiết kế lời giải, hệ cơ sở và giao thức đánh giá}
+\label{sec:solution-design}
+
+\subsection{Thiết kế lời giải}
+\label{sec:solution-overview}
+
+Nhóm giải bài toán bằng một chuỗi bước nối tiếp, mỗi bước có đầu ra kiểm tra được riêng (\Cref{fig:intro-pipeline}). T0 tách chuỗi thành các span có nhãn. T1 dùng các span hành chính để xác định chuỗi thuộc hệ nào. T2 ánh xạ đơn vị hành chính sang hệ còn lại. T3 đối sánh hai địa chỉ thuộc hai hệ khác nhau. Các bước dùng chung một gazetteer thời gian (bảng đơn vị hành chính có phiên bản trước và sau mốc 01/07/2025) và bảng sáp nhập chuẩn làm nguồn tri thức. Nguyên tắc xuyên suốt là từ chối thay vì đoán: khi bằng chứng không đủ, hệ trả về tập ứng viên nhỏ hoặc từ chối, để lỗi không còn là lỗi im lặng.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{chapters/main/fig/pipeline}}
+  \caption{Tổng quan pipeline T0 $\to$ T1 $\to$ T2 $\to$ T3 với đầu vào và đầu ra của từng bước. Nét đứt: nguồn tri thức, hoặc bước chỉ có đặc tả và bản luật. Gazetteer cũng cấp bảng tra cho T2 cũ $\to$ mới.}
+  \label{fig:intro-pipeline}
+\end{figure}
+% nguồn: docs/sprints/sprint_04/20_t3_specification.md, mục 1; chương~\ref{chap:methodology} (luồng xử lý)
+
+Trọng tâm của lời giải là chiều T2 mới $\to$ cũ. Từ phường mới, hệ lấy tập các phường cũ có thể chứa địa chỉ, rồi thu hẹp tập ấy bằng các lớp bằng chứng (chỉ mục địa chỉ OpenStreetMap, hình học đường giao đa giác phường cũ, tên đơn vị cũ trong chuỗi, đối tượng có tên). Đầu ra có ba dạng: một phường, tập hai đến ba phường, hoặc từ chối (\Cref{chap:methodology}).
+
+\subsection{Hệ cơ sở (baseline)}
+\label{sec:baselines}
+
+Một kết quả chỉ có nghĩa khi so được với một lời giải đơn giản hơn. Với mỗi bài toán, đồ án dựng sẵn một hệ cơ sở và giữ nguyên nó làm điểm so sánh:
+\begin{itemize}
+  \item \textbf{T0:} hệ luật cộng gazetteer (HEUR-JW, F1 0,9112), CRF tuyến tính (0,9076) và thư viện tách địa chỉ đa quốc gia Deepparse chạy không huấn luyện lại (0,3051). Hệ đề xuất được so với các hệ này.
+  \item \textbf{T1:} luật tra bảng gazetteer, độ chính xác 0,9219 trên 64 mẫu hợp lệ.
+  \item \textbf{T2 mới $\to$ cũ:} luật tra bảng với đích mặc định, luôn trả lời và chỉ đúng 0,077 trên tập ánh xạ hai chiều. Con số này là điểm so sánh chính cho hệ biết từ chối.
+  \item \textbf{T3:} bản luật chiếu hai địa chỉ về cùng hệ rồi so khớp.
+\end{itemize}
+% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (0,9112; 0,9076; 0,9219); docs/sprints/sprint_04/35_deepparse_zs_results.md (0,3051); docs/sprints/sprint_04/14_group1_summary.md (0,077); docs/sprints/sprint_05/43_a5c_results.md (T3 bản luật)
+
+\subsection{Giao thức đánh giá}
+\label{sec:eval-protocol-intro}
+
+Yêu cầu tối thiểu thứ hai là một giao thức đánh giá có thể kiểm chứng lại. Dữ liệu của đề tài nhỏ và người phát triển hệ cũng là người chọn tập chấm, nên nguy cơ chọn tham số trên chính tập chấm là có thật. Đồ án dùng một giao thức cố định gồm: khai báo tiêu chí trước khi chạy, đóng băng câu trả lời kèm mã băm trước khi đọc đáp án, người kiểm mù đáp án, chấm mỗi tập ngoài đúng một lần, và khoảng tin cậy bootstrap theo cụm. Đáp án của các tập ngoài lấy từ văn bản công bố địa chỉ cũ và mới của cùng một địa điểm, độc lập với OpenStreetMap. Chi tiết ở \Cref{sec:meth-protocol} và kết quả ở \Cref{chap:evaluation}.
+
+\subsection{Hai yêu cầu tối thiểu của một nghiên cứu khoa học}
+\label{sec:min-requirements}
+
+\Cref{tab:min-requirements} đối chiếu hai yêu cầu với những gì đồ án đã làm.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hai yêu cầu tối thiểu của nghiên cứu khoa học và cách đồ án đáp ứng.}
+  \label{tab:min-requirements}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}XX@{}}
+    \toprule
+    \textbf{Yêu cầu} & \textbf{Cách đáp ứng} & \textbf{Nơi trình bày} \\
+    \midrule
+    (i) Có hệ cơ sở để so sánh & Hệ cơ sở cho T0, T1, T2 và T3 (\Cref{sec:baselines}); giữ nguyên làm đối chứng khi thêm hệ mới & \Cref{sec:meth-t0,sec:meth-t1,sec:meth-baselines-t2} \\
+    (ii) Có giao thức đánh giá và thực nghiệm kiểm chứng & Khai báo trước, đóng băng mã băm, kiểm mù, chấm một lần, bootstrap theo cụm; sáu bộ đánh giá ngoài & \Cref{sec:meth-protocol} và \Cref{chap:evaluation} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 \section{Mục tiêu}
 \label{sec:objectives}
 
@@ -84,3 +139,10 @@ Ví dụ: địa chỉ ``12C Hàng Cót, phường Hoàn Kiếm, Thành phố H�
 \label{sec:structure}
 
 Phần còn lại của báo cáo được tổ chức như sau. \Cref{chap:background} trình bày cơ sở lý thuyết và các nghiên cứu liên quan. \Cref{chap:methodology} mô tả dữ liệu, các phương pháp cho T0--T2 và giao thức đánh giá. \Cref{chap:implementation} trình bày thiết kế và hiện thực hệ thống. \Cref{chap:evaluation} báo cáo kết quả thực nghiệm, các giả thuyết và kết quả âm. \Cref{chap:conclusion} tổng kết, nêu hạn chế và hướng phát triển.
+
+\section{Tiểu kết chương}
+\label{sec:intro-summary}
+
+Đợt sắp xếp hành chính năm 2025 tạo ra hai hệ địa chỉ cùng tồn tại, và chiều tra ngược từ hệ mới về hệ cũ là chiều thiếu công cụ nhất, vì một phường mới gộp nhiều phường cũ. Đồ án chia bài toán thành bốn bước T0--T3, giải bước T2 mới $\to$ cũ bằng hệ biết từ chối, và đối chiếu với các hệ cơ sở đã dựng sẵn qua một giao thức đánh giá cố định.
+
+Hai yêu cầu tối thiểu, tức hệ cơ sở và giao thức đánh giá, được đáp ứng từ đầu thiết kế chứ không bổ sung sau khi có kết quả. \Cref{chap:background} khảo sát những gì đã có trong tài liệu và công cụ, làm căn cứ để định vị đồ án.

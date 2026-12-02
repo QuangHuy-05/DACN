@@ -1,0 +1,24 @@
+% Sơ đồ quy trình chấm một lần (chương 4). Nạp bằng \input trong 04-implementation.tex.
+\begin{tikzpicture}[
+  st/.style={draw, rounded corners=2pt, align=center, minimum width=2.55cm, minimum height=1.9cm, font=\scriptsize, text width=2.4cm, fill=black!4},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  gate/.style={font=\scriptsize\itshape, align=center, text width=2.6cm}
+]
+\node[st] (a) {1. Khai báo\\tiêu chí, ngưỡng, seed, hệ được chạy\\[1mm]\texttt{(tài liệu)}};
+\node[st,right=0.55cm of a] (b) {2. Đóng băng\\câu trả lời từ văn bản, ghi SHA-256\\[1mm]\texttt{-{}-prepare, -{}-answers}};
+\node[st,right=0.55cm of b] (c) {3. Kiểm mù\\người kiểm chỉ thấy văn bản và đáp án chép\\[1mm]\texttt{-{}-goldcheck}};
+\node[st,right=0.55cm of c] (d) {4. Chấm một lần\\nối đáp án, ghi metrics và manifest\\[1mm]\texttt{-{}-score}};
+\node[st,right=0.55cm of d] (e) {5. Thành tập phát triển\\hệ mới cần một tập ngoài khác};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\draw[arr] (c) -- (d);
+\draw[arr] (d) -- (e);
+% Cổng dừng đặt trên các mũi tên
+\node[gate] (g1) at ($(b.north east)!0.5!(c.north west)+(0,0.9)$) {băm lệch thì dừng};
+\node[gate] (g2) at ($(c.north east)!0.5!(d.north west)+(0,0.9)$) {còn dòng chưa kiểm hoặc sai thì dừng};
+\draw[dashed] (g1.south) -- ($(b.east)!0.5!(c.west)$);
+\draw[dashed] (g2.south) -- ($(c.east)!0.5!(d.west)$);
+% Mũi tên quay lại
+\draw[arr,dashed] (e.south) -- ++(0,-0.7) -| (a.south);
+\node[font=\scriptsize\itshape] at ($(c.south)+(0,-1.15)$) {chu kỳ lặp lại với hệ mới trên tập ngoài mới};
+\end{tikzpicture}

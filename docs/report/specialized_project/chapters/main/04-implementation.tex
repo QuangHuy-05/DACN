@@ -1,9 +1,11 @@
 \chapter{Thiết kế và hiện thực hệ thống}
 \label{chap:implementation}
 
-\begin{quote}
-\textit{Chương này mô tả cách các phương pháp ở \Cref{chap:methodology} được hiện thực thành một hệ thống tái lập được. Chúng tôi trình bày các yêu cầu chức năng và phi chức năng, kiến trúc kho mã và luồng dữ liệu từ nguồn thô đến kết quả đánh giá, hiện thực của từng thành phần (trích lịch sử OpenStreetMap, sinh bộ benchmark, gazetteer thời gian, huấn luyện mô hình T0/T1, hình học cho T2 mới $\to$ cũ, gói kiểm mù, demo dòng lệnh, kiểm thử và kiểm số báo cáo), và cuối cùng là các khó khăn kỹ thuật cùng cách xử lý. Trọng tâm là những ràng buộc vận hành (dữ liệu không được phát hành lại, nhiều môi trường chạy tách biệt, đánh giá một lần) quyết định hình dạng của hệ thống.}
-\end{quote}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\begin{chapterintro}
+Chương này mô tả cách các phương pháp ở \Cref{chap:methodology} được hiện thực thành một hệ thống tái lập được. Chúng tôi nêu yêu cầu hệ thống, kiến trúc kho mã cùng luồng dữ liệu từ nguồn thô đến kết quả đánh giá, rồi trình bày từng thành phần: trích lịch sử OpenStreetMap, sinh benchmark, gazetteer thời gian, huấn luyện mô hình, hình học cho T2 mới $\to$ cũ, quy trình chấm một lần, demo, kiểm thử và kiểm số. Phần cuối ghi lại các khó khăn kỹ thuật và cách xử lý. Ba ràng buộc vận hành quyết định hình dạng hệ thống: dữ liệu không được phát hành lại, có nhiều môi trường chạy tách biệt, và mỗi tập kiểm tra ngoài chỉ được chấm một lần.
+\end{chapterintro}
 
 \section{Yêu cầu hệ thống}
 \label{sec:impl-requirements}
@@ -26,7 +28,7 @@ Hệ thống phải hỗ trợ trọn vẹn chuỗi công việc đã phát bi�
 
 \paragraph{Tái lập.} Mọi thao tác lấy mẫu và huấn luyện dùng seed cố định. Mỗi lượt chạy chính thức ghi một tệp manifest chứa mã băm SHA-256 của đầu vào, đầu ra, phiên bản mã luật và tham số. Các script đánh giá \emph{từ chối ghi đè} thư mục kết quả đã tồn tại: một lượt chấm mới luôn nằm ở thư mục có phiên bản mới. Yêu cầu này xuất phát từ giao thức đánh giá: mỗi tập kiểm tra ngoài chỉ được chấm một lần, sau đó trở thành tập phát triển (xem \Cref{chap:evaluation}).
 
-\paragraph{Riêng tư và giấy phép.} Kho mã được đặt ở chế độ công khai. Vì vậy địa chỉ thật, tọa độ, đa giác dẫn xuất từ GADM và đáp án chỉ được lưu dưới \texttt{data/interim/}, thư mục bị loại khỏi hệ quản lý phiên bản; mã, kiểm thử và tài liệu được đưa lên kho không chứa địa chỉ cụ thể hay số điện thoại thật. Dữ liệu ranh giới GADM 4.1 có điều khoản cấm phát hành lại\cite{gadm41}, nên chỉ đa giác dẫn xuất được giữ cục bộ và không đi vào sản phẩm công bố. Dữ liệu OpenStreetMap được dùng theo giấy phép ODbL\cite{osm2025planet}. Dữ liệu chỉ dùng nội bộ cho mục đích học thuật của đồ án.
+\paragraph{Riêng tư và giấy phép.} Kho mã được đặt ở chế độ công khai. Vì vậy địa chỉ thật, tọa độ, đa giác dẫn xuất từ GADM và đáp án chỉ được lưu dưới \texttt{data/\allowbreak interim/\allowbreak }, thư mục bị loại khỏi hệ quản lý phiên bản; mã, kiểm thử và tài liệu được đưa lên kho không chứa địa chỉ cụ thể hay số điện thoại thật. Dữ liệu ranh giới GADM 4.1 có điều khoản cấm phát hành lại\cite{gadm41}, nên chỉ đa giác dẫn xuất được giữ cục bộ và không đi vào sản phẩm công bố. Dữ liệu OpenStreetMap được dùng theo giấy phép ODbL\cite{osm2025planet}. Dữ liệu chỉ dùng nội bộ cho mục đích học thuật của đồ án.
 
 \paragraph{Tài nguyên tính toán.} Theo phạm vi của đề cương (mục 1.6), hệ thống phải chạy được trên một máy đơn: huấn luyện chính trên một GPU phổ thông (Kaggle T4), toàn bộ phần còn lại kể cả huấn luyện lại nhiều seed chạy trên CPU. Không thành phần nào phụ thuộc API trả phí; các mô hình ngôn ngữ lớn chỉ được xem là hướng mở rộng, không nằm trong đường chạy chính.
 
@@ -49,11 +51,11 @@ Kho mã được tổ chức quanh quy tắc một chiều: dữ liệu nguồn 
 \toprule
 Thư mục & Vai trò \\
 \midrule
-\texttt{data/raw/} & Nguồn gốc (OSM lịch sử đầy đủ, Viet-Receipt-VQA); chỉ đọc, không sửa. \\
-\texttt{data/reference/} & Bảng sáp nhập chuẩn năm 2025 (mỗi dòng là một cạnh đầy đủ tỉnh/huyện/xã cũ $\to$ tỉnh/xã mới). \\
-\texttt{data/interim/} & Kết quả trung gian và dữ liệu nhạy cảm (snapshot OSM, địa chỉ nguồn ngoài, đa giác dẫn xuất, gói gán nhãn); không đưa lên kho công khai. \\
-\texttt{data/processed/} & Đầu ra chính thức: benchmark, gazetteer thời gian, kết quả đánh giá có manifest. \\
-\texttt{src/} & Thư viện: \texttt{data/} (trích, sinh dữ liệu, ánh xạ hành chính), \texttt{evaluation/} (bộ chấm, thống kê, hệ T2), \texttt{modeling/} (căn chỉnh, CRF, mô hình, kiểm tra tài nguyên), \texttt{demo/}. \\
+\texttt{data/\allowbreak raw/\allowbreak } & Nguồn gốc (OSM lịch sử đầy đủ, Viet-Receipt-VQA); chỉ đọc, không sửa. \\
+\texttt{data/\allowbreak reference/\allowbreak } & Bảng sáp nhập chuẩn năm 2025 (mỗi dòng là một cạnh đầy đủ tỉnh/huyện/xã cũ $\to$ tỉnh/xã mới). \\
+\texttt{data/\allowbreak interim/\allowbreak } & Kết quả trung gian và dữ liệu nhạy cảm (snapshot OSM, địa chỉ nguồn ngoài, đa giác dẫn xuất, gói gán nhãn); không đưa lên kho công khai. \\
+\texttt{data/\allowbreak processed/\allowbreak } & Đầu ra chính thức: benchmark, gazetteer thời gian, kết quả đánh giá có manifest. \\
+\texttt{src/} & Thư viện: \texttt{data/} (trích, sinh dữ liệu, ánh xạ hành chính), \texttt{evaluation/\allowbreak } (bộ chấm, thống kê, hệ T2), \texttt{modeling/\allowbreak } (căn chỉnh, CRF, mô hình, kiểm tra tài nguyên), \texttt{demo/}. \\
 \texttt{scripts/} & Các điểm vào có đánh số, mỗi script một bước của quy trình. \\
 \texttt{configs/} & Cấu hình đã khóa (tham số nhiễu, siêu tham số mô hình). \\
 \texttt{tests/} & Kiểm thử hồi quy. \\
@@ -70,17 +72,27 @@ Thư mục & Vai trò \\
 \toprule
 Bước & Đầu vào & Đầu ra \\
 \midrule
-Trích OSM & \texttt{data/raw/osm/} & snapshot cũ, địa chỉ hiện hành và lịch sử trong \texttt{interim/osm}; cặp quan sát và địa chỉ sạch trong \texttt{processed/osm} \\
-Lọc hóa đơn & tập Viet-Receipt-VQA & thống kê nhiễu trong \texttt{interim/vqa} và \texttt{configs/noise\_params.json} \\
-Sinh benchmark & kết quả hai bước trên, bảng sáp nhập chuẩn & các tập benchmark trong \texttt{processed/benchmark} \\
-Gazetteer thời gian & bảng sáp nhập chuẩn, bảng đối chiếu bên thứ ba & \texttt{processed/gazetteer} (nhiều phiên bản, phiên bản cũ không bị ghi đè) \\
+Trích OSM & \texttt{data/\allowbreak raw/\allowbreak osm/\allowbreak } & snapshot cũ, địa chỉ hiện hành và lịch sử trong \texttt{interim/\allowbreak osm}; cặp quan sát và địa chỉ sạch trong \texttt{processed/\allowbreak osm} \\
+Lọc hóa đơn & tập Viet-Receipt-VQA & thống kê nhiễu trong \texttt{interim/\allowbreak vqa} và \texttt{configs/\allowbreak noise\_\allowbreak params.json} \\
+Sinh benchmark & kết quả hai bước trên, bảng sáp nhập chuẩn & các tập benchmark trong \texttt{processed/\allowbreak benchmark} \\
+Gazetteer thời gian & bảng sáp nhập chuẩn, bảng đối chiếu bên thứ ba & \texttt{processed/\allowbreak gazetteer} (nhiều phiên bản, phiên bản cũ không bị ghi đè) \\
 Huấn luyện và suy luận & corpus T0 đã khóa, gazetteer & điểm kiểm (checkpoint) và dự đoán đã đóng băng kèm băm \\
-Đánh giá & dự đoán đã đóng băng, đáp án tách riêng & bảng, metrics, manifest trong \texttt{processed/evaluation} \\
+Đánh giá & dự đoán đã đóng băng, đáp án tách riêng & bảng, metrics, manifest trong \texttt{processed/\allowbreak evaluation} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 % nguồn: AGENTS.md mục 4 và 5
+
+\Cref{fig:impl-arch} vẽ cùng luồng này ở mức nhóm script, kèm môi trường chạy của từng nhóm. Dữ liệu đi một chiều từ \texttt{raw} qua \texttt{interim} đến \texttt{processed}; các nhóm huấn luyện và hệ cơ sở đọc đầu vào đã xử lý ở \texttt{processed}, còn bộ chấm gom kết quả của chúng thành bảng và báo cáo trong \texttt{docs}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.98\textwidth}{!}{\input{chapters/main/fig/c4_architecture}}
+\caption{Kiến trúc kho mã và luồng dữ liệu. Hộp xám là thư mục dữ liệu, hộp màu là nhóm script; màu chỉ môi trường Python mà nhóm đó chạy (bốn môi trường tách biệt, \Cref{tab:impl-runtimes}). Số trong hộp là số thứ tự script.}
+\label{fig:impl-arch}
+\end{figure}
+% nguồn: AGENTS.md mục 3, 5 và 9 (nhóm script 01--04, 13--35, 65--121; bốn runtime; bẫy 2)
 
 Hai quy tắc ràng buộc luồng này. Thứ nhất, dữ liệu thô và mọi tệp có băm trong manifest (nhãn vàng, phân chia, bằng chứng) không được sửa; thay đổi nào cũng phải sinh một phiên bản mới ở thư mục khác. Thứ hai, ở bước đánh giá, hệ thống chỉ nhận văn bản địa chỉ; đáp án và siêu dữ liệu (ví dụ cột \texttt{GT\_*}, \texttt{LoaiNhieu}, \texttt{Seed} của tập nhiễu tổng hợp) chỉ được bộ chấm đọc sau khi dự đoán đã được đóng băng và ghi băm.
 
@@ -91,14 +103,14 @@ Các điểm vào trong \texttt{scripts/} được đánh số theo thứ tự x
 \begin{itemize}
   \item \textbf{Chạy theo giai đoạn.} Những lượt đánh giá ngoài tách thành các giai đoạn có thứ tự: chuẩn bị ứng viên chỉ từ văn bản, chạy hệ trên văn bản và đóng băng đáp án, kiểm mù, rồi mới chấm điểm. Mỗi giai đoạn kiểm băm của giai đoạn trước và dừng nếu lệch.
   \item \textbf{Manifest và từ chối ghi đè.} Đầu ra được ghi vào thư mục theo phiên bản; nếu thư mục đã tồn tại, script thoát với mã lỗi thay vì ghi đè. Manifest liệt kê băm SHA-256 của từng bảng và của tệp metrics.
-  \item \textbf{Tracker T2.} Số liệu của các hệ T2 được gom vào một tệp JSON duy nhất (\texttt{t2\_tracker.json}) làm nguồn số chung; sau mỗi gói thực nghiệm, tệp này được cập nhật rồi một script sinh bảng tổng hợp dạng HTML từ nó. Cách làm này tránh việc cùng một con số xuất hiện với hai giá trị khác nhau ở các báo cáo.
+  \item \textbf{Tracker T2.} Số liệu của các hệ T2 được gom vào một tệp JSON duy nhất (\texttt{t2\_\allowbreak tracker.json}) làm nguồn số chung; sau mỗi gói thực nghiệm, tệp này được cập nhật rồi một script sinh bảng tổng hợp dạng HTML từ nó. Cách làm này tránh việc cùng một con số xuất hiện với hai giá trị khác nhau ở các báo cáo.
 \end{itemize}
 
 % nguồn: AGENTS.md mục 5 và 9; scripts/110_run_t2_a24_final_reserve.py (docstring); scripts/107_build_t2_tracker.py
 
 \subsection{Các môi trường chạy tách biệt}
 
-Hệ thống chạy trên Windows, các lệnh được thực thi trong WSL. Điểm đáng chú ý là có \emph{bốn} môi trường Python tách biệt, không môi trường nào đủ mọi thư viện (\Cref{tab:impl-runtimes}). Sự tách này không do chủ ý thiết kế mà do xung đột phụ thuộc: thư viện CRF dạng C, thư viện học sâu và bộ phân tích địa chỉ Deepparse không cài chung ổn định được trong cùng một môi trường. Hệ quả là các bước cần CRF hoặc mạng nơ-ron phải chạy thành tiến trình riêng, và mã dùng chung (ví dụ \texttt{src/demo/pipeline.py}) không được nạp \texttt{numpy}, \texttt{pandas}, \texttt{torch} hay \texttt{pycrfsuite} ở mức module, chỉ nạp trong hàm cần đến, để vẫn chạy được trong môi trường thiếu các thư viện đó.
+Hệ thống chạy trên Windows, các lệnh được thực thi trong WSL. Điểm đáng chú ý là có \emph{bốn} môi trường Python tách biệt, không môi trường nào đủ mọi thư viện (\Cref{tab:impl-runtimes}). Sự tách này không do chủ ý thiết kế mà do xung đột phụ thuộc: thư viện CRF dạng C, thư viện học sâu và bộ phân tích địa chỉ Deepparse không cài chung ổn định được trong cùng một môi trường. Hệ quả là các bước cần CRF hoặc mạng nơ-ron phải chạy thành tiến trình riêng, và mã dùng chung (ví dụ \texttt{src/\allowbreak demo/\allowbreak pipeline.py}) không được nạp \texttt{numpy}, \texttt{pandas}, \texttt{torch} hay \texttt{pycrfsuite} ở mức module, chỉ nạp trong hàm cần đến, để vẫn chạy được trong môi trường thiếu các thư viện đó.
 
 \begin{table}[htbp]
 \centering
@@ -116,7 +128,7 @@ Môi trường Deepparse & chỉ để tải, khóa và suy luận Deepparse (ba
 \end{tabularx}
 \end{table}
 
-Ngoài ra, một số script xử lý PDF (trích phụ lục và dựng gói kiểm mù) cần PyMuPDF và Pillow, chỉ có trong Python của Windows. Việc gọi script WSL từ Git Bash phải đi qua \texttt{wsl.exe} vì Git Bash tự đổi đường dẫn \texttt{/mnt/c/...}.
+Ngoài ra, một số script xử lý PDF (trích phụ lục và dựng gói kiểm mù) cần PyMuPDF và Pillow, chỉ có trong Python của Windows. Việc gọi script WSL từ Git Bash phải đi qua \texttt{wsl.exe} vì Git Bash tự đổi đường dẫn \texttt{/\allowbreak mnt/\allowbreak c/\allowbreak ...}.
 
 % nguồn: AGENTS.md mục 2 và 9 (bẫy 2, 3, 5, 6); src/demo/pipeline.py (docstring)
 
@@ -128,52 +140,52 @@ Ngoài ra, một số script xử lý PDF (trích phụ lục và dựng gói ki
 
 Nguồn quan sát trực tiếp của bộ benchmark là tệp OpenStreetMap lịch sử đầy đủ của Việt Nam (\texttt{.osh.pbf}, khoảng 757 MB)\cite{osm2025planet}. Tệp này chứa mọi phiên bản của mọi nút, đường và quan hệ, nên một địa chỉ có thể được đọc ở trạng thái trước và sau mốc cắt 30/06/2025 để ghi nhận thay đổi nhãn hành chính. Việc đọc dùng \texttt{osmium} (liên kết Python \texttt{pyosmium})\cite{pyosmium2025}, xử lý theo luồng thay vì nạp cả tệp.
 
-Lớp \texttt{HistoryBiDirectionalMapper} trong \texttt{src/data/osm\_extractor.py} duyệt từng đối tượng, giữ trạng thái ``cũ'' (phiên bản cuối có thời điểm không muộn hơn mốc cắt) và trạng thái ``mới'', rồi sinh hai kết quả: bản chụp cũ (snapshot) toàn bộ và danh sách cặp có thay đổi. Một số quy tắc lọc được hiện thực trực tiếp:
+Lớp \texttt{HistoryBiDirectionalMapper} trong \texttt{src/\allowbreak data/\allowbreak osm\_\allowbreak extractor.py} duyệt từng đối tượng, giữ trạng thái ``cũ'' (phiên bản cuối có thời điểm không muộn hơn mốc cắt) và trạng thái ``mới'', rồi sinh hai kết quả: bản chụp cũ (snapshot) toàn bộ và danh sách cặp có thay đổi. Một số quy tắc lọc được hiện thực trực tiếp:
 
 \begin{itemize}
-  \item hàm \texttt{clean\_tag} chuẩn hóa NFC và loại giá trị chứa chữ viết không phải Latin hoặc ký tự điều khiển, nhưng giữ các dấu kết hợp của tiếng Việt;
+  \item hàm \texttt{clean\_\allowbreak tag} chuẩn hóa NFC và loại giá trị chứa chữ viết không phải Latin hoặc ký tự điều khiển, nhưng giữ các dấu kết hợp của tiếng Việt;
   \item đối tượng bị xóa ở một phiên bản (\texttt{visible} sai) được coi là không tồn tại ở trạng thái đó, không được ``vá'';
   \item cặp quan sát chỉ hợp lệ khi số nhà và tên đường không đổi giữa hai trạng thái, để thay đổi chỉ nằm ở đơn vị hành chính;
   \item bản chụp cân bằng theo vùng miền chỉ dùng để lấy mẫu benchmark; việc tra ID của cặp quan sát luôn dùng bản chụp đầy đủ.
 \end{itemize}
 
-Script \texttt{scripts/01\_extract\_osm.py} điều phối bước này và ghi bản chụp vào \texttt{data/interim/osm/}, cặp quan sát vào \texttt{data/processed/osm/}. Một script riêng (04) xuất bảng giải thích từng cặp được giữ hay bị loại ở mỗi bước lọc, để kiểm tra ngược lý do loại.
+Script \texttt{scripts/\allowbreak 01\_\allowbreak extract\_\allowbreak osm.py} điều phối bước này và ghi bản chụp vào \texttt{data/\allowbreak interim/\allowbreak osm/\allowbreak }, cặp quan sát vào \texttt{data/\allowbreak processed/\allowbreak osm/\allowbreak }. Một script riêng (04) xuất bảng giải thích từng cặp được giữ hay bị loại ở mỗi bước lọc, để kiểm tra ngược lý do loại.
 
-Với hình học, mô-đun \texttt{src/data/osm\_boundaries.py} dựng lại đa giác phường từ cùng tệp lịch sử bằng nhiều lượt đọc theo thứ tự: quan hệ trước, sau đó các đường thành viên, cuối cùng là các nút, và giữ tọa độ nút trong mảng để không nạp toàn bộ bảng nút. Mỗi đối tượng có hai góc nhìn (phiên bản cuối của tệp và phiên bản tại mốc cắt). Vòng khép hở, nút thiếu hay đa giác không hợp lệ được ghi thành \emph{trạng thái}, không được sửa im lặng.
+Với hình học, mô-đun \texttt{src/\allowbreak data/\allowbreak osm\_\allowbreak boundaries.py} dựng lại đa giác phường từ cùng tệp lịch sử bằng nhiều lượt đọc theo thứ tự: quan hệ trước, sau đó các đường thành viên, cuối cùng là các nút, và giữ tọa độ nút trong mảng để không nạp toàn bộ bảng nút. Mỗi đối tượng có hai góc nhìn (phiên bản cuối của tệp và phiên bản tại mốc cắt). Vòng khép hở, nút thiếu hay đa giác không hợp lệ được ghi thành \emph{trạng thái}, không được sửa im lặng.
 
 % nguồn: src/data/osm_extractor.py; scripts/01_extract_osm.py; src/data/osm_boundaries.py (docstring); AGENTS.md mục 6; kích thước tệp data/raw/osm/vietnam-internal.osh.pbf (756.709.921 byte)
 
 \subsection{Sinh bộ benchmark}
 \label{sec:impl-benchmark}
 
-Script \texttt{scripts/03\_generate\_benchmarks.py} điều phối bốn bộ sinh trong \texttt{src/data/synthetic/}: địa chỉ nhiễu tổng hợp (\texttt{raw\_noisy}), tập thiếu trường (\texttt{missing\_fields}), địa chỉ lai (\texttt{hybrid\_address}) và cặp ánh xạ hai chiều (\texttt{bidirectional}). Trước khi xử lý, script kiểm tra sự tồn tại của tệp và các cột bắt buộc; mọi thao tác lấy mẫu dùng seed cố định; tệp CSV xuất ra mã hóa \texttt{utf-8-sig}.
+Script \texttt{scripts/\allowbreak 03\_\allowbreak generate\_\allowbreak benchmarks.py} điều phối bốn bộ sinh trong \texttt{src/\allowbreak data/\allowbreak synthetic/\allowbreak }: địa chỉ nhiễu tổng hợp (\texttt{raw\_\allowbreak noisy}), tập thiếu trường (\texttt{missing\_\allowbreak fields}), địa chỉ lai (\texttt{hybrid\_\allowbreak address}) và cặp ánh xạ hai chiều (\texttt{bidirectional}). Trước khi xử lý, script kiểm tra sự tồn tại của tệp và các cột bắt buộc; mọi thao tác lấy mẫu dùng seed cố định; tệp CSV xuất ra mã hóa \texttt{utf-8-sig}.
 
 Các ràng buộc logic hành chính được hiện thực thành quy tắc cứng trong mã.
 
 \begin{itemize}
-  \item Mỗi dòng của bảng nguồn là một cạnh đầy đủ tỉnh--huyện--xã cũ $\to$ tỉnh--xã mới, và cạnh được phân loại theo bậc trong đồ thị (1-1, 1-N, N-1, M-N) bởi \texttt{src/data/administrative\_mapping.py}. Khóa cũ luôn gồm cả ba cấp để tránh trùng tên.
+  \item Mỗi dòng của bảng nguồn là một cạnh đầy đủ tỉnh--huyện--xã cũ $\to$ tỉnh--xã mới, và cạnh được phân loại theo bậc trong đồ thị (1-1, 1-N, N-1, M-N) bởi \texttt{src/\allowbreak data/\allowbreak administrative\_\allowbreak mapping.py}. Khóa cũ luôn gồm cả ba cấp để tránh trùng tên.
   \item Cặp dựng từ snapshot chỉ được tạo khi khóa cũ có đúng một đích; mã không dựng cặp 1-N hay M-N khi thiếu hình học, vì khi đó không đủ căn cứ phân định phần lãnh thổ.
-  \item Alias tên chỉ được áp dụng qua \texttt{src/data/administrative\_alias.py}; mỗi lần áp dụng giữ nhãn gốc, giá trị chuẩn hóa và cờ đã áp dụng alias để kiểm toán. Bộ sinh không tự tạo alias hay cạnh chưa có trong bảng nguồn.
+  \item Alias tên chỉ được áp dụng qua \texttt{src/\allowbreak data/\allowbreak administrative\_\allowbreak alias.py}; mỗi lần áp dụng giữ nhãn gốc, giá trị chuẩn hóa và cờ đã áp dụng alias để kiểm toán. Bộ sinh không tự tạo alias hay cạnh chưa có trong bảng nguồn.
   \item Cột \texttt{Nguon} phân biệt cặp quan sát trực tiếp từ OSM với cặp dựng an toàn từ snapshot.
 \end{itemize}
 
-Hóa đơn thật (Viet-Receipt-VQA) sau lọc chỉ dùng để ước lượng hồ sơ nhiễu (\texttt{src/data/noise\_profiler.py}); bộ sinh nhiễu tổng hợp lấy hồ sơ này từ \texttt{configs/noise\_params.json} và tạo chuỗi nhiễu kèm nhãn đúng. Hóa đơn thật không thay thế tập nhiễu tổng hợp vì không có nhãn thành phần đầy đủ.
+Hóa đơn thật (Viet-Receipt-VQA) sau lọc chỉ dùng để ước lượng hồ sơ nhiễu (\texttt{src/\allowbreak data/\allowbreak noise\_\allowbreak profiler.py}); bộ sinh nhiễu tổng hợp lấy hồ sơ này từ \texttt{configs/\allowbreak noise\_\allowbreak params.json} và tạo chuỗi nhiễu kèm nhãn đúng. Hóa đơn thật không thay thế tập nhiễu tổng hợp vì không có nhãn thành phần đầy đủ.
 
 % nguồn: scripts/03_generate_benchmarks.py; src/data/synthetic/; AGENTS.md mục 6
 
 \subsection{Gazetteer thời gian}
 \label{sec:impl-gazetteer}
 
-Gazetteer thời gian là bảng tra dùng chung cho T0, T1 và T2. Script \texttt{scripts/19\_build\_temporal\_gazetteer\_v2.py} dựng phiên bản thứ hai độc lập, sinh ra một gói trong \texttt{data/processed/gazetteer/} gồm: bảng đơn vị theo thời gian, nhật ký nguồn, báo cáo độ phủ và manifest. Phiên bản thứ nhất được giữ nguyên, không bị ghi đè. Điểm thiết kế chính là tách mã chính thức đã xác minh khỏi \emph{mã ứng viên} lấy từ bảng đối chiếu bên thứ ba chưa xác minh; mã ứng viên không được dùng làm đáp án và không được in ra ở demo. Năm chuyển đổi cấp huyện không nguyên tử (các đơn vị đảo) được lưu riêng thành một bảng thay vì ép vào quan hệ một-một. Script cũng cung cấp giao diện tra cứu theo ngữ cảnh thời gian, và một script kiểm riêng (35) đối chiếu nguồn tham chiếu theo đơn vị cha và theo ngày mà không sửa gazetteer.
+Gazetteer thời gian là bảng tra dùng chung cho T0, T1 và T2. Script \texttt{scripts/\allowbreak 19\_\allowbreak build\_\allowbreak temporal\_\allowbreak gazetteer\_\allowbreak v2.py} dựng phiên bản thứ hai độc lập, sinh ra một gói trong \texttt{data/\allowbreak processed/\allowbreak gazetteer/\allowbreak } gồm: bảng đơn vị theo thời gian, nhật ký nguồn, báo cáo độ phủ và manifest. Phiên bản thứ nhất được giữ nguyên, không bị ghi đè. Điểm thiết kế chính là tách mã chính thức đã xác minh khỏi \emph{mã ứng viên} lấy từ bảng đối chiếu bên thứ ba chưa xác minh; mã ứng viên không được dùng làm đáp án và không được in ra ở demo. Năm chuyển đổi cấp huyện không nguyên tử (các đơn vị đảo) được lưu riêng thành một bảng thay vì ép vào quan hệ một-một. Script cũng cung cấp giao diện tra cứu theo ngữ cảnh thời gian, và một script kiểm riêng (35) đối chiếu nguồn tham chiếu theo đơn vị cha và theo ngày mà không sửa gazetteer.
 
-Bộ tra T2 hai chiều (\texttt{src/evaluation/t2\_lookup.py}) đọc gazetteer này theo các mức chuẩn hóa tăng dần (N0, N1, N2) và các chế độ \textsc{strict}, \textsc{default}, \textsc{single-version} và \textsc{street}. Khớp mờ không được dùng ở bộ tra: một khóa chỉ được thử lại một lần với alias đã kiểm chứng.
+Bộ tra T2 hai chiều (\texttt{src/\allowbreak evaluation/\allowbreak t2\_\allowbreak lookup.py}) đọc gazetteer này theo các mức chuẩn hóa tăng dần (N0, N1, N2) và các chế độ \textsc{strict}, \textsc{default}, \textsc{single-version} và \textsc{street}. Khớp mờ không được dùng ở bộ tra: một khóa chỉ được thử lại một lần với alias đã kiểm chứng.
 
 % nguồn: scripts/19_build_temporal_gazetteer_v2.py (docstring); AGENTS.md mục 5; docs/sprints/sprint_04/22_demo_readme.md mục 2
 
 \subsection{Huấn luyện mô hình T0 và T1}
 \label{sec:impl-training}
 
-Phần hiện thực mô hình nằm trong \texttt{src/modeling/}. Các script 30--34 là các điểm vào mỏng gọi chung một giao diện dòng lệnh (\texttt{src/modeling/cli.py}) với tệp cấu hình đã khóa. Việc chia nhỏ như vậy giữ cho mỗi bước có thể kiểm tra riêng:
+Phần hiện thực mô hình nằm trong \texttt{src/\allowbreak modeling/\allowbreak }. Các script 30--34 là các điểm vào mỏng gọi chung một giao diện dòng lệnh (\texttt{src/\allowbreak modeling/\allowbreak cli.py}) với tệp cấu hình đã khóa. Việc chia nhỏ như vậy giữ cho mỗi bước có thể kiểm tra riêng:
 
 \begin{itemize}
   \item \textbf{Chuẩn bị (30).} Căn chỉnh nhãn span với token và sinh nhãn BIO dẫn xuất cho tập huấn luyện/phát triển cố định (240/60 mẫu). Bước này không tải mô hình và không huấn luyện.
@@ -185,7 +197,7 @@ Phần hiện thực mô hình nằm trong \texttt{src/modeling/}. Các script 3
 
 Huấn luyện chính thức của Sprint~3 chạy trên Kaggle (GPU T4) theo quy trình ở script 50 (dựng, tải lên và gửi công việc riêng tư, luôn chạy thử nhỏ trước, không bao giờ chạm tập test hay huấn luyện đầy đủ ngầm), với seed 42; checkpoint và dự đoán được tải về, kiểm băm theo từng phiên bản và từng tệp, tải bằng luồng 1~MiB thay vì nạp cả tệp vào bộ nhớ. Để đo độ ổn định, script 70 huấn luyện lại PhoBERT-CRF và mô hình đề xuất bằng CPU cục bộ với ba seed (42, 1337, 2025). Mỗi worker chạy thành tiến trình riêng vì thư viện tách từ \texttt{py-vncorenlp} có thể tạo một JVM cho mỗi tiến trình Python; seed được đặt trên bản sao trong bộ nhớ của cấu hình đã khóa nên không tệp cấu hình nào bị sửa; dự đoán test được đóng băng và ghi băm \emph{trước} khi đọc đáp án. Các hàng huấn luyện lại trên CPU được báo cáo riêng, không trộn với hàng Kaggle.
 
-Mô hình T1 baseline (HEUR-JW) là luật tra gazetteer với ngưỡng Jaro--Winkler đã khóa, không có tham số học; các cấu hình khác của T1 (T1-PIPE, T1-FEAT) tái dùng span của mô hình T0 rồi tra gazetteer (\texttt{src/evaluation/t1\_pipeline.py}).
+Mô hình T1 baseline (HEUR-JW) là luật tra gazetteer với ngưỡng Jaro--Winkler đã khóa, không có tham số học; các cấu hình khác của T1 (T1-PIPE, T1-FEAT) tái dùng span của mô hình T0 rồi tra gazetteer (\texttt{src/\allowbreak evaluation/\allowbreak t1\_\allowbreak pipeline.py}).
 
 % nguồn: scripts/30_prepare_model_training_data.py đến scripts/34_audit_modeling_artifacts.py; src/modeling/cli.py; scripts/50_kaggle_pipeline.py; scripts/70_run_multiseed_local.py (docstring); docs/sprints/sprint_03/50_sprint3_reproduction_and_handoff.md; docs/sprints/sprint_04/14_group1_summary.md
 
@@ -194,18 +206,18 @@ Mô hình T1 baseline (HEUR-JW) là luật tra gazetteer với ngưỡng Jaro--W
 
 Hệ T2 chiều mới $\to$ cũ dùng ba nguồn hình học, đều xử lý bằng \texttt{shapely}\cite{shapely2025}.
 
-\paragraph{Đa giác phường cũ từ GADM.} Dữ liệu GADM 4.1 Việt Nam (tệp GeoPackage, 22.892.544 byte)\cite{gadm41} được đọc trực tiếp bằng \texttt{sqlite3} ở chế độ chỉ đọc; cột hình học (khối nhị phân GeoPackage gồm phần đầu và WKB) được giải mã sang đối tượng \texttt{shapely} (\texttt{src/evaluation/t2\_geo\_reverse.py}). Khớp với 10.035 khóa phường--xã cũ cho ra 9.302 khóa có đa giác.
+\paragraph{Đa giác phường cũ từ GADM.} Dữ liệu GADM 4.1 Việt Nam (tệp GeoPackage, 22.892.544 byte)\cite{gadm41} được đọc trực tiếp bằng \texttt{sqlite3} ở chế độ chỉ đọc; cột hình học (khối nhị phân GeoPackage gồm phần đầu và WKB) được giải mã sang đối tượng \texttt{shapely} (\texttt{src/\allowbreak evaluation/\allowbreak t2\_\allowbreak geo\_\allowbreak reverse.py}). Khớp với 10.035 khóa phường--xã cũ cho ra 9.302 khóa có đa giác.
 
-\paragraph{Đa giác bổ sung theo nghị quyết.} Với các đơn vị năm 2025 mà GADM không có tên, \texttt{src/evaluation/t2\_x6\_polygons.py} hoạt động ở hai tầng chỉ trên khóa còn chưa giải: tầng một khớp tên chuẩn hóa không dùng nhãn (bỏ từ loại trùng, chuẩn hóa vị trí dấu \textit{oà/òa}, \textit{uỷ/ủy}, số 0 đầu), trước tiên trong cùng huyện rồi trong cùng tỉnh với điều kiện duy nhất; tầng hai hợp các đa giác thành phần của đơn vị được thành lập bởi sáp nhập \emph{toàn bộ} các đơn vị cũ theo nghị quyết. Điều chỉnh một phần không bao giờ được dựng lại. Một đa giác chỉ là một phần của đơn vị vẫn phải qua cổng chất lượng về độ phủ, chồng lấn và diện tích trước khi hệ nào được dùng.
+\paragraph{Đa giác bổ sung theo nghị quyết.} Với các đơn vị năm 2025 mà GADM không có tên, \texttt{src/\allowbreak evaluation/\allowbreak t2\_\allowbreak x6\_\allowbreak polygons.py} hoạt động ở hai tầng chỉ trên khóa còn chưa giải: tầng một khớp tên chuẩn hóa không dùng nhãn (bỏ từ loại trùng, chuẩn hóa vị trí dấu \textit{oà/òa}, \textit{uỷ/ủy}, số 0 đầu), trước tiên trong cùng huyện rồi trong cùng tỉnh với điều kiện duy nhất; tầng hai hợp các đa giác thành phần của đơn vị được thành lập bởi sáp nhập \emph{toàn bộ} các đơn vị cũ theo nghị quyết. Điều chỉnh một phần không bao giờ được dựng lại. Một đa giác chỉ là một phần của đơn vị vẫn phải qua cổng chất lượng về độ phủ, chồng lấn và diện tích trước khi hệ nào được dùng.
 
-\paragraph{Chỉ số không gian và các phép tính.} Phiên bản dùng cho tính toán xây một \texttt{STRtree} trên các đa giác đã chiếu sang hệ mét để tìm ứng viên giao nhau; đường (\texttt{highway}) của OSM được cắt theo đa giác phường mới rồi giao với đa giác các phường cũ ứng viên; trọng số tòa nhà tính tỷ lệ nhà của phường mới nằm trong từng phường cũ bằng phép kiểm điểm nằm trong đa giác. Khi thiếu đa giác, các luật hình học \emph{từ chối} thay vì đoán. Lớp xử lý điều khoản nghị quyết (\texttt{src/evaluation/s5\_resolution\_layer.py}) phân loại mệnh đề văn bản thành sáp nhập toàn bộ, đổi loại đơn vị toàn bộ hoặc điều chỉnh một phần, và chỉ các loại đầu mới được dựng lại đa giác.
+\paragraph{Chỉ số không gian và các phép tính.} Phiên bản dùng cho tính toán xây một \texttt{STRtree} trên các đa giác đã chiếu sang hệ mét để tìm ứng viên giao nhau; đường (\texttt{highway}) của OSM được cắt theo đa giác phường mới rồi giao với đa giác các phường cũ ứng viên; trọng số tòa nhà tính tỷ lệ nhà của phường mới nằm trong từng phường cũ bằng phép kiểm điểm nằm trong đa giác. Khi thiếu đa giác, các luật hình học \emph{từ chối} thay vì đoán. Lớp xử lý điều khoản nghị quyết (\texttt{src/\allowbreak evaluation/\allowbreak s5\_\allowbreak resolution\_\allowbreak layer.py}) phân loại mệnh đề văn bản thành sáp nhập toàn bộ, đổi loại đơn vị toàn bộ hoặc điều chỉnh một phần, và chỉ các loại đầu mới được dựng lại đa giác.
 
 % nguồn: src/evaluation/t2_geo_reverse.py (docstring, hàm đọc GPKG, STRtree); src/evaluation/t2_x6_polygons.py (docstring); src/evaluation/s5_resolution_layer.py (docstring, classify_clause); docs/sprints/sprint_05/10a_research_boundaries.md (9.302/10.035 khóa); docs/sprints/sprint_04/24_owner_decisions_20261015.md (quyết định 17, kích thước tệp GADM)
 
 \subsection{Hệ T2 mới $\to$ cũ và quy trình chấm một lần}
 \label{sec:impl-t2-system}
 
-Các lượt đánh giá ngoài của hệ T2 mới $\to$ cũ được hiện thực bằng một nhóm script cùng khuôn: script 110 (tập dự trữ ngân hàng thứ hai), script 118 (tập Vietcombank) và script 121 (tập ba ngân hàng của Sprint~5). Chúng thực hiện theo các giai đoạn đã khai báo trước, được kích hoạt bằng cờ dòng lệnh. Quy trình, dưới dạng mã giả, như sau.
+Các lượt đánh giá ngoài của hệ T2 mới $\to$ cũ được hiện thực bằng một nhóm script cùng khuôn: script 110 (tập dự trữ ngân hàng thứ hai), script 118 (tập Vietcombank), script 121 (tập ba ngân hàng của Sprint~5) và script 141 (tập BIDV, chạy ở chế độ cân bằng). Chúng thực hiện theo các giai đoạn đã khai báo trước, được kích hoạt bằng cờ dòng lệnh. Quy trình, dưới dạng mã giả, như sau.
 
 \begin{enumerate}
   \item \texttt{--prepare}: dựng danh sách ứng viên từ phiên chép của nguồn; chỉ cột văn bản địa chỉ mới đi tiếp, kiểm băm của phiên chép.
@@ -214,21 +226,31 @@ Các lượt đánh giá ngoài của hệ T2 mới $\to$ cũ được hiện th
   \item \texttt{--score}: sau khi kiểm mù xong, kiểm lại băm của ứng viên, kết quả đã đóng băng và gazetteer rồi chấm \emph{một lần}; ghi metrics, bảng và manifest vào thư mục phiên bản mới.
 \end{enumerate}
 
-Ở lượt cuối (script 121), kết quả suy luận dựng lại từ mã đã khóa được so với đường chạy trước đó của script 118 và lệch 0 dòng trên 565 dòng của tập mới; việc dựng lại tương tự trên các tập phát triển cũng lệch 0 dòng. Khoảng tin cậy dùng bootstrap theo cụm mã phường mới, kiểm định đổi dấu theo cụm cho so sánh ghép cặp (\texttt{src/evaluation/stats.py}), và chính xác với tập nhỏ.
+\Cref{fig:impl-protocol} tóm tắt vòng đời của một tập kiểm tra ngoài. Hai cổng dừng bảo vệ giao thức: bước chấm kiểm lại mã băm của ứng viên, kết quả đã đóng băng và gazetteer, và từ chối chạy nếu còn dòng chưa kiểm, còn dòng bị đánh dấu sai, hoặc thư mục kết quả đã tồn tại.
 
-% nguồn: scripts/110_run_t2_a24_final_reserve.py (docstring, các giai đoạn); scripts/118_run_t2_c1_vcb.py; scripts/121_run_t2_s3.py; docs/sprints/sprint_05/07_s3_label_free.md; docs/sprints/sprint_05/08_s3_results.md
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\input{chapters/main/fig/c4_protocol}}
+\caption{Quy trình chấm một lần cho tập kiểm tra ngoài. Sau bước 4, tập chuyển thành tập phát triển; muốn đánh giá một hệ mới phải có một tập ngoài khác và bắt đầu lại từ bước 1.}
+\label{fig:impl-protocol}
+\end{figure}
+% nguồn: scripts/110_run_t2_a24_final_reserve.py (docstring, giai đoạn 1--4); docs/sprints/sprint_05/08_s3_results.md; AGENTS.md mục 9 ("Mỗi tập kiểm tra ngoài chỉ chấm một lần")
+
+Ở lượt cuối (script 121), kết quả suy luận dựng lại từ mã đã khóa được so với đường chạy trước đó của script 118 và lệch 0 dòng trên 565 dòng của tập mới; việc dựng lại tương tự trên các tập phát triển cũng lệch 0 dòng. Khoảng tin cậy dùng bootstrap theo cụm mã phường mới, kiểm định đổi dấu theo cụm cho so sánh ghép cặp (\texttt{src/\allowbreak evaluation/\allowbreak stats.py}), và chính xác với tập nhỏ.
+
+% nguồn: scripts/110_run_t2_a24_final_reserve.py (docstring, các giai đoạn); scripts/118_run_t2_c1_vcb.py; scripts/121_run_t2_s3.py; scripts/141_s4_bidv.py; docs/sprints/sprint_05/07_s3_label_free.md; docs/sprints/sprint_05/08_s3_results.md; docs/sprints/sprint_05/46_s4_bidv_results.md (mục Kiểm tra đáp án)
 
 \subsection{Gói kiểm mù HTML}
 \label{sec:impl-goldcheck}
 
-Đáp án của các tập ngoài lấy từ địa chỉ cũ ghi trong tài liệu ngân hàng, được chép lại từ phụ lục. Để giảm lỗi chép mà không để người kiểm nhìn thấy dự đoán của hệ, chúng tôi dựng \emph{gói kiểm mù} (script 100 và các script chuẩn bị tương ứng): một trang HTML tự chứa, mỗi dòng hiển thị văn bản gốc và đáp án đã chép cạnh nhau, người kiểm chỉ đánh dấu \textit{đúng} hoặc \textit{sai} mà không thấy đầu ra của hệ nào. Trang dựng từ bản chụp PDF nên cần PyMuPDF và Pillow, tức chạy bằng Python của Windows. Kết quả kiểm được nhập lại và băm; điều kiện để chấm là không còn dòng chưa kiểm và không còn dòng \textit{sai}. Cách kiểm ở lượt gần nhất là xác nhận sơ bộ toàn gói (337/337 dòng), một giới hạn được nêu ở \Cref{chap:evaluation}: sai chép còn sót có thể làm sai đáp án.
+Đáp án của các tập ngoài lấy từ địa chỉ cũ ghi trong tài liệu ngân hàng, được chép lại từ phụ lục. Để giảm lỗi chép mà không để người kiểm nhìn thấy dự đoán của hệ, chúng tôi dựng \emph{gói kiểm mù} (script 100 và các script chuẩn bị tương ứng): một trang HTML tự chứa, mỗi dòng hiển thị văn bản gốc và đáp án đã chép cạnh nhau, người kiểm chỉ đánh dấu \textit{đúng} hoặc \textit{sai} mà không thấy đầu ra của hệ nào. Trang dựng từ bản chụp PDF nên cần PyMuPDF và Pillow, tức chạy bằng Python của Windows. Kết quả kiểm được nhập lại và băm; điều kiện để chấm là không còn dòng chưa kiểm và không còn dòng \textit{sai}. Cách kiểm ở lượt gần nhất là xác nhận sơ bộ toàn gói (337/337 dòng), một giới hạn được nêu ở \Cref{chap:evaluation}: sai chép còn sót có thể làm sai đáp án. Với tập BIDV, đáp án được trích tự động từ các trang công bố và chỉ qua kiểm tự động (chuỗi cũ và mới có trong văn bản gốc, đơn vị mới là đích của đơn vị cũ theo bảng nguồn); tập này chưa có kiểm mù của người.
 
-% nguồn: scripts/100_prepare_bank_gold_check.py; scripts/110_run_t2_a24_final_reserve.py (docstring, giai đoạn 3 và 4); docs/sprints/sprint_05/08_s3_results.md mục ``Dữ liệu, bộ lọc và kiểm mù''
+% nguồn: scripts/100_prepare_bank_gold_check.py; scripts/110_run_t2_a24_final_reserve.py (docstring, giai đoạn 3 và 4); docs/sprints/sprint_05/08_s3_results.md mục ``Dữ liệu, bộ lọc và kiểm mù''; docs/sprints/sprint_05/46_s4_bidv_results.md (199/199, 181/181, chưa có kiểm mù)
 
 \subsection{Demo dòng lệnh}
 \label{sec:impl-demo}
 
-Demo tối thiểu nằm ở \texttt{src/demo/pipeline.py} và điểm vào \texttt{scripts/77\_demo\_address.py}, chạy trên CPU và không dùng mô hình nơ-ron. Lệnh nhận một chuỗi địa chỉ (tối đa 400 ký tự) và các tùy chọn \texttt{--t0 heur|crf}, \texttt{--default}, \texttt{--json}. Quy trình: T0 (HEUR-JW hoặc CRF-INDEP) $\to$ T1 theo cách T1-PIPE $\to$ thẻ tình huống A--D $\to$ T2 theo hệ T1: hệ cũ tra chiều cũ $\to$ mới; hệ mới tra chiều mới $\to$ cũ; chuỗi lai được đọc theo cả hai cách vì không biết chiều; hệ \textit{không rõ} không chạy T2.
+Demo tối thiểu nằm ở \texttt{src/\allowbreak demo/\allowbreak pipeline.py} và điểm vào \texttt{scripts/\allowbreak 77\_\allowbreak demo\_\allowbreak address.py}, chạy trên CPU và không dùng mô hình nơ-ron. Lệnh nhận một chuỗi địa chỉ (tối đa 400 ký tự) và các tùy chọn \texttt{--t0 heur|crf}, \texttt{--default}, \texttt{--json}. Quy trình: T0 (HEUR-JW hoặc CRF-INDEP) $\to$ T1 theo cách T1-PIPE $\to$ thẻ tình huống A--D $\to$ T2 theo hệ T1: hệ cũ tra chiều cũ $\to$ mới; hệ mới tra chiều mới $\to$ cũ; chuỗi lai được đọc theo cả hai cách vì không biết chiều; hệ \textit{không rõ} không chạy T2.
 
 Nguyên tắc thiết kế quan trọng nhất là \emph{không chọn im lặng}: một khóa có nhiều ứng viên được trả về dưới dạng danh sách gắn cờ \texttt{AMBIGUOUS} kèm cảnh báo, chỉ khi người dùng bật \texttt{--default} mới in thêm một gợi ý mặc định, có nhãn chưa xác minh. Lý do là phép đo ở Nhóm~1: luật mặc định chiều mới $\to$ cũ chỉ đạt 0,077 với 554/600 lỗi im lặng, vì 95,3\% khóa cũ giải tất định nhưng chỉ 4,1\% khóa mới. Chế độ CRF chạy thành tiến trình con trong môi trường CRF; khi thiếu môi trường hoặc băm điểm kiểm lệch, lệnh thoát với mã lỗi riêng (3, 4, 5 hoặc 6) và \emph{không} tự chuyển sang HEUR-JW. Mã gazetteer chưa xác minh không được in. Tính tương đương T1-PIPE trên span của HEUR-JW so với T1 đã khóa được kiểm trên 1.800 chuỗi (0 chuỗi khác) và được giữ lại thành một bài kiểm thử.
 
@@ -246,9 +268,16 @@ Kiểm thử hồi quy dùng \texttt{unittest} (\texttt{python -m unittest disco
 \subsection{Kiểm số báo cáo tự động}
 \label{sec:impl-numcheck}
 
-Để bảo đảm mỗi con số của chương kết quả truy nguyên được, script \texttt{scripts/79\_check\_report\_numbers.py} thực hiện ba việc mà không chạy lại thực nghiệm nào. Một, đọc bảng \texttt{docs/report/number\_sources.csv}, mỗi dòng là một lần xuất hiện của một số: khóa, giá trị in, tệp nguồn và vị trí. Hai, đọc giá trị từ nguồn (CSV hoặc JSONL theo bộ lọc, JSON theo đường dẫn, hoặc một mục của báo cáo Markdown) rồi so với giá trị in, chỉ cho phép sai số làm tròn suy ra từ số chữ số thập phân. Ba, trích mọi số trong tệp chương kết quả theo định dạng tiếng Việt (ví dụ \texttt{0,965}, \texttt{10.597}) và kiểm từng lần xuất hiện được một dòng bảng nguồn che phủ, đồng thời không có dòng bảng nào thừa. Script chỉ dùng thư viện chuẩn nên chạy được ở mọi môi trường, và thoát với mã 1 nếu có giá trị lệch, thiếu nguồn hoặc số không được che phủ. Quy tắc tương tự áp dụng thủ công cho bản báo cáo này: mỗi số có chú thích nguồn ngay sau đoạn hoặc bảng chứa nó.
+Để bảo đảm mỗi con số của chương kết quả truy nguyên được, script \texttt{scripts/\allowbreak 79\_\allowbreak check\_\allowbreak report\_\allowbreak numbers.py} thực hiện ba việc mà không chạy lại thực nghiệm nào. Một, đọc bảng \texttt{docs/\allowbreak report/\allowbreak number\_\allowbreak sources.csv}, mỗi dòng là một lần xuất hiện của một số: khóa, giá trị in, tệp nguồn và vị trí. Hai, đọc giá trị từ nguồn (CSV hoặc JSONL theo bộ lọc, JSON theo đường dẫn, hoặc một mục của báo cáo Markdown) rồi so với giá trị in, chỉ cho phép sai số làm tròn suy ra từ số chữ số thập phân. Ba, trích mọi số trong tệp chương kết quả theo định dạng tiếng Việt (ví dụ \texttt{0,965}, \texttt{10.597}) và kiểm từng lần xuất hiện được một dòng bảng nguồn che phủ, đồng thời không có dòng bảng nào thừa.
 
-% nguồn: scripts/79_check_report_numbers.py (docstring)
+Quy tắc ``chỉ cho phép sai số làm tròn'' ở bước hai là một bất đẳng thức đơn giản:
+\begin{equation}
+  \bigl|\,v_{\text{in}} - v_{\text{nguồn}}\,\bigr| \;\le\; 5\cdot 10^{-(d+1)} \;+\; 10^{-9},
+  \label{eq:impl-round}
+\end{equation}
+trong đó $v_{\text{in}}$ là giá trị được in trong báo cáo, $v_{\text{nguồn}}$ là giá trị đọc từ tệp nguồn, và $d$ là số chữ số thập phân của giá trị in (ví dụ $d=3$ với \texttt{0,965}). Vế phải bằng một nửa đơn vị của chữ số cuối cùng được in, tức đúng sai số lớn nhất mà phép làm tròn đến $d$ chữ số có thể gây ra; số hạng $10^{-9}$ chỉ để tránh lỗi biểu diễn số thực. Ví dụ, với $v_{\text{nguồn}}=0{,}9492$ và $d=3$, giá trị in $0{,}949$ qua được (lệch $0{,}0002$, nhỏ hơn $0{,}0005$), còn $0{,}950$ bị loại (lệch $0{,}0008$). Ngưỡng này co lại khi in nhiều chữ số hơn, nên không thể dùng một số làm tròn quá tay để che sai lệch. Script chỉ dùng thư viện chuẩn nên chạy được ở mọi môi trường, và thoát với mã 1 nếu có giá trị lệch, thiếu nguồn hoặc số không được che phủ. Quy tắc tương tự áp dụng thủ công cho bản báo cáo này: mỗi số có chú thích nguồn ngay sau đoạn hoặc bảng chứa nó.
+
+% nguồn: scripts/79_check_report_numbers.py (docstring, dòng tính tolerance = 5 * 10^-(d+1) + 1e-9); docs/sprints/sprint_05/46_s4_bidv_results.md (0,9492 làm ví dụ)
 
 \section{Khó khăn kỹ thuật và cách xử lý}
 \label{sec:impl-challenges}
@@ -264,7 +293,7 @@ Kiểm thử hồi quy dùng \texttt{unittest} (\texttt{python -m unittest disco
 Khó khăn & Biểu hiện & Cách xử lý \\
 \midrule
 Kích thước dữ liệu & tệp lịch sử OSM lớn, đọc tốn thời gian và bộ nhớ & đọc theo luồng, nhiều lượt theo tập ID cần; không chạy lại nếu chỉ cần tái tạo benchmark \\
-Hình học chậm & dựng lại mất hơn 1 giờ (phép \texttt{buffer}) & chỉ số không gian, lưu đệm theo phiên bản đa giác \\
+Hình học chậm & dựng lại mất hơn 1 giờ (phép \texttt{buffer}) & chỉ số không gian, lưu đệm đa giác sau \texttt{buffer}; đã đo nhanh hơn khoảng 1,6--2,2 lần ở tập dự trữ \\
 Mã hóa tệp tiếng Việt & dấu bị thay bằng ``?'' khi ghi qua PowerShell & ghi tệp bằng công cụ vá hoặc Python trong WSL, kiểm lại sau mỗi lượt \\
 Xuống dòng CRLF/LF & khoảng 90 tệp ``bị sửa'' giả & dùng Git của Windows, kiểm tệp bảo vệ bằng SHA-256 \\
 Nhiều môi trường & thiếu thư viện từng môi trường & tiến trình riêng, nạp trễ thư viện nặng \\
@@ -277,14 +306,22 @@ Excel làm mất số 0 đầu & mã phường thành số & đọc CSV bằng \
 
 \paragraph{Kích thước dữ liệu.} Tệp lịch sử OSM (khoảng 757 MB nén) khiến bước trích tốn nhiều thời gian và bộ nhớ. Chúng tôi xử lý theo luồng và, với hình học, đọc nhiều lượt chỉ trên các ID cần thiết, giữ tọa độ nút ở dạng mảng thay vì bảng đầy đủ. Về quy trình, bước trích (script 01) chỉ được chạy lại khi cần; nếu chỉ tái tạo benchmark từ các CSV trung gian đã có thì chạy thẳng script 03.
 
-\paragraph{Hình học chậm.} Dựng lại hình học, chủ yếu do phép \texttt{buffer} của \texttt{shapely}, mất hơn một giờ cho mỗi lần, làm chậm vòng thử nghiệm. Hướng xử lý đã chọn là dựng trước một lần cho mỗi phiên bản đa giác, lưu đệm kết quả \texttt{buffer} theo cặp (phường, đường) và dùng \texttt{STRtree} để loại nhanh các ứng viên không giao nhau. Mục tiêu đặt ra là giảm vòng thử nghiệm xuống vài phút; đây là kế hoạch của giai đoạn sau và chưa được báo cáo như kết quả đã đo.
+\paragraph{Hình học chậm.} Dựng lại hình học, chủ yếu do phép \texttt{buffer} của \texttt{shapely}, mất hơn một giờ cho mỗi lần, làm chậm vòng thử nghiệm. Chúng tôi xử lý bằng một đường chạy riêng (\texttt{src/\allowbreak evaluation/\allowbreak s5\_\allowbreak geom\_\allowbreak cache.py}): lưu đệm đa giác sau \texttt{buffer} theo khóa gồm đa giác, bán kính và tâm chiếu, chuẩn bị sẵn đa giác vùng lân cận và kiểm giao theo vector. Đường chạy mới được kiểm bằng cách so từng câu trả lời với đường chạy gốc trên 2.476 dòng của năm tập phát triển, lệch 0 dòng. Về thời gian, bước dựng lớp bằng chứng của tập dự trữ (875 dòng) giảm từ 483,45 xuống 223,50 giây ở phiên bản hệ thứ nhất (khoảng 2,16 lần) và từ 369,56 xuống 229,47 giây ở phiên bản thứ hai (khoảng 1,61 lần). Đó là một lượt đo cho mỗi cấu hình, chạy đồng thời với các tiến trình khác, nên các tỷ số chỉ để tham khảo; bước dựng cho các tập còn lại mất từ khoảng 100 đến 430 giây.
 
 \paragraph{Lỗi mã hóa khi ghi tệp tiếng Việt.} Khi ghi tài liệu tiếng Việt qua PowerShell (chuỗi \textit{here-string} chuyển vào \texttt{python}), các ký tự có dấu bị mất thành ``?''. Biện pháp là ghi tệp bằng công cụ vá có hiểu UTF-8 hoặc chạy Python trong WSL, rồi đếm số chuỗi ``??'' trong tệp Markdown vừa sửa sau mỗi lượt. Cùng nguyên tắc dẫn tới việc giữ mọi tệp CSV benchmark ở \texttt{utf-8-sig} và đọc tệp bằng mã hóa tường minh.
 
 \paragraph{Khác biệt xuống dòng CRLF/LF.} Trong WSL không đặt \texttt{core.autocrlf}, nên các lệnh \texttt{git status} và \texttt{git diff} báo khoảng 90 tệp ``bị sửa'' chỉ do khác ký tự xuống dòng. Chúng tôi dùng Git của Windows cho thao tác phiên bản, và kiểm các tệp được bảo vệ (dữ liệu thô, nhãn vàng, phân chia, bằng chứng) bằng mã băm SHA-256 theo manifest thay vì dựa vào trạng thái Git.
 
-\paragraph{Nhiều môi trường chạy.} Như ở \Cref{tab:impl-runtimes}, không môi trường nào đủ thư viện. Mỗi bước phải được gán đúng môi trường, và bước cần CRF hoặc nơ-ron chạy thành tiến trình riêng. Với suy luận nơ-ron trên CPU, số luồng được đặt cố định (\texttt{OMP\_NUM\_THREADS}, \texttt{MKL\_NUM\_THREADS}) và tắt bộ đệm bytecode để kết quả và tệp sinh ra ổn định giữa các lần chạy. Mã dùng chung nạp thư viện nặng trong hàm thay vì ở mức module.
+\paragraph{Nhiều môi trường chạy.} Như ở \Cref{tab:impl-runtimes}, không môi trường nào đủ thư viện. Mỗi bước phải được gán đúng môi trường, và bước cần CRF hoặc nơ-ron chạy thành tiến trình riêng. Với suy luận nơ-ron trên CPU, số luồng được đặt cố định (\texttt{OMP\_\allowbreak NUM\_\allowbreak THREADS}, \texttt{MKL\_\allowbreak NUM\_\allowbreak THREADS}) và tắt bộ đệm bytecode để kết quả và tệp sinh ra ổn định giữa các lần chạy. Mã dùng chung nạp thư viện nặng trong hàm thay vì ở mức module.
 
 \paragraph{Excel làm mất số 0 đầu.} Mã phường--xã có số 0 ở đầu; mở các CSV nguồn hành chính (bảng tham chiếu, \texttt{edges.csv}, CSV ứng viên) bằng Excel biến mã thành số và làm mất các số 0 này, dẫn tới khớp khóa sai. Chúng tôi chỉ đọc các tệp này bằng \texttt{pandas} với \texttt{dtype=str} hoặc bằng trình soạn văn bản, và cũng khuyến nghị như vậy cho người dùng bộ benchmark.
 
-% nguồn: AGENTS.md mục 3 và 9 (bẫy 1, 2, 3, 4, 10); docs/sprints/sprint_05/10_project_review_and_improvement_plan.md (W8, A3)
+% nguồn: AGENTS.md mục 3 và 9 (bẫy 1, 2, 3, 4, 10); docs/sprints/sprint_05/10_project_review_and_improvement_plan.md (W8, A3); docs/sprints/sprint_05/12_a3_geometry_speedup.md (483,45 -> 223,50; 369,56 -> 229,47; 2.476 dòng lệch 0; 102,50 và 431,32 giây ở A15 và C1)
+
+\section{Tiểu kết chương}
+\label{sec:impl-summary}
+
+Chương này đã chuyển các phương pháp của \Cref{chap:methodology} thành một hệ thống chạy được trên một máy đơn. Dữ liệu đi một chiều từ nguồn thô qua lớp trung gian đến lớp đầu ra; các script đánh số theo thứ tự quy trình; mỗi lượt chạy chính thức để lại manifest với mã băm và từ chối ghi đè kết quả cũ. Quy trình chấm một lần (\Cref{fig:impl-protocol}) là phần được hiện thực chặt nhất, vì nó bảo vệ tính hợp lệ của mọi kết quả ngoài ở chương sau.
+
+Các khó khăn kỹ thuật phần lớn mang tính vận hành chứ không phải thuật toán: bốn môi trường không chung được thư viện, hình học chậm, dữ liệu lớn, lỗi mã hóa và xuống dòng. Chúng được xử lý bằng cách tách tiến trình, nạp trễ thư viện nặng, lưu đệm hình học và kiểm bằng mã băm. Hai giới hạn còn lại cần nêu: bộ kiểm thử toàn kho chưa xanh hoàn toàn do lỗi môi trường đã biết, và demo mới ở mức dòng lệnh chứ chưa là dịch vụ. \Cref{chap:evaluation} dùng chính hệ thống này để đo ba bài toán và các tập kiểm tra ngoài.
+% nguồn: AGENTS.md mục 4, 8, 9; docs/sprints/sprint_05/08_s3_results.md (kiểm thử); docs/sprints/sprint_04/22_demo_readme.md

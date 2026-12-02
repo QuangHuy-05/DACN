@@ -1,0 +1,41 @@
+% Sơ đồ các lớp bằng chứng của hệ T2 mới -> cũ (nhúng bằng \input trong 03-methodology.tex)
+\usetikzlibrary{fit}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, text width=2.9cm, minimum height=1.5cm, font=\footnotesize},
+  outb/.style={draw, rounded corners, align=center, text width=2.9cm, minimum height=0.9cm, font=\footnotesize, fill=black!6},
+  rej/.style={draw, rounded corners, align=center, text width=2.9cm, minimum height=0.9cm, font=\footnotesize, fill=black!15},
+  m2/.style={draw, rounded corners, align=center, text width=2.9cm, minimum height=1.5cm, font=\footnotesize, dashed},
+  arr/.style={->, thick},
+  lab/.style={font=\scriptsize, align=left}
+]
+% Hàng 1: các lớp của hệ chính
+\node[box] (c)  at (0,0)    {\textbf{Tập ứng viên $C$}\\từ bảng sáp nhập};
+\node[box] (l1) at (3.7,0)  {\textbf{Lớp 1 (STREET)}\\chỉ mục OSM, hình học đường, trục đường và số nhà};
+\node[box] (l2) at (7.4,0)  {\textbf{Lớp 2 (B1-BLOCK)}\\tên đơn vị cũ trong chuỗi, có chặn tên dự án};
+\node[box] (l3) at (11.1,0) {\textbf{Lớp 3 (PLACE)}\\đối tượng OSM có tên nằm trong phường mới};
+\node[box] (l4) at (14.8,0) {\textbf{Lớp 4}\\thu hẹp tập theo tỷ lệ $r_c\ge\tau$};
+\foreach \a/\b in {c/l1,l1/l2,l2/l3,l3/l4}{\draw[arr] (\a) -- (\b);}
+% Hàng 2: đầu ra
+\node[outb] (o1) at (3.7,-2.4)  {câu đơn};
+\node[outb] (o2) at (7.4,-2.4)  {câu đơn};
+\node[outb] (o3) at (11.1,-2.4) {câu đơn hoặc tập};
+\node[outb] (o4) at (14.8,-2.4) {tập 2--3 hoặc tập một phường};
+\draw[arr] (l1) -- node[right, lab]{một ứng viên\\thắng phiếu} (o1);
+\draw[arr] (l2) -- node[right, lab]{khớp một tên,\\không bị chặn} (o2);
+\draw[arr] (l3) -- node[right, lab]{khớp một\\đối tượng} (o3);
+\draw[arr] (l4) -- node[right, lab]{lọc theo $\tau$} (o4);
+% Hàng 3: từ chối và chế độ M2
+\node[rej] (rej) at (14.8,-4.9) {chưa có thông tin\\(từ chối ở hệ chính)};
+\draw[arr] (l4.east) -- ++(0.6,0) |- (rej.east);
+\node[m2] (h1) at (11.1,-4.9) {\textbf{H1}\\PhoBERT-CRF tách tên đường rồi chạy lại luồng STREET};
+\node[m2] (h2) at (7.4,-4.9)  {\textbf{H2}\\tập bằng chứng cỡ 4--5 phường};
+\node[rej] (fin) at (3.7,-4.9) {từ chối còn lại};
+\draw[arr] (rej) -- (h1);
+\draw[arr] (h1) -- node[above, lab]{vẫn rỗng} (h2);
+\draw[arr] (h2) -- node[above, lab]{vẫn rỗng} (fin);
+\node[outb] (oh1) at (11.1,-7.0) {câu đơn hoặc tập 2--3};
+\node[outb] (oh2) at (7.4,-7.0)  {tập 4--5 phường};
+\draw[arr] (h1) -- (oh1);
+\draw[arr] (h2) -- (oh2);
+\node[draw, dotted, rounded corners, fit=(h1)(h2)(oh1)(oh2), inner sep=0.25cm, label={[font=\scriptsize]below:thêm ở chế độ M2 (chỉ áp dụng cho dòng chưa có thông tin)}] {};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Sơ đồ tổng quan pipeline T0 -> T1 -> T2 -> T3 (nhúng bằng \input trong 01-introduction.tex)
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners, align=center, text width=3.0cm, minimum height=2.3cm, font=\footnotesize},
+  boxd/.style={draw, dashed, rounded corners, align=center, text width=3.0cm, minimum height=2.3cm, font=\footnotesize},
+  store/.style={draw, dashed, rounded corners, fill=black!5, align=center, text width=4.6cm, minimum height=1.0cm, font=\footnotesize},
+  arr/.style={->, thick},
+  darr/.style={->, thick, dashed}
+]
+\node[box]  (in)  at (0,0)    {\textbf{Đầu vào}\\chuỗi địa chỉ tự do (cũ, mới hoặc lai; thiếu trường, viết tắt, nhiễu)};
+\node[box]  (t0)  at (4.0,0)  {\textbf{T0: tách thành phần}\\ra: các span $[\text{đầu},\text{cuối},\text{nhãn}]$ theo 11 nhãn};
+\node[box]  (t1)  at (8.0,0)  {\textbf{T1: hệ quy chiếu}\\ra: cũ, mới, lai hoặc từ chối};
+\node[box]  (t2a) at (12.0,1.5)  {\textbf{T2 cũ $\to$ mới}\\ra: phường/xã mới (tra bảng)};
+\node[box]  (t2b) at (12.0,-1.5) {\textbf{T2 mới $\to$ cũ}\\ra: một phường cũ, tập 2--3 phường hoặc từ chối};
+\node[boxd] (t3)  at (16.0,0)  {\textbf{T3: đối sánh theo thời gian}\\vào: hai địa chỉ; ra: cùng, cùng có điều kiện, khác, chưa xác định};
+\node[store] (gz) at (6.0,-3.9) {Gazetteer thời gian và bảng sáp nhập 2025};
+\node[store] (ev) at (12.0,-3.9) {Chỉ mục địa chỉ OSM, hình học đường, đa giác phường cũ};
+\draw[arr] (in) -- (t0);
+\draw[arr] (t0) -- (t1);
+\draw[arr] (t1.east) -- ++(0.5,0) |- (t2a.west);
+\draw[arr] (t1.east) -- ++(0.5,0) |- (t2b.west);
+\draw[arr] (t2a.east) -- ++(0.5,0) |- ([yshift=0.4cm]t3.west);
+\draw[arr] (t2b.east) -- ++(0.5,0) |- ([yshift=-0.4cm]t3.west);
+\draw[darr] (gz.north) -- ++(0,0.6) -| (t1.south);
+\draw[darr] (ev.north) -- (t2b.south);
+\end{tikzpicture}

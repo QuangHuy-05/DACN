@@ -1,0 +1,35 @@
+% Bốn loại quan hệ giữa đơn vị cũ và đơn vị mới trong đồ thị sáp nhập (nhúng bằng \input trong 02-background.tex)
+\begin{tikzpicture}[
+  o/.style={circle, draw, minimum size=0.55cm, inner sep=0, font=\scriptsize},
+  n/.style={circle, draw, fill=black!12, minimum size=0.55cm, inner sep=0, font=\scriptsize},
+  lab/.style={font=\footnotesize, align=center},
+  arr/.style={->, thick}
+]
+\begin{scope}[xshift=0cm]
+  \node[o] (co) at (0,0) {a}; \node[n] (cn) at (1.8,0) {X};
+  \draw[arr] (co) -- (cn);
+  \node[lab] at (0.9,1.7) {\textbf{Loại C} (1--1)};
+  \node[lab] at (0.9,-1.7) {132 cạnh};
+\end{scope}
+\begin{scope}[xshift=4.6cm]
+  \node[o] (b1) at (0,0.8) {a}; \node[o] (b2) at (0,0) {b}; \node[o] (b3) at (0,-0.8) {c};
+  \node[n] (bn) at (1.8,0) {X};
+  \draw[arr] (b1) -- (bn); \draw[arr] (b2) -- (bn); \draw[arr] (b3) -- (bn);
+  \node[lab] at (0.9,1.7) {\textbf{Loại B} (N--1)};
+  \node[lab] at (0.9,-1.7) {9.432 cạnh};
+\end{scope}
+\begin{scope}[xshift=9.2cm]
+  \node[o] (ao) at (0,0) {a};
+  \node[n] (a1) at (1.8,0.8) {X}; \node[n] (a2) at (1.8,0) {Y}; \node[n] (a3) at (1.8,-0.8) {Z};
+  \draw[arr] (ao) -- (a1); \draw[arr] (ao) -- (a2); \draw[arr] (ao) -- (a3);
+  \node[lab] at (0.9,1.7) {\textbf{Loại A} (1--N)};
+  \node[lab] at (0.9,-1.7) {3 cạnh};
+\end{scope}
+\begin{scope}[xshift=13.8cm]
+  \node[o] (m1) at (0,0.5) {a}; \node[o] (m2) at (0,-0.5) {b};
+  \node[n] (n1) at (1.8,0.5) {X}; \node[n] (n2) at (1.8,-0.5) {Y};
+  \draw[arr] (m1) -- (n1); \draw[arr] (m2) -- (n1); \draw[arr] (m2) -- (n2);
+  \node[lab] at (0.9,1.7) {\textbf{Loại M} (M--N)};
+  \node[lab] at (0.9,-1.7) {1.030 cạnh};
+\end{scope}
+\end{tikzpicture}

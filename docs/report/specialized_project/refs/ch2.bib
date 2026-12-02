@@ -6,14 +6,14 @@
 % ---------- Phân tích địa chỉ ----------
 @misc{beauchemin2023deepparse,
   author       = {Beauchemin, David and Yassine, Marouane},
-  title        = {Deepparse: A State-of-the-Art Deep Learning Multinational Address Parser},
+  title        = {Deepparse: An Extendable, and Fine-Tunable State-Of-The-Art Library for Parsing Multinational Street Addresses},
   year         = {2023},
-  howpublished = {ACL Anthology, NLP-OSS 2023},
-  note         = {\url{https://aclanthology.org/2023.nlposs-1.3}; arXiv:2311.11846}
+  howpublished = {Proceedings of the 3rd Workshop for NLP Open Source Software (NLP-OSS 2023), pp. 19--24},
+  note         = {DOI 10.18653/v1/2023.nlposs-1.3; \url{https://aclanthology.org/2023.nlposs-1.3}; arXiv:2311.11846}
 }
 
 @misc{yassine2021zeroshot,
-  author       = {Yassine, Marouane and others},
+  author       = {Yassine, Marouane and Beauchemin, David and Laviolette, Fran{\c{c}}ois and Lamontagne, Luc},
   title        = {Multinational Address Parsing: A Zero-Shot Evaluation},
   year         = {2021},
   howpublished = {arXiv preprint},
@@ -21,15 +21,15 @@
 }
 
 @misc{yin2023chatgpt,
-  author       = {Yin and Li and Goldberg},
-  title        = {Is {ChatGPT} a game changer for geocoding},
+  author       = {Yin, Zhengcong and Li, Diya and Goldberg, Daniel W.},
+  title        = {Is {ChatGPT} a game changer for geocoding -- a benchmark for geocoding address parsing techniques},
   year         = {2023},
   howpublished = {arXiv preprint},
   note         = {arXiv:2310.14360}
 }
 
 @misc{turkish2023address,
-  key          = {turkish2023address},
+  author       = {{\"U}nal, Muhammed Cihat and Ayg{\"u}n, Bet{\"u}l and Gerek, Ayd{\i}n},
   title        = {Comparison of Pre-trained Language Models for Turkish Address Parsing},
   year         = {2023},
   howpublished = {arXiv preprint},
@@ -37,35 +37,40 @@
 }
 
 @misc{tarannum2026llm,
-  author       = {Tarannum and others},
-  title        = {A System for Name and Address Parsing with {LLMs}},
+  author       = {Tarannum, Adeeba and Mohammed, Muzakkiruddin Ahmed and Cakmak, Mert Can and Mandalawi, Shames Al and Talburt, John},
+  title        = {A System for Name and Address Parsing with Large Language Models},
   year         = {2026},
   howpublished = {arXiv preprint},
   note         = {arXiv:2601.18014}
 }
 
-@misc{gtbert2025pointer,
-  key          = {gtbert2025pointer},
-  title        = {{GTBERT-Pointer}},
+@article{gtbert2025pointer,
+  author       = {Huang, Jiachen and Liu, Shuo and Qiao, Yanyou and Wu, Yuang},
+  title        = {Gazetteer- and type-enhanced {Chinese} address parsing {BERT} with an efficient global pointer},
+  journal      = {International Journal of Digital Earth},
+  volume       = {18},
   year         = {2025},
-  howpublished = {International Journal of Digital Earth},
-  note         = {Tên bài theo đề cương; chưa đối chiếu thông tin tác giả}
+  doi          = {10.1080/17538947.2025.2594917},
+  note         = {Article 2594917. Tên viết tắt GTBERT-Pointer chưa đối chiếu được với toàn văn}
 }
 
 @misc{masis2025geoparser,
-  author       = {Masis and O'Connor},
-  title        = {Geoparser kết hợp bộ suy luận LLM},
+  author       = {Masis, Tessa and O'Connor, Brendan},
+  title        = {Coordinates from Context: Using {LLMs} to Ground Complex Location References},
   year         = {2025},
   howpublished = {arXiv preprint},
-  note         = {arXiv:2510.08741; tên bài chưa đối chiếu}
+  note         = {arXiv:2510.08741}
 }
 
-@misc{chtoponer2023,
-  key          = {chtoponer2023},
-  title        = {Non-standard {Chinese} address parsing ({CHTopoNER} kết hợp máy trạng thái hữu hạn động)},
+@article{chtoponer2023,
+  author       = {Zhang and others},
+  title        = {Non-Standard Address Parsing in {Chinese} Based on Integrated {CHTopoNER} Model and Dynamic Finite State Machine},
+  journal      = {Applied Sciences},
+  volume       = {13},
+  number       = {17},
+  pages        = {9855},
   year         = {2023},
-  howpublished = {Applied Sciences 13(17), 9855},
-  note         = {\url{https://mdpi.com/2076-3417/13/17/9855}}
+  doi          = {10.3390/app13179855}
 }
 
 @misc{libpostal,
@@ -107,46 +112,49 @@
 
 % ---------- Gazetteer thời gian, ranh giới lịch sử, crosswalk ----------
 @misc{cura2017historical,
-  author       = {Cura and others},
+  author       = {Cura, R{\'e}mi and others},
   title        = {Historical collaborative geocoding},
   year         = {2017},
   howpublished = {arXiv preprint},
   note         = {arXiv:1703.07138}
 }
 
-@misc{bernard2024temporal,
-  author       = {Bernard and others},
-  title        = {Gazetteer thời gian châu Âu với các loại thay đổi và ``change bridge''},
+@inproceedings{bernard2024temporal,
+  author       = {Bernard, Charly and Tual, Solenn and Abadie, Nathalie and Dum{\'e}nieu, Bertrand and Chazalon, Joseph and Perret, Julien},
+  title        = {{PeGazUs}: A Knowledge Graph Based Approach to Build Urban Perpetual Gazetteers},
+  booktitle    = {Knowledge Engineering and Knowledge Management (EKAW 2024), LNCS 15370},
   year         = {2024},
-  howpublished = {EKAW 2024},
-  note         = {\url{https://www.lre.epita.fr/dload/papers/bernard.24.ekaw.pdf}; tên bài chưa đối chiếu}
+  pages        = {364--381},
+  doi          = {10.1007/978-3-031-77792-9_22}
 }
 
-@misc{geocoding2024srw,
-  key          = {geocoding2024srw},
-  title        = {Geocoding lịch sử như bài toán toponym resolution},
+@inproceedings{geocoding2024srw,
+  author       = {Zhou, Jolie and Cole, Camille Lyans and Chen, Annie T.},
+  title        = {Basreh or Basra? Geoparsing Historical Locations in the Svoboda Diaries},
+  booktitle    = {Proceedings of the 62nd Annual Meeting of the ACL (Volume 4: Student Research Workshop)},
   year         = {2024},
-  howpublished = {ACL Student Research Workshop 2024},
-  note         = {\url{https://aclanthology.org/2024.acl-srw.33.pdf}; chưa đọc toàn văn}
+  pages        = {273--286},
+  note         = {\url{https://aclanthology.org/2024.acl-srw.33}}
 }
 
 @misc{chgis_datamodel,
-  key          = {chgis_datamodel},
-  title        = {{CHGIS}: mô hình dữ liệu thời gian},
-  howpublished = {Harvard University, CHGIS},
+  author       = {Berman, Merrick Lex},
+  title        = {A Data Model for Historical {GIS}: The {CHGIS} Time Series},
+  year         = {2003},
+  howpublished = {Harvard Yenching Institute, China Historical GIS},
   note         = {\url{https://chgis.fas.harvard.edu/work/docs/papers/v2_chgis_data_model.pdf}}
 }
 
 @misc{gazetteers2025review,
-  key          = {gazetteers2025review},
-  title        = {Digital gazetteers: review and prospects},
+  author       = {Wijegunarathna, Kalana and Stock, Kristin and Jones, Christopher B.},
+  title        = {Digital gazetteers: review and prospects for place name knowledge bases},
   year         = {2025},
   howpublished = {arXiv preprint},
   note         = {arXiv:2507.08553}
 }
 
 @misc{schroeder2016tiger,
-  author       = {Schroeder},
+  author       = {Schroeder, Jonathan P.},
   title        = {Improving {TIGER}, Hidden Costs: The Uncertain Correspondence of 1990 and 2010 {U.S.} Census Geography},
   year         = {2016},
   howpublished = {AutoCarto},
@@ -154,27 +162,34 @@
 }
 
 @misc{ferrara2024crosswalk,
-  author       = {Ferrara and Testa and Zhou},
+  author       = {Ferrara, Andreas and Testa, Patrick A. and Zhou, Liyang},
   title        = {New Area- and Population-Based Geographic Crosswalks for {U.S.} Counties and Congressional Districts, 1790--2020},
   year         = {2024},
   howpublished = {NBER Working Paper 32206},
   note         = {\url{https://nber.org/system/files/working_papers/w32206/w32206.pdf}}
 }
 
-@misc{zoraghein2018areal,
-  author       = {Zoraghein and Leyk},
-  title        = {Nội suy vùng (areal interpolation) có tinh chỉnh dasymetric bằng dấu chân công trình},
-  year         = {2018},
-  howpublished = {GIScience \& Remote Sensing},
-  note         = {PMC6936759; tên bài chưa đối chiếu}
+@article{zoraghein2018areal,
+  author       = {Zoraghein, Hamidreza and Leyk, Stefan},
+  title        = {Data-enriched interpolation for temporally consistent population compositions},
+  journal      = {GIScience \& Remote Sensing},
+  volume       = {56},
+  number       = {3},
+  pages        = {430--461},
+  year         = {2019},
+  doi          = {10.1080/15481603.2018.1509463},
+  note         = {Xuất bản trực tuyến 2018; PMC6936759}
 }
 
-@misc{bakillah2014dasymetric,
-  author       = {Bakillah and others},
-  title        = {Dasymetric bằng công trình và POI của {OpenStreetMap}},
+@article{bakillah2014dasymetric,
+  author       = {Bakillah, Mohamed and Liang, Steve and Mobasheri, Amin and Jokar Arsanjani, Jamal and Zipf, Alexander},
+  title        = {Fine-resolution population mapping using {OpenStreetMap} points-of-interest},
+  journal      = {International Journal of Geographical Information Science},
+  volume       = {28},
+  number       = {9},
+  pages        = {1940--1963},
   year         = {2014},
-  howpublished = {International Journal of Geographical Information Science 28(9)},
-  note         = {tên bài chưa đối chiếu}
+  doi          = {10.1080/13658816.2014.909045}
 }
 
 @misc{nhgis_crosswalks,
@@ -185,40 +200,43 @@
 }
 
 % ---------- Liên kết bản ghi theo thời gian, so khớp địa chỉ ----------
-@misc{li2011linking,
-  author       = {Li, Pei and others},
-  title        = {Mô hình time decay cho liên kết bản ghi theo thời gian},
-  year         = {2011},
-  howpublished = {PVLDB},
-  note         = {Tên bài chưa đối chiếu; theo đề cương mục 2.4}
+@article{li2011linking,
+  author       = {Li, Pei and Dong, Xin Luna and Maurino, Andrea and Srivastava, Divesh},
+  title        = {Linking Temporal Records},
+  journal      = {Proceedings of the VLDB Endowment},
+  volume       = {4},
+  number       = {11},
+  pages        = {956--967},
+  year         = {2011}
 }
 
-@misc{hu2017regression,
+@inproceedings{hu2017regression,
   author       = {Hu and others},
-  title        = {Decay dựa trên hồi quy cho liên kết bản ghi theo thời gian},
+  title        = {Improving Temporal Record Linkage Using Regression Classification},
+  booktitle    = {Advances in Knowledge Discovery and Data Mining (PAKDD 2017), LNCS},
   year         = {2017},
-  howpublished = {PAKDD},
-  note         = {Tên bài chưa đối chiếu; theo đề cương mục 2.4}
+  pages        = {561--573},
+  doi          = {10.1007/978-3-319-57454-7_44}
 }
 
 @misc{duarte2023siamese,
-  author       = {Duarte and Oliveira},
+  author       = {Duarte, Andr{\'e} V. and Oliveira, Arlindo L.},
   title        = {Improving Address Matching using Siamese Transformer Networks},
   year         = {2023},
   howpublished = {arXiv preprint},
   note         = {arXiv:2307.02300}
 }
 
-@misc{georoberta2023,
-  key          = {georoberta2023},
-  title        = {{GeoRoBERTa} cho khớp ngữ nghĩa địa chỉ},
+@inproceedings{georoberta2023,
+  author       = {Guermazi, Yassine and Sellami, Sana and Boucelma, Omar},
+  title        = {{GeoRoBERTa}: A Transformer-based Approach for Semantic Address Matching},
+  booktitle    = {Workshop Proceedings of EDBT/ICDT 2023 (DARLI-AP), CEUR Workshop Proceedings Vol-3379},
   year         = {2023},
-  howpublished = {DARLI-AP 2023},
-  note         = {CEUR Vol-3379; tên bài chưa đối chiếu}
+  note         = {\url{https://ceur-ws.org/Vol-3379/DARLI-AP_2023_1.pdf}}
 }
 
 @misc{matching2024english,
-  key          = {matching2024english},
+  author       = {Ramani, Keshav and Borrajo, Daniel},
   title        = {Methods for Matching English Language Addresses},
   year         = {2024},
   howpublished = {arXiv preprint},
@@ -226,31 +244,31 @@
 }
 
 @misc{mgeo2023,
-  key          = {mgeo2023},
-  title        = {Geo-Encoder / {MGEO}: khớp và xếp hạng địa lý tiếng Trung},
+  author       = {Cao, Yong and others},
+  title        = {Geo-Encoder: A Chunk-Argument Bi-Encoder Framework for Chinese Geographic Re-Ranking},
   year         = {2023},
   howpublished = {arXiv preprint},
-  note         = {arXiv:2309.01606; tên bài chưa đối chiếu}
+  note         = {arXiv:2309.01606}
 }
 
 @misc{tribert2024,
-  key          = {tribert2024},
-  title        = {{TriBERTa}},
+  author       = {Xu, Xiaowei and others},
+  title        = {Leveraging large language models for efficient representation learning for entity resolution ({TriBERTa})},
   year         = {2024},
   howpublished = {arXiv preprint},
   note         = {arXiv:2411.10629}
 }
 
 @misc{machop2022,
-  key          = {machop2022},
-  title        = {{Machop}},
+  author       = {Wang, Jin and Li, Yuliang and Hirota, Wataru and Kandogan, Eser},
+  title        = {Machop: an End-to-End Generalized Entity Matching Framework},
   year         = {2022},
   howpublished = {arXiv preprint},
   note         = {arXiv:2206.04853}
 }
 
 @misc{northcutt2021confident,
-  author       = {Northcutt and Jiang},
+  author       = {Northcutt, Curtis G. and Jiang, Lu and Chuang, Isaac L.},
   title        = {Confident Learning: Estimating Uncertainty in Dataset Labels},
   year         = {2019},
   howpublished = {arXiv preprint},
@@ -356,7 +374,7 @@
 
 @misc{geifman2019selectivenet,
   author       = {Geifman, Y. and El-Yaniv, R.},
-  title        = {{SelectiveNet}},
+  title        = {{SelectiveNet}: A Deep Neural Network with an Integrated Reject Option},
   year         = {2019},
   howpublished = {ICML 2019, PMLR 97},
   note         = {\url{https://proceedings.mlr.press/v97/geifman19a}}

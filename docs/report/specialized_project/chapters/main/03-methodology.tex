@@ -1,10 +1,9 @@
 \chapter{Phương pháp đề xuất}
 \label{chap:methodology}
 
-\begin{quote}
-\itshape
-Chương này trình bày dữ liệu và các thành phần phương pháp của hệ thống chuẩn hóa địa chỉ qua ranh giới hành chính 01/07/2025: tách thành phần (T0), nhận biết hệ quy chiếu (T1), ánh xạ đơn vị hành chính cũ sang mới (T2 cũ $\to$ mới) và mới sang cũ (T2 mới $\to$ cũ). Trọng tâm là chiều mới $\to$ cũ, nơi một phường mới gộp nhiều phường cũ nên bảng sáp nhập không cho một đáp án duy nhất. Hệ đề xuất trả lời theo ba dạng (một phường, tập 2--3 phường, từ chối) dựa trên bốn lớp bằng chứng độc lập với nhau. Cuối chương là giao thức đánh giá khai báo trước, được dùng để hạn chế lỗi chọn tham số trên dữ liệu kiểm tra.
-\end{quote}
+\begin{chapterintro}
+Chương này trình bày dữ liệu và các thành phần phương pháp của hệ thống chuẩn hóa địa chỉ qua ranh giới hành chính 01/07/2025: tách thành phần (T0), nhận biết hệ quy chiếu (T1), ánh xạ đơn vị hành chính cũ sang mới (T2 cũ $\to$ mới) và mới sang cũ (T2 mới $\to$ cũ). Trọng tâm là chiều mới $\to$ cũ, nơi một phường mới gộp nhiều phường cũ nên bảng sáp nhập không cho một đáp án duy nhất; vì vậy hệ trả lời theo ba dạng (một phường, tập 2--3 phường, từ chối) dựa trên bốn lớp bằng chứng. Chương cũng nêu các hệ cơ sở và giao thức đánh giá khai báo trước, để kết quả có thể so sánh và kiểm chứng. \Cref{chap:implementation} mô tả hiện thực và \Cref{chap:evaluation} báo cáo kết quả.
+\end{chapterintro}
 
 \section{Tổng quan hướng tiếp cận}
 \label{sec:meth-overview}
@@ -12,44 +11,14 @@ Chương này trình bày dữ liệu và các thành phần phương pháp củ
 Đầu vào của hệ thống là một chuỗi địa chỉ tiếng Việt tự do, có thể thiếu trường, viết tắt, nhiễu, theo hệ hành chính cũ (ba cấp: tỉnh, quận/huyện, phường/xã), hệ mới (hai cấp: tỉnh, phường/xã) hoặc trộn cả hai. Hệ thống chia bài toán thành các bước nối tiếp, mỗi bước có đầu ra kiểm tra được riêng:
 
 \begin{itemize}
-  \item \textbf{T0, tách thành phần:} gán nhãn span cho chuỗi theo schema 11 nhãn (\Cref{sec:meth-schema}).
+  \item \textbf{T0, tách thành phần:} gán nhãn span cho chuỗi theo lược đồ 11 nhãn (\Cref{sec:meth-schema}).
   \item \textbf{T1, nhận biết hệ quy chiếu:} phân loại chuỗi là hệ cũ (\texttt{cu}), hệ mới (\texttt{moi}) hoặc lai (\texttt{Lai}), có thể từ chối.
   \item \textbf{T2, ánh xạ đơn vị hành chính:} từ phường/xã ở một hệ, tìm phường/xã tương ứng ở hệ kia, theo hai chiều (cũ $\to$ mới, mới $\to$ cũ).
   \item \textbf{T3, đối sánh hai địa chỉ theo thời gian:} chỉ dừng ở mức đặc tả trong đồ án này; nội dung hiện thực để lại cho giai đoạn sau. Đặc tả gồm bốn nhãn kết luận (cùng địa điểm, cùng địa điểm có điều kiện, khác địa điểm, chưa xác định) và chỉ xét đúng một ranh giới thời gian.
 \end{itemize}
 % nguồn: docs/sprints/sprint_04/20_t3_specification.md, mục 1
 
-\Cref{fig:meth-pipeline} minh họa luồng xử lý. Các thành phần dùng chung một gazetteer thời gian (\Cref{sec:meth-gazetteer}) làm nguồn tri thức hành chính. Đầu ra của T0 là đầu vào của T1 (dạng ghép span với gazetteer) và của T2 (tách phường/xã, tỉnh, tên đường, số nhà).
-
-\begin{figure}[t]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=center, minimum height=1.1cm, minimum width=2.6cm, font=\small},
-  store/.style={draw, dashed, rounded corners, align=center, minimum height=0.9cm, minimum width=3.4cm, font=\small},
-  arr/.style={->, thick}
-]
-\node[box] (in)  at (0,0)    {Chuỗi địa chỉ\\tự do};
-\node[box] (t0)  at (3.6,0)  {T0\\tách span\\(11 nhãn)};
-\node[box] (t1)  at (7.2,0)  {T1\\hệ quy chiếu\\(cu / moi / Lai)};
-\node[box] (t2a) at (11.2,1.2)  {T2 cũ $\to$ mới\\tra bảng hai chiều};
-\node[box] (t2b) at (11.2,-1.2) {T2 mới $\to$ cũ\\tập ứng viên + bằng chứng};
-\node[box, dashed] (t3) at (15.2,0) {T3\\(chỉ đặc tả)};
-\node[store] (gz) at (7.2,-3.2) {Gazetteer thời gian\\+ bảng sáp nhập 2025};
-\node[store] (ev) at (11.2,-3.6) {Chỉ mục địa chỉ OSM,\\hình học đường, đa giác phường cũ};
-\draw[arr] (in) -- (t0);
-\draw[arr] (t0) -- (t1);
-\draw[arr] (t1) -- (t2a);
-\draw[arr] (t1) -- (t2b);
-\draw[arr] (t2a) -- (t3);
-\draw[arr] (t2b) -- (t3);
-\draw[arr, dashed] (gz) -- (t1);
-\draw[arr, dashed] (gz.east) -- ++(1.0,0) |- (t2a.west);
-\draw[arr, dashed] (ev) -- (t2b);
-\end{tikzpicture}}
-\caption{Luồng xử lý của hệ thống. Nét đứt: nguồn tri thức hoặc thành phần chưa hiện thực.}
-\label{fig:meth-pipeline}
-\end{figure}
+\Cref{fig:intro-pipeline} (Chương~\ref{chap:introduction}) minh họa luồng xử lý và đầu vào, đầu ra của từng bước. Các thành phần dùng chung một gazetteer thời gian (\Cref{sec:meth-gazetteer}) làm nguồn tri thức hành chính. Đầu ra của T0 là đầu vào của T1 (dạng ghép span với gazetteer) và của T2 (tách phường/xã, tỉnh, tên đường, số nhà). T2 mới $\to$ cũ còn dùng chỉ mục địa chỉ OSM, hình học đường và đa giác phường cũ làm bằng chứng.
 
 Hai quan sát định hướng thiết kế. Thứ nhất, cải cách 2025 làm bài toán mất đối xứng: một phường/xã cũ chuyển sang đúng một đơn vị mới trong 95,3\% khóa cũ, nhưng chiều ngược lại chỉ xác định tất định ở 4,1\% khóa mới. Chiều mới $\to$ cũ vì vậy không thể giải bằng tra bảng, và hệ cần quyết định khi nào trả lời, khi nào từ chối.
 % nguồn: docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md, mục 3 (4,1%, 95,3%); docs/sprints/sprint_04/33_t2_reverse_results.md, mục 1
@@ -58,13 +27,13 @@ Thứ hai, mọi bước được thiết kế để từ chối được thay v
 \section{Dữ liệu}
 \label{sec:meth-data}
 
-\subsection{Schema 11 nhãn}
+\subsection{Lược đồ 11 nhãn}
 \label{sec:meth-schema}
 
-Schema span gồm 11 nhãn: \texttt{SoNha}, \texttt{TenDuong}, \texttt{Ngo/Hem}, \texttt{ToaNha/CanHo}, \texttt{PhuongXa}, \texttt{QuanHuyen}, \texttt{TinhThanh}, \texttt{MocDinhVi}, \texttt{HuongDi}, \texttt{GhiChu} và \texttt{Khac}. Nhãn \texttt{QuanHuyen} chỉ thuộc hệ cũ; địa chỉ hệ mới dùng cấu trúc hai cấp \texttt{SoNha}, \texttt{TenDuong}, \texttt{PhuongXa}, \texttt{TinhThanh}. Mỗi mẫu còn mang nhãn hệ quy chiếu (T1). Quy tắc gán nhãn được viết thành bản hướng dẫn và khóa phiên bản trước khi gán (\Cref{sec:meth-annotation}).
+Lược đồ span gồm 11 nhãn: \texttt{SoNha}, \texttt{TenDuong}, \texttt{Ngo/Hem}, \texttt{ToaNha/CanHo}, \texttt{PhuongXa}, \texttt{QuanHuyen}, \texttt{TinhThanh}, \texttt{MocDinhVi}, \texttt{HuongDi}, \texttt{GhiChu} và \texttt{Khac}. Nhãn \texttt{QuanHuyen} chỉ thuộc hệ cũ; địa chỉ hệ mới dùng cấu trúc hai cấp \texttt{SoNha}, \texttt{TenDuong}, \texttt{PhuongXa}, \texttt{TinhThanh}. Mỗi mẫu còn mang nhãn hệ quy chiếu (T1). Quy tắc gán nhãn được viết thành bản hướng dẫn và khóa phiên bản trước khi gán (\Cref{sec:meth-annotation}).
 % nguồn: AGENTS.md, mục 6
 
-\subsection{Các tập benchmark từ OSM và dữ liệu tổng hợp}
+\subsection{Các tập dữ liệu chuẩn (benchmark) từ OSM và dữ liệu tổng hợp}
 \label{sec:meth-benchmarks}
 
 Bộ benchmark chính thức gồm các tập đánh số 01--07, mỗi tập có nguồn truy xuất được: tập hệ mới hai cấp (1.000 địa chỉ đã xác minh), tập nhiễu tổng hợp có ground truth (1.000 chuỗi, 500 cũ và 500 mới, sinh với seed cố định), tập hệ cũ sạch đủ năm trường (1.500 dòng), tập thiếu trường có kiểm soát (800 dòng), tập địa chỉ lai sinh từ cạnh có một đích xác minh, và tập cặp ánh xạ (tập 07). Tập 05 (địa chỉ gắn mốc định vị) chưa được phát hành vì thiếu nguồn mốc đã xác minh. Hóa đơn thật (Viet-Receipt-VQA) chỉ dùng để ước lượng phân bố nhiễu, không thay thế tập có ground truth.
@@ -95,15 +64,16 @@ M & M-N & nhiều-nhiều (nhập và tách đan xen) & 1.030 \\
 \end{table}
 % nguồn: README.md, mục "Trạng thái nguồn hiện tại" (137, 3, 9.432, 1.030)
 
-Do loại A gần như không xuất hiện, một đơn vị cũ có nhiều đích trên thực tế thuộc loại M. Năm chuyển đổi cấp huyện sang đặc khu không phải cạnh phường/xã, nên được gắn nhãn phi nguyên tử và không bị đoán.
+Do loại A gần như không xuất hiện, một đơn vị cũ có nhiều đích trên thực tế thuộc loại M. Năm chuyển đổi cấp huyện sang đặc khu không phải cạnh phường/xã, nên được gắn nhãn phi nguyên tử và không bị đoán. Sau khi loại năm cạnh này, đồ thị nguyên tử còn 10.597 cạnh, 10.035 khóa cũ và 3.316 khóa mới (loại C còn 132 cạnh); các con số ở \Cref{tab:bg-graph} dùng cách đếm này.
+% nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md, mục 8; xem \Cref{tab:bg-graph}
 
-\subsection{Gazetteer thời gian}
+\subsection{Bảng địa danh theo thời gian (gazetteer)}
 \label{sec:meth-gazetteer}
 
 Gazetteer thời gian hợp nhất hai ảnh chụp hành chính (trước và sau 01/07/2025) thành một bảng thực thể, bí danh và cạnh có hiệu lực theo thời gian. Phiên bản hiện hành (phát hành lần hai) có 14.149 thực thể, 10.597 cạnh xã nguyên tử, 187 bí danh có vết audit và 5 chuyển đổi phi nguyên tử. Bí danh chỉ được thêm từ một mô-đun duy nhất, mỗi lần áp dụng đều ghi tag gốc, giá trị chuẩn hóa và cờ đã áp dụng. Mã đơn vị cũ vẫn ở trạng thái ứng viên, chưa xác minh hết, vì còn một số đơn vị chưa phân giải và giới hạn điều khoản nguồn. Chúng tôi coi gazetteer này là nguồn tri thức, không phải đáp án: nhãn của tập 07 và gazetteer cùng gốc nên độ khớp giữa chúng không phải bằng chứng độc lập.
 % nguồn: docs/data_quality.md, mục "Benchmark và nguồn dữ liệu" và mục Sprint 3 (đa giác phường mới, độ khớp 599/600)
 
-\subsection{Corpus T0 và tập gán nhãn Sprint 4}
+\subsection{Kho ngữ liệu T0 và tập gán nhãn giai đoạn hai}
 \label{sec:meth-annotation}
 
 Corpus T0 của giai đoạn một gồm 240 mẫu huấn luyện, 60 mẫu phát triển và 100 mẫu kiểm tra (446 span), chia theo nhóm hành chính để không rò rỉ lãnh thổ giữa các phần. Ở tập kiểm tra, T1 có 64 mẫu hợp lệ, 20 mẫu không có nhãn và 16 mẫu bị loại. Nhãn của tập kiểm tra được gán có hỗ trợ và rà soát bởi người; độ đồng thuận giữa hai người gán chưa đo được.
@@ -112,7 +82,7 @@ Corpus T0 của giai đoạn một gồm 240 mẫu huấn luyện, 60 mẫu phá
 Giai đoạn hai mở rộng nguồn gán nhãn bằng hai văn bản hành chính công khai có số hiệu (thông báo địa chỉ trụ sở cơ quan cấp xã của hai thành phố lớn). Từ đó chúng tôi lập một pool 562 mẫu, trong đó có 14 mẫu pilot, 30 mẫu gán lặp, 516 mẫu track và 2 mẫu bị loại vì trùng nội bộ; không mẫu nào trùng với corpus giai đoạn một. Hướng dẫn gán nhãn được khóa qua ba phiên bản (v1 $\to$ v3); các phiên bản bổ sung quy tắc cho số không có từ chỉ loại, cho trường hợp để trống nhãn hệ quy chiếu khi chuỗi quá mơ hồ, và một ô phân loại phụ cho nhãn \texttt{Khac}. Độ ổn định của một người gán qua hai vòng cách nhau hơn 315 giờ trên 30 mẫu đạt F1 trùng span 0,835 (khoảng tin cậy 95\% [0,761; 0,902]) và Kappa của T1 bằng 0,891. Đây là độ ổn định của một người, không phải độ đồng thuận giữa nhiều người, và các mẫu này chưa được xem là gold đã phát hành.
 % nguồn: docs/sprints/sprint_04/27_candidate_pool.md; docs/sprints/sprint_04/30c_guideline_s4_v3.md; docs/sprints/sprint_04/38_intra_annotator_results.md, mục 1; docs/data_quality.md, mục "Dữ liệu Sprint 4 Nhóm 2--3"
 
-\subsection{Đồng thuận người -- mô hình}
+\subsection{Đồng thuận giữa người và mô hình}
 \label{sec:meth-ann2}
 
 Để có thêm một góc nhìn về độ ổn định của nhãn khi chưa có người gán thứ hai, chúng tôi dùng một mô hình ngôn ngữ lớn làm người gán thứ hai (gán mù): mô hình chỉ nhận chuỗi địa chỉ và bản hướng dẫn gán nhãn, không thấy nhãn của chủ dự án. Mẫu gồm 49 mẫu chủ dự án đã gán: 30 mẫu gán lặp (chọn phân tầng, nhiều mẫu khó) và 19 mẫu pilot rất đơn giản. Số đo là \emph{đồng thuận người -- mô hình}, không phải độ đồng thuận giữa hai người; độ đồng thuận hai người vẫn chưa đo. Thước đo dùng lại mã của phép đo độ ổn định một người: khớp span theo (đầu, cuối, nhãn), Kappa mức token và Kappa T1; khoảng tin cậy bootstrap theo mẫu.
@@ -145,7 +115,7 @@ Bất đồng chính gồm: lệch ranh giới một ký tự hoặc khoảng tr
 Giới hạn: mô hình đọc hướng dẫn phiên bản mới còn chủ dự án gán theo cấu hình cũ, nên hai bên không cùng hướng dẫn; Kappa mức token không đo được ở vòng 2 và ở số gộp 49 vì hai mẫu có span cắt giữa từ; Kappa T1 dựa trên số mẫu nhỏ (12--31) vì mô hình để trống nhãn hệ ở nhiều mẫu, và lớp lai gần như vắng; chưa có phân xử nhãn cuối.
 % nguồn: docs/sprints/sprint_05/40_ann2_agreement.md, mục 5
 
-\subsection{Các bộ đánh giá ngoài độc lập với OSM}
+\subsection{Các bộ đánh giá ngoài độc lập với OpenStreetMap}
 \label{sec:meth-external}
 
 Nhãn của tập 07 và các tín hiệu hình học của hệ T2 mới $\to$ cũ đều lấy từ OSM. Nếu chỉ chấm trên tập 07, độ chính xác đo được là độ khớp với nhãn OSM. Vì vậy chúng tôi xây các bộ đánh giá ngoài có đáp án lấy từ chính văn bản công bố địa chỉ cũ và địa chỉ mới của cùng một địa điểm, không lấy từ OSM. Mỗi dòng của các bộ này là một cặp \emph{địa chỉ mới (đầu vào) -- địa chỉ cũ (đáp án)} của một địa điểm không đổi vị trí. Danh sách ở \Cref{tab:meth-external}.
@@ -181,15 +151,25 @@ Bộ ba ngân hàng cuối & Hai thông báo dạng PDF và một thông báo d�
 \section{T0: tách thành phần địa chỉ}
 \label{sec:meth-t0}
 
-T0 là bài toán gán nhãn chuỗi trên 11 nhãn; đầu ra là danh sách $[\text{start}, \text{end}, \text{nhãn}]$ theo ký tự của chuỗi gốc, và độ chính xác được chấm theo khớp tuyệt đối cả ba thành phần. Chúng tôi so sánh bốn hệ trên cùng đầu vào chỉ gồm văn bản.
+T0 là bài toán gán nhãn chuỗi trên 11 nhãn; đầu ra là danh sách $[\text{start}, \text{end}, \text{nhãn}]$ theo ký tự của chuỗi gốc, và một span được tính đúng chỉ khi khớp tuyệt đối cả ba thành phần; điểm tổng hợp là $F_1$ micro (\Cref{eq:bg-f1}). Chúng tôi so sánh bốn hệ trên cùng đầu vào chỉ gồm văn bản.
 
-\paragraph{HEUR-JW (luật và gazetteer).} Hệ không huấn luyện: trích span đơn vị hành chính (tỉnh, quận/huyện, phường/xã) và dấu hiệu bề mặt (số nhà, tên đường, ngõ/hẻm), xếp hạng ứng viên trong gazetteer đã audit và bí danh bằng độ tương tự Jaro--Winkler, và đối chiếu hiệu lực theo mốc 01/07/2025 để suy ra hệ quy chiếu. Hệ từ chối khi độ tin cậy thấp hoặc khi có nhiều ứng viên không phân giải được. HEUR-JW chỉ hỗ trợ sáu nhãn nên nhãn ngoài phạm vi vẫn tính là bỏ sót.
+\paragraph{HEUR-JW (luật và gazetteer).} Hệ không huấn luyện: trích span đơn vị hành chính (tỉnh, quận/huyện, phường/xã) và dấu hiệu bề mặt (số nhà, tên đường, ngõ/hẻm), xếp hạng ứng viên trong gazetteer đã audit và bí danh bằng độ tương tự Jaro--Winkler (một số trong $[0,1]$, bằng $1$ khi hai chuỗi trùng nhau và được cộng điểm khi hai chuỗi có tiền tố chung), và đối chiếu hiệu lực theo mốc 01/07/2025 để suy ra hệ quy chiếu. Hệ từ chối khi độ tin cậy thấp hoặc khi có nhiều ứng viên không phân giải được. HEUR-JW chỉ hỗ trợ sáu nhãn nên nhãn ngoài phạm vi vẫn tính là bỏ sót.
 
 \paragraph{CRF độc lập.} Mô hình CRF tuyến tính trên đặc trưng bề mặt của từ và ngữ cảnh lân cận dự đoán nhãn BIO trên toàn bộ 11 nhãn, huấn luyện trên 240 mẫu và chọn tham số trên tập phát triển.
 
 \paragraph{PhoBERT-CRF.} Bộ mã hóa PhoBERT~\cite{nguyen2020phobert} được tinh chỉnh, đầu ra từng đơn vị từ đi vào lớp CRF~\cite{lafferty2001crf} để giải mã chuỗi nhãn BIO. Việc ánh xạ giữa token con của PhoBERT và đơn vị từ làm cho các span khớp chính xác theo ký tự.
 
-\paragraph{Mô hình đề xuất DYN.} DYN dùng chung thân PhoBERT-CRF và thêm một đầu phân loại T1 ba lớp trên vectơ \texttt{[CLS]}. Hàm mất mát là $\mathcal{L}=\mathcal{L}_{\text{T0}}+\lambda\,\mathcal{L}_{\text{T1}}$ với $\lambda=0{,}5$; $\mathcal{L}_{\text{T1}}$ chỉ tính trên các mẫu có nhãn T1 hợp lệ theo manifest (mẫu T1 trống hoặc bị loại bị che, nhưng nhãn T0 của chúng vẫn được giữ). Lúc suy luận có hai bước. Bước một lấy hậu nghiệm $p=(p_{cu},p_{moi},p_{Lai})$ của đầu T1; hệ kết luận nếu $\max p\ge 0{,}8$ và chênh lệch với giá trị lớn thứ hai $\ge 0{,}2$, ngược lại từ chối T1. Bước hai: khi hệ kết luận \texttt{moi}, giải mã Viterbi bị cấm các thẻ \texttt{QuanHuyen} (vì hệ mới không có cấp huyện); các trường hợp còn lại dùng không gian nhãn đầy đủ. Để kiểm vai trò của ràng buộc, chúng tôi chạy cùng checkpoint ở hai chế độ bật và tắt ràng buộc.
+\paragraph{Mô hình đề xuất DYN.} DYN dùng chung thân PhoBERT-CRF và thêm một đầu phân loại T1 ba lớp trên vectơ \texttt{[CLS]}. Hàm mất mát là
+\begin{equation}
+  \mathcal{L}=\mathcal{L}_{\text{T0}}+\lambda\,\mathcal{L}_{\text{T1}},\qquad \lambda=0{,}5.
+  \label{eq:meth-loss}
+\end{equation}
+Trong đó $\mathcal{L}_{\text{T0}}$ là mất mát của lớp CRF (âm log-hợp lý của chuỗi nhãn BIO vàng) trên toàn câu; $\mathcal{L}_{\text{T1}}$ là entropy chéo giữa hậu nghiệm ba lớp của đầu T1 và nhãn hệ quy chiếu, chỉ tính trên các mẫu có nhãn T1 hợp lệ theo manifest (mẫu T1 trống hoặc bị loại bị che, nhưng nhãn T0 của chúng vẫn được giữ); $\lambda$ là hệ số cân bằng hai nhiệm vụ, không có đơn vị. Cả hai mất mát không âm và càng nhỏ càng tốt. Trực giác: một bộ mã hóa chung học đồng thời việc tách span và việc nhận biết hệ, với T1 đóng vai trò phụ nên được nhân với $\lambda<1$. Lúc suy luận có hai bước. Bước một lấy hậu nghiệm $p=(p_{cu},p_{moi},p_{Lai})$ của đầu T1; hệ kết luận khi
+\begin{equation}
+  p_{(1)}\ge 0{,}8\quad\text{và}\quad p_{(1)}-p_{(2)}\ge 0{,}2,
+  \label{eq:meth-t1-reject}
+\end{equation}
+ngược lại từ chối T1. Trong đó $p_{(1)}\ge p_{(2)}\ge p_{(3)}$ là ba hậu nghiệm xếp giảm dần, mỗi giá trị nằm trong $[0,1]$ và tổng bằng $1$; ngưỡng $0{,}8$ đòi mức tin cậy tối thiểu và biên $0{,}2$ đòi lớp thắng cách lớp thứ hai đủ xa. Trực giác: hệ chỉ kết luận khi vừa chắc vừa không phân vân giữa hai lớp. Bước hai: khi hệ kết luận \texttt{moi}, giải mã Viterbi bị cấm các thẻ \texttt{QuanHuyen} (vì hệ mới không có cấp huyện); các trường hợp còn lại dùng không gian nhãn đầy đủ. Để kiểm vai trò của ràng buộc, chúng tôi chạy cùng checkpoint ở hai chế độ bật và tắt ràng buộc.
 % nguồn: src/modeling/proposed_dynamic.py (t1_loss_weight 0.5), src/modeling/structural_decoder.py (threshold 0.8, margin 0.2, ban QuanHuyen); docs/sprints/sprint_03/49_sprint3_final_results.md
 
 \paragraph{Thiết lập so sánh.} Tập kiểm tra giai đoạn một có 100 mẫu và 446 span. F1 của HEUR-JW là 0,9112, CRF độc lập 0,9076, PhoBERT-CRF 0,9843 và DYN 0,9821; ba lần huấn luyện lại cục bộ cho PhoBERT-CRF 0,9787 $\pm$ 0,0030 và DYN 0,9783 $\pm$ 0,0111, tức hai hệ không phân biệt được trên T0. Đây là các số mô tả thiết lập; phân tích và lưu ý nằm ở \Cref{chap:evaluation}.
@@ -200,7 +180,18 @@ T0 là bài toán gán nhãn chuỗi trên 11 nhãn; đầu ra là danh sách $[
 
 T1 gán chuỗi vào một trong ba lớp \texttt{cu}, \texttt{moi}, \texttt{Lai}, hoặc từ chối khi chuỗi quá mơ hồ (ví dụ chỉ chứa tên đơn vị trùng giữa hai hệ). Chúng tôi xây ba họ phương pháp.
 
-\paragraph{Luật tra bảng gazetteer (HEUR).} Mỗi span hành chính được tra trong hai ảnh chụp của gazetteer (khớp tên lõi theo chuỗi đơn vị cha, không so mờ) để xác định hệ mà nó thuộc về. Gọi $\mathcal{S}$ là tập các hệ xác định được từ mọi span: nếu $\mathcal{S}=\{\texttt{cu},\texttt{moi}\}$ (ví dụ phường mới đi cùng quận cũ) thì chuỗi là lai; nếu $\mathcal{S}$ có đúng một hệ thì chuỗi thuộc hệ đó; nếu $\mathcal{S}=\emptyset$ thì hệ từ chối. Đây là hệ tốt nhất trên tập kiểm tra giai đoạn một: accuracy 0,9219 trên 64 mẫu hợp lệ.
+\paragraph{Luật tra bảng gazetteer (HEUR).} Mỗi span hành chính được tra trong hai ảnh chụp của gazetteer (khớp tên lõi theo chuỗi đơn vị cha, không so mờ) để xác định hệ mà nó thuộc về. Gọi $\mathcal{S}\subseteq\{\texttt{cu},\texttt{moi}\}$ là tập các hệ xác định được từ mọi span. Nhãn của chuỗi là
+\begin{equation}
+  \hat y(\mathcal{S})=
+  \begin{cases}
+    \texttt{cu}, & \mathcal{S}=\{\texttt{cu}\},\\
+    \texttt{moi}, & \mathcal{S}=\{\texttt{moi}\},\\
+    \texttt{Lai}, & \mathcal{S}=\{\texttt{cu},\texttt{moi}\},\\
+    \text{từ chối}, & \mathcal{S}=\emptyset.
+  \end{cases}
+  \label{eq:meth-t1-rule}
+\end{equation}
+Trong đó mỗi span hành chính (phường/xã, quận/huyện, tỉnh) đóng góp vào $\mathcal{S}$ hệ mà nó thuộc về sau khi tra gazetteer; một span có tên tồn tại ở cả hai hệ không thêm hệ nào. Ví dụ phường mới đi cùng quận cũ cho $\mathcal{S}=\{\texttt{cu},\texttt{moi}\}$, tức chuỗi lai. Trực giác: chuỗi chỉ được gọi là lai khi chính các thành phần của nó mâu thuẫn về hệ. Đây là hệ tốt nhất trên tập kiểm tra giai đoạn một: accuracy 0,9219 trên 64 mẫu hợp lệ.
 
 \paragraph{T1-PIPE: span của mô hình cộng luật gazetteer.} Chuỗi đi qua T0 trước, các span hành chính do mô hình dự đoán rồi mới được tra gazetteer theo luật trên. Cách này tách việc nhận diện ranh giới khỏi việc suy hệ. Khi dùng span của PhoBERT-CRF, accuracy là 0,969 [0,906; 1,000] trên cùng 64 mẫu, cao hơn HEUR (0,922), nhưng khoảng tin cậy rộng vì chỉ có 64 mẫu và lớp \texttt{Lai} chỉ có 5 mẫu.
 
@@ -232,42 +223,22 @@ Với các đơn vị cũ có nhiều đích (quan hệ M), chúng tôi cài đ�
 \label{sec:meth-candidates}
 
 Từ phường/xã mới tách được, hệ tra bảng sáp nhập (10.035 khóa cũ ánh xạ vào 3.321 đơn vị mới) để lấy tập ứng viên
-\[
+\begin{equation}
   C(w_{\text{new}})=\{\,c \;:\; (c\to w_{\text{new}})\in E\,\},
-\]
-với $E$ là tập cạnh nguyên tử. Dòng có $|C|=0$ bị từ chối; dòng có $|C|=1$ là tầm thường và bị loại khỏi bộ chấm chính. Đầu ra của hệ là một trong bốn dạng: \emph{câu đơn} (một phường cũ), \emph{tập hai đến ba phường} (đáp án nằm trong tập), \emph{tập một phường} (hệ thu tập về đúng một phường nhưng không đủ tin cậy để gọi là câu đơn) và \emph{từ chối}. Câu trả lời dạng tập là một cam kết yếu hơn nhưng có ích: khi không thể chỉ ra một phường, hệ vẫn loại được phần lớn ứng viên sai.
+  \label{eq:meth-candidates}
+\end{equation}
+Trong đó $w_{\text{new}}$ là khóa phường/xã mới (kèm tỉnh) tách được từ địa chỉ; $c$ là một khóa phường/xã cũ (gồm tỉnh, quận/huyện, phường/xã); $E$ là tập cạnh nguyên tử của bảng sáp nhập; $(c\to w_{\text{new}})\in E$ nghĩa là bảng ghi đơn vị cũ $c$ nhập vào $w_{\text{new}}$. Kết quả $C$ là tập hữu hạn, cỡ từ $0$ đến $15$ (trung bình $3{,}20$ trên khóa mới). Trực giác: $C$ là mọi phường cũ có thể chứa địa chỉ, đáp án thật nằm trong $C$ nếu bảng sáp nhập đúng. Dòng có $|C|=0$ bị từ chối; dòng có $|C|=1$ là tầm thường và bị loại khỏi bộ chấm chính. Đầu ra của hệ là một trong bốn dạng: \emph{câu đơn} (một phường cũ), \emph{tập hai đến ba phường} (đáp án nằm trong tập), \emph{tập một phường} (hệ thu tập về đúng một phường nhưng không đủ tin cậy để gọi là câu đơn) và \emph{từ chối}. Câu trả lời dạng tập là một cam kết yếu hơn nhưng có ích: khi không thể chỉ ra một phường, hệ vẫn loại được phần lớn ứng viên sai.
 % nguồn: docs/sprints/sprint_04/80_primary_review_gemini.md, mục 1 (Bước 0); docs/sprints/sprint_04/65_a24_final_reserve_declaration.md, mục 7.1
 
 \subsection{Bốn lớp bằng chứng}
 \label{sec:meth-layers}
 
-\Cref{fig:meth-reverse-flow} tóm tắt luồng quyết định. Các lớp chạy lần lượt, một dòng ra khỏi luồng khi có câu trả lời.
+\Cref{fig:meth-reverse-flow} tóm tắt luồng quyết định. Các lớp chạy lần lượt, một dòng ra khỏi luồng khi có câu trả lời. Tên lớp trong hình theo tên gọi trong mã (STREET: lớp 1, B1-BLOCK: lớp 2, PLACE: lớp 3); lớp 4 thu hẹp tập theo ngưỡng $\tau$.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\resizebox{0.95\textwidth}{!}{%
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners, align=center, minimum height=1.0cm, minimum width=5.4cm, font=\small},
-  outb/.style={draw, rounded corners, align=center, minimum height=1.0cm, minimum width=3.6cm, font=\small, fill=black!6},
-  arr/.style={->, thick}
-]
-\node[box] (c)  at (0,0)     {Địa chỉ mới $\to$ tập ứng viên $C$};
-\node[box] (l1) at (0,-1.7)  {Lớp 1: chỉ mục OSM + hình học đường\\(bỏ phiếu theo trục)};
-\node[box] (l2) at (0,-3.4)  {Lớp 2: tên đơn vị cũ trong chuỗi\\(có chặn tên dự án)};
-\node[box] (l3) at (0,-5.1)  {Lớp 3: đối tượng có tên trong phường mới};
-\node[box] (l4) at (0,-6.8)  {Lớp 4: tập theo tỷ lệ độ dài đường};
-\node[outb] (rej) at (0,-8.5) {Từ chối};
-\node[outb] (s1) at (7.2,-1.7) {Câu đơn};
-\node[outb] (s2) at (7.2,-3.4) {Câu đơn};
-\node[outb] (s3) at (7.2,-5.1) {Câu đơn / tập};
-\node[outb] (s4) at (7.2,-6.8) {Tập $\ge 2$ / tập 1 phường};
-\foreach \a/\b in {c/l1,l1/l2,l2/l3,l3/l4,l4/rej}{\draw[arr] (\a) -- (\b);}
-\draw[arr] (l1) -- node[above, font=\scriptsize]{một phiếu thắng} (s1);
-\draw[arr] (l2) -- node[above, font=\scriptsize]{khớp một tên, không bị chặn} (s2);
-\draw[arr] (l3) -- node[above, font=\scriptsize]{khớp một đối tượng} (s3);
-\draw[arr] (l4) -- node[above, font=\scriptsize]{lọc theo $\tau$} (s4);
-\end{tikzpicture}}
-\caption{Luồng quyết định của hệ T2 mới $\to$ cũ. Dòng không ra ở lớp nào bị từ chối.}
+\resizebox{\textwidth}{!}{\input{chapters/main/fig/layers}}
+\caption{Các lớp bằng chứng của hệ T2 mới $\to$ cũ. Hàng trên: bốn lớp của hệ chính, chạy lần lượt; một dòng ra khỏi luồng ở lớp đầu tiên cho câu trả lời. Hàng dưới: dòng không lớp nào trả lời bị từ chối; ở chế độ M2, các dòng này còn được thử thêm H1 rồi H2 trước khi từ chối hẳn.}
 \label{fig:meth-reverse-flow}
 \end{figure}
 % nguồn: docs/sprints/sprint_04/80_primary_review_gemini.md, mục 1 (luồng PRIMARY); docs/sprints/sprint_04/66_a24_final_reserve_results.md
@@ -291,14 +262,15 @@ Khi đúng một ứng viên thắng phiếu theo ngưỡng đã đóng băng, h
 % nguồn: docs/sprints/sprint_04/80_primary_review_gemini.md, mục 1 (Lớp 3); docs/sprints/sprint_04/62_a21_dev_pooled_results.md
 
 \paragraph{Lớp 4: thu nhỏ tập theo tỷ lệ độ dài đường.} Với dòng còn lại có hình học đường nằm trong phường mới hợp lệ và đường chạm từ 2 đến 6 phường cũ ứng viên, hệ tính tỷ lệ độ dài đường nằm trong từng đa giác cũ:
-\[
+\begin{equation}
   r_c=\frac{\operatorname{len}(\ell\cap P_c)}{\sum_{c'\in C}\operatorname{len}(\ell\cap P_{c'})},\qquad
-  S=\{\,c\in C : r_c\ge\tau\,\},
-\]
-với $\ell$ là đường và $\tau$ là ngưỡng đóng băng ($\tau=0{,}15$ ở lần chạy cuối). Nếu $|S|\ge 2$ hệ trả tập; nếu $|S|=1$ trả tập một phường; ứng viên được xếp theo $r_c$ giảm dần. $\tau$ là giá trị lớn nhất cho tỷ lệ tập chứa đáp án không dưới 0,95 trên tập phát triển.
+  S=\{\,c\in C : r_c\ge\tau\,\}.
+  \label{eq:meth-shrink}
+\end{equation}
+Trong đó $\ell$ là hình học của đường (đoạn thẳng nhiều khúc) trong hệ tọa độ chiếu, $P_c$ là đa giác của phường cũ $c$, và $\operatorname{len}(\cdot)$ là chiều dài; $\ell\cap P_c$ là phần đường nằm trong phường $c$. Tỷ lệ $r_c\in[0,1]$ không có đơn vị và $\sum_{c\in C}r_c=1$ do đã chuẩn hóa theo tổng. $\tau\in[0,1]$ là ngưỡng đóng băng ($\tau=0{,}15$ ở lần chạy cuối), và $S\subseteq C$ là tập thu hẹp. Trực giác: một phường cũ chỉ được giữ lại nếu con đường đi qua nó đủ dài (ít nhất $15\%$ tổng chiều dài trong các ứng viên); phường chỉ bị đường chạm sơ qua thì bị loại. Nếu $|S|\ge 2$ hệ trả tập; nếu $|S|=1$ trả tập một phường; ứng viên được xếp theo $r_c$ giảm dần. $\tau$ là giá trị lớn nhất cho tỷ lệ tập chứa đáp án không dưới 0,95 trên tập phát triển.
 % nguồn: docs/sprints/sprint_04/80_primary_review_gemini.md, mục 1 (Lớp 4); 65_a24_final_reserve_declaration.md, mục 2; docs/sprints/sprint_05/04_s1_declaration.md, mục 1 (tau = 0,15)
 
-\subsection{Thước đo}
+\subsection{Thước đo của hệ trả lời có từ chối}
 \label{sec:meth-metrics}
 
 Gọi $N$ là số dòng của bộ chính; $n_1$ số câu đơn, trong đó $c_1$ câu đúng; $n_{\ge 2}$ số tập hai phường trở lên, trong đó $c_{\ge 2}$ tập chứa đáp án; $n_s$ số tập một phường. Ta dùng ba thước đo:
@@ -307,10 +279,19 @@ Gọi $N$ là số dòng của bộ chính; $n_1$ số câu đơn, trong đó $c
   \mathrm{Acc}_1 &= \frac{c_1}{n_1}, \qquad \text{lỗi im lặng}=n_1-c_1, \label{eq:meth-acc}\\
   \mathrm{Cont}_{\ge 2} &= \frac{c_{\ge 2}}{n_{\ge 2}}. \label{eq:meth-cont}
 \end{align}
-Độ phủ thông tin $\mathrm{Cov}$ tính cả tập một phường (\Cref{eq:meth-cov}), nhưng tập một phường không được tính vào $\mathrm{Acc}_1$ hay $\mathrm{Cont}_{\ge 2}$; báo cáo kết quả luôn ghi thêm độ phủ khi không tính chúng. Ví dụ, tập dự trữ cho $n_1=292$, $c_1=264$ ($\mathrm{Acc}_1=0{,}904$), $n_{\ge 2}=181$, $c_{\ge 2}=175$ ($\mathrm{Cont}_{\ge 2}=0{,}967$), $n_s=25$ và $N=875$, nên $\mathrm{Cov}=(292+181+25)/875=0{,}569$. Mọi khoảng tin cậy dùng bootstrap theo cụm phường mới, vì nhiều dòng cùng phường mới không độc lập.
+Trong đó $\mathrm{Cov}\in[0,1]$ là độ phủ thông tin, tỉ lệ dòng mà hệ trả về một thông tin nào đó (câu đơn hoặc tập) thay vì từ chối; $\mathrm{Acc}_1\in[0,1]$ là độ chính xác của câu đơn, tính trên $n_1$ câu đơn chứ không trên toàn $N$ dòng; số lỗi im lặng $n_1-c_1$ là số câu đơn sai (đếm, không có đơn vị); $\mathrm{Cont}_{\ge 2}\in[0,1]$ là tỉ lệ tập từ hai phường trở lên có chứa đáp án thật (độ chứa). Trực giác: $\mathrm{Cov}$ cho biết hệ dám trả lời bao nhiêu, còn $\mathrm{Acc}_1$ và $\mathrm{Cont}_{\ge 2}$ cho biết những lời đã trả lời đáng tin đến đâu; ba số phải đọc cùng nhau vì từ chối nhiều làm hai số sau đẹp một cách dễ dãi. Độ phủ thông tin $\mathrm{Cov}$ tính cả tập một phường (\Cref{eq:meth-cov}), nhưng tập một phường không được tính vào $\mathrm{Acc}_1$ hay $\mathrm{Cont}_{\ge 2}$; báo cáo kết quả luôn ghi thêm độ phủ khi không tính chúng. Ví dụ, tập dự trữ cho $n_1=292$, $c_1=264$ ($\mathrm{Acc}_1=0{,}904$), $n_{\ge 2}=181$, $c_{\ge 2}=175$ ($\mathrm{Cont}_{\ge 2}=0{,}967$), $n_s=25$ và $N=875$, nên $\mathrm{Cov}=(292+181+25)/875=0{,}569$. Mọi khoảng tin cậy dùng bootstrap theo cụm phường mới, vì nhiều dòng cùng phường mới không độc lập.
 % nguồn: docs/sprints/sprint_04/66_a24_final_reserve_results.md; 65_a24_final_reserve_declaration.md, mục 3 và 7.1; 80_primary_review_gemini.md, mục 2
 
-\subsection{Vì sao từ chối: nguồn gốc lỗi im lặng}
+Hai đại lượng bổ sung dùng khi so các chế độ vận hành. Tiện ích ròng và mức thu hẹp của tập là
+\begin{equation}
+  U=c_1-9\,(n_1-c_1)=10\,c_1-9\,n_1,\qquad
+  g=\log_2\frac{|C|}{|S|}.
+  \label{eq:meth-utility}
+\end{equation}
+Trong đó $U$ (số nguyên, có thể âm) tính trên câu đơn: mỗi câu đúng được $+1$ điểm, mỗi câu sai bị trừ $9$ điểm, nên $U>0$ khi và chỉ khi $c_1/n_1>0{,}90$ (ngưỡng hòa vốn của độ chính xác câu đơn); $|C|$ là số ứng viên của dòng, $|S|\le|C|$ là cỡ tập trả về, và $g\ge 0$ đo bằng bit số lần tập ứng viên được thu hẹp (một lần chia đôi ứng với $g=1$). Trực giác: một câu sai đắt gấp chín lần một câu đúng có ích, vì lỗi im lặng khiến người dùng tin vào kết quả sai; còn $g$ cho biết tập trả về có thật sự nhỏ hơn tập ứng viên ban đầu hay không.
+% nguồn: docs/sprints/sprint_05/35_modes_declaration.md, mục 2 (U = đúng đơn - 9 x sai đơn, hòa vốn 0,90); docs/sprints/sprint_05/33_cv1_declaration.md, mục 2 (g = log2(số ứng viên / cỡ tập))
+
+\subsection{Vì sao từ chối: nguồn gốc của lỗi im lặng}
 \label{sec:meth-abstain}
 
 Từ chối không phải thất bại, mà là cách chặn lỗi im lặng, tức câu trả lời sai mà người dùng không biết. Chỉ riêng việc thêm chỉ mục địa chỉ và quyền từ chối đã giảm lỗi im lặng từ 554 xuống 24 trên tập 07, với giá là chỉ trả lời 43,3\% số dòng; thêm hình học đường nâng độ phủ lên 0,630 mà giữ nguyên 24 lỗi. Trên tập dự trữ, 377 trên 875 dòng (43,1\%) bị từ chối, với các nguyên nhân ở \Cref{tab:meth-abstain}. Phần lớn nguyên nhân là dữ liệu thiếu chứ không phải thuật toán: địa chỉ không có tên đường (nông thôn, khu dân cư, tòa nhà), thiếu đa giác phường cũ, hoặc OSM thiếu đường.
@@ -338,7 +319,18 @@ Thiếu đa giác phường mới & 9 & 1,03\% \\
 Bên cạnh từ chối, hệ có hai tầng phòng thủ khác. Thứ nhất, chặn tên dự án ở lớp 2 chuyển lỗi do tên trùng thành từ chối. Thứ hai, trả lời dạng tập khi không đủ bằng chứng chỉ ra một phường: trên tập dự trữ tập từ hai phường trở lên chứa đáp án trong 175/181 trường hợp (0,967), và chúng tôi xem đây là đóng góp vững nhất của hệ. Các thử nghiệm làm tập thu nhỏ thành câu đơn (thêm mốc ngõ/hẻm theo quy định đánh số nhà, mô hình xác suất hiệu chỉnh, dùng tên thôn làm điểm neo) đều trượt tiêu chí khai báo trước và không được đưa vào hệ.
 % nguồn: docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md, mục 4 (B3 0,836 < 0,90; cổng khả thi trượt; dưới 30 dòng); 66_a24_final_reserve_results.md
 
-\subsection{Hệ đối chiếu}
+\subsection{Chế độ vận hành M2: thêm tách tên đường và tập 4--5 phường}
+\label{sec:meth-m2}
+
+Hệ chính ở trên giữ nguyên tham số đóng băng. Sau đó chúng tôi ghép thêm hai bước chỉ áp dụng cho dòng mà hệ chính chưa trả thông tin nào, không đổi câu trả lời đã có, và gọi tổ hợp này là chế độ M2.
+\begin{itemize}
+  \item \textbf{H1, tách tên đường bằng PhoBERT-CRF.} Với dòng không có tên đường trong luồng hiện tại, nếu PhoBERT-CRF (\Cref{sec:meth-t0}) tách được span \texttt{TenDuong}, tên đó được đưa vào đúng luồng hình học đường của lớp 1 và lớp 4 (bỏ phiếu và thu hẹp theo $\tau$). Đầu ra theo luật của hệ chính: câu đơn, tập 2--3 hoặc từ chối.
+  \item \textbf{H2, tập bốn đến năm phường.} Với dòng vẫn chưa có thông tin sau H1, nếu tập bằng chứng (ứng viên có đường chạm từ 30~m, cộng ứng viên có điểm trong chỉ mục, cộng ứng viên thiếu đa giác) có cỡ 4 hoặc 5 và nhỏ hơn toàn bộ tập ứng viên thì hệ trả tập đó. Hệ không bao giờ trả tập bằng toàn bộ ứng viên.
+\end{itemize}
+H2 mang ít thông tin hơn tập 2--3, nên khi báo cáo luôn ghi kèm mức thu hẹp $g$ (\Cref{eq:meth-utility}). Trên năm nguồn dùng để phát triển, M2 nâng độ phủ thông tin từ 0,574 lên 0,633 [0,610; 0,655], với độ chính xác câu đơn 0,914 [0,895; 0,932] và tập từ hai phường chứa đáp án 0,962. Vì năm nguồn này đã dùng để phát triển, đây là bằng chứng phát triển, chưa phải kiểm tra ngoài; tập kiểm tra ngoài thứ bảy được báo cáo ở \Cref{chap:evaluation}.
+% nguồn: docs/sprints/sprint_05/33_cv1_declaration.md, mục 1 (H1, H2); docs/sprints/sprint_05/36_modes_results.md và README.md (0,574 -> 0,633 [0,610; 0,655]; 0,914 [0,895; 0,932]; 0,962; 134)
+
+\subsection{Hệ cơ sở để đối chiếu}
 \label{sec:meth-baselines-t2}
 
 Chúng tôi giữ ba hệ đối chiếu trên cùng dòng, chỉ để mô tả: (i) tra bảng với luật mặc định (luôn trả lời, chọn phường theo thứ tự ưu tiên hình thức sáp nhập); (ii) hệ chỉ mục cộng hình học cộng lớp tên đơn vị cũ ở giai đoạn trước (chưa có lớp 3, 4 và chưa có chặn tên dự án); (iii) hệ chính kèm lớp đa giác theo nghị quyết 2023--2025 của mười tỉnh, được chấm trên tập phát triển và ghi nhận là kết quả âm vì không đạt tiêu chí. Các công cụ mã nguồn mở hiện có cho tiếng Việt chỉ chuyển đổi chiều cũ $\to$ mới và chọn đích mặc định khi một phường bị chia, nên không dùng được làm hệ đối chiếu cho chiều ngược.
@@ -355,7 +347,7 @@ Dữ liệu đánh giá ngoài của đề tài nhỏ, và một người vừa 
   \item \textbf{Đóng băng câu trả lời.} Hệ chạy chỉ trên địa chỉ mới (đầu vào), không nạp đáp án. Câu trả lời của từng dòng được ghi ra và đóng băng cùng mã băm SHA-256; mã băm của mã nguồn, đầu vào và đa giác được ghi trong manifest.
   \item \textbf{Kiểm mù.} Người kiểm đối chiếu bản chép với ảnh gốc cho các dòng có câu trả lời (cộng mẫu ngẫu nhiên) mà không biết đáp án của hệ nào (\Cref{sec:meth-external}).
   \item \textbf{Chấm một lần.} Chỉ sau khi kiểm đúng mã băm của câu trả lời và đầu vào, đáp án mới được nối vào. Mỗi bộ ngoài chỉ chấm một lần cho một hệ.
-  \item \textbf{Bootstrap theo cụm.} Khoảng tin cậy 95\% dùng bootstrap với 10.000 lần lấy mẫu lại theo cụm mã phường mới, hạt giống cố định. So sánh hai hệ trên cùng dòng dùng kiểm định đổi dấu ghép cặp theo cụm. Khi tập $\ge 2$ phường hoàn toàn đúng, bootstrap suy biến, nên chúng tôi báo thêm cận Clopper--Pearson ghi rõ là tính tay.
+  \item \textbf{Bootstrap theo cụm.} Khoảng tin cậy 95\% dùng bootstrap (\Cref{eq:bg-bootstrap}) với $B=10.000$ lần lấy mẫu lại theo cụm mã phường mới, hạt giống cố định. So sánh hai hệ trên cùng dòng dùng kiểm định đổi dấu ghép cặp theo cụm. Khi tập $\ge 2$ phường hoàn toàn đúng, bootstrap suy biến, nên chúng tôi báo thêm cận Clopper--Pearson (\Cref{eq:bg-cp}) ghi rõ là tính tay.
   \item \textbf{Tập đã dùng thành tập phát triển.} Sau khi chấm, tập đó không còn là tập kiểm tra cho hệ đã chấm; hệ mới cần một tập ngoài khác. Đây là lý do chúng tôi phải mở rộng nguồn liên tục (từ trụ sở cấp xã, qua các đợt phụ lục ngân hàng, đến bộ ba ngân hàng cuối).
   \item \textbf{Ghi kết quả âm.} Mọi tiêu chí không đạt được giữ nguyên trong báo cáo. Ví dụ ở tập dự trữ hệ đạt cả năm tiêu chí; ở tập Vietcombank đạt bốn trên năm (tập $\ge 2$ phường chứa đáp án 0,932, dưới ngưỡng 0,95); ở bộ ba ngân hàng cuối hệ cải tiến chỉ đạt ba trên năm, trượt tiêu chí tập $\ge 2$ phường (0,9346, dưới 0,95) và tiêu chí so với hệ cũ (thêm 7 dòng có thông tin nhưng giảm 5 câu đúng và tăng 1 lỗi).
 \end{enumerate}
@@ -366,7 +358,9 @@ Lập luận cho cách làm này như sau. Khoảng tin cậy dựa trên hoán 
 Phép đo T0 và T1 trên tập kiểm tra giai đoạn một cũng theo nguyên tắc tương tự nhưng ở mức yếu hơn: tập kiểm tra đã bị quan sát nên các số thêm sau đó được gắn nhãn hậu nghiệm, ba lần huấn luyện lại cục bộ không trộn với kết quả huấn luyện trên đám mây, và các kết quả âm giữ nguyên. Thư viện tách địa chỉ đa quốc gia Deepparse~\cite{beauchemin2023deepparse}, chạy ở chế độ không huấn luyện lại, chỉ cho F1 0,3051 trên năm nhãn hỗ trợ.
 % nguồn: docs/sprints/sprint_04/14_group1_summary.md, mục "Cách đọc"; docs/sprints/sprint_04/35_deepparse_zs_results.md; docs/sprints/sprint_05/10c_research_calibration.md, mục 1
 
-\section{Tóm tắt chương}
+\section{Tiểu kết chương}
 \label{sec:meth-summary}
 
-Chương này đặt hệ thống thành chuỗi T0 $\to$ T1 $\to$ T2, trong đó T3 chỉ có đặc tả. Dữ liệu gồm benchmark OSM và tổng hợp, bảng sáp nhập 2025 làm nguồn chuẩn, gazetteer thời gian, corpus gán nhãn và sáu bộ đánh giá ngoài có đáp án độc lập với OSM. Đóng góp phương pháp chính nằm ở chiều T2 mới $\to$ cũ: hệ trả lời một phường, tập hai đến ba phường hoặc từ chối dựa trên bốn lớp bằng chứng, và giao thức khai báo trước với đóng băng mã băm giúp chống chọn tham số trên dữ liệu chấm. \Cref{chap:implementation} mô tả hiện thực và \Cref{chap:evaluation} trình bày kết quả, kể cả kết quả âm.
+Chương này đặt hệ thống thành chuỗi T0 $\to$ T1 $\to$ T2, trong đó T3 chỉ có đặc tả. Dữ liệu gồm benchmark OSM và tổng hợp, bảng sáp nhập 2025 làm nguồn chuẩn, gazetteer thời gian, kho ngữ liệu gán nhãn và sáu bộ đánh giá ngoài có đáp án độc lập với OSM. Mỗi bài toán có hệ cơ sở riêng làm đối chứng: luật gazetteer, CRF và Deepparse cho T0, luật tra bảng cho T1 và luật đích mặc định cho T2.
+
+Đóng góp phương pháp chính nằm ở chiều T2 mới $\to$ cũ: hệ trả lời một phường, tập hai đến ba phường hoặc từ chối dựa trên bốn lớp bằng chứng, có chế độ M2 thêm hai bước cho các dòng chưa có thông tin. Giao thức khai báo trước với đóng băng mã băm, kiểm mù và chấm một lần giúp chống chọn tham số trên dữ liệu chấm. \Cref{chap:implementation} mô tả hiện thực và \Cref{chap:evaluation} trình bày kết quả, kể cả kết quả âm.

@@ -1,6 +1,10 @@
 \chapter{Mã nguồn và khả năng tái lập}
 \label{app:source-code}
 
+\begin{chapterintro}
+Phụ lục này cho biết nơi công bố mã nguồn, cách tổ chức kho mã và các quy tắc bảo đảm kết quả tái lập được. Các lệnh chính để dựng lại dữ liệu và chạy kiểm thử được liệt kê ở cuối. Dữ liệu thô và dữ liệu có địa chỉ không nằm trong kho công khai vì lý do giấy phép và riêng tư.
+\end{chapterintro}
+
 \noindent
 Mã nguồn của đồ án được công bố tại:
 \begin{center}
@@ -12,8 +16,8 @@ Mã nguồn của đồ án được công bố tại:
   \item \texttt{scripts/}: các bước của pipeline, đánh số theo thứ tự thực hiện; mỗi script ghi mô tả ở đầu tệp.
   \item \texttt{src/}: mã nguồn dùng chung (trích OpenStreetMap, sinh dữ liệu, gazetteer, mô hình, đánh giá, demo).
   \item \texttt{tests/}: kiểm thử hồi quy.
-  \item \texttt{docs/sprints/}: khai báo trước, báo cáo kết quả từng gói thực nghiệm và quyết định của nhóm.
-  \item \texttt{data/processed/}: tập benchmark và kết quả đánh giá tổng hợp (chỉ số đếm).
+  \item \texttt{docs/\allowbreak sprints/\allowbreak }: khai báo trước, báo cáo kết quả từng gói thực nghiệm và quyết định của nhóm.
+  \item \texttt{data/\allowbreak processed/\allowbreak }: tập benchmark và kết quả đánh giá tổng hợp (chỉ số đếm).
 \end{itemize}
 
 \section*{Tái lập}
@@ -22,3 +26,14 @@ Mã nguồn của đồ án được công bố tại:
   \item Mỗi lượt chấm kiểm mã băm trước khi đọc đáp án và từ chối ghi đè kết quả đã có.
   \item Dữ liệu thô (OpenStreetMap full-history, văn bản hành chính, phụ lục ngân hàng) và dữ liệu trung gian chứa địa chỉ không được đưa vào kho mã công khai. Đa giác dẫn xuất từ GADM không được phát hành lại theo điều khoản của nguồn.
 \end{itemize}
+
+\section*{Các lệnh chính}
+Các lệnh sau chạy trong môi trường chính (WSL) tại thư mục gốc của kho mã; bước đầu chỉ cần chạy lại khi dữ liệu thô thay đổi.
+\begin{itemize}
+  \item \texttt{python -m scripts.01\_\allowbreak extract\_\allowbreak osm}: trích bản chụp OpenStreetMap cũ và cặp quan sát (đọc tệp lịch sử lớn, tốn thời gian).
+  \item \texttt{python -m scripts.03\_\allowbreak generate\_\allowbreak benchmarks}: sinh các tập benchmark từ dữ liệu trung gian; dùng lệnh này thay cho lệnh trên nếu chỉ cần tái tạo benchmark.
+  \item \texttt{python -m scripts.04\_\allowbreak audit\_\allowbreak osm\_\allowbreak diff\_\allowbreak filters}: xuất bảng giải thích từng cặp được giữ hay bị loại.
+  \item \texttt{python -m unittest discover -s tests -v}: kiểm thử hồi quy; một số bài cần môi trường CRF hoặc nơ-ron riêng và có thể báo lỗi môi trường nếu chạy ở môi trường chính.
+\end{itemize}
+Các bước cần CRF hoặc mạng nơ-ron chạy thành tiến trình riêng trong môi trường tương ứng (\Cref{tab:impl-runtimes}).
+% nguồn: AGENTS.md mục 3 và 9
