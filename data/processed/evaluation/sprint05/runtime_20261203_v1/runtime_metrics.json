@@ -1,0 +1,89 @@
+{
+  "seed": 20261203,
+  "sample_size": 300,
+  "warmup": 20,
+  "repeats": 3,
+  "machine": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logical_cpus": "20",
+    "wsl_memory": "Mem:            5923         622        4842           3         612        5300",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "python": "3.14.4",
+    "pandas": "2.3.3",
+    "shapely": "2.1.2",
+    "gpu": "none (CPU only)",
+    "numpy": "2.5.3"
+  },
+  "components": {
+    "T0_PHOBERT_CRF": {
+      "n": 296,
+      "alignment_rejected": 4,
+      "process_runs": 3,
+      "load_s_each_run": [
+        96.771816833,
+        97.54307915000004,
+        97.37612603400021
+      ],
+      "load_s_median": 97.37612603400021,
+      "p50_ms": 22.054319999938343,
+      "p95_ms": 26.948361000023624,
+      "mean_ms": 22.420152750009485,
+      "throughput_b1_per_s": 44.60272912277892,
+      "throughput_b16_per_s": 64.13368999788266,
+      "throughput_b32_per_s": 62.17105978825712,
+      "rss_peak_mb": 1362.59375,
+      "batch32_equals_batch1": [
+        296,
+        296,
+        296
+      ]
+    },
+    "T1_PIPE": {
+      "n": 296,
+      "process_runs": 3,
+      "load_s": 0.9063556019999623,
+      "p50_ms": 0.03821300003892247,
+      "p95_ms": 0.09970599998609941,
+      "mean_ms": 0.04841214189124568,
+      "throughput_per_s": 20655.975152812418,
+      "first_pass_p50_ms": 0.055411500056834484,
+      "first_pass_p95_ms": 0.41239449998897726,
+      "first_pass_mean_ms": 0.10905871959331258,
+      "rss_peak_mb": 108.56640625
+    },
+    "DEMO_NO_NEURAL": {
+      "n": 300,
+      "process_runs": 3,
+      "load_s": 1.7597601260000602,
+      "p50_ms": 0.14819299997270718,
+      "p95_ms": 0.32733720000237554,
+      "mean_ms": 0.1671646633299891,
+      "throughput_per_s": 5982.12552868284,
+      "first_pass_p50_ms": 0.22684850000587176,
+      "first_pass_p95_ms": 3.4673905500028512,
+      "first_pass_mean_ms": 0.7486859600036647,
+      "rss_peak_mb": 226.2109375
+    },
+    "T2_M2_BATCH": {
+      "rows": 181,
+      "process_runs": 3,
+      "total_s_each_run": [
+        199.67248222700005,
+        202.03320723299987,
+        200.36258501200018
+      ],
+      "total_s_median": 200.36258501200018,
+      "per_row_s_median": 1.106975607801106,
+      "stages_median_s": {
+        "infer_v6_s": 122.82640926700003,
+        "catalog_s": 2.81110921100003,
+        "geometry_s": 1.8878526880000663,
+        "row_layers_s": 62.02647166100019,
+        "resolve_s": 0.09819819300003019,
+        "h2_evidence_s": 9.745061980001083
+      },
+      "setup_other_median_s": 1.4325390640003661,
+      "rss_peak_mb": 435.79296875
+    }
+  }
+}

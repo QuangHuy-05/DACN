@@ -1,0 +1,529 @@
+{
+  "rows": 181,
+  "classes": {
+    "set": 46,
+    "none": 76,
+    "single": 59
+  },
+  "single_answers": {
+    "total": 59,
+    "correct": 56,
+    "wrong": 3,
+    "by_source": {
+      "PLACE": {
+        "answers": 4,
+        "wrong": 0
+      },
+      "STREET": {
+        "answers": 52,
+        "wrong": 3
+      },
+      "X3B_SET": {
+        "answers": 3,
+        "wrong": 0
+      }
+    },
+    "street_layer_by_k": {
+      "2": {
+        "answers": 4,
+        "wrong": 0
+      },
+      "3": {
+        "answers": 21,
+        "wrong": 2
+      },
+      "4-5": {
+        "answers": 13,
+        "wrong": 0
+      },
+      "6-8": {
+        "answers": 12,
+        "wrong": 1
+      },
+      "9+": {
+        "answers": 2,
+        "wrong": 0
+      }
+    }
+  },
+  "silent_errors": [
+    {
+      "case": "E1",
+      "row_id": "bidv_0118",
+      "layer": "STREET",
+      "base_layer": "STREET",
+      "h1_or_h2_used": false,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "k": 8,
+      "n_old_wards_merged": 8,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "gold_in_candidates": true,
+      "street_in_new_text": true,
+      "street_in_old_text": true,
+      "street_ways_in_osm_bucket": ">100",
+      "geo_diagnosis": "GOLD_TOUCHED_ONLY_WITHIN_50M_BUFFER",
+      "default_answer_correct": false
+    },
+    {
+      "case": "E2",
+      "row_id": "bidv_0182",
+      "layer": "STREET",
+      "base_layer": "STREET",
+      "h1_or_h2_used": false,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "k": 3,
+      "n_old_wards_merged": 3,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "gold_in_candidates": true,
+      "street_in_new_text": true,
+      "street_in_old_text": true,
+      "street_ways_in_osm_bucket": "1-20",
+      "geo_diagnosis": "GOLD_TOUCHED_ONLY_WITHIN_50M_BUFFER",
+      "default_answer_correct": false
+    },
+    {
+      "case": "E3",
+      "row_id": "bidv_0183",
+      "layer": "STREET",
+      "base_layer": "STREET",
+      "h1_or_h2_used": false,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "k": 3,
+      "n_old_wards_merged": 3,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "gold_in_candidates": true,
+      "street_in_new_text": true,
+      "street_in_old_text": true,
+      "street_ways_in_osm_bucket": "21-100",
+      "geo_diagnosis": "GOLD_FAR_FROM_STREET",
+      "default_answer_correct": false
+    }
+  ],
+  "sets": {
+    "total": 46,
+    "hit": 40,
+    "miss": 6,
+    "by_source": {
+      "H2_SET45": {
+        "sets": 7,
+        "miss": 1
+      },
+      "PLACE_SET": {
+        "sets": 1,
+        "miss": 0
+      },
+      "X3B_SET": {
+        "sets": 38,
+        "miss": 5
+      }
+    }
+  },
+  "set_misses": [
+    {
+      "case": "S1",
+      "row_id": "bidv_0015",
+      "source": "X3B_SET",
+      "set_size": 3,
+      "k": 9,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "street_in_new_text": true,
+      "h1": false,
+      "h2": false,
+      "province_merged": true,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "geo_diagnosis": "GOLD_FAR_FROM_STREET",
+      "gold_share_of_longest_50m": "<0.15"
+    },
+    {
+      "case": "S2",
+      "row_id": "bidv_0020",
+      "source": "X3B_SET",
+      "set_size": 2,
+      "k": 3,
+      "new_unit": "xã",
+      "old_unit": "thị trấn",
+      "street_in_new_text": true,
+      "h1": false,
+      "h2": false,
+      "province_merged": true,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "geo_diagnosis": "GOLD_TOUCHED_BY_STREET",
+      "gold_share_of_longest_50m": "<0.15"
+    },
+    {
+      "case": "S3",
+      "row_id": "bidv_0029",
+      "source": "X3B_SET",
+      "set_size": 2,
+      "k": 5,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "street_in_new_text": true,
+      "h1": false,
+      "h2": false,
+      "province_merged": true,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "geo_diagnosis": "GOLD_TOUCHED_BY_STREET",
+      "gold_share_of_longest_50m": "<0.15"
+    },
+    {
+      "case": "S4",
+      "row_id": "bidv_0033",
+      "source": "H2_SET45",
+      "set_size": 4,
+      "k": 7,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "street_in_new_text": true,
+      "h1": false,
+      "h2": true,
+      "province_merged": true,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "M",
+        "merge_form": "Tách — một phần"
+      },
+      "geo_diagnosis": "GOLD_FAR_FROM_STREET",
+      "gold_share_of_longest_50m": "<0.15"
+    },
+    {
+      "case": "S5",
+      "row_id": "bidv_0113",
+      "source": "X3B_SET",
+      "set_size": 2,
+      "k": 8,
+      "new_unit": "phường",
+      "old_unit": "phường",
+      "street_in_new_text": true,
+      "h1": false,
+      "h2": false,
+      "province_merged": true,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "geo_diagnosis": "GOLD_FAR_FROM_STREET",
+      "gold_share_of_longest_50m": "<0.15"
+    },
+    {
+      "case": "S6",
+      "row_id": "bidv_0187",
+      "source": "X3B_SET",
+      "set_size": 2,
+      "k": 3,
+      "new_unit": "xã",
+      "old_unit": "thị trấn",
+      "street_in_new_text": false,
+      "h1": true,
+      "h2": false,
+      "province_merged": true,
+      "n_old_districts": 1,
+      "gold_edge": {
+        "relation": "B",
+        "merge_form": "Hợp nhất toàn bộ"
+      },
+      "geo_diagnosis": "GOLD_TOUCHED_BY_STREET",
+      "gold_share_of_longest_50m": ">=0.15"
+    }
+  ],
+  "set_factor_bidv": {
+    "province_merged": {
+      "False": {
+        "sets": 15,
+        "hit": 15,
+        "hit_rate": 1.0
+      },
+      "True": {
+        "sets": 31,
+        "hit": 25,
+        "hit_rate": 0.8065
+      }
+    },
+    "k_bucket": {
+      "2": {
+        "sets": 2,
+        "hit": 2,
+        "hit_rate": 1.0
+      },
+      "3": {
+        "sets": 13,
+        "hit": 11,
+        "hit_rate": 0.8462
+      },
+      "4-5": {
+        "sets": 9,
+        "hit": 8,
+        "hit_rate": 0.8889
+      },
+      "6-8": {
+        "sets": 14,
+        "hit": 12,
+        "hit_rate": 0.8571
+      },
+      "9+": {
+        "sets": 8,
+        "hit": 7,
+        "hit_rate": 0.875
+      }
+    },
+    "districts_merged": {
+      "1": {
+        "sets": 43,
+        "hit": 37,
+        "hit_rate": 0.8605
+      },
+      "2+": {
+        "sets": 3,
+        "hit": 3,
+        "hit_rate": 1.0
+      }
+    },
+    "source": {
+      "H2_SET45": {
+        "sets": 7,
+        "hit": 6,
+        "hit_rate": 0.8571
+      },
+      "PLACE_SET": {
+        "sets": 1,
+        "hit": 1,
+        "hit_rate": 1.0
+      },
+      "X3B_SET": {
+        "sets": 38,
+        "hit": 33,
+        "hit_rate": 0.8684
+      }
+    }
+  },
+  "set_factor_dev_five_sources": {
+    "province_merged": {
+      "False": {
+        "sets": 157,
+        "hit": 153,
+        "hit_rate": 0.9745
+      },
+      "True": {
+        "sets": 446,
+        "hit": 427,
+        "hit_rate": 0.9574
+      }
+    },
+    "k_bucket": {
+      "2": {
+        "sets": 29,
+        "hit": 29,
+        "hit_rate": 1.0
+      },
+      "3": {
+        "sets": 154,
+        "hit": 152,
+        "hit_rate": 0.987
+      },
+      "4-5": {
+        "sets": 221,
+        "hit": 210,
+        "hit_rate": 0.9502
+      },
+      "6-8": {
+        "sets": 140,
+        "hit": 133,
+        "hit_rate": 0.95
+      },
+      "9+": {
+        "sets": 59,
+        "hit": 56,
+        "hit_rate": 0.9492
+      }
+    },
+    "districts_merged": {
+      "1": {
+        "sets": 491,
+        "hit": 469,
+        "hit_rate": 0.9552
+      },
+      "2+": {
+        "sets": 112,
+        "hit": 111,
+        "hit_rate": 0.9911
+      }
+    },
+    "source": {
+      "H2_SET45": {
+        "sets": 71,
+        "hit": 71,
+        "hit_rate": 1.0
+      },
+      "PLACE_SET": {
+        "sets": 16,
+        "hit": 15,
+        "hit_rate": 0.9375
+      },
+      "X3B_SET": {
+        "sets": 516,
+        "hit": 494,
+        "hit_rate": 0.9574
+      }
+    }
+  },
+  "set_totals": {
+    "bidv": [
+      40,
+      46
+    ],
+    "dev": [
+      580,
+      603
+    ]
+  },
+  "set_size_hits_vs_misses_bidv": {
+    "hit_mean_size": 2.525,
+    "miss_mean_size": 2.5
+  },
+  "rejections": {
+    "total": 76,
+    "by_reason": {
+      "R1_NO_STREET_IN_TEXT_NO_SPAN_KEY": 15,
+      "R2_STREET_NOT_IN_OSM": 8,
+      "R3_SPAN_STREET_NOT_IN_OSM": 19,
+      "R4_CANDIDATE_POLYGON_MISSING": 10,
+      "R5_STREET_NAME_ELSEWHERE_NOT_NEAR_WARD": 18,
+      "R6_STREET_NEAR_WARD_BUT_EVIDENCE_NOT_NARROWING": 6
+    },
+    "by_street_in_text": {
+      "street": 36,
+      "no_street": 40
+    },
+    "by_old_unit": {
+      "thị trấn": 27,
+      "phường": 35,
+      "xã": 14
+    },
+    "by_new_unit": {
+      "xã": 37,
+      "phường": 37,
+      "đặc khu": 2
+    },
+    "by_k_bucket": {
+      "2": 7,
+      "3": 25,
+      "4-5": 28,
+      "6-8": 8,
+      "9+": 8
+    },
+    "h1_attempted_none": 6
+  },
+  "rural_vs_urban": {
+    "phường": {
+      "rows": 112,
+      "informative": 77,
+      "single": 38,
+      "set": 39,
+      "street_in_new_text": 91,
+      "street_key_found_in_osm": 96,
+      "mean_k": 5.661,
+      "k_ge_4": 78,
+      "districts_merged_ge2": 10,
+      "none_reasons": {
+        "R1_NO_STREET_IN_TEXT_NO_SPAN_KEY": 5,
+        "R2_STREET_NOT_IN_OSM": 3,
+        "R3_SPAN_STREET_NOT_IN_OSM": 7,
+        "R4_CANDIDATE_POLYGON_MISSING": 7,
+        "R5_STREET_NAME_ELSEWHERE_NOT_NEAR_WARD": 9,
+        "R6_STREET_NEAR_WARD_BUT_EVIDENCE_NOT_NARROWING": 4
+      },
+      "candidate_polygon_missing_rows": 17,
+      "new_unit": {
+        "phường": 110,
+        "đặc khu": 2
+      },
+      "old_polygon_basis": {
+        "BUILT_VALID": 109,
+        "NA": 3
+      }
+    },
+    "thị trấn": {
+      "rows": 53,
+      "informative": 26,
+      "single": 20,
+      "set": 6,
+      "street_in_new_text": 32,
+      "street_key_found_in_osm": 39,
+      "mean_k": 3.755,
+      "k_ge_4": 22,
+      "districts_merged_ge2": 3,
+      "none_reasons": {
+        "R1_NO_STREET_IN_TEXT_NO_SPAN_KEY": 3,
+        "R2_STREET_NOT_IN_OSM": 3,
+        "R3_SPAN_STREET_NOT_IN_OSM": 7,
+        "R4_CANDIDATE_POLYGON_MISSING": 3,
+        "R5_STREET_NAME_ELSEWHERE_NOT_NEAR_WARD": 9,
+        "R6_STREET_NEAR_WARD_BUT_EVIDENCE_NOT_NARROWING": 2
+      },
+      "candidate_polygon_missing_rows": 6,
+      "new_unit": {
+        "xã": 52,
+        "đặc khu": 1
+      },
+      "old_polygon_basis": {
+        "BUILT_VALID": 50,
+        "NA": 3
+      }
+    },
+    "xã": {
+      "rows": 16,
+      "informative": 2,
+      "single": 1,
+      "set": 1,
+      "street_in_new_text": 2,
+      "street_key_found_in_osm": 0,
+      "mean_k": 3.5,
+      "k_ge_4": 5,
+      "districts_merged_ge2": 1,
+      "none_reasons": {
+        "R1_NO_STREET_IN_TEXT_NO_SPAN_KEY": 7,
+        "R2_STREET_NOT_IN_OSM": 2,
+        "R3_SPAN_STREET_NOT_IN_OSM": 5
+      },
+      "candidate_polygon_missing_rows": 2,
+      "new_unit": {
+        "đặc khu": 1,
+        "phường": 2,
+        "xã": 13
+      },
+      "old_polygon_basis": {
+        "BUILT_VALID": 15,
+        "NA": 1
+      }
+    }
+  }
+}

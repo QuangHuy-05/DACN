@@ -1,0 +1,16 @@
+{
+  "stage": "E1_BIDV_ERROR_ANALYSIS",
+  "input_sha256": {
+    "data/interim/sprint05/s4_bidv/scored_rows_v1.json": "2a5b92deb04988d313a2df1db9613e5fb1c54a089a910010c423c8f33b3ee59d",
+    "data/interim/sprint05/s4_bidv/answers_v1/answers_without_gold.json": "cb1dda9b03d74a355b735f25df9e438c96f9589515d080c9c04faea67183badf",
+    "data/interim/sprint05/s4_bidv/prepared_v1/candidates_parsed.csv": "64b3cc344aa6ddebb9464712e794b1a47661bb58da910ccb82832d30e838ad31",
+    "data/interim/osm/geo_reverse_s4_v6_x6b/old_wards.csv": "4f3073d2ee757c710cffaf9b20995e5c22a7be52dfa215b0b7adeac22e6594e3",
+    "data/interim/sprint05/cv1/answers_without_gold.json": "56fc91f1d64e15e2ee3a61289f0754d3c3915c6c2299ec389207ee7df1e9e48a",
+    "data/interim/sprint05/s1/development_v7/scored_rows.json": "64bf7e1d004c35c70b36770f0a2a08d5e150e5751f62e9824e31467ec6484e0f"
+  },
+  "script_sha256": "5bdc05ad9005c2d273d0b0808674bb4028d0fa714ed044ca975c5c46a249a246",
+  "output_sha256": {
+    "bidv_error_analysis_counts.json": "c2627e85e56f3c33d115a06a1b225a5c3051921304bfe14dcf6688efd0e20ab2"
+  },
+  "note": "counts only; geometry diagnosis approximates the new ward by the union of candidate old polygons"
+}
