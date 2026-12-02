@@ -47,3 +47,7 @@ Ghi chú các số không khớp tự động nhưng đã xác nhận:
 ## Lỗi định dạng đã sửa trong lúc rà số
 
 `05-evaluation.tex` mục T1, đoạn "Nhãn lai của dữ liệu sinh": ký tự tab nuốt `\t` của `\textbf`, làm chữ "extbf{...}" in thẳng ra văn bản. Đã khôi phục `\textbf{...}`.
+
+## Đợt kiểm 03/12/2026
+
+Sau đợt sửa lớn 02/12, số liệu được kiểm lại toàn bộ: phần đầu và chương 1–3 ở [NUMBER_CHECK_P1.md](NUMBER_CHECK_P1.md), chương 4–6 và phụ lục ở [NUMBER_CHECK_P2.md](NUMBER_CHECK_P2.md). Hai file này thay thế bảng ở trên cho các chương đã sửa.

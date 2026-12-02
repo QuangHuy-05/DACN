@@ -30,7 +30,7 @@ Thứ hai, mọi bước được thiết kế để từ chối được thay v
 \subsection{Lược đồ 11 nhãn}
 \label{sec:meth-schema}
 
-Lược đồ span gồm 11 nhãn: \texttt{SoNha}, \texttt{TenDuong}, \texttt{Ngo/Hem}, \texttt{ToaNha/CanHo}, \texttt{PhuongXa}, \texttt{QuanHuyen}, \texttt{TinhThanh}, \texttt{MocDinhVi}, \texttt{HuongDi}, \texttt{GhiChu} và \texttt{Khac}. Nhãn \texttt{QuanHuyen} chỉ thuộc hệ cũ; địa chỉ hệ mới dùng cấu trúc hai cấp \texttt{SoNha}, \texttt{TenDuong}, \texttt{PhuongXa}, \texttt{TinhThanh}. Mỗi mẫu còn mang nhãn hệ quy chiếu (T1). Quy tắc gán nhãn được viết thành bản hướng dẫn và khóa phiên bản trước khi gán (\Cref{sec:meth-annotation}).
+{\emergencystretch=3em Lược đồ span gồm 11 nhãn: \texttt{SoNha}, \texttt{TenDuong}, \texttt{Ngo/Hem}, \texttt{ToaNha/CanHo}, \texttt{PhuongXa}, \texttt{QuanHuyen}, \texttt{TinhThanh}, \texttt{MocDinhVi}, \texttt{HuongDi}, \texttt{GhiChu} và \texttt{Khac}. Nhãn \texttt{QuanHuyen} chỉ thuộc hệ cũ; địa chỉ hệ mới dùng cấu trúc hai cấp \texttt{SoNha}, \texttt{TenDuong}, \texttt{PhuongXa}, \texttt{TinhThanh}. Mỗi mẫu còn mang nhãn hệ quy chiếu (T1). Quy tắc gán nhãn được viết thành bản hướng dẫn và khóa phiên bản trước khi gán (\Cref{sec:meth-annotation}).\par}
 % nguồn: AGENTS.md, mục 6
 
 \subsection{Các tập dữ liệu chuẩn (benchmark) từ OSM và dữ liệu tổng hợp}
@@ -45,7 +45,7 @@ Dữ liệu OSM được lấy từ lịch sử đầy đủ (\emph{full-history
 \subsection{Bảng sáp nhập chuẩn và phân loại cạnh}
 \label{sec:meth-edges}
 
-Nguồn hành chính chuẩn là bảng sáp nhập phường/xã 2025, trong đó mỗi dòng là một \emph{cạnh} đầy đủ: tỉnh cũ, quận/huyện cũ, phường/xã cũ $\to$ tỉnh mới, phường/xã mới. Khóa cũ luôn gồm cả ba cấp để tránh trùng tên phường giữa các nơi. Bảng có 10.602 cạnh, 10.040 đơn vị cũ và 3.321 đơn vị mới. Cạnh được phân loại theo bậc hai đầu mút trong đồ thị và không bị ép về loại khác:
+Nguồn hành chính chuẩn là bảng sáp nhập phường/xã 2025, trong đó mỗi dòng là một \emph{cạnh} đầy đủ: tỉnh cũ, quận/huyện cũ, phường/xã cũ $\to$ tỉnh mới, phường/xã mới. Khóa cũ luôn gồm cả ba cấp để tránh trùng tên phường giữa các nơi. Bảng có 10.602 cạnh, 10.040 đơn vị cũ và 3.321 đơn vị mới (đếm cả năm chuyển đổi phi nguyên tử). Cạnh được phân loại theo bậc hai đầu mút trong đồ thị và không bị ép về loại khác:
 
 \begin{table}[t]
 \centering
@@ -145,8 +145,8 @@ Bộ ba ngân hàng cuối & Hai thông báo dạng PDF và một thông báo d�
 
 \paragraph{Bộ lọc.}\label{sec:meth-external-filter} Một dòng chỉ vào bộ chính khi: đáp án phân giải được thành một đơn vị cũ có trong bảng sáp nhập; số nhà và tên đường không đổi giữa hai địa chỉ (loại dòng đổi địa điểm); phường/xã mới tra được trong bảng và nhất quán với tỉnh; có ít nhất hai ứng viên đơn vị cũ (dòng chỉ có một ứng viên là tầm thường); mỗi địa điểm chỉ một dòng; và không trùng, ở cả phía mới lẫn phía cũ, với bộ nào đã dùng trước đó. Bộ lọc được cố định trước khi chạy hệ.
 
-\paragraph{Giới hạn.} Các bộ ngân hàng cùng loại nguồn và chủ yếu là địa chỉ đô thị: ở bộ ba ngân hàng cuối, xã cũ chỉ chiếm khoảng 3\% bộ chính (14/468), ở tập Vietcombank tầng xã chiếm khoảng 30\%. Chúng tôi không xem các bộ này là đại diện cho nông thôn.
-% nguồn: docs/sprints/sprint_05/07_s3_label_free.md (xã cũ 14); docs/sprints/sprint_04/78_c1_vcb_label_free.md (197/657 = 29,98%)
+\paragraph{Giới hạn.} Các bộ ngân hàng cùng loại nguồn và chủ yếu là địa chỉ đô thị: ở bộ ba ngân hàng cuối, xã cũ chỉ chiếm khoảng 3\% bộ chính (14/468), ở tập Vietcombank tầng xã chiếm khoảng 31\% (168/546). Chúng tôi không xem các bộ này là đại diện cho nông thôn.
+% nguồn: docs/sprints/sprint_05/07_s3_label_free.md (xã cũ 14); docs/sprints/sprint_04/79_c1_vcb_external_results.md (168/546 = 30,77%)
 
 \section{T0: tách thành phần địa chỉ}
 \label{sec:meth-t0}
@@ -217,12 +217,12 @@ Với các đơn vị cũ có nhiều đích (quan hệ M), chúng tôi cài đ�
 \section{T2 mới $\to$ cũ: hệ chính}
 \label{sec:meth-t2-reverse}
 
-Đây là phần trọng tâm của chương. Mục tiêu: với địa chỉ mới $x=(\text{số nhà},\text{đường},w_{\text{new}},\text{tỉnh})$, xác định phường/xã cũ chứa địa điểm. Vì $w_{\text{new}}$ gộp từ $2$ đến $6$ phường cũ, luật tra bảng mặc định (chọn phường lớn nhất) chỉ đúng 0,077 trên tập 07 và để lại 554/600 lỗi im lặng. Thay vì chọn bừa, hệ của chúng tôi trả lời theo ba dạng và chỉ trả lời khi có bằng chứng.
+Đây là phần trọng tâm của chương. Mục tiêu: với địa chỉ mới $x=(\text{số nhà},\text{đường},w_{\text{new}},\text{tỉnh})$, xác định phường/xã cũ chứa địa điểm. Vì $w_{\text{new}}$ thường gộp nhiều phường cũ (trung bình $3{,}20$, tối đa $15$), luật tra bảng mặc định (chọn phường lớn nhất) chỉ đúng 0,077 trên tập 07 và để lại 554/600 lỗi im lặng. Thay vì chọn bừa, hệ của chúng tôi trả lời theo ba dạng và chỉ trả lời khi có bằng chứng.
 
 \subsection{Tập ứng viên và dạng đầu ra}
 \label{sec:meth-candidates}
 
-Từ phường/xã mới tách được, hệ tra bảng sáp nhập (10.035 khóa cũ ánh xạ vào 3.321 đơn vị mới) để lấy tập ứng viên
+Từ phường/xã mới tách được, hệ tra bảng sáp nhập (10.035 khóa cũ ánh xạ vào 3.316 khóa mới) để lấy tập ứng viên
 \begin{equation}
   C(w_{\text{new}})=\{\,c \;:\; (c\to w_{\text{new}})\in E\,\},
   \label{eq:meth-candidates}

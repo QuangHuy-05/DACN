@@ -124,3 +124,12 @@ Quy ước: "arXiv" = DataCite 10.48550/arXiv.ID; "CR" = Crossref API.
 - Một số venue (NeurIPS, ACML, AoS, JACM, JASA, ICLR của các bài conformal; ICML 2001; Findings EMNLP 2020) dựa trên kiến thức chuẩn, chỉ xác nhận độc lập tiêu đề/tác giả/năm qua arXiv, không đọc trang nhà xuất bản.
 - Không đọc toàn văn các bài báo để kiểm từng khẳng định trong chương; chỉ kiểm câu trích có rủi ro ở bảng trên.
 - `nhgis_crosswalks` và `gtbert2025pointer` bị chặn truy cập tự động.
+
+## Bổ sung 03/12/2026
+
+| Khoá | Trạng thái | Bằng chứng |
+|---|---|---|
+| hu2024toponymllm | VERIFIED (mới thêm) | DOI 10.1080/13658816.2024.2405182; elib.dlr.de/208870; WOTR là ngoại lệ phương pháp không thắng (mục kết quả, Bảng 3) |
+| hu2025scalable | VERIFIED (mới thêm) | CEUR Vol-3969 paper 6; RAG ứng viên GeoNames; xếp hạng ứng viên chỉ dùng độ tương đồng chuỗi và dân số (mục kết luận) |
+
+Dòng bảng `tab:bg-parsing` trước đây ghi "IJGIS 2026" và chưa có `\cite`; đã sửa thành 2024 và thêm trích dẫn.

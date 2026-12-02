@@ -31,12 +31,12 @@ Chương này tổng kết kết quả của đồ án chuyên ngành. Chúng t�
 \label{sec:limitations}
 
 \begin{itemize}
-  \item \textbf{Quần thể đánh giá hẹp.} Các tập kiểm tra ngoài sau bảng trụ sở xã/phường mới đều là phụ lục đổi địa chỉ của ngân hàng, nghiêng về đô thị. Trên tập ngoài mới nhất, đơn vị cũ cấp xã chỉ chiếm 14/468 dòng, nên chưa kết luận được cho nông thôn.
-  % nguồn: docs/sprints/sprint_05/08_s3_results.md
+  \item \textbf{Quần thể đánh giá hẹp.} Các tập kiểm tra ngoài sau bảng trụ sở xã/phường mới đều là phụ lục đổi địa chỉ của ngân hàng, nghiêng về đô thị. Ở bộ ba ngân hàng thứ ba (S3) đơn vị cũ cấp xã chỉ chiếm 14/468 dòng, và ở tập BIDV chỉ 16/181, nên chưa kết luận được cho nông thôn.
+  % nguồn: docs/sprints/sprint_05/08_s3_results.md (14/468); docs/sprints/sprint_05/46_s4_bidv_results.md (16/181)
   \item \textbf{Địa chỉ không có tên đường.} Độ phủ thông tin ở nhóm này chỉ khoảng 0,23--0,25, so với khoảng 0,70--0,74 khi có tên đường.
   % nguồn: docs/sprints/sprint_04/79_c1_vcb_external_results.md; docs/sprints/sprint_05/08_s3_results.md
   \item \textbf{Đa giác phường cũ thiếu hoặc lệch mốc.} Nguồn đa giác công khai duy nhất ở cấp xã (GADM) lệch mốc so với ngày 30/06/2025; việc ghép theo nghị quyết mới làm được cho một phần các tỉnh.
-  \item \textbf{Chuyển giao giữa các nguồn.} Trên tập ngoài mới nhất, độ chính xác câu trả lời đơn giảm còn 0,869 và tập chứa đáp án 0,935, dưới mục tiêu 0,95. Một lớp cải thiện tốt trên tập phát triển không lặp lại được trên tập này. Mỗi tập ngoài chỉ có khoảng 200--300 câu trả lời đơn, nên công suất thống kê để phân biệt các mức chênh nhỏ còn thấp.
+  \item \textbf{Chuyển giao giữa các nguồn.} Trên S3, độ chính xác câu trả lời đơn giảm còn 0,869 và tập chứa đáp án 0,935, dưới mục tiêu 0,95. Một lớp cải thiện tốt trên tập phát triển không lặp lại được trên tập này. Mỗi tập ngoài chỉ có khoảng 200--300 câu trả lời đơn, nên công suất thống kê để phân biệt các mức chênh nhỏ còn thấp.
   % nguồn: docs/sprints/sprint_05/08_s3_results.md; 10c_research_calibration.md
   \item \textbf{Kiểm mù sơ bộ.} Đáp án của hai tập ngoài lớn nhất được xác nhận sơ bộ toàn bộ thay vì đối chiếu từng dòng.
   \item \textbf{Dữ liệu nhãn T0 và T1.} Tập test T0 nhỏ; việc gán nhãn do một người thực hiện, độ đồng thuận giữa hai người chưa đo (mới đo đồng thuận người -- mô hình). Nhãn lớp lai của dữ liệu sinh có nhiều chuỗi trùng nguyên văn địa chỉ cũ hợp lệ.
@@ -60,7 +60,7 @@ Chương này tổng kết kết quả của đồ án chuyên ngành. Chúng t�
   \item \textbf{Phủ các bài toán liên quan:} tách thành phần 11 nhãn (T0), nhận biết hệ cũ/mới/lai (T1) có đo, và đặc tả cùng hệ cơ sở bằng luật cho đối sánh qua thời gian (T3: precision 1,000, recall 0,369).
 \end{enumerate}
 
-Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được nêu rõ. Chúng trả kết quả cho mọi địa chỉ, trong khi hệ của đồ án từ chối khoảng 43--45\% số dòng. Chúng phủ toàn quốc ở chiều cũ $\to$ mới cấp xã, có giao diện, API sản phẩm, xử lý hàng loạt, và cập nhật liên tục theo nghị quyết. Một số có kho dữ liệu địa điểm lớn hơn nhiều so với chỉ mục OpenStreetMap mà đồ án dùng; ví dụ Bưu điện Việt Nam nêu cơ sở dữ liệu hơn 23 triệu địa chỉ. Đồ án hiện mới có bản demo dòng lệnh.
+Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được nêu rõ. Chúng trả kết quả cho mọi địa chỉ, trong khi hệ của đồ án không đưa ra phường hay tập ứng viên cho khoảng 42--45\% số dòng. Chúng phủ toàn quốc ở chiều cũ $\to$ mới cấp xã, có giao diện, API sản phẩm, xử lý hàng loạt, và cập nhật liên tục theo nghị quyết. Một số có kho dữ liệu địa điểm lớn hơn nhiều so với chỉ mục OpenStreetMap mà đồ án dùng; ví dụ Bưu điện Việt Nam nêu cơ sở dữ liệu hơn 23 triệu địa chỉ. Đồ án hiện mới có bản demo dòng lệnh.
 
 \subsection{Đồ án tốt nghiệp sẽ khác đồ án chuyên ngành ở đâu}
 

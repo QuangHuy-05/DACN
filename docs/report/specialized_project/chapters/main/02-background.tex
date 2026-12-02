@@ -2,7 +2,7 @@
 \label{chap:background}
 
 \begin{chapterintro}
-Chương này trình bày bối cảnh hành chính của đồ án (đợt cải cách năm 2025 và cấu trúc bất đối xứng của ánh xạ giữa hai hệ đơn vị), các khái niệm và thước đo nền tảng dùng xuyên suốt báo cáo. Sau đó chương khảo sát năm nhánh nghiên cứu liên quan và các ứng dụng, công cụ hiện có trên thị trường, nhằm chỉ ra khoảng trống mà đồ án nhắm tới. Phần lớn tài liệu quốc tế được nhóm đọc ở mức trang tóm tắt; những chỗ chưa đọc toàn văn được ghi rõ. \Cref{chap:methodology} dựa trên các nền tảng này để đề xuất phương pháp.
+Chương này trình bày bối cảnh hành chính của đồ án (đợt cải cách năm 2025 và cấu trúc bất đối xứng của ánh xạ giữa hai hệ đơn vị), các khái niệm và thước đo nền tảng dùng xuyên suốt báo cáo. Sau đó chương khảo sát các nhánh nghiên cứu liên quan và các ứng dụng, công cụ hiện có trên thị trường, nhằm chỉ ra khoảng trống mà đồ án nhắm tới. Phần lớn tài liệu quốc tế được nhóm đọc ở mức trang tóm tắt; những chỗ chưa đọc toàn văn được ghi rõ. \Cref{chap:methodology} dựa trên các nền tảng này để đề xuất phương pháp.
 \end{chapterintro}
 
 \section{Cải cách hành chính năm 2025}
@@ -10,7 +10,7 @@ Chương này trình bày bối cảnh hành chính của đồ án (đợt cả
 
 \subsection{Nội dung cải cách}
 
-Từ ngày 01/07/2025, hệ thống đơn vị hành chính Việt Nam chuyển từ ba cấp (tỉnh, quận/huyện, phường/xã) sang hai cấp (tỉnh, phường/xã). Số tỉnh thành giảm từ 63 xuống 34, cấp quận/huyện không còn, đồng thời nhiều phường, xã được sáp nhập, một số bị tách phần lãnh thổ. % nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.1; AGENTS.md mục 6
+Từ ngày 01/07/2025, hệ thống đơn vị hành chính Việt Nam chuyển từ ba cấp (tỉnh, quận/huyện, phường/xã) sang hai cấp (tỉnh, phường/xã). {\emergencystretch=3em Số tỉnh thành giảm từ 63 xuống 34, cấp quận/huyện không còn, đồng thời nhiều phường, xã được sáp nhập, một số bị tách phần lãnh thổ.\par} % nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.1; AGENTS.md mục 6
 Hệ quả trực tiếp là dữ liệu địa chỉ của Việt Nam trong nhiều năm tới sẽ tồn tại đồng thời ở hai hệ quy chiếu: địa chỉ viết theo đơn vị trước cải cách (gọi là hệ cũ), địa chỉ viết theo đơn vị sau cải cách (hệ mới), và các chuỗi trộn lẫn cả hai (địa chỉ lai). Chuỗi lai thường xuất hiện khi người dùng chỉ cập nhật một phần, ví dụ ghi tên phường mới nhưng vẫn giữ tên quận cũ.
 
 Điều kiện nghiên cứu ở đây khác với phần lớn tài liệu gazetteer lịch sử. Mốc thay đổi được quy định bằng văn bản pháp quy với ngày hiệu lực xác định và bảng chuyển đổi chính thức, nên không phải ước đoán thời điểm một địa danh bắt đầu hay ngừng được dùng. % nguồn: đề cương mục 2.3
@@ -193,7 +193,7 @@ Trong đó $w_k$ là trọng số của nguồn $k$; $\sigma^{2}_{s}\ge 0$ (ch�
 \caption{Các công trình phân tích và phân giải địa chỉ liên quan.}
 \label{tab:bg-parsing}
 \small
-\begin{tabularx}{\textwidth}{@{}p{2.9cm}p{3.1cm}X@{}}
+\begin{tabularx}{\textwidth}{@{}p{3.5cm}p{3.0cm}X@{}}
 \toprule
 Công trình & Kiến trúc, ngôn ngữ & Hạn chế với bối cảnh Việt Nam \\
 \midrule
@@ -204,7 +204,7 @@ Yin, Li, Goldberg \cite{yin2023chatgpt} & BiLSTM-CRF, transformer, GPT-3 few-sho
 So sánh mô hình tiền huấn luyện cho tiếng Thổ \cite{turkish2023address} & BERT, DistilBERT, ELECTRA, RoBERTa & Mô hình đơn ngữ nhỉnh hơn đa ngữ; tiền lệ cho ngôn ngữ ít tài nguyên \\
 GTBERT-Pointer \cite{gtbert2025pointer} & BERT, gazetteer adapter, type adapter, global pointer; tiếng Trung & Cập nhật động chỉ ghi đè gazetteer, không phiên bản hoá; không phân biệt được hệ quy chiếu \\
 CHTopoNER \cite{chtoponer2023} & NER kết hợp máy trạng thái hữu hạn; tiếng Trung & Dùng ràng buộc cây hành chính, nhưng không có chiều thời gian \\
-Hu và cộng sự (IJGIS 2026; GeoExT 2025) & LLM 7B tinh chỉnh kèm geocoder; LLM với RAG; tiếng Anh & Bộ dữ liệu lịch sử WOTR là ngoại lệ phương pháp không thắng; xếp hạng ứng viên chỉ dùng độ tương đồng chuỗi và dân số \\
+Hu và cộng sự (IJGIS 2024; GeoExT 2025)~\cite{hu2024toponymllm,hu2025scalable} & LLM 7B tinh chỉnh kèm geocoder; LLM với RAG; tiếng Anh & Bộ dữ liệu lịch sử WOTR là ngoại lệ phương pháp không thắng; xếp hạng ứng viên chỉ dùng độ tương đồng chuỗi và dân số \\
 Masis và O'Connor \cite{masis2025geoparser} & Geoparser kết hợp bộ suy luận LLM; tiếng Anh & Tự nêu hạn chế một tập dữ liệu, một ngôn ngữ \\
 Tarannum và cộng sự \cite{tarannum2026llm} & LLM theo prompt, lược đồ 17 trường, có bước kiểm tra & Báo độ chính xác ``cao'' nhưng không nêu mô hình, ngôn ngữ hay số \\
 vietnamadminunits \cite{vietnamadminunits} & Luật, tra bảng; tiếng Việt & Chỉ hỗ trợ chiều cũ $\rightarrow$ mới; đơn vị cũ tách nhiều đơn vị mới được giải bằng cờ mặc định; không có benchmark \\
@@ -214,12 +214,12 @@ vnaddress \cite{vnaddress2022} & Sửa chính tả, sắp lại thứ tự, thê
 \end{table}
 % nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 2.2; docs/sprints/sprint_05/10d_research_parsing_t1_t3.md, mục 1a. Các mục chỉ đọc qua trang tóm tắt hoặc model card, chưa đọc toàn văn.
 
-Có ba nhận xét. Thứ nhất, các công trình phân tích địa chỉ đều được xây cho hệ hành chính ổn định; chưa công trình nào có khái niệm thời gian ở tầng mô hình, nghĩa là mô hình không biết chuỗi đang dùng hệ cũ hay mới. Thứ hai, hướng ổn định nhất trong các tài liệu là bộ mã hoá đơn ngữ kết hợp ràng buộc từ cây hành chính (CHTopoNER với máy trạng thái, mô hình chuẩn hoá có giải mã bị ràng buộc theo tỉnh \cite{qox2025vnaddress}, bộ mã hoá tiếng Thổ \cite{turkish2023address}). Thứ ba, về LLM cho tác vụ parsing đơn lẻ, đề cương dẫn lại hai công trình cho thấy tinh chỉnh toàn tham số mô hình 7 tỉ tham số có chi phí cao, còn prompting với GPT-3 vẫn thua mô hình nền BERT; đây là căn cứ chọn bộ mã hoá cho tầng phân tích. % nguồn: đề cương mục 2.2, trang 3--4. Đây là nhận định lấy lại từ đề cương, chưa kiểm lại toàn văn công trình gốc
+Có ba nhận xét. Thứ nhất, các công trình phân tích địa chỉ đều được xây cho hệ hành chính ổn định; chưa công trình nào có khái niệm thời gian ở tầng mô hình, nghĩa là mô hình không biết chuỗi đang dùng hệ cũ hay mới. Thứ hai, hướng được các tài liệu ủng hộ nhiều nhất là bộ mã hoá đơn ngữ kết hợp ràng buộc từ cây hành chính (CHTopoNER với máy trạng thái, mô hình chuẩn hoá có giải mã bị ràng buộc theo tỉnh \cite{qox2025vnaddress}, bộ mã hoá tiếng Thổ \cite{turkish2023address}). Thứ ba, về LLM cho tác vụ parsing đơn lẻ, đề cương dẫn lại hai công trình cho thấy tinh chỉnh toàn tham số mô hình 7 tỉ tham số có chi phí cao, còn prompting với GPT-3 vẫn thua mô hình nền BERT; đây là căn cứ chọn bộ mã hoá cho tầng phân tích. % nguồn: đề cương mục 2.2, trang 3--4. Đây là nhận định lấy lại từ đề cương, chưa kiểm lại toàn văn công trình gốc
 Trong phạm vi khảo sát của nhóm, không tìm thấy công trình đã công bố đánh giá LLM tổng quát cho tách địa chỉ tiếng Việt. % nguồn: 10d_research_parsing_t1_t3.md, mục 1a (kết luận)
 
 \subsection{Địa chỉ tiếng Việt}
 
-Về tiếng Việt, khảo sát tài liệu không tìm thấy công trình học thuật nào về phân tích hoặc chuẩn hoá địa chỉ; các công trình chuẩn hoá văn bản tiếng Việt hiện có (ViLexNorm, ViSoLex) nhắm vào từ vựng mạng xã hội. % nguồn: đề cương mục 2.5, G1
+Về tiếng Việt, trong phạm vi khảo sát của nhóm, chưa tìm thấy công trình học thuật nào về phân tích hoặc chuẩn hoá địa chỉ; các công trình chuẩn hoá văn bản tiếng Việt hiện có (ViLexNorm, ViSoLex) nhắm vào từ vựng mạng xã hội. % nguồn: đề cương mục 2.5, G1
 Các công cụ cộng đồng gần nhất là bộ chuyển đổi cũ $\rightarrow$ mới \cite{undertheseanlp2025address} và mô hình chuẩn hoá ký tự cho địa chỉ 34 tỉnh \cite{qox2025vnaddress}; cả hai đều tập trung vào chiều cũ $\rightarrow$ mới, chọn đích mặc định khi đơn vị cũ bị tách, không dùng tên đường hay số nhà, và không công bố số đo trên bộ dữ liệu có chú thích. % nguồn: docs/sprints/sprint_04/43_research_t2_new_to_old.md, mục 1 (S11); 10d, mục 1a. Mô hình qox chỉ nêu ``coverage 79,3\%'', không có F1
 Một mô hình thẻ BIO tinh chỉnh từ PhoBERT trên Hugging Face có mức tin cậy thấp (dữ liệu không rõ nguồn, số liệu mâu thuẫn) và nhóm không dùng làm đối chứng. % nguồn: 10d, mục 1a
 

@@ -32,7 +32,7 @@ Các lệnh sau chạy trong môi trường chính (WSL) tại thư mục gốc 
 \begin{itemize}
   \item \texttt{python -m scripts.01\_\allowbreak extract\_\allowbreak osm}: trích bản chụp OpenStreetMap cũ và cặp quan sát (đọc tệp lịch sử lớn, tốn thời gian).
   \item \texttt{python -m scripts.03\_\allowbreak generate\_\allowbreak benchmarks}: sinh các tập benchmark từ dữ liệu trung gian; dùng lệnh này thay cho lệnh trên nếu chỉ cần tái tạo benchmark.
-  \item \texttt{python -m scripts.04\_\allowbreak audit\_\allowbreak osm\_\allowbreak diff\_\allowbreak filters}: xuất bảng giải thích từng cặp được giữ hay bị loại.
+  \item \sloppy\texttt{python -m scripts.04\_\allowbreak audit\_\allowbreak osm\_\allowbreak diff\_\allowbreak filters}: xuất bảng giải thích từng cặp được giữ hay bị loại.
   \item \texttt{python -m unittest discover -s tests -v}: kiểm thử hồi quy; một số bài cần môi trường CRF hoặc nơ-ron riêng và có thể báo lỗi môi trường nếu chạy ở môi trường chính.
 \end{itemize}
 Các bước cần CRF hoặc mạng nơ-ron chạy thành tiến trình riêng trong môi trường tương ứng (\Cref{tab:impl-runtimes}).
