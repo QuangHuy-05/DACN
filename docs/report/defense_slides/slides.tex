@@ -1,0 +1,919 @@
+\documentclass[aspectratio=169, 9pt]{beamer}
+
+% ==============================================================================
+% BỘ SLIDE BẢO VỆ ĐỒ ÁN CHUYÊN NGÀNH (HCMUT BEAMER, 16:9, XeLaTeX)
+% Chế độ "bảo vệ học thuật": 6 phần, mục lục chuyển tiếp, 24 slide.
+% Preamble, màu và footer theo skill hcmut-slide-designer; fonts và assets dùng
+% chung qua đường dẫn tương đối (docs/sprints/sprint_03/presentation_v1/).
+% Mọi số liệu lấy từ báo cáo docs/report/specialized_project (chương 1, 2, 3, 5, 6)
+% và các báo cáo Sprint 4/5; nguồn ghi ở comment "% nguồn:" của từng slide.
+% ==============================================================================
+\newcommand{\reportdate}{12/2026}
+
+\usepackage{fontspec}
+\setsansfont{Montserrat}[
+  Path = ../../sprints/sprint_03/presentation_v1/fonts/ ,
+  Extension = .ttf ,
+  UprightFont = *-Regular ,
+  BoldFont = *-Bold ,
+  ItalicFont = *-Italic ,
+  BoldItalicFont = *-BoldItalic ,
+  Ligatures = TeX
+]
+\newfontfamily\titlefont{OpenSans}[
+  Path = ../../sprints/sprint_03/presentation_v1/fonts/ ,
+  Extension = .ttf ,
+  UprightFont = *-Regular ,
+  BoldFont = *-Bold ,
+  ItalicFont = *-Italic ,
+  BoldItalicFont = *-BoldItalic ,
+  Ligatures = TeX
+]
+\graphicspath{{../../sprints/sprint_03/presentation_v1/}}
+
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta,positioning,calc,fit,patterns}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Bảng màu HCMUT Deep Navy
+\definecolor{bkblue}{RGB}{11, 59, 96}
+\definecolor{bkdarkblue}{RGB}{7, 40, 68}
+\definecolor{bkgray}{RGB}{120, 130, 140}
+\definecolor{tableheader}{RGB}{235, 243, 250}
+\definecolor{alertred}{RGB}{180, 40, 40}
+\definecolor{accentgreen}{RGB}{20, 120, 60}
+\definecolor{noteink}{RGB}{62, 72, 82}
+\definecolor{barmuted}{RGB}{176, 190, 203}
+\definecolor{barmid}{RGB}{74, 134, 178}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamerfont{normal text}{size=\fontsize{9pt}{11.5pt}\selectfont}
+\setbeamercolor{structure}{fg=bkblue}
+\setbeamertemplate{itemize item}{\scriptsize\raisebox{0.15ex}{$\bullet$}}
+\setbeamertemplate{itemize subitem}{\scriptsize\raisebox{0.15ex}{$\circ$}}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{assets/bg_template.jpg}%
+}
+
+% Tiêu đề: Open Sans Regular 14.3pt, không in đậm
+\setbeamercolor{frametitle}{bg=bkblue,fg=white}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4.2ex,dp=1.5ex,leftskip=1ex]{frametitle}%
+    \hspace{0.5cm}{\titlefont\fontsize{14.3pt}{17pt}\selectfont\color{white}\insertframetitle}%
+  \end{beamercolorbox}%
+}
+
+% Footer: Montserrat Regular 6pt, ba cột, chừa chỗ cho logo BK
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.1ex,dp=0.8ex,center]{author in head/foot}%
+      \color{white}\fontsize{6pt}{7.5pt}\selectfont Nguyễn Quang Tùng, Nguyễn Quang Huy (HCMUT)
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.35\paperwidth,ht=2.1ex,dp=0.8ex,center]{title in head/foot}%
+      \color{white}\fontsize{6pt}{7.5pt}\selectfont Bảo vệ Đồ án Chuyên ngành
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.1ex,dp=0.8ex,right]{date in head/foot}%
+      \color{white}\fontsize{6pt}{7.5pt}\selectfont \reportdate \hspace*{1.2em}
+      \insertframenumber{} / \inserttotalframenumber \hspace*{3.8em}
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+\setbeamercolor{author in head/foot}{bg=bkdarkblue,fg=white}
+\setbeamercolor{title in head/foot}{bg=bkblue,fg=white}
+\setbeamercolor{date in head/foot}{bg=bkdarkblue,fg=white}
+
+% ------------------------------------------------------------------------------
+% Macro dùng chung
+% ------------------------------------------------------------------------------
+\newcommand{\ra}{\ensuremath{\rightarrow}}
+\newcommand{\lr}{\ensuremath{\leftrightarrow}}
+% Nhãn cuối mỗi slide nội dung: "Kết luận" một dòng rút ý
+\newcommand{\nghiala}[1]{%
+  \par\noindent\colorbox{tableheader}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{8.4pt}{10.6pt}\selectfont\textbf{\color{bkblue}Kết luận:} #1}}\par}
+\newcommand{\chuthich}[1]{%
+  \par\noindent{\fontsize{6.8pt}{8.4pt}\selectfont\color{noteink}#1\par}}
+\newcommand{\tsmall}{\fontsize{7.4pt}{9.2pt}\selectfont}
+\newcommand{\ttiny}{\fontsize{6.9pt}{8.6pt}\selectfont\setlength{\tabcolsep}{3pt}}
+\newcommand{\sysname}[1]{#1}
+
+% Dòng mục lục: so khớp số phần đang trình bày
+\newcommand{\tocline}[4]{% #1 phần đang nói, #2 số mục, #3 tên, #4 mô tả
+  \ifnum#1=#2
+    \par\noindent{\fontsize{11pt}{14pt}\selectfont\bfseries\color{bkblue}\makebox[0.9cm][l]{#2}#3}\\[-1pt]
+    {\hspace{0.9cm}\fontsize{7.6pt}{9.4pt}\selectfont\color{bkblue}#4}\vspace{0.28cm}
+  \else
+    \par\noindent{\fontsize{11pt}{14pt}\selectfont\color{gray}\makebox[0.9cm][l]{#2}#3}\\[-1pt]
+    {\hspace{0.9cm}\fontsize{7.6pt}{9.4pt}\selectfont\color{gray}#4}\vspace{0.28cm}
+  \fi}
+\newcommand{\tocbody}[1]{%
+  \vspace{0.25cm}
+  \tocline{#1}{1}{Giới thiệu}{Bối cảnh cải cách 2025, bài toán T0--T3, vì sao chiều mới \ra{} cũ khó}
+  \tocline{#1}{2}{Cơ sở và công trình liên quan}{Công cụ hiện có và khoảng trống nghiên cứu}
+  \tocline{#1}{3}{Phương pháp}{Dữ liệu và bảng ánh xạ, T0/T1, hệ T2 mới \ra{} cũ, chế độ M2, giao thức chấm một lần}
+  \tocline{#1}{4}{Thực nghiệm}{T0, T1, T2 hai chiều, kiểm tra ngoài, chế độ vận hành, T3, thời gian chạy, phân tích lỗi}
+  \tocline{#1}{5}{Thảo luận}{Tính thực tế, kết quả âm, giới hạn}
+  \tocline{#1}{6}{Kết luận và hướng phát triển}{Đóng góp, đồ án chuyên ngành và đồ án tốt nghiệp}}
+
+\pgfplotsset{
+  bkbars/.style={
+    ybar, ymin=0, hide y axis, axis x line*=bottom,
+    x axis line style={bkgray}, xtick style={draw=none},
+    xtick=data, xticklabel style={align=center,font=\fontsize{6.8pt}{8.2pt}\selectfont},
+    point meta=explicit symbolic,
+    nodes near coords={\pgfplotspointmeta},
+    every node near coord/.append style={font=\fontsize{8pt}{10pt}\selectfont\bfseries,color=black},
+  },
+}
+
+\begin{document}
+
+% ==============================================================================
+% 01. BÌA
+% ==============================================================================
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{assets/bg_title.jpg}%
+}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+  \vspace{-0.1cm}
+  \begin{columns}
+    \begin{column}{0.8\textwidth}
+      \fontsize{7.5pt}{9.5pt}\selectfont\textbf{\color{bkblue} ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\TRƯỜNG ĐẠI HỌC BÁCH KHOA --- KHOA KH\&KT MÁY TÍNH}
+    \end{column}
+    \begin{column}{0.2\textwidth}
+      \raggedleft \includegraphics[height=0.8cm]{assets/bk_logo.png}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.45cm}
+  \begin{center}
+    {\titlefont\fontsize{13.5pt}{17pt}\selectfont\color{bkblue} Chuẩn hóa và Phân giải Địa chỉ Tiếng Việt qua\\Ranh giới Thời gian Hành chính}\\[0.15cm]
+    {\fontsize{8pt}{10.5pt}\selectfont\color{bkdarkblue}\textit{Vietnamese Address Parsing and Resolution across an Administrative Temporal Boundary}}\\[0.25cm]
+    {\fontsize{9.5pt}{12pt}\selectfont\textbf{Báo cáo Bảo vệ Đồ án Chuyên ngành}}\\[0.4cm]
+    {\fontsize{8pt}{10.5pt}\selectfont
+    \textbf{Giảng viên hướng dẫn:} PGS. TS. Quản Thành Thơ\\[0.18cm]
+    \textbf{Sinh viên thực hiện:}\\[0.05cm]
+    Nguyễn Quang Tùng --- 2313817\hspace{1.2cm}Nguyễn Quang Huy --- 2311202\\[0.35cm]
+    \textbf{Thành phố Hồ Chí Minh, \reportdate}
+    }
+  \end{center}
+
+  \vspace{0.2cm}
+  \begin{center}
+    \tiny\textbf{\color{bkblue} ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH \hspace{0.5cm} TRƯỜNG ĐẠI HỌC BÁCH KHOA}
+  \end{center}
+\end{frame}
+}
+
+% ==============================================================================
+% 02. MỤC LỤC (PHẦN 1)
+% ==============================================================================
+\begin{frame}{Mục lục}
+  \tocbody{1}
+\end{frame}
+
+% ==============================================================================
+% 03. BỐI CẢNH VÀ BÀI TOÁN
+% nguồn: report ch.1 mục 1.1, 1.2, 1.3 (63 -> 34 tỉnh; T0-T3; pipeline)
+% Ví dụ trong ô đầu vào là địa chỉ giả định, không phải địa chỉ thật.
+% ==============================================================================
+\begin{frame}[t]{Bối cảnh cải cách 2025 và bài toán nghiên cứu}
+  \vspace{0.0cm}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      {\fontsize{8pt}{10.2pt}\selectfont
+      \textbf{\color{bkblue}Bối cảnh}
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item Từ 01/07/2025, số tỉnh, thành giảm từ 63 xuống 34; bỏ cấp huyện; nhiều xã, phường gộp thành một đơn vị mới.
+        \item Dữ liệu địa chỉ tồn tại đồng thời ở hai hệ quy chiếu; một chuỗi còn có thể trộn cả hai.
+        \item Địa chỉ thực tế thiếu trường, viết tắt, có nhiễu, mô tả theo mốc.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\fontsize{8pt}{10.2pt}\selectfont
+      \textbf{\color{bkblue}Bốn bài toán}
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item \textbf{T0:} tách thành phần theo lược đồ 11 nhãn.
+        \item \textbf{T1:} nhận biết hệ quy chiếu: cũ, mới, lai.
+        \item \textbf{T2:} ánh xạ đơn vị hành chính hai chiều.
+        \item \textbf{T3:} đối sánh hai địa chỉ qua thời gian (mức đặc tả và hệ cơ sở bằng luật).
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{center}
+  \begin{tikzpicture}[
+    box/.style={draw=bkblue, fill=tableheader, rounded corners=2pt, align=center, text width=2.35cm, minimum height=1.55cm, font=\fontsize{6.8pt}{8.2pt}\selectfont},
+    boxd/.style={draw=bkgray, dashed, rounded corners=2pt, align=center, text width=2.35cm, minimum height=1.55cm, font=\fontsize{6.8pt}{8.2pt}\selectfont},
+    arr/.style={->, thick, color=bkblue}]
+    \node[box] (in) at (0,0) {\textbf{Đầu vào}\\{\itshape``Số 10, đường Mẫu, phường Ví Dụ, TP. Thử Nghiệm''}\\(ví dụ giả định)};
+    \node[box] (t0) at (2.8,0) {\textbf{T0}\\các span [đầu, cuối, nhãn] theo 11 nhãn};
+    \node[box] (t1) at (5.6,0) {\textbf{T1}\\cũ, mới, lai\\hoặc từ chối};
+    \node[box] (t2) at (8.4,0) {\textbf{T2}\\cũ \ra{} mới: tra bảng\\mới \ra{} cũ: phường, tập hoặc từ chối};
+    \node[boxd] (t3) at (11.2,0) {\textbf{T3}\\cùng, cùng có điều kiện, khác, chưa xác định};
+    \foreach \a/\b in {in/t0,t0/t1,t1/t2,t2/t3}{\draw[arr] (\a) -- (\b);}
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.1cm}
+  \nghiala{Địa chỉ nay tồn tại ở hai hệ hành chính, nên cần chuỗi bốn bước T0--T3 mà mỗi bước có đầu ra kiểm tra được; trọng tâm thực nghiệm là chiều T2 mới \ra{} cũ.}
+\end{frame}
+
+% ==============================================================================
+% 04. BẤT ĐỐI XỨNG HAI CHIỀU
+% nguồn: report ch.1 mục 1.1; ch.3 bảng phân loại cạnh; ch.5 bảng t2main (0,965; 0,077; 21; 554)
+% ==============================================================================
+\begin{frame}[t]{Tính bất đối xứng của ánh xạ hai chiều}
+  \vspace{0.0cm}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \begin{center}
+      \begin{tikzpicture}[
+        o/.style={circle, draw=bkblue, minimum size=0.62cm, inner sep=0, font=\fontsize{7pt}{8pt}\selectfont},
+        n/.style={rounded corners=2pt, draw=bkblue, fill=tableheader, minimum height=0.8cm, minimum width=1.5cm, align=center, font=\fontsize{7pt}{8.4pt}\selectfont},
+        arr/.style={->, thick, color=bkblue}]
+        \node[o] (a) at (0,0.9) {a};
+        \node[o] (b) at (0,0) {b};
+        \node[o] (c) at (0,-0.9) {c};
+        \node[n] (x) at (2.9,0) {phường mới\\X};
+        \foreach \s in {a,b,c}{\draw[arr] (\s) -- (x);}
+        \node[font=\fontsize{6.8pt}{8pt}\selectfont, align=center, color=noteink] at (0,1.55) {phường cũ};
+        \node[font=\fontsize{6.8pt}{8pt}\selectfont, align=center, color=alertred] at (1.5,-1.55) {Địa chỉ ở X thuộc a, b hay c?};
+      \end{tikzpicture}
+      \end{center}
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}l c c c c@{}}
+        \rowcolor{tableheader} Loại cạnh & C (1-1) & B (N-1) & A (1-N) & M (M-N)\\
+        Số cạnh & 137 & 9.432 & 3 & 1.030\\
+      \end{tabularx}}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      {\fontsize{8pt}{10.2pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{2pt}
+        \item Bảng sáp nhập chuẩn: 10.602 cạnh, 10.040 đơn vị cũ, 3.321 đơn vị mới.
+        \item \textbf{95,3\%} khóa cũ có đúng một đích; chỉ \textbf{4,1\%} khóa mới có đúng một nguồn.
+        \item Mỗi phường mới nhận đất từ trung bình 3,20 phường cũ, nhiều nhất 15.
+        \item Luật chọn một đích mặc định cho kết quả rất khác nhau theo chiều (benchmark 07, 600 cặp):
+      \end{itemize}}
+      \vspace{0.1cm}
+      \begin{tikzpicture}
+        \fill[barmuted] (0,0) rectangle (2.7,0.3);
+        \fill[bkblue] (0,-0.45) rectangle (0.22,-0.15);
+        \node[anchor=west, font=\fontsize{7pt}{9pt}\selectfont] at (2.8,0.15) {cũ \ra{} mới: 0,965 (21 lỗi)};
+        \node[anchor=west, font=\fontsize{7pt}{9pt}\selectfont] at (0.32,-0.3) {mới \ra{} cũ: 0,077 (554 lỗi im lặng)};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \nghiala{Chiều cũ \ra{} mới gần như tất định, còn chiều mới \ra{} cũ không thể giải bằng tra bảng; hệ cần quyết định khi nào trả lời và khi nào từ chối.}
+  \chuthich{Lỗi im lặng: câu trả lời sai không kèm cảnh báo. Hiệu hai chiều 0,888, CI cụm 95\% [0,776; 0,930]. Phường a, b, c, X là ký hiệu minh họa.}
+\end{frame}
+
+% ==============================================================================
+% 05. CÔNG CỤ HIỆN CÓ
+% nguồn: report ch.2 bảng tab:bg-tools, tab:bg-tools-diff; docs/sprints/sprint_05/11_research_existing_tools.md
+% ==============================================================================
+\begin{frame}[t]{Các công cụ tra cứu và chuyển đổi địa chỉ hiện có}
+  \vspace{-0.05cm}
+  {\ttiny
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm}@{}}
+    \rowcolor{tableheader} \textbf{Công cụ} & \textbf{Chiều} & \textbf{Khi một đơn vị có nhiều đích} & \textbf{Đánh giá công bố}\\
+    Bưu điện Việt Nam & hai chiều (theo bài báo) & không nêu; chọn từ danh sách & không (nêu CSDL 23 triệu địa chỉ)\\
+    VietMap Migrate API & hai chiều & một kết quả; mới \ra{} cũ cần toạ độ gần & không\\
+    TrackAsia Convert API & hai chiều & mảng kết quả, không điểm tin cậy & một ca doanh nghiệp\\
+    vietnamadminunits & cũ \ra{} mới & chọn một đích mặc định & không\\
+    underthesea & cũ \ra{} mới & 1.033 bản ghi bị tách: một xã mặc định & 13 kiểm thử đơn vị\\
+    vn-address-normalizer & chuẩn hóa về hệ mới & có độ tin cậy, từ chối khi chưa chắc & ``phủ 79,3\% biến thể''\\
+  \end{tabularx}}
+  \vspace{0.12cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      {\fontsize{7.8pt}{9.8pt}\selectfont
+      \textbf{\color{bkblue}Công cụ hiện có làm tốt}
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Bảng ánh xạ cấp xã phủ toàn quốc, mã bưu chính, tên đã chuẩn hóa.
+        \item API, xử lý hàng loạt, giao diện; cập nhật theo nghị quyết; trả kết quả cho mọi địa chỉ.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\fontsize{7.8pt}{9.8pt}\selectfont
+      \textbf{\color{bkblue}Tài liệu chưa nêu}
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Cách xử lý chiều mới \ra{} cũ dưới cấp phường khi một phường mới gộp nhiều phường cũ.
+        \item Tập ứng viên kèm lý do, từ chối có kiểm soát, tỷ lệ lỗi im lặng, độ chính xác trên tập độc lập.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Các công cụ hiện có tập trung vào chiều cũ \ra{} mới và chọn một đích mặc định; chiều mới \ra{} cũ dưới cấp phường chưa có mô tả hay số đo công bố.}
+  \chuthich{Khảo sát qua tài liệu công khai (21/11/2026), chưa chạy thử trên tập của đồ án; ``không nêu'': tài liệu không đề cập.}
+\end{frame}
+
+% ==============================================================================
+% 06. KHOẢNG TRỐNG
+% nguồn: report ch.2 bảng tab:bg-gaps (G1-G6) và đoạn "vị trí của đồ án"
+% ==============================================================================
+\begin{frame}[t]{Khoảng trống nghiên cứu và định vị đồ án}
+  \vspace{-0.05cm}
+  {\tsmall
+  \begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \rowcolor{tableheader} \textbf{Mã} & \textbf{Khoảng trống} & \textbf{Cách đồ án tiếp cận}\\
+    G1 & Chưa có benchmark chuẩn cho phân tích và chuẩn hóa địa chỉ tiếng Việt & Bộ benchmark có nguồn truy xuất được, lược đồ 11 nhãn, nhãn hệ quy chiếu\\
+    G3 & Đơn vị ánh xạ tới nhiều đơn vị bị giải bằng đích mặc định; tỷ lệ lỗi im lặng chưa được đo & Đo bất đối xứng và lỗi im lặng; đầu ra đơn, tập hoặc từ chối cho chiều mới \ra{} cũ\\
+    G5 & Gazetteer thời gian và liên kết bản ghi là hai nhánh không giao nhau & Gazetteer đa phiên bản, ánh xạ tất định tại mốc gián đoạn, phân loại hệ quy chiếu\\
+    G6 & Đánh giá ngoài: bảo đảm conformal giả định hoán đổi được; dịch chuyển giữa nguồn chưa đo & Giao thức mù, chấm một lần, CI theo cụm, báo cáo theo từng nguồn\\
+  \end{tabularx}}
+  \vspace{0.15cm}
+  {\fontsize{7.8pt}{9.8pt}\selectfont
+  \textbf{\color{bkblue}Định vị.} Phân tích địa chỉ giải bài toán trên hệ ổn định; gazetteer thời gian có mô hình dữ liệu nhưng chưa có phương pháp học; liên kết bản ghi giả định thay đổi liên tục; conformal dựa trên hoán đổi được. Đồ án nối các nhánh này cho bối cảnh có \emph{mốc gián đoạn đã biết}.
+  \begin{itemize}\setlength{\itemsep}{1.5pt}
+    \item Đồ án không tuyên bố mô hình đề xuất vượt các hệ cơ sở; đóng góp nằm ở dữ liệu có nguồn, đo bất đối xứng và thiết kế đầu ra cho chiều mới \ra{} cũ.
+  \end{itemize}}
+  \vspace{0.04cm}
+  \nghiala{Khoảng trống chính là thiếu dữ liệu đo, thiếu số đo lỗi im lặng và thiếu giao thức đánh giá ngoài cho chiều mới \ra{} cũ; đồ án đặt trọng tâm vào ba điểm này.}
+  \chuthich{Các mã G1--G5 theo đề cương, G6 là khoảng trống bổ sung của báo cáo. Kết luận ``chưa có công trình'' dựa trên một lượt tìm kiếm, không đồng nghĩa với ``không tồn tại''.}
+\end{frame}
+
+% ==============================================================================
+% 07. MỤC LỤC (PHẦN 3)
+% ==============================================================================
+\begin{frame}{Mục lục}
+  \tocbody{3}
+\end{frame}
+
+% ==============================================================================
+% 08. DỮ LIỆU VÀ BẢNG ÁNH XẠ NGUYÊN TỬ
+% nguồn: report ch.3 mục 3.2 (26.961; 10.602; 14.149; 10.597; 187; 5; 9.302/10.035);
+% ch.5 tab:datasets (188; 331; 536; 875; 546; 468; 181)
+% ==============================================================================
+\begin{frame}[t]{Dữ liệu và bảng ánh xạ nguyên tử}
+  \vspace{0.0cm}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      {\fontsize{7.6pt}{9.5pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.6pt}
+        \item \textbf{Bảng sáp nhập chuẩn} làm nguồn: mỗi dòng là một cạnh đầy đủ tỉnh, quận/huyện, phường/xã cũ \ra{} tỉnh, phường/xã mới; khóa cũ luôn gồm ba cấp để tránh trùng tên.
+        \item \textbf{Phân loại cạnh theo bậc} C (1-1), B (N-1), A (1-N), M (M-N); không ép M-N thành loại khác.
+        \item \textbf{Gazetteer đa phiên bản:} 14.149 thực thể, 10.597 cạnh nguyên tử, 187 bí danh có vết audit, 5 chuyển đổi phi nguyên tử.
+        \item \textbf{OSM full-history:} 26.961 đối tượng hệ cũ trước 30/06/2025; cặp quan sát chỉ hợp lệ khi số nhà và tên đường không đổi.
+        \item \textbf{Đa giác phường cũ} mốc 2025: có cho 9.302 trên 10.035 khóa cũ (dẫn xuất từ GADM và nghị quyết; chỉ lưu nội bộ).
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X r@{}}
+        \rowcolor{tableheader} \textbf{Tập dữ liệu} & \textbf{Số dòng}\\
+        Benchmark 01 (hệ mới) / 02 (nhiễu) & 1.000 / 1.000\\
+        Benchmark 03 (hệ cũ) / 04 (thiếu trường) & 1.500 / 800\\
+        Benchmark 06 (lai) / 07 (cặp cũ--mới OSM) & 600 / 600\\
+        Test T0/T1 (corpus Sprint 3) & 100 mẫu, 446 span\\
+        \midrule
+        \multicolumn{2}{@{}l}{\textbf{Kiểm tra ngoài, đáp án độc lập với OSM}}\\
+        Tập dự trữ (hai ngân hàng) & 875\\
+        Vietcombank & 546\\
+        Bộ ba ngân hàng thứ ba (S3) & 468\\
+        BIDV (tập ngoài thứ bảy) & 181\\
+      \end{tabularx}}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \nghiala{Dữ liệu có nguồn truy xuất được và đáp án ngoài độc lập với OSM cho phép đo hệ trên văn bản công bố, không chỉ trên nhãn do chính OSM sinh ra.}
+  \chuthich{Cặp dựng từ ảnh chụp chỉ được tạo khi khóa cũ có đúng một đích; cột \texttt{Nguon} phân biệt quan sát trực tiếp với dựng an toàn. Tập ngoài sớm (188, 331, 536) dùng cho phát triển; bảng đầy đủ ở chương 5.}
+\end{frame}
+
+% ==============================================================================
+% 09. T0 VÀ T1
+% nguồn: report ch.3 mục T0/T1; ch.5 tab:systems, mục 5.3 (16 mẫu lai, 13 phân biệt được)
+% ==============================================================================
+\begin{frame}[t]{Tách thành phần (T0) và nhận biết hệ quy chiếu (T1)}
+  \vspace{0.0cm}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      {\fontsize{7.8pt}{9.8pt}\selectfont
+      \textbf{\color{bkblue}T0: gán nhãn span, 11 nhãn}\\[1pt]
+      {\ttiny SoNha, TenDuong, Ngo/Hem, ToaNha/CanHo, PhuongXa, QuanHuyen, TinhThanh, MocDinhVi, HuongDi, GhiChu, Khac. \texttt{QuanHuyen} chỉ thuộc hệ cũ.}
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item \sysname{HEUR-JW}: luật cộng gazetteer hai thời điểm, độ tương tự Jaro--Winkler; không học.
+        \item \sysname{CRF-INDEP}: CRF tuyến tính trên đặc trưng thủ công.
+        \item \sysname{PHOBERT-CRF}: bộ mã hóa PhoBERT cộng CRF theo nhãn BIO.
+        \item \sysname{PROPOSED-DYN}: thêm đầu T1 ba lớp và cấm \texttt{QuanHuyen} khi giải mã nếu dự đoán hệ mới.
+        \item Deepparse không huấn luyện lại: mốc đối chứng đa quốc gia.
+        \item Thước đo: F1 theo span khớp chính xác cả ba thành phần.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\fontsize{7.8pt}{9.8pt}\selectfont
+      \textbf{\color{bkblue}T1: phân loại cũ, mới, lai}
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item \sysname{HEUR-JW}: tra gazetteer theo hiệu lực trước và sau 01/07/2025.
+        \item \sysname{T1-PIPE} (hệ chính): span hành chính của mô hình T0, sau đó tra gazetteer theo luật.
+        \item Đầu học trực tiếp của DYN giữ làm tham chiếu.
+        \item Không huấn luyện lại đầu T1: tập huấn luyện chỉ có 16 mẫu lai (13 phân biệt được), dưới ngưỡng khai báo 20.
+      \end{itemize}
+      \vspace{0.05cm}
+      \textbf{\color{bkblue}Corpus T0}\\
+      240 mẫu huấn luyện, 60 phát triển, 100 kiểm tra (446 span), chia theo nhóm hành chính để không rò rỉ lãnh thổ.}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \nghiala{T0 và T1 được dựng với các hệ cơ sở không học và hệ học để so sánh; T1 dựa trên tri thức gazetteer thay vì đầu phân loại học vì thiếu mẫu lai.}
+\end{frame}
+
+% ==============================================================================
+% 10. HỆ T2 MỚI -> CŨ
+% nguồn: report ch.3 mục 3.4 (bốn lớp, công thức r_c, tau = 0,15; 26 nghìn điểm OSM; 50 m; 9.302)
+% ==============================================================================
+\begin{frame}[t]{Hệ ánh xạ mới \ra{} cũ: bốn lớp bằng chứng}
+  \vspace{-0.05cm}
+  \begin{center}
+  \begin{tikzpicture}[
+    box/.style={draw=bkblue, fill=tableheader, rounded corners=2pt, align=center, text width=2.3cm, minimum height=1.75cm, font=\fontsize{6.6pt}{8pt}\selectfont},
+    outb/.style={draw=bkgray, fill=white, rounded corners=2pt, align=center, text width=2.3cm, minimum height=0.55cm, font=\fontsize{6.6pt}{8pt}\selectfont},
+    rej/.style={draw=alertred, fill=white, text=alertred, rounded corners=2pt, align=center, text width=2.3cm, minimum height=0.55cm, font=\fontsize{6.6pt}{8pt}\selectfont},
+    arr/.style={->, thick, color=bkblue}]
+    \node[box] (c) at (0,0) {\textbf{Tập ứng viên C}\\các phường cũ nhập vào phường mới theo bảng sáp nhập};
+    \node[box] (l1) at (2.75,0) {\textbf{Lớp 1}\\chỉ mục OSM, hình học đường giao đa giác cũ, trục đường và số nhà};
+    \node[box] (l2) at (5.5,0) {\textbf{Lớp 2}\\tên đơn vị cũ còn trong chuỗi; chặn tên dự án, cơ sở};
+    \node[box] (l3) at (8.25,0) {\textbf{Lớp 3}\\vị trí đối tượng OSM có tên (thôn, khu dân cư)};
+    \node[box] (l4) at (11.0,0) {\textbf{Lớp 4}\\thu hẹp tập theo tỷ lệ độ dài đường $r_c \ge \tau$};
+    \foreach \a/\b in {c/l1,l1/l2,l2/l3,l3/l4}{\draw[arr] (\a) -- (\b);}
+    \node[outb] (o1) at (2.75,-1.7) {câu đơn};
+    \node[outb] (o2) at (5.5,-1.7) {câu đơn};
+    \node[outb] (o3) at (8.25,-1.7) {câu đơn hoặc tập};
+    \node[outb] (o4) at (11.0,-1.7) {tập 2--3 phường};
+    \foreach \l in {1,2,3,4}{\draw[arr] (l\l) -- (o\l);}
+    \node[rej] (rj) at (11.0,-2.5) {từ chối};
+    \draw[->, thick, color=alertred] (l4.east) -- ++(0.3,0) |- (rj.east);
+    \node[anchor=north west, text width=2.6cm, font=\fontsize{6.6pt}{8pt}\selectfont, color=noteink] at (-1.1,-1.15) {Mỗi dòng rời luồng ở lớp đầu tiên cho câu trả lời; dòng không lớp nào trả lời bị từ chối.};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{-0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      {\fontsize{7.6pt}{9.5pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item Ba dạng đầu ra: một phường, tập 2--3 phường, từ chối.
+        \item Lớp 1: hơn 26 nghìn điểm địa chỉ OSM; đường đệm 50 m giao với đa giác phường cũ.
+        \item Lớp 4: $r_c$ là tỷ lệ độ dài đường nằm trong phường cũ $c$; giữ $c$ nếu $r_c \ge \tau = 0{,}15$.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      {\fontsize{7.6pt}{9.5pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item Chỉ mục và từ chối có chọn lọc: lỗi im lặng giảm từ 554 xuống 24 (benchmark 07), độ phủ 0,433.
+        \item Thêm hình học đường: độ phủ 0,630, vẫn 24 lỗi.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Hệ xếp nhiều lớp bằng chứng độc lập và chỉ trả lời khi bằng chứng đủ; phần còn lại thành tập ứng viên nhỏ hoặc từ chối thay vì đoán.}
+\end{frame}
+
+% ==============================================================================
+% 11. CHẾ ĐỘ M2 VÀ GIAO THỨC
+% nguồn: report ch.3 mục chế độ M2, mục giao thức đánh giá; ch.5 phương trình tiện ích (U = c1 - 9 (n1 - c1))
+% ==============================================================================
+\begin{frame}[t]{Chế độ vận hành M2 và giao thức chấm một lần}
+  \vspace{0.0cm}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      {\fontsize{7.8pt}{9.8pt}\selectfont
+      \textbf{\color{bkblue}Chế độ M2}\\
+      Thêm hai bước chỉ cho dòng hệ chính chưa trả thông tin; không đổi câu trả lời đã có.
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item \textbf{H1:} PhoBERT-CRF tách tên đường rồi chạy lại luồng hình học đường.
+        \item \textbf{H2:} trả tập 4--5 phường khi bằng chứng thu hẹp được; không bao giờ trả toàn bộ ứng viên.
+      \end{itemize}
+      \vspace{0.05cm}
+      \textbf{\color{bkblue}Thước đo}\\
+      Độ phủ thông tin, độ chính xác câu đơn, tập chứa đáp án, số lỗi im lặng. Tiện ích ròng $U = c_1 - 9\,(n_1 - c_1)$, với $c_1$ câu đơn đúng và $n_1$ câu đơn; $U>0$ khi độ chính xác câu đơn trên 0,90.}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      {\fontsize{7.8pt}{9.8pt}\selectfont
+      \textbf{\color{bkblue}Giao thức đánh giá ngoài}}
+      {\fontsize{7.4pt}{9.4pt}\selectfont
+      \begin{enumerate}\setlength{\itemsep}{1.2pt}
+        \item Khai báo trước nguồn, bộ lọc, hệ, ngưỡng và tiêu chí đạt hoặc trượt.
+        \item Chọn tham số trên tập phát triển; đóng băng.
+        \item Đóng băng câu trả lời kèm mã băm SHA-256 trước khi đọc đáp án.
+        \item Người kiểm đối chiếu bản chép với ảnh gốc, mù hệ nào trả lời gì.
+        \item Chấm đúng một lần; sau đó tập thành tập phát triển.
+        \item CI bootstrap theo cụm mã phường mới, $B = 10.000$.
+        \item Ghi nguyên văn mọi tiêu chí trượt.
+      \end{enumerate}}
+    \end{column}
+  \end{columns}
+  \vspace{0.05cm}
+  \nghiala{Giao thức khai báo trước, đóng băng, kiểm mù và chấm một lần ngăn chọn tham số trên tập chấm, nên các kết quả trượt và kết quả âm vẫn được báo cáo đáng tin cậy.}
+  \chuthich{Hệ số 9: một lỗi im lặng được giả định đắt gấp chín lần lợi ích của một câu đúng (hòa vốn tại độ chính xác 0,90).}
+\end{frame}
+
+% ==============================================================================
+% 12. MỤC LỤC (PHẦN 4)
+% ==============================================================================
+\begin{frame}{Mục lục}
+  \tocbody{4}
+\end{frame}
+
+% ==============================================================================
+% 13. KẾT QUẢ T0 VÀ T1
+% nguồn: report ch.5 tab:t0test, tab:t0seed, tab:t1test; ch.3 tab:ann2
+% ==============================================================================
+\begin{frame}[t]{Kết quả tách thành phần (T0) và nhận biết hệ quy chiếu (T1)}
+  \vspace{-0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}T0: F1 theo span, test 100 mẫu, 446 span}}\\[2pt]
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} c c@{}}
+        \rowcolor{tableheader} Hệ & F1 [CI 95\%] & Exact-match\\
+        \sysname{HEUR-JW} & 0,9112 [0,8773; 0,9415] & 0,63\\
+        \sysname{CRF-INDEP} & 0,9076 [0,8675; 0,9436] & 0,77\\
+        \sysname{PHOBERT-CRF} & \textbf{0,9843} [0,9720; 0,9936] & 0,93\\
+        \sysname{PROPOSED-DYN} & 0,9821 [0,9691; 0,9933] & 0,92\\
+        Deepparse không huấn luyện lại & 0,2984 & 0,00\\
+      \end{tabularx}}
+      \vspace{0.08cm}
+      {\fontsize{7.4pt}{9.2pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item PhoBERT-CRF hơn hai hệ cơ sở rõ rệt (hiệu +0,0731 so với \sysname{HEUR-JW}, CI [+0,0429; +0,1066]).
+        \item Mô hình đề xuất không phân biệt được với PhoBERT-CRF; ba seed: 0,9783 $\pm$ 0,0111 so với 0,9787 $\pm$ 0,0030.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}T1: test 64 mẫu, lớp lai 5 mẫu}}\\[2pt]
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} c c c@{}}
+        \rowcolor{tableheader} Hệ & Độ chính xác & Macro-F1 & Lai\\
+        Mốc đa số & 0,734 & 0,282 & 0/5\\
+        \sysname{HEUR-JW} & 0,922 & 0,925 & 5/5\\
+        \sysname{PROPOSED-DYN} & 0,719 & 0,563 & 0/5\\
+        \sysname{T1-PIPE} & \textbf{0,969} & \textbf{0,982} & 5/5\\
+      \end{tabularx}}
+      \vspace{0.08cm}
+      {\fontsize{7.4pt}{9.4pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item \sysname{T1-PIPE}: CI [0,906; 1,000]; hơn \sysname{HEUR-JW} +0,047, McNemar $p = 0{,}25$, chưa phân biệt được trên 64 mẫu.
+        \item Mô hình đề xuất kém luật 0,203 ở T1; giả thuyết H5 không được ủng hộ.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Ở T0 mô hình thần kinh dẫn đầu nhưng đề xuất thêm không cho lợi ích đo được; ở T1 tri thức gazetteer (0,969) vượt đầu phân loại học (0,719).}
+  \chuthich{Mọi số trên tập test là hậu nghiệm (test đã quan sát ở Sprint 3); T1 chỉ có 5 mẫu lai nên mang tính chỉ báo. Nhãn: đồng thuận người--mô hình F1 span 0,923, Kappa T1 0,937 (49 mẫu), độ ổn định một người 0,835 và 0,891; chưa đo đồng thuận hai người.}
+\end{frame}
+
+% ==============================================================================
+% 14. T2 HAI CHIỀU VÀ CHUỖI CẢI THIỆN
+% nguồn: report ch.5 tab:t2main, tab:t2chain; docs/sprints/sprint_04/83 mục 2
+% ==============================================================================
+\begin{frame}[t]{Ánh xạ T2 hai chiều và chuỗi cải thiện chiều mới \ra{} cũ}
+  \vspace{-0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}Luật mặc định, benchmark 07 (600 cặp)}}\\[2pt]
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c c@{}}
+        \rowcolor{tableheader} Chiều & Độ chính xác [CI] & Im lặng\\
+        Cũ \ra{} mới & 0,965 [0,831; 1,000] & 21\\
+        Mới \ra{} cũ & 0,077 [0,040; 0,224] & 554\\
+      \end{tabularx}}
+      \vspace{0.08cm}
+      {\fontsize{7.4pt}{9.4pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Trần của mọi luật một đích cố định: 94,7\% chiều xuôi, 31,3\% chiều ngược.
+        \item Thiết kế đúng ở chiều ngược: trả tập hoặc từ chối.
+        \item Số 0,965 phản ánh tỷ lệ hai dạng tách trong tập 07, không phải chất lượng chung.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[bkbars, width=7.4cm, height=3.8cm, bar width=0.62cm, ymax=0.82,
+            enlarge x limits=0.12, xtick={1,2,3,4,5},
+            xticklabels={{Chỉ mục\\(07)},{+ hình học\\(07)},{Ngân\\hàng 2},{Dự\\trữ},{Vietcombank}}]
+          \addplot[fill=barmuted,draw=none,bar shift=0pt] coordinates {(1,0.433)[0,433] (2,0.630)[0,630] (3,0.401)[0,401]};
+          \addplot[fill=bkblue,draw=none,bar shift=0pt] coordinates {(4,0.569)[0,569] (5,0.551)[0,551]};
+        \end{axis}
+      \end{tikzpicture}\\[-2pt]
+      {\ttiny Độ phủ thông tin (tỷ lệ dòng nhận một phường hoặc tập 2--3 phường); ba cột đầu là hệ đời trước, hai cột sau là hệ chính. Câu đơn trả lời / đúng / lỗi: 378/354/24 (07); 138/127/11 (ngân hàng 2); 292/264/28 (dự trữ); 187/170/17 (Vietcombank).}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Một luật mặc định đúng 0,965 ở chiều xuôi nhưng chỉ 0,077 ở chiều ngược; bổ sung bằng chứng và quyền từ chối đưa độ phủ thông tin lên khoảng 0,55--0,57 với độ chính xác câu đơn khoảng 0,90.}
+  \chuthich{Các cột thuộc những tập khác nhau (07 từ OSM; các tập ngoài là phụ lục ngân hàng), nên đọc như chuỗi cải thiện, không phải so sánh trực tiếp.}
+\end{frame}
+
+% ==============================================================================
+% 15. KIỂM TRA NGOÀI
+% nguồn: report ch.5 tab:external, tab:criteria, mục 5.5 (gộp sáu nguồn), tab:bidv
+% ==============================================================================
+\begin{frame}[t]{Kiểm tra ngoài: tập dự trữ, Vietcombank, S3 và BIDV}
+  \vspace{-0.05cm}
+  {\ttiny
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} c c c c c@{}}
+    \rowcolor{tableheader} Tập (dòng) & Câu đơn: trả lời / đúng / lỗi & Độ chính xác [CI 95\%] & Độ phủ & Tập $\ge$ 2 chứa đáp án & C1--C5\\
+    Dự trữ (875) & 292 / 264 / 28 & 0,904 [0,869; 0,936] & 0,569 & 175/181 (0,967) & đạt 5/5\\
+    Vietcombank (546) & 187 / 170 / 17 & 0,909 [0,864; 0,949] & 0,551 & 96/103 (0,932) & đạt 4/5\\
+    S3 (468) & 199 / 173 / 26 & 0,8693 [0,8220; 0,9149] & 0,6774 & 100/107 (0,9346) & đạt 3/5\\
+    BIDV, chế độ M2 (181) & 59 / 56 / 3 & 0,9492 [0,8727; 1,0000] & 0,5801 & 40/46 (0,870) & mô tả\\
+  \end{tabularx}}
+  \vspace{0.12cm}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      {\fontsize{7.5pt}{9.4pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item Gộp sáu nguồn (hiệu ứng ngẫu nhiên): độ chính xác câu đơn \textbf{0,905} [0,878; 0,927]; tập chứa đáp án \textbf{0,952} [0,928; 0,969].
+        \item Trượt tiêu chí được giữ nguyên văn: tập chứa đáp án 0,932 (Vietcombank) và 0,9346 (S3) dưới ngưỡng 0,95; S3 còn trượt tiêu chí so với hệ đời trước (đúng $-5$, lỗi $+1$).
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      {\fontsize{7.5pt}{9.4pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.4pt}
+        \item Luật mặc định luôn trả lời: đúng 0,4038 (S3), 0,462 (Vietcombank), 0,492 (BIDV); trên tập dự trữ hệ đúng ở 157 câu mà luật sai, chiều ngược 11.
+        \item BIDV: cỡ mẫu nhỏ, CI cận dưới 0,873; đáp án chỉ qua kiểm tự động, chưa kiểm mù của người.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Độ chính xác câu đơn nằm quanh 0,87--0,95 với độ phủ khoảng 0,55--0,68 qua bốn nguồn; trả lời dạng tập là phần vững nhất nhưng chưa ổn định ở ngưỡng 0,95.}
+  \chuthich{Các nguồn đều là phụ lục ngân hàng, nghiêng về đô thị; hai tập ngoài lớn được xác nhận sơ bộ, không tích từng dòng. Công suất: phân biệt 0,87 với 0,90 cần khoảng 670 câu đơn, nên chênh lệch giữa các tập không đọc thành xu hướng.}
+\end{frame}
+
+% ==============================================================================
+% 16. CHẾ ĐỘ VẬN HÀNH VÀ ĐÁNH ĐỔI
+% nguồn: report ch.5 tab:modes, fig:tradeoff (năm nguồn phát triển, 2.476 dòng; nền 0,574)
+% ==============================================================================
+\begin{frame}[t]{Chế độ vận hành và đánh đổi độ phủ--độ chính xác}
+  \vspace{-0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=6.3cm,height=4.3cm,xlabel={Độ phủ thông tin},ylabel={Độ chính xác câu đơn},
+          xmin=0.55,xmax=0.70,ymin=0.885,ymax=0.935,xtick={0.57,0.60,0.63,0.66},ytick={0.89,0.90,0.91,0.92,0.93},
+          xticklabel style={font=\fontsize{6.5pt}{8pt}\selectfont,/pgf/number format/.cd,use comma,fixed,precision=2},
+          yticklabel style={font=\fontsize{6.5pt}{8pt}\selectfont,/pgf/number format/.cd,use comma,fixed,precision=2},
+          label style={font=\fontsize{6.8pt}{8pt}\selectfont},
+          grid=major]
+          \addplot[only marks,mark=*,mark size=2.2pt,color=bkblue] coordinates {(0.574,0.915) (0.601,0.915) (0.633,0.914) (0.668,0.903)};
+          \node[font=\fontsize{6.5pt}{8pt}\selectfont,anchor=south] at (axis cs:0.574,0.9165) {Nền};
+          \node[font=\fontsize{6.5pt}{8pt}\selectfont,anchor=south] at (axis cs:0.604,0.9165) {An toàn};
+          \node[font=\fontsize{6.5pt}{8pt}\selectfont,anchor=north] at (axis cs:0.633,0.9125) {Cân bằng};
+          \node[font=\fontsize{6.5pt}{8pt}\selectfont,anchor=north] at (axis cs:0.668,0.9015) {Độ phủ cao};
+          \addplot[dashed,domain=0.55:0.70,no markers,color=alertred] {0.90};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c c c c@{}}
+        \rowcolor{tableheader} Chế độ & Độ phủ & Câu đơn & Lỗi & $U$\\
+        An toàn & 0,601 & 0,915 & 79 & 142\\
+        Cân bằng (mặc định) & 0,633 & 0,914 & 83 & 134\\
+        Độ phủ cao & 0,668 & 0,903 & 102 & 32\\
+      \end{tabularx}}
+      \vspace{0.06cm}
+      {\fontsize{7.4pt}{9.2pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item An toàn: chỉ thêm tập 4--5 phường; cân bằng: thêm bộ tách tên đường; độ phủ cao: thêm tầng mô hình ngôn ngữ.
+        \item Độ phủ cao thêm 88 câu đơn nhưng chỉ đúng 69 (0,784); $U$ giảm từ 134 xuống 32, hai nguồn xuống dưới 0,90.
+        \item Chủ dự án chọn chế độ cân bằng làm mặc định; sự lệch khỏi luật chọn theo độ phủ gộp được ghi lại.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Chế độ cân bằng nâng độ phủ từ 0,574 lên 0,633 mà giữ độ chính xác câu đơn 0,914; thêm độ phủ bằng tầng mô hình ngôn ngữ làm giảm độ chính xác nên không được chọn.}
+  \chuthich{Năm nguồn phát triển (2.476 dòng) đều đã dùng để xây hệ; đây là bằng chứng phát triển, chưa phải kiểm tra ngoài. Đường nét đứt: mức 0,90.}
+\end{frame}
+
+% ==============================================================================
+% 17. T3 VÀ THỜI GIAN CHẠY
+% nguồn: report ch.5 mục kết quả T3 (21_a5, 38_a5b, 43_a5c); tab:eval-runtime (47_runtime_measurement.md)
+% ==============================================================================
+\begin{frame}[t]{Đối sánh qua thời gian (T3) và thời gian chạy}
+  \vspace{-0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}T3 bản luật (2.944 cặp dương, 2.944 cặp âm)}}\\[2pt]
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} c c c@{}}
+        \rowcolor{tableheader} Bộ tách & Precision & Recall & F1\\
+        Luật & 1,000 & 0,330 & 0,496\\
+        Kết hợp PhoBERT-CRF và luật & 1,000 & 0,346 & 0,515\\
+        Kết hợp + ánh xạ số nhà & 1,000 & 0,369 & 0,539\\
+      \end{tabularx}}
+      \vspace{0.06cm}
+      {\fontsize{7.4pt}{9.2pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Luật bảo thủ; 62,6\% cặp dương ``không xác định'' do thiếu số nhà hoặc tên đường.
+        \item Cặp âm dựng tổng hợp; đây là hệ cơ sở.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}Thời gian chạy trên CPU (i7-12700H, không GPU)}}\\[2pt]
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} r r r r@{}}
+        \rowcolor{tableheader} Thành phần & Nạp (s) & p50 (ms) & Địa chỉ/s & RAM (MB)\\
+        T0 PhoBERT-CRF, lô 1 & 97,4 & 22,1 & 44,6 & 1.363\\
+        T0 PhoBERT-CRF, lô 16 & -- & -- & 64,1 & --\\
+        T1-PIPE & 0,91 & 0,038 & 20.656 & 109\\
+        Demo không nơ-ron & 1,76 & 0,148 & 5.982 & 226\\
+        T2 M2 (lô 181 dòng) & -- & -- & 0,9 & 436\\
+      \end{tabularx}}
+      \vspace{0.06cm}
+      {\fontsize{7.4pt}{9.2pt}\selectfont
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item T2 M2 chạy theo lô: khoảng 200 s cho 181 dòng, trong đó khoảng 185 s dựng lớp hình học; chưa đo độ trễ theo từng yêu cầu.
+        \item Không thành phần nào cần API trả phí.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{T3 bản luật đạt precision 1,000 với recall 0,369; hệ chạy được trên CPU phổ thông, nhưng T2 mới \ra{} cũ hiện mới phục vụ theo lô.}
+  \chuthich{Thời gian chạy: trung vị ba lần đo trên 300 địa chỉ của tập phát triển, WSL2, 6 luồng. Bộ tách PhoBERT-CRF thuần túy chỉ đạt recall 0,149 vì khoảng 65\% chuỗi không có trường số nhà sau khi tách.}
+\end{frame}
+
+% ==============================================================================
+% 18. PHÂN TÍCH LỖI
+% nguồn: report ch.5 fig:reserve (875 dòng), đoạn "Phân tích lỗi trên tập BIDV" (48_bidv_error_analysis.md)
+% ==============================================================================
+\begin{frame}[t]{Phân tích lỗi và nguồn gốc các trường hợp từ chối}
+  \vspace{-0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      {\fontsize{7.4pt}{9.2pt}\selectfont\textbf{\color{bkblue}Phân rã 875 dòng của tập dự trữ (số dòng)}}\\[-2pt]
+      \begin{tikzpicture}
+        \begin{axis}[xbar,width=5.1cm,height=4.9cm,xmin=0,xmax=330,
+          symbolic y coords={Câu đơn đúng,Không có tên đường,Tập {$\ge 2$} chứa đáp án,Câu đơn sai,Tập {$\ge 2$} không chứa,Tập 1 phường,Không có hình học đường,Đường ngoài phường mới,Thiếu đa giác phường cũ,Đường chạm {$\ge 4$} phường,Phường mới thiếu đa giác,Khác},
+          ytick=data,y dir=reverse,bar width=4.6pt,nodes near coords,nodes near coords align={horizontal},
+          yticklabel style={font=\fontsize{6pt}{7pt}\selectfont},
+          xticklabel style={font=\fontsize{6pt}{7pt}\selectfont},
+          every node near coord/.append style={font=\fontsize{6pt}{7pt}\selectfont}]
+          \addplot[fill=bkblue,draw=none] coordinates {(264,Câu đơn đúng) (203,Không có tên đường) (175,Tập {$\ge 2$} chứa đáp án) (28,Câu đơn sai) (6,Tập {$\ge 2$} không chứa) (25,Tập 1 phường) (38,Không có hình học đường) (39,Đường ngoài phường mới) (50,Thiếu đa giác phường cũ) (11,Đường chạm {$\ge 4$} phường) (9,Phường mới thiếu đa giác) (27,Khác)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\fontsize{7.4pt}{9.2pt}\selectfont
+      \textbf{\color{bkblue}Tập BIDV (181 dòng), chỉ chẩn đoán}
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item 3 lỗi im lặng, đều ở lớp tên đường: hai dòng đường sát ranh giới nơi đa giác cũ lệch, một dòng đường trùng tên.
+        \item 6 tập không chứa đáp án: 3 dòng đáp án nằm xa đường, 2 dòng chỉ chạm đoạn đường ngắn.
+        \item 76 dòng từ chối: tên đường không có trong OSM (27), chỉ xuất hiện ở nơi khác (18), không có tên đường (15), thiếu đa giác phường cũ (10).
+        \item Xã cũ: 14/16 dòng bị từ chối; không dòng nào có tên đường tìm thấy trong OSM.
+      \end{itemize}
+      \vspace{0.03cm}
+      Ở tập dự trữ, hai thành phố lớn chiếm 316 dòng nhưng 21 trong 28 lỗi câu đơn.}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Nhóm lớn nhất không phải lỗi mà là thiếu bằng chứng (203 dòng không có tên đường, gấp bảy lần số câu đơn sai); hướng cải thiện nằm ở nguồn dữ liệu mới hơn là chỉnh luật.}
+  \chuthich{Chẩn đoán hình học là xấp xỉ, không dựng lại đúng lớp bằng chứng đã đóng băng; các giả thuyết sửa lỗi cần kiểm trên một tập ngoài khác.}
+\end{frame}
+
+% ==============================================================================
+% 19. MỤC LỤC (PHẦN 5)
+% ==============================================================================
+\begin{frame}{Mục lục}
+  \tocbody{5}
+\end{frame}
+
+% ==============================================================================
+% 20. TÍNH THỰC TẾ
+% nguồn: report ch.5 mục "Tính thực tế của đề tài" (554/600; BIDV 92/181, 3 lỗi, 0,580; 42-45%; chi phí vận hành)
+% ==============================================================================
+\begin{frame}[t]{Thảo luận: tính thực tế của đề tài}
+  \vspace{0.0cm}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      {\fontsize{7.7pt}{9.7pt}\selectfont
+      \textbf{\color{bkblue}Nhu cầu và giá trị của việc từ chối}
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item Nhu cầu suy ra từ tài liệu và nguồn dữ liệu (ngân hàng công bố phụ lục đổi địa chỉ); chưa khảo sát người dùng hay triển khai thử.
+        \item Luật mặc định không bao giờ báo mình không chắc: 554 lỗi im lặng trên 600 cặp (07); sai 92 trên 181 dòng ở BIDV.
+        \item Chế độ mặc định trên cùng tập BIDV: 3 lỗi im lặng, độ phủ thông tin 0,580.
+        \item Giá phải trả: khoảng 42--45\% số dòng bị từ chối, chuyển sang rà soát tay; công cụ chưa thay thế được người rà soát.
+      \end{itemize}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      {\fontsize{7.7pt}{9.7pt}\selectfont
+      \textbf{\color{bkblue}Chi phí và giới hạn triển khai}
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item Chạy trên CPU phổ thông; T0 khoảng 22 ms mỗi địa chỉ; không cần API trả phí; hệ cục bộ phù hợp dữ liệu nhạy cảm (chưa kiểm trong môi trường thật).
+        \item Dữ liệu nông thôn chưa được xác nhận (BIDV: xã cũ 14/16 bị từ chối).
+        \item Ranh giới cập nhật theo nghị quyết; đa giác GADM lệch mốc 30/06/2025.
+        \item Hiện chỉ có demo dòng lệnh; T2 mới \ra{} cũ chạy theo lô, chưa có giao diện hay API.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.06cm}
+  \nghiala{Giá trị thực tế nằm ở chỗ biết báo không chắc để tránh lỗi im lặng; điều kiện đánh đổi là độ phủ chưa đầy đủ và chưa có bằng chứng cho vùng nông thôn.}
+  \chuthich{Các công cụ hiện có hơn đồ án về độ phủ, tốc độ, API và dữ liệu địa điểm; đồ án chưa chạy chúng trên cùng tập nên không tuyên bố ``hơn'' về định lượng.}
+\end{frame}
+
+% ==============================================================================
+% 21. KẾT QUẢ ÂM VÀ GIỚI HẠN
+% nguồn: report ch.5 tab:negative; mục "Giới hạn"; ch.6 mục Hạn chế
+% ==============================================================================
+\begin{frame}[t]{Kết quả âm và giới hạn của đồ án}
+  \vspace{-0.05cm}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      {\fontsize{7.5pt}{9.2pt}\selectfont\textbf{\color{bkblue}Các thử nghiệm không đạt tiêu chí khai báo trước}}\\[2pt]
+      {\ttiny
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X@{}}
+        \rowcolor{tableheader} Thử nghiệm & Kết quả\\
+        Mốc ngõ/hẻm theo quy định đánh số nhà & câu mới đúng 56/67 (0,836), dưới 0,90\\
+        Mô hình xác suất hiệu chỉnh & trượt cổng khả thi: chọn đúng 33--60\%\\
+        Dữ liệu mở Overture & 98,2\% tên đường trùng OSM, không thêm thông tin\\
+        Mật độ toà nhà & chọn đúng 55/79 (0,696)\\
+        Mô hình ngôn ngữ 7 tỷ tham số & tri thức riêng 0,320--0,378; có truy xuất 0,778\\
+        Luật ngữ cảnh T1 & recall lai 0,295 \ra{} 0,903 trên tập tổng hợp nhưng test giảm 0,922 \ra{} 0,750\\
+        Đa giác theo nghị quyết (S3) & đúng $-5$, lỗi $+1$\\
+      \end{tabularx}}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      {\fontsize{7.5pt}{9.2pt}\selectfont\textbf{\color{bkblue}Giới hạn}
+      \begin{itemize}\setlength{\itemsep}{1.2pt}
+        \item Quần thể nghiêng về đô thị: xã cũ 14/468 (S3), 16/181 (BIDV).
+        \item Địa chỉ không có tên đường: độ phủ 0,23--0,25, so với 0,70--0,74 khi có tên đường.
+        \item Chuyển giao giữa nguồn: S3 còn 0,869; công suất mỗi tập thấp.
+        \item Kiểm mù sơ bộ ở ba tập ngoài lớn.
+        \item Nhãn do một người gán; chưa đo đồng thuận hai người.
+        \item Độ phủ 0,633 là bằng chứng phát triển; T3 mới có bản luật.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+  \vspace{0.03cm}
+  \nghiala{Nhiều kết quả âm cùng chỉ ra một nguyên nhân là thiếu điểm neo số nhà và địa chỉ nông thôn không có tên đường; muốn tăng thêm cần nguồn dữ liệu mới, không phải thêm luật trên cùng bằng chứng.}
+  \chuthich{Cải thiện lớn của T1 trên dữ liệu sinh (recall lai 0,295 \ra{} 0,903) sai trên địa chỉ hệ cũ thật; số đo trên dữ liệu sinh bằng chính bộ sinh đã dùng để thiết kế luật không đáng tin.}
+\end{frame}
+
+% ==============================================================================
+% 22. MỤC LỤC (PHẦN 6)
+% ==============================================================================
+\begin{frame}{Mục lục}
+  \tocbody{6}
+\end{frame}
+
+% ==============================================================================
+% 23. KẾT LUẬN VÀ ĐÓNG GÓP
+% nguồn: report ch.6 mục Kết luận; ch.1 mục Đóng góp
+% ==============================================================================
+\begin{frame}[t]{Kết luận và đóng góp chính}
+  \vspace{0.0cm}
+  {\fontsize{7.9pt}{9.9pt}\selectfont
+  \begin{itemize}\setlength{\itemsep}{2.2pt}
+    \item \textbf{T0:} PhoBERT-CRF đạt F1 0,9843 (test); mô hình đề xuất không phân biệt được với nó.
+    \item \textbf{T1:} hệ chính \sysname{T1-PIPE} đạt độ chính xác 0,969 và macro-F1 0,982; luật gazetteer 0,9219; đầu học 0,719.
+    \item \textbf{T2 cũ \ra{} mới:} 0,965, phản ánh cấu trúc tất định của cải cách.
+    \item \textbf{T2 mới \ra{} cũ (đóng góp chính):} từ luật mặc định 0,077 lên độ chính xác câu đơn khoảng 0,90 (0,904 và 0,909 trên hai tập ngoài; gộp sáu nguồn 0,905), độ phủ thông tin 55--57\%, tập 2--3 phường chứa đáp án 93--97\%.
+    \item \textbf{BIDV:} chế độ mặc định đạt 0,949 (56/59), độ phủ 0,580, 3 lỗi im lặng; chỉ mang tính mô tả.
+    \item \textbf{T3 bản luật:} precision 1,000, recall 0,369.
+    \item \textbf{Dữ liệu và giao thức:} bảng ánh xạ nguyên tử, gazetteer đa phiên bản, đa giác phường cũ, sáu bộ kiểm tra ngoài độc lập OSM; giao thức khai báo trước, đóng băng, chấm một lần; báo cáo trung thực kết quả âm.
+  \end{itemize}}
+  \vspace{0.05cm}
+  \nghiala{Đóng góp vững nhất là cách tiếp cận biết từ chối và trả lời dạng tập cùng giao thức đánh giá ngoài nghiêm ngặt, cho phép báo cáo đáng tin cậy kể cả kết quả âm.}
+  \chuthich{Kết quả T2 của ba tập ngoài cuối và BIDV cùng loại nguồn ngân hàng, nghiêng về đô thị; số của chế độ mặc định trên năm tập phát triển cần một tập ngoài mới để xác nhận.}
+\end{frame}
+
+% ==============================================================================
+% 24. ĐACN VÀ ĐATN, HƯỚNG PHÁT TRIỂN, KẾT THÚC
+% nguồn: report ch.6 bảng tab:dacn-datn, mục Hướng phát triển
+% ==============================================================================
+\begin{frame}[t]{Đồ án chuyên ngành, đồ án tốt nghiệp và hướng phát triển}
+  \vspace{-0.05cm}
+  {\ttiny
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \rowcolor{tableheader} Hạng mục & Đồ án chuyên ngành (đã làm) & Đồ án tốt nghiệp (định hướng)\\
+    T0, T1 & Hệ cơ sở đầy đủ; T1-PIPE 0,969; đầu học yếu ở lớp lai & Làm sạch nhãn lai, thêm mẫu lai thật; mô hình đề xuất với adapter gazetteer\\
+    T2 mới \ra{} cũ & Hệ luật trên bằng chứng; đơn, tập, từ chối; kiểm tra trên các tập ngân hàng & Tập trả lời có đảm bảo (hiệu chuẩn conformal theo tầng); đối chiếu đa giác cũ với đa giác 3.321 đơn vị mới; tập ngoài có địa chỉ nông thôn\\
+    T3 và tầng hai & Đặc tả và hệ cơ sở bằng luật (recall 0,369) & Mô hình học cho T3; phân giải dùng ngữ cảnh với danh sách ứng viên từ gazetteer\\
+    Nhãn và hệ thống & Một người gán; demo dòng lệnh & Người gán thứ hai, đo đồng thuận hai người; API; so sánh định lượng với công cụ hiện có\\
+  \end{tabularx}}
+  \vspace{0.1cm}
+  {\fontsize{7.6pt}{9.5pt}\selectfont
+  \textbf{\color{bkblue}Ưu tiên tiếp theo:} (1) tập kiểm tra ngoài mới, tối thiểu khoảng 283 câu đơn, ưu tiên nguồn không phải ngân hàng và có địa chỉ nông thôn; (2) tập trả lời có đảm bảo; (3) đối chiếu ranh giới cũ với đa giác mới; (4) nguồn cho địa chỉ nông thôn.}
+  \vspace{0.05cm}
+  \nghiala{Đồ án chuyên ngành đặt nền móng đo được; đồ án tốt nghiệp chuyển trọng tâm từ ``đo được'' sang ``bảo đảm được'' và đóng gói thành dịch vụ so sánh trực tiếp được.}
+  \vspace{0.18cm}
+  \begin{center}
+    {\titlefont\fontsize{12.5pt}{15pt}\selectfont\color{bkblue}Nhóm xin trân trọng cảm ơn Quý Thầy Cô và Hội đồng đã lắng nghe và góp ý.}
+  \end{center}
+\end{frame}
+
+\end{document}
