@@ -200,14 +200,27 @@ Bình luận: tên `Tân Bình` có ở cả hai hệ trong cùng thành phố, 
 
 ## Giao diện web
 
-Lớp giao diện cục bộ cho đúng pipeline trên (HEUR-JW, không nơ-ron; không đổi logic hay kết quả). Chỉ thư viện chuẩn (`http.server`), chỉ bind `127.0.0.1:8090`, CSS/JS inline, không CDN, không ghi log địa chỉ.
+Lớp giao diện cục bộ cho pipeline T0 → T1 → T2, dùng được mô hình chính PhoBERT-CRF (checkpoint `pcrf_seed42` đã đóng băng) hoặc luật HEUR-JW. Web server chỉ dùng thư viện chuẩn (`http.server`), chỉ bind `127.0.0.1`, CSS/JS inline, không CDN, không ghi log địa chỉ.
 
 ```bash
-python -m scripts.144_demo_web      # mở http://127.0.0.1:8090/ ; Ctrl+C để tắt
-curl -s -XPOST localhost:8090/api/analyze -H 'Content-Type: application/json' -d '{"text":"..."}'
+# trong WSL, runtime chính (~/.venv_dacn)
+python -m scripts.144_demo_web                # http://127.0.0.1:8090/ ; Ctrl+C hoặc SIGTERM để tắt
+python -m scripts.144_demo_web --no-neural    # chỉ luật HEUR-JW, không khởi động PhoBERT
+curl -s localhost:8090/api/status
+curl -s -XPOST localhost:8090/api/analyze -H 'Content-Type: application/json' -d '{"text":"...","model":"pcrf"}'
 ```
 
-Trang có ô nhập, nút "Phân tích", 4 ví dụ giả định bấm để điền sẵn; hiển thị T0 (chuỗi tô màu theo 11 nhãn + bảng span), T1 (hệ + từng span), T2 (chiều, dạng đầu ra câu đơn / tập ứng viên / từ chối, bằng chứng, cảnh báo, giới hạn). API `POST /api/analyze` trả đúng JSON của `analyze`; đầu vào rỗng hoặc quá 300 ký tự trả HTTP 400. Trang ghi chú: demo không dùng M2 (M2 đầy đủ chạy theo lô). Mã: `src/demo/web_server.py`, `src/demo/web/index.html`; test: `tests/test_demo_web.py`. Chỉ chế độ HEUR-JW (không CRF).
+Kiến trúc: PhoBERT chỉ chạy được trong runtime neural (`data/interim/modeling/sprint03/runtime_neural_d_v1/bin/python`, `OMP_NUM_THREADS=6`, `MKL_NUM_THREADS=6`). Web server khởi động MỘT tiến trình con bền (`scripts/144a_demo_neural_worker.py`, quản lý bởi `src/demo/neural_worker.py`) nạp mô hình một lần qua đúng đường adapter của script 141a/142a, rồi nhận từng yêu cầu bằng JSON một dòng qua stdin/stdout. Tiến trình con tự thoát khi stdin đóng và bị tắt cùng server (không mồ côi). Nếu `data/interim` là junction sang checkout khác, server tự đặt `DACN_CODE_ROOT` tới checkout thực chứa `data/interim`.
+
+- Công tắc "Mô hình": PhoBERT-CRF (mặc định) / Luật HEUR-JW; API nhận `"model": "pcrf" | "heur"` (thiếu thì mặc định `heur`, giữ tương thích cũ). T1 là T1-PIPE trên span của bộ tách đã chọn; T2 giữ nguyên đường tra bảng hai chiều (câu đơn / tập ứng viên / từ chối, không chọn im lặng).
+- Thời gian nạp: tiến trình con báo ~97–105 s khi bộ nhớ đệm nóng; lần nguội trên ổ `/mnt/d` có thể 5–8 phút (I/O). Trong lúc nạp, trang hiện trạng thái "đang nạp mô hình" (thăm dò `/api/status`), chế độ luật dùng được ngay; yêu cầu PhoBERT lúc đó tự lùi về luật kèm cảnh báo `NEURAL_FALLBACK`.
+- Thời gian mỗi yêu cầu: hiển thị T0 (ms), cả pipeline phía máy chủ và tính cả mạng. PhoBERT: yêu cầu đầu ~9–10 s (khởi động nóng), các yêu cầu sau ~20–30 ms; HEUR-JW dưới 1 ms.
+- Lùi về luật: thiếu runtime neural, tiến trình con lỗi, quá hạn hoặc chết giữa chừng thì server không sập; chuyển sang HEUR-JW, ghi `meta.fallback_reason` và cảnh báo `NEURAL_FALLBACK`, trạng thái thành `unavailable`.
+- Span PhoBERT trùng span chạy trực tiếp adapter (`parse_spans`, và `batch_parse` của 142a): kiểm 5/5 chuỗi giả định. Khi bộ căn chỉnh từ chối chuỗi, adapter trả `abstain` và không có span (như script đóng băng).
+- JSON trả về như `analyze` cộng khóa `meta` (`model_requested`, `model_used`, `fallback`, `fallback_reason`, `t0_ms`, `total_ms`); đầu vào rỗng hoặc quá 300 ký tự trả HTTP 400.
+- Giới hạn M2: chế độ M2 đầy đủ (lớp hình học) chạy theo lô, chưa phục vụ từng yêu cầu; T2 trong demo là tra bảng theo tên đơn vị. Worker xử lý tuần tự (một yêu cầu một lúc); mô hình chiếm khoảng 1 GB RAM.
+
+Mã: `src/demo/web_server.py`, `src/demo/neural_worker.py`, `scripts/144a_demo_neural_worker.py`, `src/demo/web/index.html`; test: `tests/test_demo_web.py` (chế độ luật, lùi về luật với worker giả, thiếu runtime; test PhoBERT tự bỏ qua nếu không có runtime neural).
 
 ## 6. Kiểm thử và tái lập
 

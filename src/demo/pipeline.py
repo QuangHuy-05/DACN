@@ -25,6 +25,8 @@ from typing import Callable, Sequence
 RULE_VERSION = "demo-pipeline-v1"
 T0_HEUR = "heur"
 T0_CRF = "crf"
+T0_PCRF = "pcrf"  # PhoBERT-CRF (demo web; span do tiến trình neural cung cấp, không có chế độ CLI)
+T0_LABELS = {T0_HEUR: "HEUR-JW", T0_CRF: "CRF-INDEP", T0_PCRF: "PhoBERT-CRF"}
 T0_MODES = (T0_HEUR, T0_CRF)
 MAX_INPUT_CHARS = 400
 
@@ -330,7 +332,7 @@ def analyze(resources: DemoResources, text: str, t0_model: str, spans: Sequence[
     return {
         "rule_version": RULE_VERSION,
         "input": text,
-        "t0": {"model": "HEUR-JW" if t0_model == T0_HEUR else "CRF-INDEP", "spans": [dict(s) for s in spans]},
+        "t0": {"model": T0_LABELS[t0_model], "spans": [dict(s) for s in spans]},
         "t1": {"method": "T1-PIPE", "system": system, "per_span": detail},
         "situation": situ,
         "t2_fields": fields,

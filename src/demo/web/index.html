@@ -17,11 +17,18 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid
 .badge{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:600;background:#e6eaf2}
 .UNIQUE{background:#d6f3dc}.AMBIGUOUS{background:#ffe9b8}.NO_MATCH,.NON_ATOMIC{background:#f9d0d0}
 .dark{color:#444;font-size:.85rem}
+.sw{margin:8px 0}.sw label{margin-right:16px;cursor:pointer}
+.st{font-size:.9rem;margin-top:6px}.ok{color:#1b7a34}.wait{color:#9a6b00}.bad{color:#c0392b}
+.time{font-size:.85rem;color:#444;margin:4px 0 0}
 </style></head><body><main>
 <h1>Demo chuẩn hóa địa chỉ tiếng Việt: T0 → T1 → T2</h1>
-<div class="note">Demo dùng hệ không nơ-ron; chế độ M2 đầy đủ chạy theo lô (xem báo cáo). Ví dụ bên dưới là địa chỉ giả định.</div>
+<div class="note">T0 dùng PhoBERT-CRF (mô hình chính, chạy ở tiến trình con) hoặc luật HEUR-JW (không nơ-ron). T1 là T1-PIPE trên span của bộ tách đã chọn; T2 tra bảng hai chiều theo tên đơn vị. Chế độ M2 đầy đủ (lớp hình học) chạy theo lô, chưa phục vụ từng yêu cầu. Ví dụ bên dưới là địa chỉ giả định.</div>
 <div class="card">
 <input id="q" maxlength="300" placeholder="Nhập địa chỉ (tối đa 300 ký tự)">
+<div class="sw"><b>Mô hình:</b>
+<label><input type="radio" name="m" value="pcrf" checked style="width:auto"> PhoBERT-CRF (mặc định)</label>
+<label><input type="radio" name="m" value="heur" style="width:auto"> Luật HEUR-JW</label></div>
+<div id="st" class="st"></div>
 <button id="go">Phân tích</button>
 <div id="ex" style="margin-top:8px"></div>
 </div>
@@ -44,8 +51,9 @@ function marked(text,spans){
     if(!cov.length){h+=e(text.slice(a,b));continue}
     const s=cov[0];h+=`<span class="sp" style="background:${COL[s.label]||"#ddd"}">${e(text.slice(a,b))}<small>${e(s.label)}</small></span>`}
   return h}
-function render(r){
-  let h=`<div class="card"><h2>T0 — tách span (${e(r.t0.model)})</h2><div class="str">${marked(r.input,r.t0.spans)}</div>`;
+function render(r,ms){
+  const mt=r.meta||{};
+  let h=`<div class="time">Mô hình dùng: ${e(r.t0.model)} — T0 ${mt.t0_ms} ms; cả pipeline phía máy chủ ${mt.total_ms} ms; tính cả mạng ${ms} ms.</div><div class="card"><h2>T0 — tách span (${e(r.t0.model)})</h2><div class="str">${marked(r.input,r.t0.spans)}</div>`;
   h+=`<table><tr><th>Nhãn</th><th>Văn bản</th><th>Vị trí</th></tr>`+r.t0.spans.map(s=>`<tr><td>${e(s.label)}</td><td>${e(s.text)}</td><td>${s.start}–${s.end}</td></tr>`).join("")+`</table></div>`;
   h+=`<div class="card"><h2>T1 — hệ quy chiếu</h2><span class="badge">${e(SYS[r.t1.system]||r.t1.system)}</span>`;
   h+=`<table><tr><th>Span</th><th>Hệ</th><th>Cấp đã khớp (lý do)</th></tr>`+r.t1.per_span.map(i=>`<tr><td>${e(i.label)}</td><td>${e(i.system)}</td><td>${e(i.resolved_level||"-")}</td></tr>`).join("")+`</table>`;
@@ -60,11 +68,22 @@ function render(r){
   h+=`<div class="card"><h2>Giới hạn</h2><ul>`+r.limits.map(l=>`<li>${e(l)}</li>`).join("")+`</ul></div>`;
   return h}
 async function go(){
-  const out=document.getElementById("out");out.innerHTML="";
-  try{const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:document.getElementById("q").value})});
-    const j=await res.json();out.innerHTML=res.ok?render(j):`<div class="err">${e(j.error||"Lỗi")}</div>`}
+  const out=document.getElementById("out");out.innerHTML="";const t=performance.now();
+  try{const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:document.getElementById("q").value,model:document.querySelector("input[name=m]:checked").value})});
+    const j=await res.json();out.innerHTML=res.ok?render(j,Math.round(performance.now()-t)):`<div class="err">${e(j.error||"Lỗi")}</div>`}
   catch(x){out.innerHTML=`<div class="err">Không gọi được máy chủ cục bộ.</div>`}}
 document.getElementById("go").onclick=go;
 document.getElementById("q").addEventListener("keydown",ev=>{if(ev.key==="Enter")go()});
+async function poll(){
+  const el=document.getElementById("st");
+  try{const j=(await (await fetch("/api/status")).json()).neural;
+    const m={loading:["wait","Đang nạp mô hình PhoBERT-CRF (~97 s). Chế độ luật dùng được ngay; yêu cầu PhoBERT lúc này tự lùi về luật."],
+      ready:["ok","PhoBERT-CRF đã sẵn sàng"+(j.load_s?` (nạp ${j.load_s} s)`:"")+"."],
+      unavailable:["bad","PhoBERT-CRF không dùng được ("+e(j.message)+"); tự lùi về luật HEUR-JW."],
+      off:["bad","Tiến trình PhoBERT-CRF không bật; tự lùi về luật HEUR-JW."]}[j.state]||["bad",j.state];
+    el.className="st "+m[0];el.innerHTML=m[1];
+    if(j.state==="loading")setTimeout(poll,2000)}
+  catch(x){el.className="st bad";el.textContent="Không đọc được trạng thái máy chủ."}}
+poll();
 EXS.forEach(t=>{const b=document.createElement("button");b.className="ex";b.textContent=t;b.onclick=()=>{document.getElementById("q").value=t;go()};document.getElementById("ex").appendChild(b)});
 </script></main></body></html>
