@@ -198,6 +198,17 @@ Bình luận: tên `Tân Bình` có ở cả hai hệ trong cùng thành phố, 
 - Ngoài phạm vi: T3 (đối sánh hai địa chỉ theo thời gian, xem `20_t3_specification.md`), API, giao diện web, Docker, neural. Dự án chỉ dùng nội bộ trường.
 - Gazetteer T2 (`s3_v4_nso_dual_snapshot_release2`) và tài nguyên HEUR-JW (`s3_v4_nso_dual_snapshot`) giữ đúng như script 66/68 của Nhóm 1.
 
+## Giao diện web
+
+Lớp giao diện cục bộ cho đúng pipeline trên (HEUR-JW, không nơ-ron; không đổi logic hay kết quả). Chỉ thư viện chuẩn (`http.server`), chỉ bind `127.0.0.1:8090`, CSS/JS inline, không CDN, không ghi log địa chỉ.
+
+```bash
+python -m scripts.144_demo_web      # mở http://127.0.0.1:8090/ ; Ctrl+C để tắt
+curl -s -XPOST localhost:8090/api/analyze -H 'Content-Type: application/json' -d '{"text":"..."}'
+```
+
+Trang có ô nhập, nút "Phân tích", 4 ví dụ giả định bấm để điền sẵn; hiển thị T0 (chuỗi tô màu theo 11 nhãn + bảng span), T1 (hệ + từng span), T2 (chiều, dạng đầu ra câu đơn / tập ứng viên / từ chối, bằng chứng, cảnh báo, giới hạn). API `POST /api/analyze` trả đúng JSON của `analyze`; đầu vào rỗng hoặc quá 300 ký tự trả HTTP 400. Trang ghi chú: demo không dùng M2 (M2 đầy đủ chạy theo lô). Mã: `src/demo/web_server.py`, `src/demo/web/index.html`; test: `tests/test_demo_web.py`. Chỉ chế độ HEUR-JW (không CRF).
+
 ## 6. Kiểm thử và tái lập
 
 ```bash

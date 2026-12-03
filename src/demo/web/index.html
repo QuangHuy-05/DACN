@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo chuẩn hóa địa chỉ</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;margin:0;background:#f5f6f8;color:#1c2330}
+main{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem;margin:1.2em 0 .4em;border-bottom:1px solid #d5d9e0}
+.card{background:#fff;border-radius:8px;padding:14px;margin:12px 0;box-shadow:0 1px 3px #0001}
+input{width:100%;box-sizing:border-box;font-size:1rem;padding:8px;border:1px solid #aab;border-radius:6px}
+button{font-size:1rem;padding:8px 18px;margin:8px 8px 0 0;border:0;border-radius:6px;background:#2458b8;color:#fff;cursor:pointer}
+button.ex{background:#e6eaf2;color:#1c2330;font-size:.85rem;padding:5px 10px}
+.note{background:#fff7e0;border-left:4px solid #e0a800;padding:8px 12px;font-size:.9rem}
+.err{background:#fde8e8;border-left:4px solid #c0392b;padding:8px 12px}
+.str{font-size:1.1rem;line-height:2}.sp{padding:2px 4px;border-radius:4px;margin:0 1px}
+.sp small{font-size:.65rem;opacity:.75;margin-left:3px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid #d5d9e0;padding:4px 8px;text-align:left}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-weight:600;background:#e6eaf2}
+.UNIQUE{background:#d6f3dc}.AMBIGUOUS{background:#ffe9b8}.NO_MATCH,.NON_ATOMIC{background:#f9d0d0}
+.dark{color:#444;font-size:.85rem}
+</style></head><body><main>
+<h1>Demo chuẩn hóa địa chỉ tiếng Việt: T0 → T1 → T2</h1>
+<div class="note">Demo dùng hệ không nơ-ron; chế độ M2 đầy đủ chạy theo lô (xem báo cáo). Ví dụ bên dưới là địa chỉ giả định.</div>
+<div class="card">
+<input id="q" maxlength="300" placeholder="Nhập địa chỉ (tối đa 300 ký tự)">
+<button id="go">Phân tích</button>
+<div id="ex" style="margin-top:8px"></div>
+</div>
+<div id="out"></div>
+<script>
+const COL={SoNha:"#ffd6a5",TenDuong:"#fdffb6","Ngo/Hem":"#caffbf","ToaNha/CanHo":"#9bf6ff",PhuongXa:"#a0c4ff",QuanHuyen:"#bdb2ff",TinhThanh:"#ffc6ff",MocDinhVi:"#e0c3a0",HuongDi:"#c8e7d0",GhiChu:"#e5e5e5",Khac:"#d9d9d9"};
+const EXS=["12 Đường Giả Định, Phường Mẫu 3, Quận Thử Nghiệm, Thành phố Hồ Chí Minh",
+"Phường Bến Thành, Thành phố Hồ Chí Minh",
+"Số 5 ngõ 10 phố Ví Dụ, phường Tân Bình, Quận Tân Bình, TP.HCM",
+"Phường Tân Bình, Thành phố Hồ Chí Minh"];
+const SYS={cu:"Hệ cũ (3 cấp)",moi:"Hệ mới (2 cấp)",Lai:"Lai (trộn hai hệ)",khong_ro:"Không xác định"};
+const DIR={cu_to_moi:"cũ → mới",moi_to_cu:"mới → cũ",kiem_tra_hop_le_he_moi:"kiểm tra đơn vị mới"};
+const OUT={UNIQUE:"Câu đơn (1 đáp án)",AMBIGUOUS:"Tập ứng viên (không chọn im lặng)",NO_MATCH:"Từ chối: không khớp",NON_ATOMIC:"Từ chối: chuyển đổi không nguyên tử"};
+const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function marked(text,spans){
+  const cuts=new Set([0,text.length]);spans.forEach(s=>{cuts.add(s.start);cuts.add(s.end)});
+  const xs=[...cuts].sort((a,b)=>a-b);let h="";
+  for(let i=0;i<xs.length-1;i++){const a=xs[i],b=xs[i+1];
+    const cov=spans.filter(s=>s.start<=a&&s.end>=b);
+    if(!cov.length){h+=e(text.slice(a,b));continue}
+    const s=cov[0];h+=`<span class="sp" style="background:${COL[s.label]||"#ddd"}">${e(text.slice(a,b))}<small>${e(s.label)}</small></span>`}
+  return h}
+function render(r){
+  let h=`<div class="card"><h2>T0 — tách span (${e(r.t0.model)})</h2><div class="str">${marked(r.input,r.t0.spans)}</div>`;
+  h+=`<table><tr><th>Nhãn</th><th>Văn bản</th><th>Vị trí</th></tr>`+r.t0.spans.map(s=>`<tr><td>${e(s.label)}</td><td>${e(s.text)}</td><td>${s.start}–${s.end}</td></tr>`).join("")+`</table></div>`;
+  h+=`<div class="card"><h2>T1 — hệ quy chiếu</h2><span class="badge">${e(SYS[r.t1.system]||r.t1.system)}</span>`;
+  h+=`<table><tr><th>Span</th><th>Hệ</th><th>Cấp đã khớp (lý do)</th></tr>`+r.t1.per_span.map(i=>`<tr><td>${e(i.label)}</td><td>${e(i.system)}</td><td>${e(i.resolved_level||"-")}</td></tr>`).join("")+`</table>`;
+  h+=`<p class="dark">Tình huống: ${e(r.situation.tags.join("/")||"không xác định")} — ${e(r.situation.basis)}</p></div>`;
+  h+=`<div class="card"><h2>T2 — ánh xạ hành chính</h2><p class="dark">Khóa tra: tỉnh “${e(r.t2_fields.province)}”, quận/huyện “${e(r.t2_fields.district)}”, phường/xã “${e(r.t2_fields.ward)}”</p>`;
+  if(!r.t2.readings.length)h+=`<p>Không chạy T2 (T1 không xác định được hệ).</p>`;
+  r.t2.readings.forEach(x=>{
+    h+=`<p><b>${e(x.assumption)}</b> — chiều ${e(DIR[x.direction]||x.direction)}: <span class="badge ${e(x.status)}">${e(OUT[x.status]||x.status)}</span> (${x.candidate_count} ứng viên, mã lý do ${e(x.reason_code)})</p>`;
+    if(x.candidates.length)h+=`<table><tr><th>#</th><th>Đơn vị</th><th>Quan hệ</th><th>Hình thức / bằng chứng</th><th>Mã</th></tr>`+x.candidates.map((c,i)=>`<tr><td>${i+1}</td><td>${e(c.display)}</td><td>${e(c.relations.join("/"))}</td><td>${e(c.merge_forms.join("; "))}</td><td>${e(c.new_ward_code)}</td></tr>`).join("")+`</table>`});
+  h+=`</div>`;
+  if(r.warnings.length)h+=`<div class="card"><h2>Cảnh báo / lý do</h2><ul>`+r.warnings.map(w=>`<li><b>${e(w.code)}</b>: ${e(w.message)}</li>`).join("")+`</ul></div>`;
+  h+=`<div class="card"><h2>Giới hạn</h2><ul>`+r.limits.map(l=>`<li>${e(l)}</li>`).join("")+`</ul></div>`;
+  return h}
+async function go(){
+  const out=document.getElementById("out");out.innerHTML="";
+  try{const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:document.getElementById("q").value})});
+    const j=await res.json();out.innerHTML=res.ok?render(j):`<div class="err">${e(j.error||"Lỗi")}</div>`}
+  catch(x){out.innerHTML=`<div class="err">Không gọi được máy chủ cục bộ.</div>`}}
+document.getElementById("go").onclick=go;
+document.getElementById("q").addEventListener("keydown",ev=>{if(ev.key==="Enter")go()});
+EXS.forEach(t=>{const b=document.createElement("button");b.className="ex";b.textContent=t;b.onclick=()=>{document.getElementById("q").value=t;go()};document.getElementById("ex").appendChild(b)});
+</script></main></body></html>

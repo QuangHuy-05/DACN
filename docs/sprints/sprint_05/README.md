@@ -46,3 +46,4 @@ Bắt đầu 18/11/2026 (quyết định 27 của [sprint_04/24](../sprint_04/24
 | [45_s4_bidv_declaration.md](45_s4_bidv_declaration.md), [46_s4_bidv_results.md](46_s4_bidv_results.md) | Tập ngoài thứ bảy BIDV (199 cặp, bộ chính 181): M2 câu đơn 0,949 (56/59), phủ 0,580; mô tả, cỡ mẫu nhỏ |
 | [47_runtime_measurement.md](47_runtime_measurement.md) | R1: thời gian chạy CPU; T0 PhoBERT-CRF 22 ms/địa chỉ (batch 1), nạp 97 s, 1,36 GB; T1-PIPE 0,04 ms; demo không neural 0,15 ms; M2 theo lô 1,1 s/dòng, không có độ trễ theo địa chỉ |
 | [48_bidv_error_analysis.md](48_bidv_error_analysis.md) | Phân tích lỗi M2 trên BIDV (gói E1): 3 lỗi im lặng đều lớp STREET (lệch ranh giới, đường trùng tên), 6 tập sai, 76 từ chối (thiếu đường/OSM/đa giác), nông thôn 2/16; chỉ chẩn đoán |
+| 49_demo_web | D1: demo web cục bộ; chạy `python -m scripts.144_demo_web` rồi mở http://127.0.0.1:8090/ ; mô tả ở mục "Giao diện web" của `docs/sprints/sprint_04/22_demo_readme.md` |
