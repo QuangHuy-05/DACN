@@ -59,7 +59,7 @@ Phụ lục này trình bày lộ trình các Sprint của đồ án theo thời
 \small
 \setlength{\tabcolsep}{3pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{5.3cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{5.0cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{1.9cm}|}
   \caption{Nhật ký hiện thực đồ án theo giai đoạn}\label{tab:impl-log}\\
   \hline
   \textbf{Giai đoạn} & \textbf{Công việc chính} & \textbf{Kết quả, tài liệu} & \textbf{Nguyễn Quang Tùng} & \textbf{Nguyễn Quang Huy} \\ \hline
@@ -93,11 +93,11 @@ Phụ lục này trình bày lộ trình các Sprint của đồ án theo thời
     T0 F1: PhoBERT-CRF 0,9843, PROPOSED-DYN 0,9821, HEUR-JW 0,9112 (\texttt{sprint\_03/49}) &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   13/10 -- 15/10 (Sprint 4) &
-    Nhóm 1 (WP0--WP6): chống rò rỉ, T2 hai chiều, T1, khoảng tin cậy, ba seed, giả thuyết H1--H5, ablation ràng buộc, tổng hợp &
+    Nhóm 1 (bảy gói công việc): chống rò rỉ, T2 hai chiều, T1, khoảng tin cậy, ba seed, giả thuyết H1--H5, ablation ràng buộc, tổng hợp &
     \texttt{sprint\_04/09}--\texttt{14}; H5 không được ủng hộ, H1 không kiểm được &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   15/10 -- 21/10 &
-    Kế hoạch Nhóm 2--3; chương kết quả LaTeX đầu tiên (từ 18/10); pilot 19 mẫu (gán 20/10); vòng 1 gán lặp 30 mẫu; các gói cải thiện A1--A3 &
+    Kế hoạch Nhóm 2--3; chương kết quả LaTeX đầu tiên (từ 18/10); pilot 19 mẫu (gán 20/10); vòng 1 gán lặp 30 mẫu; ba gói cải thiện đầu tiên của hệ T2 &
     Pool 562 mẫu (track 516, gán lặp 30); \path{docs/report/chapter_results.tex} &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   02/11 -- 03/11 &
@@ -109,19 +109,19 @@ Phụ lục này trình bày lộ trình các Sprint của đồ án theo thời
     Tập dự trữ: 292 câu đơn, 264 đúng, 28 lỗi (\texttt{sprint\_04/66}); tracker T2 &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   15/11 -- 21/11 &
-    Thiết kế vòng sau (N1, B3); tập ngoài Vietcombank (C1); gói A1--A4 đều cho kết quả âm; đóng các gói T2 của Sprint~4 (21/11) &
-    C1: 187/170/17, độ phủ thông tin 0,551; \texttt{sprint\_04/79}, \texttt{82} &
+    Thiết kế vòng sau (mô hình xác suất hiệu chỉnh, mốc ngõ/hẻm); tập ngoài Vietcombank; bốn gói cải thiện không cần nguồn mới đều cho kết quả âm; đóng các gói T2 của Sprint~4 (21/11) &
+    Vietcombank: 187/170/17, độ phủ thông tin 0,551; \texttt{sprint\_04/79}, \texttt{82} &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   18/11 -- 21/11 (Sprint 5) &
-    Kế hoạch Sprint~5 (18/11); trích 187 điều khoản nghị quyết (S1); tập kiểm tra ngoài thứ ba từ ba ngân hàng, chép 565 dòng, đóng băng câu trả lời, chấm một lần; dọn dẹp kho (21/11) &
-    S1 NEGATIVE theo khai báo; S3 đạt C1, C3, C5, trượt C2 và C4 (\texttt{sprint\_05/05}, \texttt{08}) &
+    Kế hoạch Sprint~5 (18/11); trích 187 điều khoản nghị quyết cho lớp đa giác; tập kiểm tra ngoài S3 từ ba ngân hàng, chép 565 dòng, đóng băng câu trả lời, chấm một lần; dọn dẹp kho (21/11) &
+    Lớp đa giác theo nghị quyết: kết quả âm theo khai báo; S3 đạt tiêu chí C1, C3, C5, trượt C2 và C4 (\texttt{sprint\_05/05}, \texttt{08}) &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   22/11 -- 25/11 &
-    Rà soát dự án và nghiên cứu bổ sung; phân tích điểm yếu; các cổng không nhãn; chọn chế độ cân bằng làm mặc định (24/11); đồng thuận người -- mô hình, chọn T1-PIPE làm hệ T1 chính (25/11); bản nháp báo cáo &
-    Kappa T1 người -- mô hình 0,937 (\texttt{sprint\_05/40}); bản nháp \path{docs/report/specialized_project} &
+    Rà soát dự án và nghiên cứu bổ sung; phân tích điểm yếu; các cổng không nhãn; chọn chế độ cân bằng làm mặc định (24/11); đồng thuận người -- mô hình, chọn T1-PIPE làm hệ T1 chính (25/11, sau khi tập test đã được quan sát từ 05/10); bản nháp báo cáo &
+    Kappa T1 người -- mô hình 0,937 gộp, 0,891 ở vòng 2 (\texttt{sprint\_05/40}); bản nháp \path{docs/report/specialized_project} &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   27/11 -- 30/11 &
-    Luật ánh xạ số nhà cho T3 (A5c); gói gán nhãn cho người gán thứ hai; hình minh họa và kiểm số báo cáo; tập ngoài thứ bảy BIDV chấm mô tả (30/11) &
+    Luật ánh xạ số nhà cho T3; gói gán nhãn cho người gán thứ hai; hình minh họa và kiểm số báo cáo; tập BIDV chấm mô tả (30/11) &
     T3: precision 1,000, recall 0,369, F1 0,539; M2 trên BIDV 56/59 (\texttt{sprint\_05/43}, \texttt{46}) &
     \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
   Tháng 12/2026 &

@@ -102,19 +102,19 @@ Với T1, hệ cơ sở là luật tra gazetteer theo hiệu lực trước và 
 
 "Ở T0, PhoBERT-CRF đạt F1 0,9843 trên tập test 100 mẫu, hơn rõ hai hệ cơ sở là luật 0,9112 và CRF 0,9076; Deepparse không huấn luyện lại chỉ đạt 0,2984. Mô hình đề xuất đạt 0,9821 và không phân biệt được với PhoBERT-CRF; qua ba lần huấn luyện lại, hai hệ lần lượt đạt 0,9783 và 0,9787.
 
-Ở T1, kết quả ngược với kỳ vọng: đầu phân loại học của mô hình đề xuất chỉ đạt 0,719, kém luật gazetteer 0,922, và không nhận đúng mẫu lai nào. Hệ T1-PIPE đạt độ chính xác 0,969 và macro-F1 0,982. Nhóm lưu ý đây là kết quả hậu nghiệm trên 64 mẫu, chỉ có 5 mẫu lai, nên mang tính chỉ báo."
+Ở T1, đầu phân loại học của mô hình đề xuất chỉ đạt 0,719, kém luật gazetteer khai báo trước 0,922. Hệ T1-PIPE đạt 0,969 nhưng được chọn sau khi test đã được xem; hơn luật 0,047, McNemar p bằng 0,25, nên chưa phân biệt được. Test T0/T1 được gợi ý nhãn tự động rồi người duyệt sửa; T0 dùng cùng bộ sinh với train, vì vậy F1 là kết quả trong miền."
 
 ## Slide 14. Ánh xạ T2 hai chiều và chuỗi cải thiện
 
 "Bảng bên trái nhắc lại bất đối xứng: cùng một luật mặc định đạt 0,965 ở chiều xuôi và 0,077 ở chiều ngược, hiệu 0,888. Trần của mọi luật chọn một đích cố định chỉ là 94,7 phần trăm ở chiều xuôi và 31,3 phần trăm ở chiều ngược, nên thiết kế đúng ở chiều ngược là trả tập hoặc từ chối.
 
-Biểu đồ bên phải theo dõi độ phủ thông tin, tức tỷ lệ dòng nhận một phường hoặc một tập hai đến ba phường. Từ 0,433 với chỉ mục địa chỉ, đến 0,630 khi thêm hình học đường, rồi hệ chính đạt 0,569 trên tập dự trữ và 0,551 trên Vietcombank. Các cột thuộc những tập khác nhau nên chỉ đọc như một chuỗi cải thiện, không phải so sánh trực tiếp."
+Biểu đồ bên phải theo dõi độ phủ thông tin, tức tỷ lệ dòng nhận một phường hoặc một tập hai đến ba phường. Từ 0,433 với chỉ mục địa chỉ, đến 0,630 khi thêm hình học đường, rồi hệ chính đạt 0,569 trên tập dự trữ và 0,551 trên Vietcombank. Các cột thuộc những tập khác nhau nên không suy ra mức tăng trực tiếp. Trên cùng các tập ngoài, luật mặc định luôn trả lời và đúng khoảng 0,40 đến 0,49; hệ chính chỉ trả một phường cho khoảng 33 đến 43 phần trăm dòng, với độ chính xác trong phần đó khoảng 0,87 đến 0,91."
 
 ## Slide 15. Kiểm tra ngoài
 
 "Đây là kết quả trên các tập ngoài, mỗi tập được chấm đúng một lần. Trên tập dự trữ, hệ chính trả lời 292 câu đơn với độ chính xác 0,904, độ phủ 0,569, và đạt cả năm tiêu chí. Trên Vietcombank là 0,909 với độ phủ 0,551, trượt một tiêu chí vì tập chứa đáp án là 0,932, dưới ngưỡng 0,95. Trên bộ ba ngân hàng thứ ba là 0,869, trượt hai tiêu chí. Trên BIDV, chế độ M2 đạt 56 trên 59 câu đơn, tức 0,949, với 3 lỗi im lặng; nhưng cỡ mẫu nhỏ nên cận dưới khoảng tin cậy chỉ là 0,873, và kết quả chỉ mang tính mô tả.
 
-Gộp sáu nguồn bằng mô hình hiệu ứng ngẫu nhiên, độ chính xác câu đơn là 0,905 và tập chứa đáp án là 0,952. Để so sánh, luật mặc định luôn trả lời nhưng chỉ đúng từ 0,40 đến 0,49 trên các tập này."
+Gộp ba nguồn chưa dùng để phát triển hệ cuối cho độ chính xác câu đơn 0,894, khoảng dự báo rộng từ 0,619 đến 0,978. Số gộp sáu nguồn 0,905 chỉ là mô tả hậu nghiệm vì gồm ba nguồn phát triển. Luật mặc định luôn trả lời và đúng từ 0,40 đến 0,49 trên các tập này; mức duyệt đáp án ở ba tập sau chỉ là duyệt sơ bộ theo gói, còn BIDV chưa có người duyệt."
 
 ## Slide 16. Chế độ vận hành và đánh đổi độ phủ - độ chính xác
 
@@ -148,7 +148,7 @@ Cái giá phải trả là khoảng 42 đến 45 phần trăm số dòng bị t�
 
 "Nhóm giữ lại các kết quả âm vì chúng cho biết giới hạn của dữ liệu. Mốc ngõ hẻm chỉ đúng 0,836. Dữ liệu mở Overture trùng 98,2 phần trăm tên đường với OSM nên không thêm thông tin. Mật độ tòa nhà chọn đúng 0,696. Mô hình ngôn ngữ 7 tỷ tham số chọn đúng 0,32 đến 0,38, và 0,778 khi có truy xuất. Một luật ngữ cảnh cho T1 cải thiện lớn trên dữ liệu sinh nhưng làm độ chính xác trên test giảm từ 0,922 xuống 0,750. Nhiều thử nghiệm cùng chỉ ra một nguyên nhân: thiếu điểm neo số nhà và thiếu tên đường ở nông thôn.
 
-Về giới hạn: các tập ngoài nghiêng về đô thị; địa chỉ không có tên đường chỉ đạt độ phủ 0,23 đến 0,25; kiểm mù ở ba tập ngoài lớn mới ở mức sơ bộ; nhãn do một người gán và chưa đo đồng thuận giữa hai người; và độ phủ 0,633 của chế độ mặc định là bằng chứng phát triển cần một tập ngoài mới để xác nhận."
+Về giới hạn: các tập ngoài nghiêng về đô thị; địa chỉ không có tên đường chỉ đạt độ phủ 0,23 đến 0,25; đáp án ở tập dự trữ, Vietcombank và S3 chỉ được duyệt sơ bộ theo gói, khác với khai báo tích từng dòng của S3; nhãn test bán tự động có một người duyệt, chưa đo đồng thuận giữa hai người; và độ phủ 0,633 của M2 là bằng chứng phát triển cần tập ngoài mới."
 
 ## Slide 22. Mục lục (phần 6)
 
@@ -156,7 +156,7 @@ Về giới hạn: các tập ngoài nghiêng về đô thị; địa chỉ khô
 
 ## Slide 23. Kết luận và đóng góp chính
 
-"Tóm lại, ở T0, PhoBERT-CRF đạt F1 0,9843. Ở T1, hệ chính T1-PIPE đạt độ chính xác 0,969. Ở T2, chiều cũ sang mới đạt 0,965, phản ánh cấu trúc tất định của cải cách. Đóng góp chính là chiều mới về cũ: từ luật mặc định đúng 0,077 lên độ chính xác câu đơn khoảng 0,90, độ phủ thông tin 55 đến 57 phần trăm, và tập hai đến ba phường chứa đáp án trong 93 đến 97 phần trăm trường hợp. T3 bản luật đạt precision 1,000 và recall 0,369.
+"Tóm lại, ở T0, PhoBERT-CRF đạt F1 0,9843 trong miền. Ở T1, luật gazetteer khai báo trước đạt 0,9219; T1-PIPE đạt 0,969 nhưng được chọn hậu nghiệm và chưa hơn luật có ý nghĩa thống kê. Ở T2, chiều cũ sang mới đạt 0,965 trên benchmark 07. Chiều mới về cũ: trên các tập ngoài, luật mặc định đúng 0,40 đến 0,49 khi trả lời mọi dòng; hệ chính đúng 0,869 đến 0,909 trên phần câu đơn được trả lời, chiếm khoảng 33 đến 43 phần trăm số dòng. Số 0,077 thuộc riêng benchmark 07. S3 trượt hai tiêu chí; BIDV có tỷ lệ tập chứa đáp án 0,870 và chỉ là lần chấm mô tả. T3 bản luật đạt precision 1,000 và recall 0,369.
 
 Đóng góp vững nhất là cách tiếp cận biết từ chối và trả lời dạng tập, cùng giao thức đánh giá ngoài nghiêm ngặt, cho phép báo cáo đáng tin cậy kể cả kết quả âm. Nhóm cũng xin nhắc các giới hạn: nguồn cùng loại ngân hàng, nghiêng về đô thị."
 

@@ -8,24 +8,24 @@ Chương này tổng kết kết quả của đồ án chuyên ngành. Chúng t�
 \section{Kết luận}
 \label{sec:conclusion-summary}
 
-Đồ án đã xây dựng các thành phần nền cho bài toán chuẩn hoá và phân giải địa chỉ tiếng Việt qua đợt sắp xếp đơn vị hành chính năm 2025:
+Đồ án đã xây dựng các thành phần nền cho bài toán chuẩn hóa và phân giải địa chỉ tiếng Việt qua đợt sắp xếp đơn vị hành chính năm 2025:
 \begin{itemize}
-  \item \textbf{T0:} PhoBERT-CRF đạt F1 0,9843 trên tập test. Mô hình có nhận biết phiên bản không phân biệt được với PhoBERT-CRF qua ba lần huấn luyện lại (0,9783 $\pm$ 0,0111 so với 0,9787 $\pm$ 0,0030).
+  \item \textbf{T0:} PhoBERT-CRF đạt F1 0,9843 trên tập test; đây là kết quả trong miền (test cùng bộ sinh với train, nhãn bán tự động có người duyệt). Mô hình có nhận biết phiên bản không phân biệt được với PhoBERT-CRF qua ba lần huấn luyện lại (0,9783 $\pm$ 0,0111 so với 0,9787 $\pm$ 0,0030).
   % nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md; docs/sprints/sprint_04/14_group1_summary.md
-  \item \textbf{T1:} hệ chính là T1-PIPE (span của mô hình tách thành phần cộng luật gazetteer), độ chính xác 0,969 và macro-F1 0,982 trên tập test 64 mẫu; luật tra bảng đạt 0,9219, đầu phân loại học trực tiếp chỉ 0,719 và được giữ làm tham chiếu. Không huấn luyện lại vì tập huấn luyện chỉ có 16 mẫu lai (13 phân biệt được).
+  \item \textbf{T1:} hệ cơ sở khai báo trước là luật tra bảng gazetteer, độ chính xác 0,9219 trên tập test 64 mẫu. Hệ dùng span của mô hình tách thành phần cộng luật gazetteer (T1-PIPE) đạt 0,969 và macro-F1 0,982, nhưng được chọn sau khi tập test đã được quan sát, hơn luật 0,047 và chưa phân biệt được (McNemar $p=0{,}25$), nên chỉ là số hậu nghiệm. Đầu phân loại học trực tiếp chỉ 0,719 và được giữ làm tham chiếu. Không huấn luyện lại vì tập huấn luyện chỉ có 16 mẫu lai (13 phân biệt được).
   % nguồn: docs/sprints/sprint_05/19_a4_results.md; docs/sprints/sprint_05/39_t1_gate.md
-  \item \textbf{Nhãn:} đồng thuận người -- mô hình (mô hình ngôn ngữ lớn gán mù 49 mẫu) đạt F1 span gộp 0,923 và Kappa T1 0,937, gần bằng độ ổn định một người (0,835; 0,891). Độ đồng thuận giữa hai người vẫn chưa đo.
+  \item \textbf{Nhãn:} đồng thuận giữa chủ dự án và một mô hình ngôn ngữ lớn (người gán thứ hai, gán mù) đạt F1 span 0,862 [0,789; 0,927] trên 30 mẫu gán lặp ở vòng 2 (0,902 ở vòng 1), cùng cỡ với độ ổn định của một người (0,835) và không phân biệt được vì khoảng tin cậy chồng nhau; con số gộp 0,923 chỉ nêu kèm định nghĩa vì bị kéo lên bởi 19 mẫu pilot suy biến. Độ đồng thuận giữa hai người vẫn chưa đo.
   % nguồn: docs/sprints/sprint_05/40_ann2_agreement.md
   \item \textbf{T2 cũ $\to$ mới:} độ chính xác 0,965, phản ánh cấu trúc tất định của cải cách.
-  \item \textbf{T2 mới $\to$ cũ} (đóng góp chính): từ luật mặc định đúng 0,077 lên hệ đề xuất có độ chính xác câu trả lời đơn khoảng 0,90 trên hai tập kiểm tra ngoài (0,904 và 0,909), trả lời có thông tin cho 55--57\% địa chỉ, và tập 2--3 phường chứa đáp án trong 93--97\% trường hợp. Gộp sáu nguồn, độ chính xác câu đơn là 0,905 và tỷ lệ tập chứa đáp án 0,952.
-  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md; 13_a1_honest_evaluation.md; 36_modes_results.md; 21_a5_results.md; 43_a5c_results.md
-  \item \textbf{Tập ngoài thứ bảy (BIDV):} chế độ mặc định đạt độ chính xác câu đơn 0,949 (56/59), độ phủ 0,580 và 3 lỗi im lặng, so với 0,492 của luật mặc định. Kết quả chỉ mang tính mô tả vì cỡ mẫu nhỏ và đáp án chưa qua kiểm mù.
+  \item \textbf{T2 mới $\to$ cũ} (đóng góp chính): trên các cặp nhiều--một và nhiều--nhiều của benchmark 07, luật mặc định chỉ đúng 0,077; trên cùng các tập ngoài, luật mặc định luôn trả lời và đúng 0,40--0,49 số dòng (0,404 S3; 0,462 Vietcombank; 0,492 BIDV). Hệ đề xuất chỉ trả lời một phường cho khoảng 33--43\% số dòng, với độ chính xác trên phần được trả lời là 0,904 (tập dự trữ), 0,909 (Vietcombank), 0,869 (S3) và 0,949 (BIDV, mô tả), độ phủ thông tin 0,55--0,68, và tập 2--3 phường chứa đáp án 0,87--0,97 tùy tập (0,967; 0,932; 0,935; 0,870), đạt 5/5, 4/5 và 3/5 tiêu chí ở ba tập cuối. Trên cùng mẫu số, số câu đơn đúng của hệ chiếm 0,30--0,37 số dòng, thấp hơn luật mặc định; điều hệ đạt được là giảm lỗi im lặng (17--28 câu đơn sai so với 92--294 dòng sai của luật mặc định ở các tập có số đo) và trả tập hoặc từ chối phần còn lại. Số gộp chỉ ba nguồn sau là 0,894 [0,830; 0,936] (khoảng dự báo [0,619; 0,978]); số gộp sáu nguồn 0,905 và 0,952 chỉ mang tính mô tả vì gồm nguồn dùng để phát triển.
+  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md (0,869; 0,4038; 0,9346); 46_s4_bidv_results.md (0,949; 0,870; 0,4917); 13_a1_honest_evaluation.md (0,894; 0,905); 36_modes_results.md; 21_a5_results.md; 43_a5c_results.md; số lỗi im lặng và tỷ lệ: xem Bảng~\ref{tab:default-compare}
+  \item \textbf{Tập BIDV:} chế độ mặc định đạt độ chính xác câu đơn 0,949 (56/59, cách đếm mở rộng có 3 tập một phường), độ phủ 0,580 và 3 lỗi im lặng; tập 2--3 phường chứa đáp án 0,870 (40/46); luật mặc định đúng 0,492. Kết quả chỉ mang tính mô tả vì cỡ mẫu nhỏ và đáp án chưa có người duyệt.
   % nguồn: docs/sprints/sprint_05/46_s4_bidv_results.md
   \item \textbf{Chế độ vận hành:} chế độ mặc định (cân bằng, thêm bộ tách tên đường) đạt độ phủ 0,633 với độ chính xác câu đơn 0,914 trên năm tập phát triển, so với độ phủ nền 0,574; chế độ an toàn cho ít lỗi nhất, còn chế độ độ phủ cao (0,668) không được chọn làm mặc định vì phần thêm chỉ đúng 0,784.
-  \item \textbf{T3 bản luật} lần đầu được đo: precision 1,000, recall 0,330 (bộ tách luật) và 0,369 (kết hợp PhoBERT-CRF với luật ánh xạ số nhà) trên cặp dựng từ sáu nguồn.
+  \item \textbf{T3} có đặc tả và một hệ cơ sở bằng luật, lần đầu được đo: precision 1,000, recall 0,330 (bộ tách luật) và 0,369 (kết hợp PhoBERT-CRF với luật ánh xạ số nhà) trên cặp dựng từ sáu nguồn.
 \end{itemize}
 
-Đóng góp vững nhất là cách tiếp cận \emph{biết từ chối và trả lời dạng tập}, cùng giao thức đánh giá ngoài nghiêm ngặt. Giao thức này cho phép báo cáo kết quả có thể tin cậy, kể cả các kết quả âm.
+Đóng góp vững nhất là cách tiếp cận \emph{biết từ chối và trả lời dạng tập}, cùng giao thức đánh giá ngoài. Giao thức này cho phép báo cáo kết quả có thể tin cậy, kể cả các kết quả âm, với các giới hạn nêu ở mục sau: việc duyệt đáp án ở ba tập cuối chỉ ở mức sơ bộ, và tuyên bố hơn luật mặc định chỉ đứng vững ở khía cạnh lỗi im lặng, không ở số dòng đúng.
 
 \section{Hạn chế}
 \label{sec:limitations}
@@ -36,14 +36,14 @@ Chương này tổng kết kết quả của đồ án chuyên ngành. Chúng t�
   \item \textbf{Địa chỉ không có tên đường.} Độ phủ thông tin ở nhóm này chỉ khoảng 0,23--0,25, so với khoảng 0,70--0,74 khi có tên đường.
   % nguồn: docs/sprints/sprint_04/79_c1_vcb_external_results.md; docs/sprints/sprint_05/08_s3_results.md
   \item \textbf{Đa giác phường cũ thiếu hoặc lệch mốc.} Nguồn đa giác công khai duy nhất ở cấp xã (GADM) lệch mốc so với ngày 30/06/2025; việc ghép theo nghị quyết mới làm được cho một phần các tỉnh.
-  \item \textbf{Chuyển giao giữa các nguồn.} Trên S3, độ chính xác câu trả lời đơn giảm còn 0,869 và tập chứa đáp án 0,935, dưới mục tiêu 0,95. Một lớp cải thiện tốt trên tập phát triển không lặp lại được trên tập này. Mỗi tập ngoài chỉ có khoảng 200--300 câu trả lời đơn, nên công suất thống kê để phân biệt các mức chênh nhỏ còn thấp.
+  \item \textbf{Chuyển giao giữa các nguồn.} Trên S3, độ chính xác câu trả lời đơn giảm còn 0,869 và tập chứa đáp án 0,935, dưới mục tiêu 0,95; trên BIDV tập chứa đáp án chỉ 0,870. Một lớp cải thiện tốt trên tập phát triển không lặp lại được trên S3. Mỗi tập ngoài chỉ có 59 đến 292 câu trả lời đơn (292, 187, 199 và 59), nên công suất thống kê để phân biệt các mức chênh nhỏ còn thấp.
   % nguồn: docs/sprints/sprint_05/08_s3_results.md; 10c_research_calibration.md
-  \item \textbf{Kiểm mù sơ bộ.} Đáp án của hai tập ngoài lớn nhất được xác nhận sơ bộ toàn bộ thay vì đối chiếu từng dòng.
-  \item \textbf{Dữ liệu nhãn T0 và T1.} Tập test T0 nhỏ; việc gán nhãn do một người thực hiện, độ đồng thuận giữa hai người chưa đo (mới đo đồng thuận người -- mô hình). Nhãn lớp lai của dữ liệu sinh có nhiều chuỗi trùng nguyên văn địa chỉ cũ hợp lệ.
-  \item \textbf{Dữ liệu mở đã chạm trần.} Overture lặp lại OpenStreetMap (98,2\% tên đường trùng), mật độ toà nhà chọn đúng chỉ khoảng 0,70, và mô hình ngôn ngữ 7 tỷ tham số không có tri thức về phường cũ (chọn đúng 0,32--0,38; có truy xuất 0,778). Muốn tăng độ phủ thêm cần nguồn mới có thông tin độc lập, không phải thêm luật trên cùng bằng chứng.
+  \item \textbf{Duyệt đáp án sơ bộ, lệch khỏi khai báo.} Đáp án của ba tập ngoài cuối (tập dự trữ, Vietcombank, S3) được chủ dự án xem sơ bộ và duyệt cả gói; việc ghi kết quả từng dòng do điều phối viên thực hiện theo quyết định đó, thay vì tích từng dòng như khai báo (S3 ghi nhận ở Sửa đổi 2, 21/11/2026). Đáp án BIDV chỉ qua kiểm tự động. Sai chép chưa phát hiện vẫn có thể làm sai đáp án. Tập dự trữ còn cùng tài liệu nguồn với NH-2 (đã dùng để phát triển), chỉ độc lập theo trang.
+  \item \textbf{Dữ liệu nhãn T0 và T1.} Tập test T0 nhỏ (100 mẫu); nhãn của nó là nhãn bán tự động (mô hình ngôn ngữ lớn gợi ý, chủ dự án duyệt), có nguy cơ neo, và tập test cùng bộ sinh với tập huấn luyện nên F1 0,984 là kết quả trong miền. Độ đồng thuận giữa hai người chưa đo (mới đo đồng thuận người -- mô hình, với người gán thứ hai là mô hình). Nhãn lớp lai của dữ liệu sinh có nhiều chuỗi trùng nguyên văn địa chỉ cũ hợp lệ.
+  \item \textbf{Dữ liệu mở đã chạm trần.} Overture lặp lại OpenStreetMap (98,2\% tên đường trùng), mật độ tòa nhà chọn đúng chỉ khoảng 0,70, và mô hình ngôn ngữ 7 tỷ tham số không có tri thức về phường cũ (chọn đúng 0,32--0,38; có truy xuất 0,778). Muốn tăng độ phủ thêm cần nguồn mới có thông tin độc lập, không phải thêm luật trên cùng bằng chứng.
   % nguồn: docs/sprints/sprint_05/26_o1_gates.md; 28_g1_bld_results.md; 32_llm1_results.md
   \item \textbf{Số của chế độ mặc định là bằng chứng phát triển.} Năm tập dùng để so sánh ba chế độ đều đã dùng để xây hệ; cần một tập ngoài mới để xác nhận độ phủ 0,633.
-  \item \textbf{T3} mới có bản luật cơ sở (recall 0,330--0,369) trên cặp dựng tổng hợp, chưa có mô hình học và cặp người dùng thật.
+  \item \textbf{T3} mới có đặc tả và bản luật cơ sở (recall 0,330--0,369) trên cặp dựng tổng hợp, chưa có mô hình học và cặp người dùng thật.
 \end{itemize}
 
 \section{Khác biệt của đồ án chuyên ngành và định hướng đồ án tốt nghiệp}
@@ -54,10 +54,10 @@ Chương này tổng kết kết quả của đồ án chuyên ngành. Chúng t�
 Đối chiếu với các công cụ ở \Cref{sec:bg-tools}, đồ án chuyên ngành khác ở bốn điểm:
 % nguồn: docs/sprints/sprint_05/11_research_existing_tools.md, mục 3
 \begin{enumerate}
-  \item \textbf{Đo chiều mới $\to$ cũ dưới cấp phường trên tập ngoài.} Hệ đạt độ chính xác câu trả lời đơn khoảng 0,90 với độ phủ thông tin 55--57\%, trong khi luật chọn đích mặc định chỉ đúng 0,077 trên tập ánh xạ hai chiều. Con số 0,077 cho thấy cách ``chọn một đích mặc định'' mà các thư viện hiện có dùng rất dễ sai ở chiều này. Tuy nhiên, chúng tôi chưa chạy các thư viện đó trên cùng tập nên chưa so trực tiếp.
+  \item \textbf{Đo chiều mới $\to$ cũ dưới cấp phường trên tập ngoài.} Hệ đạt độ chính xác câu đơn 0,87--0,91 trên phần được trả lời (khoảng 33--43\% số dòng), với độ phủ thông tin 0,55--0,68, trong khi luật chọn đích mặc định luôn trả lời và đúng 0,40--0,49 số dòng trên cùng các tập (0,077 trên benchmark 07). Điều này cho thấy cách ``chọn một đích mặc định'' mà nhiều thư viện hiện có dùng để lại nhiều lỗi im lặng ở chiều này. Tuy nhiên, chúng tôi chưa chạy các thư viện đó trên cùng tập nên chưa so trực tiếp, và luật mặc định của đồ án chỉ là một đại diện cho cách làm đó.
   \item \textbf{Ba kiểu trả lời:} một phường, tập 2--3 phường, hoặc từ chối. Tập ứng viên và từ chối có kiểm soát không xuất hiện trong tài liệu của công cụ nào đã khảo sát.
   \item \textbf{Báo cáo lỗi im lặng, độ phủ và khoảng tin cậy}, chứ không chỉ một con số độ chính xác; mỗi tập ngoài được khai báo trước và chấm một lần.
-  \item \textbf{Phủ các bài toán liên quan:} tách thành phần 11 nhãn (T0), nhận biết hệ cũ/mới/lai (T1) có đo, và đặc tả cùng hệ cơ sở bằng luật cho đối sánh qua thời gian (T3: precision 1,000, recall 0,369).
+  \item \textbf{Phủ các bài toán liên quan:} tách thành phần 11 nhãn (T0), nhận biết hệ cũ/mới/lai (T1) có đo, và đặc tả cùng hệ cơ sở bằng luật cho đối sánh qua thời gian (T3: precision 1,000, recall 0,369 trên cặp âm dựng tổng hợp).
 \end{enumerate}
 
 Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được nêu rõ. Chúng trả kết quả cho mọi địa chỉ, trong khi hệ của đồ án không đưa ra phường hay tập ứng viên cho khoảng 42--45\% số dòng. Chúng phủ toàn quốc ở chiều cũ $\to$ mới cấp xã, có giao diện, API sản phẩm, xử lý hàng loạt, và cập nhật liên tục theo nghị quyết. Một số có kho dữ liệu địa điểm lớn hơn nhiều so với chỉ mục OpenStreetMap mà đồ án dùng; ví dụ Bưu điện Việt Nam nêu cơ sở dữ liệu hơn 23 triệu địa chỉ. Đồ án hiện có demo dòng lệnh và giao diện web cục bộ, chưa có API hay đóng gói triển khai.
@@ -76,12 +76,12 @@ Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được 
     \toprule
     \textbf{Hạng mục} & \textbf{ĐACN (đã làm)} & \textbf{ĐATN (định hướng) và điểm khác} \\
     \midrule
-    T0 & Hệ cơ sở đầy đủ; PhoBERT-CRF F1 0,9843; mô hình có nhận biết phiên bản ngang PhoBERT-CRF & Mô hình đề xuất với adapter gazetteer đa phiên bản; tập test lớn hơn, có tập ngoài miền; mốc so sánh với mô hình ngôn ngữ lớn \\
-    T1 & T1-PIPE 0,969 (luật tra bảng 0,9219); đầu học yếu ở lớp lai (0,719), thiếu mẫu lai để huấn luyện lại & Làm sạch nhãn lớp lai; phân loại đến cấp trường; đo trên dữ liệu lai thật \\
-    T2 mới $\to$ cũ & Hệ luật trên bằng chứng; đơn/tập/từ chối; kiểm tra trên các tập ngoài ngân hàng & Tập trả lời có \emph{đảm bảo} (hiệu chuẩn conformal theo tầng bằng chứng); đối chiếu đa giác cũ với đa giác xã mới; trọng số mật độ toà nhà; danh mục thôn; tập ngoài có địa chỉ nông thôn, đủ công suất \\
+    T0 & Hệ cơ sở đầy đủ; PhoBERT-CRF F1 0,9843 (trong miền); mô hình có nhận biết phiên bản ngang PhoBERT-CRF & Mô hình đề xuất với adapter gazetteer đa phiên bản; tập test lớn hơn, có tập ngoài miền; mốc so sánh với mô hình ngôn ngữ lớn \\
+    T1 & Luật tra bảng 0,9219 (hệ cơ sở); T1-PIPE 0,969 (chọn hậu nghiệm, $p=0{,}25$); đầu học yếu ở lớp lai (0,719), thiếu mẫu lai để huấn luyện lại & Làm sạch nhãn lớp lai; phân loại đến cấp trường; đo trên dữ liệu lai thật \\
+    T2 mới $\to$ cũ & Hệ luật trên bằng chứng; đơn/tập/từ chối; kiểm tra trên các tập ngoài ngân hàng & Tập trả lời có \emph{đảm bảo} (hiệu chuẩn conformal theo tầng bằng chứng); đối chiếu đa giác cũ với đa giác xã mới; trọng số mật độ tòa nhà; danh mục thôn; tập ngoài có địa chỉ nông thôn, đủ công suất \\
     Tầng hai & Thử nghiệm sơ bộ LLM 7B cục bộ: chưa đạt (RAG đóng đúng 0,778; tri thức mô hình 0,32--0,38) & Phân giải dùng ngữ cảnh: mô hình ngôn ngữ lớn với danh sách ứng viên từ gazetteer và chuỗi geocoder, đo lại trên cùng tập \\
-    T3 & Đặc tả và hệ cơ sở bằng luật (precision 1,000, recall 0,369) & Hiện thực: bản luật dựa trên gazetteer làm hệ cơ sở, rồi mô hình học; xây bộ cặp địa chỉ theo thời gian \\
-    Dữ liệu nhãn & Một người gán; độ ổn định một người (F1 0,835) và đồng thuận người -- mô hình (F1 0,923, Kappa T1 0,937); bổ sung ba quy tắc hướng dẫn & Người gán thứ hai, đo độ đồng thuận giữa hai người; phát hành gold \\
+    T3 & Đặc tả và hệ cơ sở bằng luật (precision 1,000, recall 0,369) & Mô hình học cho T3; bổ sung cặp âm khó thật; xây bộ cặp địa chỉ theo thời gian \\
+    Dữ liệu nhãn & Nhãn test bán tự động có người duyệt; độ ổn định một người (F1 0,835) và đồng thuận người -- mô hình (F1 0,862, 30 mẫu; Kappa T1 0,891); bổ sung ba quy tắc hướng dẫn & Người gán thứ hai, đo độ đồng thuận giữa hai người; phát hành gold \\
     Hệ thống & Demo dòng lệnh và giao diện web cục bộ (PhoBERT-CRF đã đóng băng, tự lùi về luật) & API và đóng gói triển khai; giữ khác biệt cốt lõi là trả tập ứng viên kèm lý do \\
     So sánh & Định vị qua tài liệu công khai & Chạy thử một số công cụ hiện có trên tập phát triển để so sánh định lượng (khi được phép) \\
     \bottomrule
@@ -96,17 +96,17 @@ Tóm lại, đồ án chuyên ngành đặt nền móng: dữ liệu có nguồn
 Quá trình thực hiện để lại một số bài học vượt ra ngoài từng kết quả riêng lẻ.
 
 \begin{enumerate}
-  \item \textbf{Giao thức chấm một lần có giá của nó.} Khai báo tiêu chí trước, đóng băng câu trả lời và chỉ chấm một lần giúp báo cáo được cả các tiêu chí trượt (tập chứa đáp án 0,932 và 0,935 dưới ngưỡng 0,95) mà không bị cám dỗ sửa ngưỡng. Đổi lại, mỗi tập ngoài dùng xong thành tập phát triển, và đến cuối Sprint~4 không còn tập kiểm tra sạch; mỗi hệ mới cần một nguồn ngoài mới, nên việc thu thập nguồn là nút thắt thật của dự án.
+  \item \textbf{Giao thức chấm một lần có giá của nó.} Khai báo tiêu chí trước, đóng băng câu trả lời và chỉ chấm một lần giúp báo cáo được cả các tiêu chí trượt (tập chứa đáp án 0,932 và 0,935 dưới ngưỡng 0,95) mà không bị cám dỗ sửa ngưỡng. Giao thức cũng chỉ đáng tin khi thực hiện đúng khai báo; việc duyệt đáp án sơ bộ ở ba tập cuối là một lần lệch khỏi khai báo. Đổi lại, mỗi tập ngoài dùng xong thành tập phát triển, và đến cuối Sprint~4 không còn tập kiểm tra sạch; mỗi hệ mới cần một nguồn ngoài mới, nên việc thu thập nguồn là nút thắt thật của dự án.
   % nguồn: docs/sprints/sprint_04/79_c1_vcb_external_results.md; docs/sprints/sprint_05/08_s3_results.md; docs/sprints/sprint_05/10_project_review_and_improvement_plan.md (W4); AGENTS.md mục 9
   \item \textbf{Kết quả âm là thông tin.} Hơn chục thử nghiệm cải thiện không đạt cổng khai báo (\Cref{tab:negative}), và nhiều thử nghiệm chỉ ra cùng một nguyên nhân: thiếu điểm neo số nhà và thiếu tên đường ở nông thôn. Một cải thiện lớn của T1 trên dữ liệu sinh (recall lớp lai 0,295 $\rightarrow$ 0,903) hóa ra sai trên địa chỉ hệ cũ thật, nên không được tin kết quả đo trên dữ liệu sinh bằng chính bộ sinh đã dùng để huấn luyện hoặc thiết kế luật.
   % nguồn: docs/sprints/sprint_04/31_t1_context_results.md; docs/sprints/sprint_05/28_g1_bld_results.md
-  \item \textbf{Dữ liệu mở có trần.} Tầng Overture lặp lại OpenStreetMap (98,2\% tên đường trùng), mật độ toà nhà chọn đúng 0,696 và mô hình ngôn ngữ 7 tỷ tham số chọn đúng 0,320--0,378. Việc đặt cổng kiểm khả thi nhỏ trước khi đầu tư (ví dụ cổng tối thiểu 30 dòng) giúp dừng sớm các hướng không có thông tin độc lập.
+  \item \textbf{Dữ liệu mở có trần.} Tầng Overture lặp lại OpenStreetMap (98,2\% tên đường trùng), mật độ tòa nhà chọn đúng 0,696 và mô hình ngôn ngữ 7 tỷ tham số chọn đúng 0,320--0,378. Việc đặt cổng kiểm khả thi nhỏ trước khi đầu tư (ví dụ cổng tối thiểu 30 dòng) giúp dừng sớm các hướng không có thông tin độc lập.
   % nguồn: docs/sprints/sprint_05/26_o1_gates.md; 28_g1_bld_results.md; 32_llm1_results.md
-  \item \textbf{Mẫu số quyết định ý nghĩa của một con số.} Độ chính xác 0,965 của luật mặc định ở chiều cũ $\rightarrow$ mới phản ánh tỷ lệ hai dạng tách trong tập 07; luật mặc định và hệ chính không cùng mẫu số vì một bên luôn trả lời. Vì vậy mọi mốc phải được báo cáo cùng độ phủ và số lỗi im lặng.
+  \item \textbf{Mẫu số quyết định ý nghĩa của một con số.} Độ chính xác 0,965 của luật mặc định ở chiều cũ $\rightarrow$ mới phản ánh tỷ lệ hai dạng tách trong tập 07; luật mặc định và hệ chính không cùng mẫu số vì một bên luôn trả lời; vì vậy 0,077 và 0,904 không được đặt cạnh nhau như một mức cải thiện trực tiếp. Vì vậy mọi mốc phải được báo cáo cùng độ phủ và số lỗi im lặng.
   % nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md mục 9; docs/sprints/sprint_05/08_s3_results.md
   \item \textbf{Tính công suất trước khi thu dữ liệu.} Với khoảng 200 câu đơn mỗi tập, không thể phân biệt 0,87 với 0,90 (cần khoảng 670), nên chênh lệch giữa các tập ngoài không được đọc thành xu hướng. Phép gộp nhiều nguồn và kiểm không kém hơn nên được lập kế hoạch từ đầu.
   % nguồn: docs/sprints/sprint_05/13_a1_honest_evaluation.md
-  \item \textbf{Đồng thuận với mô hình không phải độ đồng thuận giữa người.} Nhãn T0 do một người gán với hỗ trợ của công cụ; đồng thuận người -- mô hình cao (F1 0,923) nhưng không thay được độ đồng thuận giữa hai người.
+  \item \textbf{Đồng thuận với mô hình không phải độ đồng thuận giữa người.} Nhãn test T0 là nhãn bán tự động có người duyệt; đồng thuận người -- mô hình ở mức 0,86--0,90 (30 mẫu gán lặp) nhưng không thay được độ đồng thuận giữa hai người, và người gán thứ hai là một mô hình ngôn ngữ lớn.
   % nguồn: docs/sprints/sprint_05/40_ann2_agreement.md; 10d_research_parsing_t1_t3.md
   \item \textbf{Hạ tầng cũng là một phần của độ tin cậy.} Bốn môi trường không chung được thư viện, xuống dòng CRLF/LF (đã làm lệch mã băm của dữ liệu đóng băng trên Windows cho đến khi dữ liệu được giữ nguyên từng byte) và lỗi mã hóa tiếng Việt từng làm hỏng tệp hoặc làm lệch trạng thái kho. Các biện pháp rẻ như kiểm băm SHA-256, từ chối ghi đè và kiểm số tự động ngăn được nhiều sai sót hơn việc cố giữ một môi trường thống nhất.
   % nguồn: AGENTS.md mục 9; docs/sprints/sprint_05/10_project_review_and_improvement_plan.md (W8)
@@ -150,7 +150,7 @@ Từ phân tích điểm yếu và khảo sát tài liệu, các hướng ưu ti
   \item \textbf{Đánh giá trung thực hơn:} chuyển tuyên bố chính sang dạng ``không kém hơn'' với biên cố định, báo cáo theo từng nguồn và gộp nhiều tập ngoài bằng phân tích tổng hợp.
   \item \textbf{Tập trả lời có đảm bảo:} hiệu chuẩn theo tầng bằng chứng bằng conformal prediction, kiểm bằng cách để riêng từng nguồn, nhằm giữ tỷ lệ tập chứa đáp án khi chuyển sang nguồn mới.
   \item \textbf{Đối chiếu ranh giới cũ với đa giác đơn vị mới:} dùng đa giác 3.321 xã, phường mới để cắt và kiểm tra đa giác cũ theo bảng sáp nhập, nhằm sửa các đa giác khớp tên nhưng đã đổi ranh giới.
-  \item \textbf{Nguồn cho địa chỉ nông thôn:} danh mục thôn theo xã cũ, dữ liệu toà nhà làm trọng số khi một con đường đi qua nhiều phường cũ, và một tập kiểm tra ngoài có địa chỉ nông thôn với cỡ mẫu đủ công suất.
+  \item \textbf{Nguồn cho địa chỉ nông thôn:} danh mục thôn theo xã cũ, dữ liệu tòa nhà làm trọng số khi một con đường đi qua nhiều phường cũ, và một tập kiểm tra ngoài có địa chỉ nông thôn với cỡ mẫu đủ công suất.
   \item \textbf{Hoàn thiện T1, T3 và dữ liệu nhãn:} làm sạch nhãn lớp lai, nâng T3 từ bản luật lên mô hình học, hoàn tất gán nhãn và đo độ đồng thuận giữa hai người.
   \item \textbf{Tầng hai} theo đề cương: phân giải dùng ngữ cảnh với danh sách ứng viên từ gazetteer, đóng gói hệ thống thành dịch vụ.
 \end{enumerate}

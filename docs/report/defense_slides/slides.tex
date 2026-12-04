@@ -387,7 +387,7 @@
         Tập dự trữ (hai ngân hàng) & 875\\
         Vietcombank & 546\\
         Bộ ba ngân hàng thứ ba (S3) & 468\\
-        BIDV (tập ngoài thứ bảy) & 181\\
+        BIDV (chấm mô tả, chưa duyệt đáp án) & 181\\
       \end{tabularx}}
     \end{column}
   \end{columns}
@@ -496,8 +496,8 @@
       \textbf{\color{bkblue}Chế độ M2}\\
       Thêm hai bước chỉ cho dòng hệ chính chưa trả thông tin; không đổi câu trả lời đã có.
       \begin{itemize}\setlength{\itemsep}{1.4pt}
-        \item \textbf{H1:} PhoBERT-CRF tách tên đường rồi chạy lại luồng hình học đường.
-        \item \textbf{H2:} trả tập 4--5 phường khi bằng chứng thu hẹp được; không bao giờ trả toàn bộ ứng viên.
+        \item \textbf{M2-a:} PhoBERT-CRF tách tên đường rồi chạy lại luồng hình học đường.
+        \item \textbf{M2-b:} trả tập 4--5 phường khi bằng chứng thu hẹp được; không bao giờ trả toàn bộ ứng viên.
       \end{itemize}
       \vspace{0.05cm}
       \textbf{\color{bkblue}Thước đo}\\
@@ -519,7 +519,7 @@
     \end{column}
   \end{columns}
   \vspace{0.05cm}
-  \nghiala{Giao thức khai báo trước, đóng băng, kiểm mù và chấm một lần ngăn chọn tham số trên tập chấm, nên các kết quả trượt và kết quả âm vẫn được báo cáo đáng tin cậy.}
+  \nghiala{Giao thức khai báo trước, đóng băng và chấm một lần giữ được cả kết quả trượt; mức duyệt đáp án khác nhau giữa các tập và được nêu rõ khi diễn giải.}
   \chuthich{Hệ số 9: một lỗi im lặng được giả định đắt gấp chín lần lợi ích của một câu đúng (hòa vốn tại độ chính xác 0,90).}
 \end{frame}
 
@@ -540,7 +540,7 @@
     \begin{column}{0.53\textwidth}
       {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}T0: F1 theo span, test 100 mẫu, 446 span}}\\[2pt]
       {\ttiny
-      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} c c@{}}
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} c c@{}}
         \rowcolor{tableheader} Hệ & F1 [CI 95\%] & Exact-match\\
         \sysname{HEUR-JW} & 0,9112 [0,8773; 0,9415] & 0,63\\
         \sysname{CRF-INDEP} & 0,9076 [0,8675; 0,9436] & 0,77\\
@@ -558,7 +558,7 @@
     \begin{column}{0.45\textwidth}
       {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}T1: test 64 mẫu, lớp lai 5 mẫu}}\\[2pt]
       {\ttiny
-      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} c c c@{}}
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} c c c@{}}
         \rowcolor{tableheader} Hệ & Độ chính xác & Macro-F1 & Lai\\
         Mốc đa số & 0,734 & 0,282 & 0/5\\
         \sysname{HEUR-JW} & 0,922 & 0,925 & 5/5\\
@@ -575,7 +575,7 @@
   \end{columns}
   \vspace{0.03cm}
   \nghiala{Ở T0 mô hình thần kinh dẫn đầu nhưng đề xuất thêm không cho lợi ích đo được; ở T1 tri thức gazetteer (0,969) vượt đầu phân loại học (0,719).}
-  \chuthich{Mọi số trên tập test là hậu nghiệm (test đã quan sát ở Sprint 3); T1 chỉ có 5 mẫu lai nên mang tính chỉ báo. Nhãn: đồng thuận người--mô hình F1 span 0,923, Kappa T1 0,937 (49 mẫu), độ ổn định một người 0,835 và 0,891; chưa đo đồng thuận hai người.}
+  \chuthich{Nhãn test được gợi ý tự động rồi người duyệt sửa; T0 là kết quả trong miền. T1-PIPE chọn sau khi đã xem test; hơn HEUR-JW 0,047 nhưng $p=0,25$. Người gán thứ hai trong phép đo đồng thuận là mô hình ngôn ngữ; trên 30 mẫu, F1 span 0,862 (vòng 2), Kappa T1 0,891; chưa có IAA hai người.}
 \end{frame}
 
 % ==============================================================================
@@ -614,7 +614,7 @@
     \end{column}
   \end{columns}
   \vspace{0.03cm}
-  \nghiala{Một luật mặc định đúng 0,965 ở chiều xuôi nhưng chỉ 0,077 ở chiều ngược; bổ sung bằng chứng và quyền từ chối đưa độ phủ thông tin lên khoảng 0,55--0,57 với độ chính xác câu đơn khoảng 0,90.}
+  \nghiala{Trên benchmark 07, luật mặc định trả lời mọi dòng và đúng 0,077 ở chiều ngược. Trên ba tập ngoài có số đối chứng, luật đúng 0,40--0,49 khi trả lời mọi dòng; hệ chính đạt 0,87--0,91 trên phần câu đơn được trả lời.}
   \chuthich{Các cột thuộc những tập khác nhau (07 từ OSM; các tập ngoài là phụ lục ngân hàng), nên đọc như chuỗi cải thiện, không phải so sánh trực tiếp.}
 \end{frame}
 
@@ -629,29 +629,30 @@
     \rowcolor{tableheader} Tập (dòng) & Câu đơn: trả lời / đúng / lỗi & Độ chính xác [CI 95\%] & Độ phủ & Tập $\ge$ 2 chứa đáp án & C1--C5\\
     Dự trữ (875) & 292 / 264 / 28 & 0,904 [0,869; 0,936] & 0,569 & 175/181 (0,967) & đạt 5/5\\
     Vietcombank (546) & 187 / 170 / 17 & 0,909 [0,864; 0,949] & 0,551 & 96/103 (0,932) & đạt 4/5\\
-    S3 (468) & 199 / 173 / 26 & 0,8693 [0,8220; 0,9149] & 0,6774 & 100/107 (0,9346) & đạt 3/5\\
-    BIDV, chế độ M2 (181) & 59 / 56 / 3 & 0,9492 [0,8727; 1,0000] & 0,5801 & 40/46 (0,870) & mô tả\\
+    S3 (468) & 199 / 173 / 26 & 0,869 [0,822; 0,915] & 0,677 & 100/107 (0,935) & đạt 3/5\\
+    BIDV, chế độ M2 (181) & 59 / 56 / 3 & 0,949 [0,873; 1,000] & 0,580 & 40/46 (0,870) & mô tả\\
   \end{tabularx}}
   \vspace{0.12cm}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}
       {\fontsize{7.5pt}{9.4pt}\selectfont
       \begin{itemize}\setlength{\itemsep}{1.4pt}
-        \item Gộp sáu nguồn (hiệu ứng ngẫu nhiên): độ chính xác câu đơn \textbf{0,905} [0,878; 0,927]; tập chứa đáp án \textbf{0,952} [0,928; 0,969].
-        \item Trượt tiêu chí được giữ nguyên văn: tập chứa đáp án 0,932 (Vietcombank) và 0,9346 (S3) dưới ngưỡng 0,95; S3 còn trượt tiêu chí so với hệ đời trước (đúng $-5$, lỗi $+1$).
+        \item Gộp ba nguồn chưa dùng để phát triển hệ cuối: câu đơn \textbf{0,894} [0,830; 0,936], khoảng dự báo [0,619; 0,978].
+        \item Gộp sáu nguồn: 0,905 [0,878; 0,927] (mô tả hậu nghiệm, gồm ba nguồn phát triển).
+        \item Tập chứa đáp án 0,932 (Vietcombank), 0,935 (S3) dưới ngưỡng 0,95; S3 còn trượt tiêu chí so với hệ đời trước.
       \end{itemize}}
     \end{column}
     \begin{column}{0.49\textwidth}
       {\fontsize{7.5pt}{9.4pt}\selectfont
       \begin{itemize}\setlength{\itemsep}{1.4pt}
-        \item Luật mặc định luôn trả lời: đúng 0,4038 (S3), 0,462 (Vietcombank), 0,492 (BIDV); trên tập dự trữ hệ đúng ở 157 câu mà luật sai, chiều ngược 11.
+        \item Luật mặc định luôn trả lời: đúng 0,404 (S3), 0,462 (Vietcombank), 0,492 (BIDV); trên tập dự trữ hệ đúng ở 157 câu mà luật sai, chiều ngược 11.
         \item BIDV: cỡ mẫu nhỏ, CI cận dưới 0,873; đáp án chỉ qua kiểm tự động, chưa kiểm mù của người.
       \end{itemize}}
     \end{column}
   \end{columns}
   \vspace{0.03cm}
   \nghiala{Độ chính xác câu đơn nằm quanh 0,87--0,95 với độ phủ khoảng 0,55--0,68 qua bốn nguồn; trả lời dạng tập là phần vững nhất nhưng chưa ổn định ở ngưỡng 0,95.}
-  \chuthich{Các nguồn đều là phụ lục ngân hàng, nghiêng về đô thị; hai tập ngoài lớn được xác nhận sơ bộ, không tích từng dòng. Công suất: phân biệt 0,87 với 0,90 cần khoảng 670 câu đơn, nên chênh lệch giữa các tập không đọc thành xu hướng.}
+  \chuthich{Các nguồn đều là phụ lục ngân hàng, nghiêng về đô thị; ba tập dự trữ, Vietcombank và S3 chỉ được duyệt đáp án sơ bộ theo gói, không tích từng dòng. BIDV chưa có người duyệt. Mỗi tập có 59--292 câu đơn; phân biệt 0,87 với 0,90 cần khoảng 670.}
 \end{frame}
 
 % ==============================================================================
@@ -686,7 +687,7 @@
         Cân bằng (mặc định) & 0,633 & 0,914 & 83 & 134\\
         Độ phủ cao & 0,668 & 0,903 & 102 & 32\\
       \end{tabularx}}
-      \vspace{0.06cm}
+      \vspace{0cm}
       {\fontsize{7.4pt}{9.2pt}\selectfont
       \begin{itemize}\setlength{\itemsep}{1.2pt}
         \item An toàn: chỉ thêm tập 4--5 phường; cân bằng: thêm bộ tách tên đường; độ phủ cao: thêm tầng mô hình ngôn ngữ.
@@ -705,18 +706,18 @@
 % nguồn: report ch.5 mục kết quả T3 (21_a5, 38_a5b, 43_a5c); tab:eval-runtime (47_runtime_measurement.md)
 % ==============================================================================
 \begin{frame}[t]{Đối sánh qua thời gian (T3) và thời gian chạy}
-  \vspace{-0.05cm}
+  \vspace{-0.08cm}
   \begin{columns}[T]
     \begin{column}{0.47\textwidth}
       {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}T3 bản luật (2.944 cặp dương, 2.944 cặp âm)}}\\[2pt]
       {\ttiny
-      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} c c c@{}}
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} c c c@{}}
         \rowcolor{tableheader} Bộ tách & Precision & Recall & F1\\
         Luật & 1,000 & 0,330 & 0,496\\
         Kết hợp PhoBERT-CRF và luật & 1,000 & 0,346 & 0,515\\
         Kết hợp + ánh xạ số nhà & 1,000 & 0,369 & 0,539\\
       \end{tabularx}}
-      \vspace{0.06cm}
+      \vspace{0cm}
       {\fontsize{7.4pt}{9.2pt}\selectfont
       \begin{itemize}\setlength{\itemsep}{1.2pt}
         \item Luật bảo thủ; 62,6\% cặp dương ``không xác định'' do thiếu số nhà hoặc tên đường.
@@ -726,7 +727,7 @@
     \begin{column}{0.51\textwidth}
       {\fontsize{7.6pt}{9.4pt}\selectfont\textbf{\color{bkblue}Thời gian chạy trên CPU (i7-12700H, không GPU)}}\\[2pt]
       {\ttiny
-      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.7cm} r r r r@{}}
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.0cm} r r r r@{}}
         \rowcolor{tableheader} Thành phần & Nạp (s) & p50 (ms) & Địa chỉ/s & RAM (MB)\\
         T0 PhoBERT-CRF, lô 1 & 97,4 & 22,1 & 44,6 & 1.363\\
         T0 PhoBERT-CRF, lô 16 & -- & -- & 64,1 & --\\
@@ -734,17 +735,17 @@
         Demo không nơ-ron & 1,76 & 0,148 & 5.982 & 226\\
         T2 M2 (lô 181 dòng) & -- & -- & 0,9 & 436\\
       \end{tabularx}}
-      \vspace{0.06cm}
+      \vspace{0cm}
       {\fontsize{7.4pt}{9.2pt}\selectfont
-      \begin{itemize}\setlength{\itemsep}{1.2pt}
+      \begin{itemize}\setlength{\itemsep}{0.5pt}
         \item T2 M2 chạy theo lô: khoảng 200 s cho 181 dòng, trong đó khoảng 185 s dựng lớp hình học; chưa đo độ trễ theo từng yêu cầu.
         \item Không thành phần nào cần API trả phí.
       \end{itemize}}
     \end{column}
   \end{columns}
-  \vspace{0.03cm}
+  \vspace{0cm}
   \nghiala{T3 bản luật đạt precision 1,000 với recall 0,369; hệ chạy được trên CPU phổ thông, nhưng T2 mới \ra{} cũ hiện mới phục vụ theo lô.}
-  \chuthich{Thời gian chạy: trung vị ba lần đo trên 300 địa chỉ của tập phát triển, WSL2, 6 luồng. Bộ tách PhoBERT-CRF thuần túy chỉ đạt recall 0,149 vì khoảng 65\% chuỗi không có trường số nhà sau khi tách.}
+  \chuthich{Thời gian chạy: trung vị ba lần đo trên 296 địa chỉ của tập phát triển, WSL2, 6 luồng. Bộ tách PhoBERT-CRF thuần túy chỉ đạt recall 0,149 vì khoảng 65\% chuỗi không có trường số nhà sau khi tách.}
 \end{frame}
 
 % ==============================================================================
@@ -840,7 +841,7 @@
         Mốc ngõ/hẻm theo quy định đánh số nhà & câu mới đúng 56/67 (0,836), dưới 0,90\\
         Mô hình xác suất hiệu chỉnh & trượt cổng khả thi: chọn đúng 33--60\%\\
         Dữ liệu mở Overture & 98,2\% tên đường trùng OSM, không thêm thông tin\\
-        Mật độ toà nhà & chọn đúng 55/79 (0,696)\\
+        Mật độ tòa nhà & chọn đúng 55/79 (0,696)\\
         Mô hình ngôn ngữ 7 tỷ tham số & tri thức riêng 0,320--0,378; có truy xuất 0,778\\
         Luật ngữ cảnh T1 & recall lai 0,295 \ra{} 0,903 trên tập tổng hợp nhưng test giảm 0,922 \ra{} 0,750\\
         Đa giác theo nghị quyết (S3) & đúng $-5$, lỗi $+1$\\
@@ -879,12 +880,12 @@
   {\fontsize{7.9pt}{9.9pt}\selectfont
   \begin{itemize}\setlength{\itemsep}{2.2pt}
     \item \textbf{T0:} PhoBERT-CRF đạt F1 0,9843 (test); mô hình đề xuất không phân biệt được với nó.
-    \item \textbf{T1:} hệ chính \sysname{T1-PIPE} đạt độ chính xác 0,969 và macro-F1 0,982; luật gazetteer 0,9219; đầu học 0,719.
+    \item \textbf{T1:} luật gazetteer khai báo trước đạt 0,9219; \sysname{T1-PIPE} đạt 0,969 nhưng được chọn sau khi xem test ($p=0,25$ so với luật); đầu học đạt 0,719.
     \item \textbf{T2 cũ \ra{} mới:} 0,965, phản ánh cấu trúc tất định của cải cách.
-    \item \textbf{T2 mới \ra{} cũ (đóng góp chính):} từ luật mặc định 0,077 lên độ chính xác câu đơn khoảng 0,90 (0,904 và 0,909 trên hai tập ngoài; gộp sáu nguồn 0,905), độ phủ thông tin 55--57\%, tập 2--3 phường chứa đáp án 93--97\%.
-    \item \textbf{BIDV:} chế độ mặc định đạt 0,949 (56/59), độ phủ 0,580, 3 lỗi im lặng; chỉ mang tính mô tả.
+    \item \textbf{T2 mới \ra{} cũ:} trên ba tập ngoài có đối chứng, luật mặc định đúng 0,40--0,49 khi trả lời mọi dòng; hệ chính đúng 0,869--0,909 trên câu đơn được trả lời (khoảng 33--43\% dòng), độ phủ thông tin 0,55--0,68. Số 0,077 thuộc benchmark 07 riêng.
+    \item \textbf{BIDV:} chế độ M2 đạt 0,949 (56/59), độ phủ 0,580; tập chứa đáp án 0,870, chỉ mang tính mô tả.
     \item \textbf{T3 bản luật:} precision 1,000, recall 0,369.
-    \item \textbf{Dữ liệu và giao thức:} bảng ánh xạ nguyên tử, gazetteer đa phiên bản, đa giác phường cũ, sáu bộ kiểm tra ngoài độc lập OSM; giao thức khai báo trước, đóng băng, chấm một lần; báo cáo trung thực kết quả âm.
+    \item \textbf{Dữ liệu và giao thức:} bảng ánh xạ nguyên tử, gazetteer đa phiên bản, bảy bộ ngoài độc lập với OSM (BIDV chấm mô tả); khai báo trước, đóng băng, chấm một lần; nêu rõ mức duyệt đáp án.
   \end{itemize}}
   \vspace{0.05cm}
   \nghiala{Đóng góp vững nhất là cách tiếp cận biết từ chối và trả lời dạng tập cùng giao thức đánh giá ngoài nghiêm ngặt, cho phép báo cáo đáng tin cậy kể cả kết quả âm.}

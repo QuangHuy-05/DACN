@@ -2,9 +2,9 @@
 \label{chap:evaluation}
 
 \begin{chapterintro}
-Chương này trình bày thiết lập thực nghiệm và kết quả của ba bài toán T0 (tách thành phần địa chỉ), T1 (phân loại hệ quy chiếu) và T2 (ánh xạ đơn vị hành chính hai chiều), kèm một mốc đo ban đầu cho T3. Ở T0, mô hình PhoBERT kết hợp CRF đạt F1 0,9843 trên tập test, hơn rõ hai hệ cơ sở; mô hình đề xuất không phân biệt được với nó. Ở T1, luật dựa trên gazetteer (0,9219) vượt mô hình học (0,7188). Ở T2, chiều cũ $\rightarrow$ mới gần như tất định (0,965), còn chiều mới $\rightarrow$ cũ chỉ đạt 0,077 với luật mặc định; hệ chính đạt độ chính xác câu đơn khoảng 0,90 trên hai tập ngoài đầu và 0,869 trên tập thứ ba, gộp sáu nguồn cho 0,905. Chương nêu cả kết quả âm, giới hạn dữ liệu và công suất thống kê, rồi bàn về tính thực tế của đề tài.
+Chương này trình bày thiết lập thực nghiệm và kết quả của ba bài toán T0 (tách thành phần địa chỉ), T1 (phân loại hệ quy chiếu) và T2 (ánh xạ đơn vị hành chính hai chiều), kèm một mốc đo ban đầu cho T3. Ở T0, mô hình PhoBERT kết hợp CRF đạt F1 0,9843 trên tập test, hơn rõ hai hệ cơ sở; mô hình đề xuất không phân biệt được với nó. Ở T1, luật dựa trên gazetteer (0,9219, hệ cơ sở khai báo trước) vượt mô hình học (0,7188); hệ dùng span của mô hình cộng luật (0,969) được chọn sau khi tập test đã được quan sát. Ở T2, chiều cũ $\rightarrow$ mới gần như tất định (0,965); chiều mới $\rightarrow$ cũ chỉ đạt 0,077 với luật mặc định trên benchmark 07 (trả lời mọi dòng), và 0,40--0,49 trên các tập ngoài. Hệ chính đạt độ chính xác câu đơn 0,904 và 0,909 trên tập dự trữ và Vietcombank, 0,869 trên S3, và 0,949 trên BIDV (mô tả), nhưng chỉ trả lời một phường cho khoảng 33--43\% số dòng, nên hai nhóm số không cùng mẫu số. Chương nêu cả kết quả âm, giới hạn dữ liệu và công suất thống kê, rồi bàn về tính thực tế của đề tài.
 \end{chapterintro}
-% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (0,9843; 0,9219; 0,7188); docs/sprints/sprint_04/09_t2_baseline_results.md (0,965; 0,077); 66, 79, docs/sprints/sprint_05/08_s3_results.md (0,869); 13_a1_honest_evaluation.md (0,905)
+% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (0,9843; 0,9219; 0,7188); docs/sprints/sprint_04/09_t2_baseline_results.md (0,965; 0,077); 66, 79, docs/sprints/sprint_05/08_s3_results.md (0,869; 0,4038), 46_s4_bidv_results.md (0,949; 0,4917), 19_a4_results.md (0,969)
 
 \section{Thiết lập thực nghiệm}
 \label{sec:eval-setup}
@@ -21,7 +21,7 @@ Bốn nguyên tắc chi phối mọi số trong chương.
 \end{itemize}
 % nguồn: docs/sprints/sprint_04/14_group1_summary.md; docs/sprints/sprint_05/08_s3_results.md (mục Tiêu chí); docs/report/chapter_results.tex mục "Nguyên tắc chung"
 
-Tập test của T0 và T1 (100 mẫu, 446 span) đã được quan sát ở Sprint 3, nên mọi số trên tập này là \emph{hậu nghiệm}: không hệ thống, luật, seed hay ngưỡng nào được chọn bằng test. Các tập ngoài của T2 là tập có đáp án độc lập với OpenStreetMap và được kiểm mù trước khi chấm (Mục~\ref{sec:eval-external}).
+Tập test của T0 và T1 (100 mẫu, 446 span) đã được quan sát ở Sprint 3. Các kết quả hệ cơ sở Sprint 3 là kết quả trên tập đã chốt lúc đó; những hệ, seed hoặc ngưỡng được chọn sau khi xem test, đặc biệt T1-PIPE, chỉ có giá trị hậu nghiệm. Nhãn test là nhãn bán tự động có người duyệt và test lấy cùng các bộ sinh với train, nên F1 là kết quả trong miền (\Cref{sec:meth-annotation}). Đáp án các tập ngoài T2 độc lập với OpenStreetMap, nhưng mức duyệt khác nhau: ba tập đầu được duyệt từng dòng, ba tập tiếp theo chỉ được duyệt sơ bộ cả gói, còn BIDV chỉ qua kiểm tự động (Mục~\ref{sec:eval-external}).
 
 \subsection{Tập dữ liệu}
 
@@ -43,22 +43,22 @@ Benchmark 04 (thiếu trường) & 800 & Giả thuyết H2 \\
 Benchmark 06 (địa chỉ lai) & 600 & T1 lớp lai, T2 \\
 Benchmark 07 (cặp cũ--mới quan sát từ OSM) & 600 & T2 hai chiều, điều kiện phân đoạn đúng \\
 Test T0/T1 (corpus phát hành, Sprint 3) & 100 mẫu, 446 span & T0; 64 mẫu đủ điều kiện chấm T1 \\
-Tập ngoài sớm (TB729 và hai tập ngân hàng) & 188; 331; 536 & Phát triển và kiểm tra T2 mới $\rightarrow$ cũ \\
-Tập dự trữ (hai ngân hàng) & 875 & Kiểm tra ngoài cuối của Sprint 4 \\
-Tập Vietcombank & 546 & Kiểm tra ngoài, có tầng xã \\
-Bộ ba ngân hàng thứ ba (S3) & 468 & Kiểm tra ngoài của Sprint 5 \\
-Tập BIDV & 181 & Kiểm tra ngoài thứ bảy, chế độ cân bằng, mô tả \\
+Tập ngoài sớm (TB729, NH-1, NH-2) & 188; 331; 536 & Phát triển và kiểm tra T2 mới $\rightarrow$ cũ \\
+Tập dự trữ (cùng hai phụ lục với NH-2) & 875 & Kiểm tra ngoài cuối của Sprint 4 \\
+Tập Vietcombank (VCB) & 546 & Kiểm tra ngoài, có tầng xã \\
+Bộ ba ngân hàng (S3) & 468 & Kiểm tra ngoài của Sprint 5 \\
+Tập BIDV & 181 & Chấm mô tả, chế độ cân bằng; đáp án chỉ kiểm tự động \\
 \bottomrule
 \end{tabularx}
 \end{table}
 % nguồn: data/processed/benchmark/*.csv (số dòng); docs/sprints/sprint_03/49_sprint3_final_results.md (test 100 mẫu, 446 span, T1 64 mẫu); docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 1; docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 1; docs/sprints/sprint_05/08_s3_results.md; docs/sprints/sprint_05/46_s4_bidv_results.md (181 dòng bộ chính); docs/sprints/sprint_04/70_b0_dev_pooled_v2.md (1.930 dòng ba bộ cũ + tập dự trữ)
 
-Tập test T0 gồm 100 mẫu và 446 span, lấy đều 20 mẫu từ mỗi nguồn sinh (địa chỉ mới, nhiễu, địa chỉ cũ, thiếu trường, lai). Bốn nhãn (\texttt{ToaNha/\allowbreak CanHo}, \texttt{MocDinhVi}, \texttt{HuongDi}, \texttt{GhiChu}) không có span gold nào trong test, nên không đánh giá được; nhãn \texttt{Khac} chỉ có hai span. Với T1, 64 mẫu đủ điều kiện chấm, 33 cụm hành chính, và lớp lai chỉ có 5 mẫu.
+Tập test T0 gồm 100 mẫu và 446 span, lấy đều 20 mẫu từ mỗi nguồn sinh (địa chỉ mới, nhiễu, địa chỉ cũ, thiếu trường, lai), tức cùng phân phối với tập huấn luyện. Nhãn của tập này do một mô hình ngôn ngữ lớn soạn gợi ý rồi chủ dự án duyệt và sửa; không có người gán thứ hai độc lập cho tập này, và nhãn gợi ý có thể neo người duyệt. Bốn nhãn (\texttt{ToaNha/\allowbreak CanHo}, \texttt{MocDinhVi}, \texttt{HuongDi}, \texttt{GhiChu}) không có span gold nào trong test, nên không đánh giá được; nhãn \texttt{Khac} chỉ có hai span. Với T1, 64 mẫu đủ điều kiện chấm, 33 cụm hành chính, và lớp lai chỉ có 5 mẫu.
 
 Tập benchmark 07 chỉ có hai loại quan hệ: nhiều--một (244 cặp) và nhiều--nhiều (356 cặp); hai loại một--nhiều và một--một không có hỗ trợ. Tập này hẹp: 23 mã phường mới, 441 trên 600 cặp ở Hà Nội. Quan trọng hơn, nó được xác minh bằng chính bảng nguồn của gazetteer, nên khả năng chứa đáp án của tập ứng viên bằng 1 theo cấu trúc; số trên tập 07 vì thế chỉ đo việc chọn đúng ứng viên, không đo độ phủ của bảng trên địa chỉ bên ngoài.
-% nguồn: docs/report/chapter_results.tex mục "Dữ liệu cho T2"; docs/sprints/sprint_04/09_t2_baseline_results.md mục 9, 10
+% nguồn: docs/report/chapter_results.tex mục "Dữ liệu cho T2"; docs/sprints/sprint_04/09_t2_baseline_results.md mục 9, 10; docs/sprints/sprint_03/37_test100_ai_assisted_annotation.md (AI_ASSISTED_HUMAN_REVIEW, 20 mẫu mỗi bộ sinh: docs/sprints/sprint_03/49)
 
-Các tập ngoài của T2 mới $\rightarrow$ cũ có đáp án lấy từ chính địa chỉ cũ ghi trong tài liệu nguồn, không lấy từ OpenStreetMap. Các dòng bị loại theo một bộ lọc cố định (đáp án không giải được trong bảng, địa chỉ bị đổi số nhà hoặc tên đường, trùng địa điểm với tập đã dùng, phường mới chỉ có một phường cũ), mỗi địa điểm giữ một dòng. Gói câu trả lời cần kiểm được người kiểm đọc mù đáp án; cách kiểm của từng tập được nêu ở Mục~\ref{sec:eval-external} và Mục~\ref{sec:eval-discussion}.
+Các tập ngoài của T2 mới $\rightarrow$ cũ có đáp án lấy từ chính địa chỉ cũ ghi trong tài liệu nguồn, không lấy từ OpenStreetMap. Các dòng bị loại theo một bộ lọc cố định (đáp án không giải được trong bảng, địa chỉ bị đổi số nhà hoặc tên đường, trùng địa điểm với tập đã dùng, phường mới chỉ có một phường cũ), mỗi địa điểm giữ một dòng. Gói câu trả lời cần kiểm được chuẩn bị để người duyệt không biết hệ nào trả lời gì; mức kiểm thực tế của từng tập, gồm cả tập BIDV chưa có người duyệt, được nêu ở Mục~\ref{sec:eval-external} và Mục~\ref{sec:eval-discussion}.
 
 \subsection{Thước đo}
 
@@ -103,14 +103,15 @@ Mọi khoảng tin cậy trong chương là bootstrap percentile. Với T2, các
   \mathrm{CI}_{95\%} \;=\; \bigl[\,Q_{0{,}025}(\hat\theta^{*}),\; Q_{0{,}975}(\hat\theta^{*})\,\bigr].
   \label{eq:eval-boot}
 \end{equation}
-Trong đó $B=10.000$; $\hat\theta^{*}_{b}$ là thước đo tính lại trên mẫu lấy lại (một tỷ số của hai tổng, nên cụm lớn có trọng số lớn hơn); $Q_{p}$ là phân vị mức $p$ của $B$ giá trị đó. Khoảng này rộng hơn khoảng lấy mẫu theo dòng khi các dòng cùng cụm giống nhau, đúng với việc có ít thông tin độc lập hơn số dòng. Với T0 và T1, đơn vị lấy mẫu là mẫu hoặc cụm hành chính tùy bảng, như ghi ở chú thích. Khi so sánh hai hệ $A$ và $B$ trên cùng dòng, hiệu $\hat\theta_A-\hat\theta_B$ được tính lại trên \emph{cùng} các mẫu lấy lại, nên phần biến thiên chung bị triệt tiêu và khoảng tin cậy ghép cặp hẹp hơn hai khoảng riêng.
+Trong đó $B=10.000$; $\hat\theta^{*}_{b}$ là thước đo tính lại trên mẫu lấy lại (một tỷ số của hai tổng, nên cụm lớn có trọng số lớn hơn); $Q_{p}$ là phân vị mức $p$ của $B$ giá trị đó. Khoảng này rộng hơn khoảng lấy mẫu theo dòng khi các dòng cùng cụm giống nhau, đúng với việc có ít thông tin độc lập hơn số dòng. Với T0 và T1, đơn vị lấy mẫu là mẫu hoặc cụm hành chính tùy bảng, như ghi ở chú thích. Khi so sánh hai hệ $X$ và $Y$ trên cùng dòng, hiệu $\hat\theta_X-\hat\theta_Y$ được tính lại trên \emph{cùng} các mẫu lấy lại, nên phần biến thiên chung bị triệt tiêu và khoảng tin cậy ghép cặp hẹp hơn hai khoảng riêng.
 
-Với dữ liệu nhị phân ghép cặp, ta còn dùng kiểm định McNemar chính xác. Gọi $b$ là số dòng hệ $A$ đúng mà hệ $B$ sai, $c$ là số dòng ngược lại, $m=b+c$:
+Với dữ liệu nhị phân ghép cặp, ta còn dùng kiểm định McNemar chính xác. Gọi $n_{10}$ là số dòng hệ $X$ đúng mà hệ $Y$ sai, $n_{01}$ là số dòng ngược lại, $m=n_{10}+n_{01}$ (chữ $b$ dành cho chỉ số lần lấy mẫu lại, chữ $B$ cho số lần lấy mẫu lại):
 \begin{equation}
-  p \;=\; \min\!\Bigl(1,\; \frac{2}{2^{m}}\sum_{i=0}^{\min(b,c)}\binom{m}{i}\Bigr).
+  p \;=\; \min\!\Bigl(1,\; \frac{2}{2^{m}}\sum_{i=0}^{\min(n_{10},n_{01})}\binom{m}{i}\Bigr).
   \label{eq:eval-mcnemar}
 \end{equation}
-Ở đây chỉ các dòng bất đồng ý ($m$ dòng) mang thông tin; dưới giả thuyết hai hệ ngang nhau, mỗi dòng bất đồng ý thuộc về $A$ hoặc $B$ với xác suất $1/2$, nên số dòng thuộc về hệ ít thắng hơn có phân phối nhị thức $\mathrm{Bin}(m,1/2)$, và $p$ là xác suất hai phía của một kết quả cực đoan bằng quan sát. Ví dụ ở T1, khi \sysname{T1-PIPE} đúng thêm 3 mẫu so với \sysname{HEUR-JW} và không sai mẫu nào ($b=3$, $c=0$), $p=2/2^{3}=0{,}25$, nên chưa bác bỏ được giả thuyết ngang nhau. Với T2, ngoài McNemar chúng tôi dùng kiểm định đổi dấu theo cụm cho cùng mục đích khi các dòng không độc lập.
+Ở đây chỉ các dòng bất đồng ý ($m$ dòng) mang thông tin; dưới giả thuyết hai hệ ngang nhau, mỗi dòng bất đồng ý thuộc về $X$ hoặc $Y$ với xác suất $1/2$, nên số dòng thuộc về hệ ít thắng hơn có phân phối nhị thức $\mathrm{Bin}(m,1/2)$, và $p$ là xác suất hai phía của một kết quả cực đoan bằng quan sát. Ví dụ ở T1, khi \sysname{T1-PIPE} đúng thêm 3 mẫu so với \sysname{HEUR-JW} và không sai mẫu nào ($n_{10}=3$, $n_{01}=0$), $p=2/2^{3}=0{,}25$, nên chưa bác bỏ được giả thuyết ngang nhau. Với T2, ngoài McNemar chúng tôi dùng kiểm định đổi dấu theo cụm cho cùng mục đích khi các dòng không độc lập. Kiểm định này tính hiệu số câu đúng $d_g$ của hai hệ trong từng cụm $g$ và thống kê $\delta=\sum_g d_g$. Dưới giả thuyết hai hệ ngang nhau, mỗi $d_g$ đối xứng quanh 0, nên phân phối rỗng nhận được bằng cách đổi dấu từng $d_g$ độc lập với xác suất $1/2$ (liệt kê hết khi số cụm nhỏ, hoặc lấy tối đa 100.000 phép đổi dấu); $p=(1+\#\{|\delta^{*}|\ge|\delta|\})/(P+1)$ với $P$ là số phép đổi dấu. Đổi dấu theo cụm giữ nguyên mọi dòng của một cụm cùng nhau, nên không coi các dòng cùng phường mới là độc lập.
+% nguồn: src/evaluation/stats.py (kiểm định hoán vị ghép cặp: p = (1 + #{|delta*| >= |delta|}) / (n_permutations + 1)); docs/sprints/sprint_05/08_s3_results.md (đổi dấu theo cụm, tối đa 100.000 mẫu hoặc liệt kê chính xác)
 % nguồn: src/evaluation/stats.py (cluster_bootstrap_ci, paired_bootstrap_delta, mcnemar_exact); src/evaluation/s5_modes.py (ratio, _ci); docs/sprints/sprint_05/19_a4_results.md (McNemar p = 0,25)
 
 \subsection{Hệ cơ sở và hệ được đánh giá}
@@ -132,13 +133,16 @@ Hệ & Bài toán & Mô tả \\
 \sysname{PROPOSED-DYN} (DYN) & T0, T1 & PhoBERT, CRF và đầu T1 ba lớp có ngưỡng cố định; cấm nhãn \texttt{QuanHuyen} khi giải mã nếu T1 dự đoán hệ mới. \\
 Deepparse không huấn luyện lại & T0 & Mô hình phân tích địa chỉ đa quốc gia dùng nguyên trọng số công bố, ánh xạ nhãn cố định~\cite{beauchemin2023deepparse,yassine2021zeroshot}. \\
 \sysname{T1-PIPE} & T1 & Span hành chính của một mô hình T0, rồi tra gazetteer theo luật của \sysname{HEUR-JW}. \\
-\sysname{DEFAULT-MAIN} & T2 & Luôn trả một đích (đích nhập chủ yếu của khóa), không cảnh báo. \\
+\sysname{DEFAULT-MAIN} & T2 & Luật mặc định (\Cref{sec:meth-default}): luôn trả một đích theo thứ tự ưu tiên hình thức sáp nhập, không cảnh báo. \\
 \sysname{STRICT} & T2 & Chỉ trả lời khi khóa nguồn có đúng một đích; còn lại từ chối. \\
 \sysname{REF-A18} (hệ đối chiếu) & T2 mới $\rightarrow$ cũ & Phiên bản đời trước của hệ chính, dùng đa giác phường cũ ở phiên bản trước và luật tập theo đường của giai đoạn đó. \\
 Hệ chính (PRIMARY) & T2 mới $\rightarrow$ cũ & Tập ứng viên theo bảng sáp nhập; bốn lớp bằng chứng (bỏ phiếu theo chỉ mục địa chỉ và hình học đường giao đa giác phường cũ, tên đơn vị cũ còn trong chuỗi, vị trí đối tượng có tên, tập theo tỷ lệ độ dài đường); đầu ra là một phường, một tập hai đến ba phường hoặc từ chối. \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\paragraph{Tên gọi các hệ T2 mới $\rightarrow$ cũ.} Báo cáo dùng các tên sau xuyên suốt. \emph{Hệ chính} (PRIMARY) là hệ bốn lớp bằng chứng với tham số đóng băng, chấm trên tập dự trữ và Vietcombank. \emph{Hệ chính phiên bản ba} (PRIMARY-v3) thêm lớp đa giác theo nghị quyết (chỉ giữ câu đơn mới), chấm trên S3. \emph{Hệ đối chứng} (REF-A18) là phiên bản đời trước. \emph{Hệ nền} là hệ chính cộng việc quy tập một phường thành câu đơn (PRIMARY+S1), dùng làm mốc cho M2 trên BIDV. \emph{Chế độ M2} (chế độ cân bằng, mặc định) là hệ nền cộng hai bước M2-a và M2-b. \emph{Luật mặc định} là \textsc{default-main}. Báo cáo cũng dùng ``tập test'' cho tập kiểm tra T0/T1 của Sprint 3, và ``tập kiểm tra ngoài'' cho các tập T2.
+% nguồn: docs/sprints/sprint_04/79_c1_vcb_external_results.md (PRIMARY+S1 chuyển tập một phường thành câu đơn); docs/sprints/sprint_05/08_s3_results.md; 46_s4_bidv_results.md; 36_modes_results.md
 % nguồn: docs/report/chapter_results.tex bảng systems; docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md mục 3 (luồng T2 mới cũ); docs/sprints/sprint_04/35_deepparse_zs_results.md
 
 \subsection{Môi trường}
@@ -215,7 +219,7 @@ Hệ & Độ chính xác [CI 95\%] & Macro-F1 & Lai đúng \\
 Mốc đa số (hệ cũ) & 0,734 [0,590; 0,921] & 0,282 & 0/5 \\
 \sysname{HEUR-JW} & 0,922 [0,837; 0,979] & 0,925 & 5/5 \\
 \sysname{PROPOSED-DYN} & 0,719 [0,542; 0,846] & 0,563 & 0/5 \\
-\sysname{T1-PIPE} (hệ chính) dùng span của PhoBERT-CRF hoặc DYN & 0,969 [0,906; 1,000] & 0,982 & 5/5 \\
+\sysname{T1-PIPE} (chọn sau khi xem test) dùng span của PhoBERT-CRF hoặc DYN & 0,969 [0,906; 1,000] & 0,982 & 5/5 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -224,10 +228,10 @@ Mốc đa số (hệ cũ) & 0,734 [0,590; 0,921] & 0,282 & 0/5 \\
 \textbf{Mô hình đề xuất kém luật.} Độ chính xác của DYN thấp hơn \sysname{HEUR-JW} 0,203 (CI ghép cặp theo cụm [$-$0,389; $-$0,058]). Chẩn đoán trên dự đoán đã đóng băng cho thấy lỗi nằm ở đầu T1 chứ không ở ngưỡng: không mẫu lai nào có lớp lai là lớp xác suất cao nhất (0/5), và F1 của lớp lai bằng 0. Kết quả lặp lại ở ba checkpoint huấn luyện lại (độ chính xác $0{,}740 \pm 0{,}092$, thấp hơn \sysname{HEUR-JW} ở cả ba seed). Giả thuyết H5 (mô hình nhận biết phiên bản vượt trội ở lớp lai) vì thế không được ủng hộ.
 % nguồn: docs/sprints/sprint_04/10_t1_h5_results.md (hiệu 0,203; CI [-0,389; -0,058]; ba seed 0,740 ± 0,092)
 
-\textbf{Hệ T1 chính là \sysname{T1-PIPE}.} Chúng tôi chọn \sysname{T1-PIPE} (span của mô hình tách thành phần, rồi tra gazetteer theo luật) làm hệ T1 chính: độ chính xác 0,969, macro-F1 0,982 trên tập test 64 mẫu, nhận đúng 5/5 mẫu lai. Đầu phân loại học trực tiếp của DYN (0,719) được giữ làm tham chiếu để so sánh, không dùng làm hệ chính.
+\textbf{Hệ T1 được chọn là \sysname{T1-PIPE}, và đây là lựa chọn hậu nghiệm.} Hệ cơ sở khai báo trước là luật gazetteer (\sysname{HEUR-JW}, 0,9219). Ngày 25/11/2026, sau khi tập test đã được quan sát từ tháng 10, chúng tôi chọn \sysname{T1-PIPE} (span của mô hình tách thành phần, rồi tra gazetteer theo luật) làm hệ T1 chính: độ chính xác 0,969, macro-F1 0,982 trên tập test 64 mẫu, nhận đúng 5/5 mẫu lai. Vì lựa chọn này không được khai báo trước và dùng chính tập test, 0,969 chỉ là số hậu nghiệm, hơn luật 0,047 và chưa phân biệt được (McNemar $p=0{,}25$, đoạn sau). Đầu phân loại học trực tiếp của DYN (0,719) được giữ làm tham chiếu để so sánh, không dùng làm hệ chính.
 
 \textbf{Vì sao không huấn luyện lại đầu T1.} Trong tập huấn luyện (240 mẫu, 206 mẫu có nhãn T1) chỉ có 16 mẫu lai (7,8\%), trong đó 13 mẫu phân biệt được bằng văn bản và gazetteer; tập phát triển có 8 mẫu lai. Ngưỡng khai báo trước là tối thiểu 20 mẫu lai phân biệt được, nên dữ liệu chưa đủ. Đây là thiếu số lượng, không phải nhãn nhiễu: phần lớn mẫu lai phân biệt được, nhưng số mẫu quá ít so với 190 mẫu hệ cũ và hệ mới. Phép đếm chỉ chứng minh dữ liệu ít, không chứng minh huấn luyện lại sẽ sửa được F1 của lớp lai; vì vậy chỉ huấn luyện lại khi có thêm mẫu lai phân biệt được từ nguồn truy xuất được, không sinh nhãn để đạt chỉ tiêu.
-% nguồn: docs/sprints/sprint_05/39_t1_gate.md (16/206 = 7,8\%; 13 phân biệt được; dev 8; ngưỡng 20; 190 mẫu cu/moi); docs/sprints/sprint_05/19_a4_results.md (0,969; macro-F1 0,982)
+% nguồn: docs/sprints/sprint_05/39_t1_gate.md (16/206 = 7,8\%; 13 phân biệt được; dev 8; ngưỡng 20; 190 mẫu cu/moi); docs/sprints/sprint_05/19_a4_results.md (0,969; macro-F1 0,982); docs/report/specialized_project/chapters/back/appendix-c.tex (chọn T1-PIPE ngày 25/11, sau Sprint 3 ngày 05/10)
 
 \textbf{T1 tốt nhất đến từ gazetteer.} Thay span của \sysname{HEUR-JW} bằng span của PhoBERT-CRF hoặc DYN, rồi tra gazetteer, cho 0,969; so với \sysname{HEUR-JW} hiệu +0,047, CI [0,000; 0,103], McNemar $p = 0{,}25$: không phân biệt được trên 64 mẫu. Lợi thế của T1 trên tập này vì vậy đến từ tri thức gazetteer, không từ chất lượng tách span.
 
@@ -237,7 +241,7 @@ Mốc đa số (hệ cũ) & 0,734 [0,590; 0,921] & 0,282 & 0/5 \\
 \textbf{Nhãn lai của dữ liệu sinh.} Phân tầng hậu nghiệm theo bằng chứng của chuỗi cho thấy phần lớn mẫu mang nhãn lai không có tên đơn vị riêng của một hệ: ở benchmark 06, 406/580 mẫu lai thuộc tầng chỉ có chuỗi phường--huyện--tỉnh cũ hợp lệ theo cha trong gazetteer, tức văn bản đọc được như một địa chỉ cũ nguyên vẹn; ở tập tổng hợp đánh giá có 536 mẫu lai thuộc tầng này. Ở tầng này \sysname{HEUR-JW} có F1 lớp lai 0,011 (tập tổng hợp) và 0,000 (benchmark 06), so với 0,846 ở tầng có tên riêng một hệ. Do đó điểm yếu lớp lai của luật phần nào do nhãn của dữ liệu sinh, không hoàn toàn do hệ; trên test, 4/5 mẫu lai thuộc tầng có tên riêng và \sysname{PROPOSED-DYN} vẫn không nhận đúng mẫu nào. Phân tích này mô tả, không sửa nhãn và không kết luận về địa chỉ lai do người viết.
 % nguồn: docs/sprints/sprint_05/19_a4_results.md mục 1--3
 
-\section{Kết quả bài toán T2 cũ $\rightarrow$ mới và chuỗi cải thiện mới $\rightarrow$ cũ}
+\section{Kết quả bài toán T2 cũ \texorpdfstring{$\rightarrow$}{->} mới và chuỗi cải thiện mới \texorpdfstring{$\rightarrow$}{->} cũ}
 \label{sec:eval-t2}
 
 \subsection{Bất đối xứng hai chiều}
@@ -275,7 +279,7 @@ Một luật cố định gán cho mỗi $u$ đúng một đích $t(u)$, nên s�
 Con số 0,965 phải đọc kèm cách lấy mẫu: luật mặc định đúng 335/335 cặp thuộc dạng ``tách, nhập chủ yếu'' và sai 21/21 cặp thuộc dạng ``tách, một phần'', nên số này phản ánh tỷ lệ hai dạng trong tập 07, không phải chất lượng chung. Khi span lấy từ mô hình thay cho span gold, độ chính xác chiều xuôi là 0,950 với \sysname{HEUR-JW} và 0,935 với \sysname{CRF-INDEP}, chủ yếu do độ phủ giảm. Chuẩn hóa tên ảnh hưởng mạnh hơn mọi khác biệt giữa các luật chọn: chuỗi OpenStreetMap thô gần như không khớp bảng (độ chính xác 0,008), còn mức chuẩn hóa cao nhất kèm alias đã kiểm chứng đạt 0,965.
 % nguồn: docs/report/chapter_results.tex mục "Kết quả chính", "Chuẩn hóa tên và điều kiện pipeline"; docs/sprints/sprint_04/09_t2_baseline_results.md mục 9, 10
 
-\subsection{Chuỗi cải thiện chiều mới $\rightarrow$ cũ}
+\subsection{Chuỗi cải thiện chiều mới \texorpdfstring{$\rightarrow$}{->} cũ}
 
 \Cref{tab:t2chain} theo dõi các mốc cải thiện của chiều mới $\rightarrow$ cũ. Các mốc đầu chạy trên benchmark 07 (tập đã dùng để phát triển); các mốc cuối là kiểm tra trên tập ngoài. Số trong ngoặc ``trả lời / đúng / lỗi'' là số dòng hệ trả lời một phường, số đúng, số sai.
 
@@ -288,10 +292,10 @@ Con số 0,965 phải đọc kèm cách lấy mẫu: luật mặc định đúng
 \toprule
 Mốc & Tập & Câu đơn: trả lời / đúng / lỗi & Độ phủ \\
 \midrule
-Luật mặc định (đích nhập chủ yếu) & Benchmark 07 & độ chính xác 0,077 & 1,000 \\
+Luật mặc định (\Cref{sec:meth-default}), trả lời mọi dòng & Benchmark 07 & độ chính xác 0,077 & 1,000 \\
 Chỉ mục địa chỉ OSM và từ chối có chọn lọc & Benchmark 07 & lỗi im lặng 554 $\rightarrow$ 24 & 0,433 \\
 Thêm hình học đường giao đa giác phường cũ & Benchmark 07 & 378 / 354 / 24 & 0,630 \\
-Hệ đời đầu trên tập ngoài thứ ba (ngân hàng 2) & Ngân hàng 2 & 138 / 127 / 11 & 0,401 \\
+Hệ đời đầu trên NH-2 & NH-2 & 138 / 127 / 11 & 0,401 \\
 Hệ chính, kiểm tra cuối & Tập dự trữ (875 dòng) & 292 / 264 / 28 & 0,569 \\
 \bottomrule
 \end{tabularx}
@@ -300,24 +304,24 @@ Hệ chính, kiểm tra cuối & Tập dự trữ (875 dòng) & 292 / 264 / 28 &
 
 Ba điều rút ra. Thứ nhất, bằng chứng tên đường từ chỉ mục địa chỉ nâng độ chính xác từ 0,077 lên 0,560 khi vẫn trả lời mọi dòng; khi chỉ trả lời các dòng mà bằng chứng thuần về một ứng viên (độ phủ 0,433), lỗi im lặng giảm từ 554 xuống 24 trên 600 dòng. Phép so sánh với việc từ chối ngẫu nhiên cùng tỷ lệ (khoảng 114 lỗi im lặng còn lại) cho thấy phần giảm từ 554 xuống khoảng 114 thuộc về bằng chứng đường, phần giảm tiếp xuống 24 thuộc về việc chọn đúng chỗ từ chối (chi tiết ở \Cref{app:additional}). Thứ hai, hình học đa giác phường cũ nâng độ phủ lên 0,630 với cùng 24 lỗi. Thứ ba, tăng độ phủ phải đo cùng lỗi: mọi mốc được báo cáo kèm số lỗi im lặng, không chỉ độ chính xác.
 
-\section{Kiểm tra ngoài cho T2 mới $\rightarrow$ cũ}
+\section{Kiểm tra ngoài cho T2 mới \texorpdfstring{$\rightarrow$}{->} cũ}
 \label{sec:eval-external}
 
-Các tập ngoài đáp ứng ba điều kiện: đáp án lấy từ tài liệu nguồn chứ không từ OpenStreetMap; câu trả lời của hệ được đóng băng kèm mã băm trước khi đọc đáp án; mỗi tập chỉ chấm một lần. Ba tập được dùng như kiểm tra cuối theo thứ tự thời gian.
+Các tập ngoài đáp ứng ba điều kiện: đáp án lấy từ tài liệu nguồn chứ không từ OpenStreetMap; câu trả lời của hệ được đóng băng kèm mã băm trước khi đọc đáp án; mỗi tập chỉ chấm một lần. Ba tập (tập dự trữ, Vietcombank và S3) được dùng như kiểm tra cuối theo thứ tự thời gian; tập BIDV được chấm sau cùng ở chế độ mô tả (\Cref{sec:eval-bidv}). Đáp án của ba tập cuối chỉ qua xác nhận sơ bộ cả gói của chủ dự án, không tích từng dòng như khai báo trước; sai lệch giao thức này được nêu ở \Cref{sec:meth-external} và ở phần giới hạn.
 
 \subsection{Tập dự trữ}
 
-Tập dự trữ gồm 972 dòng chép từ phụ lục của hai ngân hàng, giảm còn bộ chính 875 dòng ở 533 phường mới sau bộ lọc. Người kiểm đọc 600 dòng (580 dòng có câu trả lời của ít nhất một hệ và 20 dòng ngẫu nhiên), kết quả 600/600 đúng; cách kiểm là xác nhận sơ bộ của chủ dự án, không tích từng dòng. Hệ chính trả lời 292 câu đơn (264 đúng, 28 lỗi), độ chính xác 0,904 [0,869; 0,936]; tập hai phường trở lên chứa đáp án ở 175/181 dòng (0,967 [0,938; 0,990]); độ phủ thông tin 0,569. So với hệ đối chiếu, hệ chính có thêm 128 dòng có thông tin ($p < 0{,}0001$), thêm 48 câu đúng và thêm 4 lỗi. Cả năm tiêu chí đều đạt.
+Tập dự trữ gồm 972 dòng chép từ phụ lục của hai ngân hàng, giảm còn bộ chính 875 dòng ở 533 phường mới sau bộ lọc. Gói duyệt gồm 600 dòng (580 dòng có câu trả lời của ít nhất một hệ và 20 dòng ngẫu nhiên), được ghi là 600/600 đúng; chủ dự án xem sơ bộ cả gói rồi duyệt, việc ghi theo từng dòng do điều phối viên thực hiện, không phải tích từng dòng. Hệ chính trả lời 292 câu đơn (264 đúng, 28 lỗi), độ chính xác 0,904 [0,869; 0,936]; tập hai phường trở lên chứa đáp án ở 175/181 dòng (0,967 [0,938; 0,990]); độ phủ thông tin 0,569. So với hệ đối chiếu, hệ chính có thêm 128 dòng có thông tin ($p < 0{,}0001$), thêm 48 câu đúng và thêm 4 lỗi. Cả năm tiêu chí đều đạt.
 % nguồn: docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 1--4
 
 \subsection{Tập Vietcombank}
 
-Tập thứ hai là phụ lục của Vietcombank, 670 dòng thô, bộ chính 546 dòng ở 408 phường mới, trong đó tầng xã chiếm 30,8\% (dưới mục tiêu 40\%). Hệ chính trả lời 187 câu đơn (170 đúng, 17 lỗi), độ chính xác 0,909 [0,864; 0,949], độ phủ 0,551 và +86 dòng có thông tin so với hệ đối chiếu. Tập chứa đáp án ở 96/103 tập hai phường trở lên, tức 0,932 [0,880; 0,978], thấp hơn ngưỡng 0,95 nên \textbf{trượt tiêu chí C2} và hệ không đạt đủ năm tiêu chí. Kết quả này được báo cáo nguyên văn, không sửa ngưỡng sau khi xem.
+Tập Vietcombank là phụ lục của Vietcombank, 670 dòng thô, bộ chính 546 dòng ở 408 phường mới, trong đó tầng xã chiếm 30,8\% (dưới mục tiêu 40\%). Hệ chính trả lời 187 câu đơn (170 đúng, 17 lỗi), độ chính xác 0,909 [0,864; 0,949], độ phủ 0,551 và +86 dòng có thông tin so với hệ đối chiếu. Tập chứa đáp án ở 96/103 tập hai phường trở lên, tức 0,932 [0,880; 0,978], thấp hơn ngưỡng 0,95 nên \textbf{trượt tiêu chí C2} và hệ không đạt đủ năm tiêu chí. Kết quả này được báo cáo nguyên văn, không sửa ngưỡng sau khi xem.
 % nguồn: docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 1--3
 
-\subsection{Bộ ba ngân hàng thứ ba}
+\subsection{Bộ ba ngân hàng (S3)}
 
-Tập thứ ba (S3) có 565 dòng chép từ ba ngân hàng, bộ chính 468 dòng ở 292 cụm phường mới (đạt mục tiêu 450 dòng); riêng một ngân hàng chiếm 74,36\% bộ chính. Hệ chính phiên bản ba (hệ chính cộng lớp đa giác theo nghị quyết, chỉ giữ câu đơn mới; chốt trước khi chạy trên S3) trả lời 199 câu đơn (173 đúng, 26 lỗi), độ chính xác 0,8693 [0,8220; 0,9149], độ phủ thông tin 0,6774. Tập chứa đáp án ở 100/107 tập hai phường trở lên (0,9346 [0,8780; 0,9808]); 11/11 tập một phường chứa đáp án. Hệ chính trước khi thêm lớp đa giác theo nghị quyết (dùng đa giác cũ phiên bản trước, tập một phường tính là câu đơn) cho 203 câu đơn, 178 đúng, 25 lỗi. Tiêu chí C1, C3, C5 đạt; \textbf{C2 và C4 trượt}: C2 vì 0,9346 dưới 0,95 và cận dưới CI dưới 0,90; C4 vì so với hệ chính trước khi thêm lớp đa giác theo nghị quyết, số dòng có thông tin tăng 7 ($p = 0{,}03125$) nhưng số câu đúng giảm 5 và số lỗi tăng 1, không thỏa điều kiện lỗi.
+Tập S3 có 565 dòng chép từ ba ngân hàng, bộ chính 468 dòng ở 292 cụm phường mới (đạt mục tiêu 450 dòng); riêng một ngân hàng chiếm 74,36\% bộ chính. Hệ chính phiên bản ba (hệ chính cộng lớp đa giác theo nghị quyết, chỉ giữ câu đơn mới; chốt trước khi chạy trên S3) trả lời 199 câu đơn (173 đúng, 26 lỗi), độ chính xác 0,8693 [0,8220; 0,9149], độ phủ thông tin 0,6774. Tập chứa đáp án ở 100/107 tập hai phường trở lên (0,9346 [0,8780; 0,9808]); 11/11 tập một phường chứa đáp án. Hệ chính trước khi thêm lớp đa giác theo nghị quyết (dùng đa giác cũ phiên bản trước, tập một phường tính là câu đơn) cho 203 câu đơn, 178 đúng, 25 lỗi. Tiêu chí C1, C3, C5 đạt; \textbf{C2 và C4 trượt}: C2 vì 0,9346 dưới 0,95 và cận dưới CI dưới 0,90; C4 vì so với hệ chính trước khi thêm lớp đa giác theo nghị quyết, số dòng có thông tin tăng 7 ($p = 0{,}03125$) nhưng số câu đúng giảm 5 và số lỗi tăng 1, không thỏa điều kiện lỗi.
 % nguồn: docs/sprints/sprint_05/08_s3_results.md (Dữ liệu, Tiêu chí, Bảng hệ, So ghép cặp)
 
 \Cref{tab:external} tổng hợp ba tập; \Cref{tab:criteria} cho kết luận từng tiêu chí.
@@ -358,7 +362,7 @@ C5 đủ 150 câu đơn & đạt & đạt & đạt & -- \\
 \end{table}
 % nguồn: docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 2; docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 2; docs/sprints/sprint_05/08_s3_results.md mục Tiêu chí
 
-Tóm lại, độ chính xác câu đơn của hệ chính nằm quanh 0,87--0,91 và độ phủ thông tin quanh 0,55--0,68 qua ba tập; chỉ trả lời dạng tập là phần vững nhất (chứa đáp án 0,93--0,97), nhưng chưa đạt ngưỡng 0,95 trên hai tập sau. Ba tập có phân phối khác nhau (tỷ lệ xã, tỷ lệ địa chỉ không có tên đường, nguồn), nên so sánh giữa chúng là mô tả, không phải kiểm định chuyển giao.
+Tóm lại, độ chính xác câu đơn của hệ chính nằm quanh 0,87--0,91 và độ phủ thông tin quanh 0,55--0,68 qua ba tập (hệ đạt 5/5, 4/5 và 3/5 tiêu chí); chỉ trả lời dạng tập là phần vững nhất (chứa đáp án 0,93--0,97 ở ba tập này, 0,870 ở BIDV), nhưng chưa đạt ngưỡng 0,95 trên hai tập sau. Đây là các số trên phần dòng mà hệ trả lời một phường, chỉ khoảng 33--43\% số dòng; so với luật mặc định cần đọc thêm đoạn dưới đây. Ba tập có phân phối khác nhau (tỷ lệ xã, tỷ lệ địa chỉ không có tên đường, nguồn), nên so sánh giữa chúng là mô tả, không phải kiểm định chuyển giao.
 
 \subsection{Phân tầng và giá trị gia tăng}
 
@@ -388,24 +392,71 @@ Bộ S3 & Không có đường & 15 / 12 & 0,8000 & 0,2540 \\
 
 Hai quy luật lặp lại ở cả hai tập. Địa chỉ không có tên đường (tầng không đường) có độ phủ thấp (0,228 và 0,254) vì hệ thiếu điểm neo. Tầng xã có độ chính xác câu đơn rất cao nhưng độ phủ thấp (0,357 và 0,443), tức hệ trả lời ít hơn ở địa chỉ nông thôn. Ở tập dự trữ, 23,20\% dòng không có tên đường, và hai thành phố lớn chiếm 316 dòng nhưng 21 trong 28 lỗi câu đơn.
 
-So với luật mặc định, giá trị gia tăng rõ ràng. Trên tập dự trữ, trong 292 câu đơn của hệ chính có 157 câu hệ đúng mà luật mặc định sai, chỉ 11 câu ngược lại. Trên S3, luật mặc định chỉ đúng 189 trên 468 dòng (0,4038), còn hệ chính đúng 173 trên 199 câu đơn; ở Vietcombank luật mặc định đúng 252 trên 546 dòng (0,462).
-% nguồn: docs/sprints/sprint_04/70_b0_dev_pooled_v2.md mục ghép cặp A24 (107/157/11/17); docs/sprints/sprint_04/72_a24_row_diagnosis.md; docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 5; docs/sprints/sprint_05/08_s3_results.md; docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 3
+So với luật mặc định cần đọc hai mẫu số cùng lúc. Luật mặc định luôn trả lời một phường, nên số dòng đúng của nó được tính trên toàn bộ dòng; hệ chính chỉ trả lời một phường cho một phần dòng, và phần còn lại là tập hoặc từ chối. \Cref{tab:default-compare} đặt hai nhóm số cạnh nhau trên cùng tập.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Luật mặc định và hệ chính trên cùng tập ngoài. ``Đúng/dòng'' chia số câu đúng cho toàn bộ dòng của tập, nên cùng mẫu số. Lỗi im lặng của luật mặc định là số dòng nó trả sai (nó không từ chối). Câu đơn của BIDV theo cách đếm mở rộng (\Cref{sec:meth-metrics}).}
+\label{tab:default-compare}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}l r r r r r r r@{}}
+\toprule
+ & & \multicolumn{2}{c}{Luật mặc định} & \multicolumn{3}{c}{Hệ chính} & Lỗi im lặng \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Tập & Dòng & Đúng & Đúng/dòng & \shortstack{Câu đơn\\/dòng} & \shortstack{Đúng\\/câu đơn} & \shortstack{Câu đơn\\đúng/dòng} & \shortstack{mặc định\\$\rightarrow$ hệ} \\
+\midrule
+Tập dự trữ & 875 & -- & -- & 0,334 & 0,904 & 0,302 & -- $\rightarrow$ 28 \\
+Vietcombank & 546 & 252 & 0,462 & 0,342 & 0,909 & 0,311 & 294 $\rightarrow$ 17 \\
+S3 & 468 & 189 & 0,404 & 0,425 & 0,869 & 0,370 & 279 $\rightarrow$ 26 \\
+BIDV & 181 & 89 & 0,492 & 0,326 & 0,949 & 0,309 & 92 $\rightarrow$ 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/sprints/sprint_05/08_s3_results.md (468 / 189 / 279; 199 / 173 / 26); docs/sprints/sprint_04/79_c1_vcb_external_results.md (252/546; 187 / 170 / 17); docs/sprints/sprint_05/46_s4_bidv_results.md (181 / 89 / 92; 59 / 56 / 3); docs/sprints/sprint_04/66_a24_final_reserve_results.md (292 / 264 / 28; không có số luật mặc định trên toàn tập 875 dòng). Các tỷ lệ là phép chia các số đếm này (ví dụ 199/468 = 0,425; 173/468 = 0,370; 56/181 = 0,309).
+
+Bảng cho thấy ba điều. Thứ nhất, trên cùng mẫu số, luật mặc định đúng 0,40--0,49 số dòng, còn số câu đơn đúng của hệ chính chỉ chiếm 0,30--0,37 số dòng; hệ chính không ``đúng nhiều dòng hơn'' luật mặc định nếu chỉ đếm câu đơn. Thứ hai, điều hệ chính đạt được là giảm lỗi im lặng: luật mặc định sai 279, 294 và 92 dòng mà không cảnh báo, hệ chính chỉ có 26, 17 và 3 câu đơn sai, và dùng tập hoặc từ chối cho phần còn lại; trong các tập hai phường trở lên có thêm các dòng đúng ở dạng tập chứa đáp án (0,87--0,97). Thứ ba, về rủi ro đáp án chính là ánh xạ mặc định của ngân hàng: luật mặc định của đồ án chỉ đúng 0,40--0,49, nên đáp án không trùng với quy ước này; tuy vậy không loại trừ được việc ngân hàng dùng một quy ước mặc định khác (ví dụ theo diện tích hoặc dân số), điều mà chúng tôi chưa kiểm. Trên tập dự trữ, trong 292 câu đơn của hệ chính có 157 câu hệ đúng mà luật mặc định sai, chỉ 11 câu ngược lại.
+% nguồn: docs/sprints/sprint_04/70_b0_dev_pooled_v2.md mục ghép cặp A24 (107/157/11/17); docs/sprints/sprint_04/72_a24_row_diagnosis.md; 66_a24_final_reserve_results.md mục 5; các tỷ lệ ở bảng trên
+
+\subsection{Đóng góp theo lớp trên tập dự trữ}
+\label{sec:eval-layers}
+
+\Cref{tab:layer-contrib} cho số câu trả lời và lỗi của từng lớp bằng chứng trên tập dự trữ, theo hồ sơ phân tích hệ chính. Đây là số câu \emph{do lớp nào trả ra}, không phải kết quả gỡ từng lớp: ablation gỡ từng lớp khỏi luồng và chấm lại trên tập ngoài cuối chưa được chạy, và hệ đối chứng chọn ``$k$ phường lớn nhất theo diện tích'' để so với độ chứa 0,967 của tập 2--3 phường cũng chưa được chạy; cả hai ghi vào phần giới hạn.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Câu trả lời theo lớp bằng chứng trên tập dự trữ (875 dòng).}
+\label{tab:layer-contrib}
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Lớp & Dạng đầu ra & Trả lời & Đúng & Lỗi \\
+\midrule
+Lớp 1 (chỉ mục địa chỉ, hình học, trục đường) & câu đơn & 263 & 240 & 23 \\
+Lớp 2 (tên đơn vị cũ, có chặn) & câu đơn & 9 & 7 & 2 \\
+Lớp 3 (đối tượng có tên) & câu đơn & 20 & 17 & 3 \\
+Lớp 3 và 4 & tập $\ge 2$ phường & 181 & 175 chứa & 6 không chứa \\
+Lớp 4 & tập một phường & 25 & 23 chứa & 2 không chứa \\
+\bottomrule
+\end{tabular}
+\end{table}
+% nguồn: docs/sprints/sprint_04/80_primary_review_gemini.md mục 2.2 (STREET 263/240/23; B1-BLOCK 9/7/2; PLACE 20/17/3; 181 tập >= 2 chứa 175; 25 tập một phường đúng 23); 66_a24_final_reserve_results.md. Số câu đơn các lớp cộng lại: 263 + 9 + 20 = 292.
 
 \subsection{Gộp các tập ngoài}
 \label{sec:eval-meta}
 
-Để không dựa vào một tập duy nhất, chúng tôi gộp sáu nguồn bằng mô hình hiệu ứng ngẫu nhiên (DerSimonian--Laird trên logit, khoảng tin cậy Hartung--Knapp). Phân tích này hậu nghiệm và chỉ mô tả: phương sai nhị thức không hiệu chỉnh cụm, hệ khác nhau giữa các nguồn, và ba nguồn đầu đã dùng để phát triển hệ cuối. Độ chính xác câu đơn gộp là 0,905 (CI 95\% [0,878; 0,927], khoảng dự báo [0,869; 0,932]); tỷ lệ tập chứa đáp án gộp là 0,952 ([0,928; 0,969]). Chỉ với ba nguồn sau, ước lượng là 0,894 ([0,830; 0,936]) và 0,946 ([0,862; 0,980]) nhưng khoảng dự báo rất rộng ([0,619; 0,978]) vì chỉ có ba nguồn. Mức không đồng nhất thấp ($I^2 = 0{,}07$ cho câu đơn). Với biên không kém hơn khai báo hậu nghiệm 0,85, cận dưới Wilson một phía đạt ở năm trong sáu nguồn và chưa đạt ở bộ S3 (0,825). Về công suất, phân biệt 0,90 với 0,87 cần khoảng 670 câu đơn, nhiều hơn mọi tập riêng lẻ.
+Để không dựa vào một tập duy nhất, chúng tôi gộp sáu nguồn bằng mô hình hiệu ứng ngẫu nhiên (DerSimonian--Laird trên logit, khoảng tin cậy Hartung--Knapp). Phân tích này hậu nghiệm và chỉ mô tả: phương sai nhị thức không hiệu chỉnh cụm, hệ khác nhau giữa các nguồn, và ba nguồn đầu đã dùng để phát triển hệ cuối. Ước lượng đáng tin hơn cả là ước lượng chỉ với ba nguồn sau, là các nguồn chưa dùng để phát triển hệ cuối: độ chính xác câu đơn 0,894 ([0,830; 0,936]) và tập chứa đáp án 0,946 ([0,862; 0,980]), nhưng khoảng dự báo rất rộng ([0,619; 0,978]) vì chỉ có ba nguồn. Số gộp sáu nguồn, gồm cả ba nguồn đã dùng để phát triển, chỉ nên đọc như mô tả: độ chính xác câu đơn 0,905 (CI 95\% [0,878; 0,927], khoảng dự báo [0,869; 0,932]) và tỷ lệ tập chứa đáp án 0,952 ([0,928; 0,969]). Mức không đồng nhất thấp ($I^2 = 0{,}07$ cho câu đơn). Với biên không kém hơn khai báo hậu nghiệm 0,85, cận dưới Wilson một phía đạt ở năm trong sáu nguồn và chưa đạt ở bộ S3 (0,825); vì biên 0,85 được khai báo hậu nghiệm, kết quả ``5/6 nguồn'' không phải một tiêu chí kiểm tra khai báo trước. Về công suất, phân biệt 0,90 với 0,87 cần khoảng 670 câu đơn, nhiều hơn mọi tập riêng lẻ.
 % nguồn: docs/sprints/sprint_05/13_a1_honest_evaluation.md (bảng gộp hiệu ứng ngẫu nhiên, không kém hơn hậu nghiệm, công suất)
 
 Các phép gộp và cỡ mẫu trên được tính như sau, theo \texttt{src/\allowbreak evaluation/\allowbreak s5\_\allowbreak meta.py}. Với nguồn $j=1,\dots,k$ có $c_j$ câu đơn đúng trên $n_j$ câu đơn, đặt
 \begin{equation}
   y_j=\ln\frac{c_j}{n_j-c_j},\qquad
   v_j=\frac{1}{c_j}+\frac{1}{n_j-c_j},\qquad
-  w^{*}_j=\frac{1}{v_j+\tau^{2}},\qquad
+  w^{*}_j=\frac{1}{v_j+\sigma^{2}_{\mathrm{RE}}},\qquad
   \hat\mu=\frac{\sum_j w^{*}_j\,y_j}{\sum_j w^{*}_j}.
   \label{eq:eval-meta}
 \end{equation}
-Trong đó $y_j$ là logit của độ chính xác nguồn $j$ (dùng logit để khoảng tin cậy không vượt khỏi $[0,1]$ khi đổi ngược); $v_j$ là phương sai xấp xỉ của $y_j$ (cộng $0{,}5$ vào $c_j$ và $n_j-c_j$ nếu một trong hai bằng 0); $\tau^{2}\ge 0$ là phương sai \emph{giữa} các nguồn, ước lượng theo DerSimonian--Laird là $\tau^{2}=\max\{0,(Q-(k-1))/C\}$ với $Q=\sum_j w_j(y_j-\bar y_w)^2$ là thống kê không đồng nhất, $w_j=1/v_j$, $\bar y_w$ là trung bình logit theo trọng số $w_j$ và $C=\sum_j w_j-\sum_j w_j^2/\sum_j w_j$; $w^{*}_j$ là trọng số hiệu ứng ngẫu nhiên, nguồn càng nhiều câu hoặc càng ổn định thì trọng số càng lớn; $\hat\mu$ là logit gộp, và độ chính xác gộp là $1/(1+e^{-\hat\mu})$. Chỉ số $I^{2}=\max\{0,(Q-(k-1))/Q\}$ cho biết phần biến thiên giữa nguồn vượt quá ngẫu nhiên lấy mẫu; $I^{2}=0{,}07$ nghĩa là rất ít. Khoảng tin cậy Hartung--Knapp dùng sai số chuẩn hiệu chỉnh và phân phối $t$ với $k-1$ bậc tự do, còn khoảng dự báo (độ chính xác dự kiến của một nguồn mới) dùng $\hat\mu\pm t_{k-2}\sqrt{\tau^{2}+\mathrm{se}_{HK}^{2}}$; vì $\tau^{2}$ nhỏ nên khoảng dự báo chủ yếu rộng do ít nguồn.
+Trong đó $y_j$ là logit của độ chính xác nguồn $j$ (dùng logit để khoảng tin cậy không vượt khỏi $[0,1]$ khi đổi ngược); $v_j$ là phương sai xấp xỉ của $y_j$ (cộng $0{,}5$ vào $c_j$ và $n_j-c_j$ nếu một trong hai bằng 0); $\sigma^{2}_{\mathrm{RE}}\ge 0$ là phương sai \emph{giữa} các nguồn (cùng đại lượng ở \Cref{eq:bg-meta}), ước lượng theo DerSimonian--Laird là $\sigma^{2}_{\mathrm{RE}}=\max\{0,(Q-(k-1))/\Lambda\}$ với $Q=\sum_j w_j(y_j-\bar y_w)^2$ là thống kê không đồng nhất, $w_j=1/v_j$, $\bar y_w$ là trung bình logit theo trọng số $w_j$ và $\Lambda=\sum_j w_j-\sum_j w_j^2/\sum_j w_j$; $w^{*}_j$ là trọng số hiệu ứng ngẫu nhiên, nguồn càng nhiều câu hoặc càng ổn định thì trọng số càng lớn; $\hat\mu$ là logit gộp, và độ chính xác gộp là $1/(1+e^{-\hat\mu})$. Chỉ số $I^{2}=\max\{0,(Q-(k-1))/Q\}$ cho biết phần biến thiên giữa nguồn vượt quá ngẫu nhiên lấy mẫu; $I^{2}=0{,}07$ nghĩa là rất ít. Khoảng tin cậy Hartung--Knapp dùng sai số chuẩn hiệu chỉnh $\mathrm{se}_{HK}$ và phân phối $t$ với $k-1$ bậc tự do; $\mathrm{se}_{HK}^{2}=\dfrac{\sum_j w^{*}_j(y_j-\hat\mu)^2}{(k-1)\sum_j w^{*}_j}$ đo độ phân tán thực của các nguồn quanh $\hat\mu$ thay cho phương sai lý thuyết $1/\sum_j w^{*}_j$. Khoảng dự báo (độ chính xác dự kiến của một nguồn mới) dùng $\hat\mu\pm t_{k-2}\sqrt{\sigma^{2}_{\mathrm{RE}}+\mathrm{se}_{HK}^{2}}$; vì $\sigma^{2}_{\mathrm{RE}}$ nhỏ nên khoảng dự báo chủ yếu rộng do ít nguồn.
 
 Cận dưới Wilson một phía của một tỷ lệ $\hat p=c/n$ là
 \begin{equation}
@@ -430,6 +481,7 @@ Sau các kiểm tra ngoài, chúng tôi thử tăng độ phủ thông tin bằn
 \small
 \caption{Ba chế độ vận hành của T2 mới $\rightarrow$ cũ, gộp năm nguồn phát triển (2.476 dòng; CI cụm 95\%).}
 \label{tab:modes}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{@{}l c c c c c@{}}
 \toprule
 Chế độ & Độ phủ & Độ chính xác câu đơn & Tập chứa đáp án & Lỗi đơn & $U$ \\
@@ -464,15 +516,15 @@ every node near coord/.append style={font=\footnotesize,anchor=south,yshift=2pt}
 \end{figure}
 % nguồn: docs/sprints/sprint_05/36_modes_results.md mục 3.1; độ phủ nền 0,574 và độ chính xác nền 0,915 từ 34_cv1_results.md
 
-\subsection{Kiểm tra ngoài thứ bảy: tập BIDV}
+\subsection{Tập BIDV (chấm mô tả)}
 \label{sec:eval-bidv}
 
-Chế độ cân bằng (M2) sau đó được chấm một lần trên tập kiểm tra ngoài thứ bảy, gồm 199 cặp địa chỉ cũ/mới của chi nhánh ngân hàng BIDV ở chín tỉnh (bộ chính 181 dòng ở 122 cụm phường mới, sau khi loại địa chỉ đổi vị trí và đáp án không có trong bảng nguồn). Câu trả lời của hệ được đóng băng kèm mã băm trước khi chấm, theo cùng quy trình với các tập trước. \Cref{tab:bidv} cho kết quả. M2 đạt độ chính xác câu đơn 0,949 (56/59; CI 95\% [0,873; 1,000]) và độ phủ thông tin 0,580, với 3 lỗi im lặng; luật mặc định chỉ đúng 0,492. So với hệ nền trên cùng tập, M2 thêm 18 dòng có thông tin và 5 câu đúng mà không thêm lỗi câu đơn. Tập hai phường trở lên chứa đáp án ở 40/46 dòng (0,870), thấp hơn mức 0,962 của năm nguồn phát triển và dưới ngưỡng 0,95 của tiêu chí phát triển; đây là điểm yếu của lần chấm này và được ghi nhận nguyên văn.
+Chế độ cân bằng (M2) sau đó được chấm một lần trên tập BIDV, bộ ngoài cuối cùng theo thứ tự thời gian của \Cref{tab:meth-external}, gồm 199 cặp địa chỉ cũ/mới của chi nhánh ngân hàng BIDV ở chín tỉnh (bộ chính 181 dòng ở 122 cụm phường mới, sau khi loại địa chỉ đổi vị trí và đáp án không có trong bảng nguồn). Câu trả lời của hệ được đóng băng kèm mã băm trước khi chấm, theo cùng quy trình với các tập trước. \Cref{tab:bidv} cho kết quả. M2 đạt độ chính xác câu đơn 0,949 (56/59; CI 95\% [0,873; 1,000]) và độ phủ thông tin 0,580, với 3 lỗi im lặng; luật mặc định chỉ đúng 0,492. So với hệ nền trên cùng tập, M2 thêm 18 dòng có thông tin và 5 câu đúng mà không thêm lỗi câu đơn. Tập hai phường trở lên chứa đáp án ở 40/46 dòng (0,870), thấp hơn mức 0,962 của năm nguồn phát triển và dưới ngưỡng 0,95 của tiêu chí phát triển; đây là điểm yếu của lần chấm này và được ghi nhận nguyên văn.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Tập BIDV (181 dòng; cụm theo mã phường mới, $B=10.000$). Câu đơn gồm cả tập một phường.}
+\caption{Tập BIDV (181 dòng; cụm theo mã phường mới, $B=10.000$). Câu đơn theo cách đếm mở rộng, gồm cả tập một phường (59 câu đơn của M2 gồm 3 tập một phường); không so trực tiếp với cách đếm chặt ở \Cref{tab:external}.}
 \label{tab:bidv}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}l c c c c@{}}
@@ -487,7 +539,7 @@ Hệ nền & 54 / 51 / 3 & 0,9444 [0,8600; 1,0000] & 0,4807 [0,3875; 0,5674] & 2
 \end{table}
 % nguồn: docs/sprints/sprint_05/46_s4_bidv_results.md (Bảng tổng; 181 dòng, 122 cụm)
 
-Tập này có ba giới hạn cần đọc cùng kết quả. Thứ nhất, cỡ mẫu nhỏ: chỉ 59 câu đơn, cận dưới CI (0,873) nằm dưới 0,90 nên không loại trừ độ chính xác thấp hơn, và không đủ công suất cho một kiểm định không kém hơn (cần khoảng 283 dòng). Thứ hai, đáp án được trích tự động từ các trang công bố, chỉ qua kiểm tự động (mọi chuỗi cũ và mới có trong văn bản gốc, mọi xã mới là đích của xã cũ theo bảng nguồn) và chưa qua kiểm mù của người; ngân hàng cũng có thể tự ánh xạ theo đích mặc định. Thứ ba, đây vẫn là nguồn ngân hàng, nghiêng về đô thị: 112 trong 181 phường mới, còn xã cũ chỉ 16 dòng với độ phủ 0,125, nên khả năng ở nông thôn không được xác nhận. Sau lần chấm, tập BIDV trở thành tập phát triển.
+Tập này có ba giới hạn cần đọc cùng kết quả. Thứ nhất, cỡ mẫu nhỏ: chỉ 59 câu đơn, cận dưới CI (0,873) nằm dưới 0,90 nên không loại trừ độ chính xác thấp hơn, và không đủ công suất cho một kiểm định không kém hơn (cần khoảng 283 dòng). Thứ hai, đáp án được trích tự động từ các trang công bố, chỉ qua kiểm tự động (mọi chuỗi cũ và mới có trong văn bản gốc, mọi xã mới là đích của xã cũ theo bảng nguồn) và chưa có người duyệt; ngân hàng cũng có thể tự ánh xạ theo đích mặc định. Thứ ba, đây vẫn là nguồn ngân hàng, nghiêng về đô thị: 112 trong 181 phường mới, còn xã cũ chỉ 16 dòng với độ phủ 0,125, nên khả năng ở nông thôn không được xác nhận. Sau lần chấm, tập BIDV trở thành tập phát triển.
 % nguồn: docs/sprints/sprint_05/46_s4_bidv_results.md (mục Giới hạn, Theo loại đơn vị)
 
 
@@ -535,15 +587,24 @@ Hai điểm cần nhấn. Thứ nhất, giả thuyết H2 phụ thuộc thước
 
 Nhiều nỗ lực cải thiện không đạt tiêu chí khai báo trước. \Cref{tab:negative} liệt kê các kết quả âm chính. Chúng được giữ nguyên trong báo cáo vì ba lý do: tránh thiên lệch báo cáo (chỉ nêu thử nghiệm thành công làm đánh giá lạc quan quá mức); cho biết giới hạn của dữ liệu và tín hiệu đang có (nhiều thử nghiệm âm chỉ ra cùng một nguyên nhân là thiếu điểm neo số nhà và địa chỉ nông thôn không có tên đường); và giúp người sau không lặp lại các hướng không hiệu quả.
 
-\begin{table}[htbp]
-\centering
+\begingroup
 \small
-\caption{Kết quả âm chính.}
-\label{tab:negative}
-\begin{tabularx}{\textwidth}{@{}p{3.3cm} X X@{}}
+\begin{longtable}{@{}p{0.25\textwidth} p{0.40\textwidth} p{0.27\textwidth}@{}}
+\caption{Kết quả âm chính.}\label{tab:negative}\\
 \toprule
 Thử nghiệm & Kết quả & Nguyên nhân \\
 \midrule
+\endfirsthead
+\caption[]{Kết quả âm chính (tiếp theo).}\\
+\toprule
+Thử nghiệm & Kết quả & Nguyên nhân \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize (Còn tiếp)}\\
+\endfoot
+\bottomrule
+\endlastfoot
 Mốc ngõ/hẻm theo quy định đánh số nhà & Câu mới đúng 56/67 (0,836), dưới ngưỡng 0,90 & Thiếu điểm neo số nhà \\
 Mô hình xác suất hiệu chỉnh để chọn một phường trong tập & Trượt cổng khả thi: chọn đúng 2/6, 5/15, 12/20 ở ba nhóm (33--60\%), không nhóm nào từ 30 dòng đạt 0,90 & Tín hiệu hiện có không phân biệt được các phường lân cận trong tập \\
 Điểm neo tên thôn của địa chỉ khác & Trượt cổng: chỉ 29 dòng, dưới 30 & Dữ liệu thiếu \\
@@ -551,14 +612,13 @@ Bốn gói cải thiện không cần nguồn mới: khôi phục khớp tên đ
 Lớp đa giác theo nghị quyết sắp xếp đơn vị & Tăng 57 dòng có thông tin nhưng tập mới chỉ trúng 39/42 (0,929), dưới 0,95; kết luận âm trên tập phát triển & Tập mới trúng thấp hơn ngưỡng khai báo \\
 Lớp đa giác theo nghị quyết, chỉ giữ câu đơn mới và bỏ tập mới sinh ra (chọn hậu nghiệm trên tập phát triển) & Không chuyển giao sang S3: số câu đúng $-$5, lỗi +1 & Chọn hậu nghiệm, thêm lỗi \\
 Tầng dữ liệu mở Overture (đường ngoài OSM) & Chỉ 24 dòng có đoạn đường cùng tên, dưới cổng 30; 98,2\% tên đường OSM có trong Overture và không đoạn có tên nào có nguồn ngoài OSM & Overture lặp lại OSM, không thêm thông tin độc lập \\
-Mật độ toà nhà chọn phường trong tập & Chọn đúng 55/79 (0,696) ở ngưỡng 0,80; không ngưỡng nào đạt 0,91 trong kiểm giữ-một-nguồn, nên không nâng dòng nào & Mật độ toà nhà dọc đường không đủ phân biệt các phường lân cận \\
+Mật độ tòa nhà chọn phường trong tập & Chọn đúng 55/79 (0,696) ở ngưỡng 0,80; không ngưỡng nào đạt 0,91 trong kiểm giữ-một-nguồn, nên không nâng dòng nào & Mật độ tòa nhà dọc đường không đủ phân biệt các phường lân cận \\
 Mô hình ngôn ngữ 7 tỷ tham số, tri thức riêng (không truy xuất) & Chọn đúng 0,320--0,378 tùy ngưỡng; không ngưỡng nào đạt 0,91 & Mô hình không biết địa lý phường cũ \\
 Mô hình ngôn ngữ có truy xuất (RAG đóng) & Thêm 135 câu đơn nhưng chỉ đúng 0,778 (105/135); độ chính xác toàn hệ giảm quá 0,01 ở 5/6 nguồn & Câu thêm sai khoảng một phần năm \\
 Luật ngữ cảnh gỡ tên phường trùng (T1) & Recall lớp lai 0,295 $\rightarrow$ 0,903 trên tập tổng hợp nhưng độ chính xác trên test giảm 0,922 $\rightarrow$ 0,750 & Luật khớp cách sinh dữ liệu, sai trên địa chỉ hệ cũ thật \\
 Từ chối khi tên phường trùng hai hệ (T1) & Lỗi im lặng giảm 631 $\rightarrow$ 162 nhưng độ phủ giảm mạnh; recall lớp lai không đổi & Không phục hồi được lớp lai \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
 % nguồn: docs/sprints/sprint_04/76_b3_lane_bracket_results.md (mốc ngõ 56/67, 0,8358); docs/sprints/sprint_04/77_n1_gates.md (G3: 2/6; 5/15; 12/20); docs/sprints/sprint_04/72_a24_row_diagnosis.md mục 4 (29 dòng); docs/sprints/sprint_04/82_a1_a4_results.md (A2 34/41, A3 57/71, A1 150/158); docs/sprints/sprint_05/05_s1_results.md (39/42; +57); docs/sprints/sprint_05/08_s3_results.md (C4); docs/sprints/sprint_04/31_t1_context_results.md; docs/sprints/sprint_04/40_t1_abstain_results.md; docs/sprints/sprint_05/26_o1_gates.md; 28_g1_bld_results.md; 32_llm1_results.md
 
 Kết quả của luật ngữ cảnh ở T1 là bài học phương pháp đáng ghi nhận: một cải thiện lớn trên dữ liệu sinh bằng cùng bộ sinh với tập huấn luyện có thể là ảo, và một rào chắn ``không giảm recall'' kiểm trên tập phát triển chỉ có 8 mẫu hệ cũ đã không phát hiện được tác hại trên tập thật.
@@ -577,13 +637,14 @@ Về nơi hệ còn yếu, \Cref{fig:reserve} phân rã 875 dòng của tập d�
 \centering
 \begin{tikzpicture}
 \begin{axis}[xbar,width=0.62\textwidth,height=8.5cm,xlabel={Số dòng},xmin=0,xmax=300,
-symbolic y coords={Câu đơn đúng,Không có tên đường,Tập {$\geq 2$} chứa đáp án,Câu đơn sai,Tập {$\geq 2$} không chứa đáp án,Tập 1 phường,Không có hình học đường,Đường ngoài phường mới,Thiếu đa giác phường cũ,Đường chạm {$\geq 4$} phường,Phường mới thiếu đa giác,Khác},
+symbolic y coords={Câu đơn đúng,Câu đơn sai,Tập {$\geq 2$} chứa đáp án,Tập {$\geq 2$} không chứa đáp án,Tập 1 phường,Không có tên đường,Thiếu đa giác phường cũ,Đường ngoài phường mới,Không có hình học đường,Khác,Đường chạm {$\geq 4$} phường,Phường mới thiếu đa giác},
 ytick=data,y dir=reverse,bar width=7pt,nodes near coords,nodes near coords align={horizontal},
 yticklabel style={font=\footnotesize},every node near coord/.append style={font=\footnotesize}]
-\addplot coordinates {(264,Câu đơn đúng) (203,Không có tên đường) (175,Tập {$\geq 2$} chứa đáp án) (28,Câu đơn sai) (6,Tập {$\geq 2$} không chứa đáp án) (25,Tập 1 phường) (38,Không có hình học đường) (39,Đường ngoài phường mới) (50,Thiếu đa giác phường cũ) (11,Đường chạm {$\geq 4$} phường) (9,Phường mới thiếu đa giác) (27,Khác)};
+\addplot[fill=black!75,draw=none] coordinates {(264,Câu đơn đúng) (28,Câu đơn sai) (175,Tập {$\geq 2$} chứa đáp án) (6,Tập {$\geq 2$} không chứa đáp án) (25,Tập 1 phường)};
+\addplot[fill=black!25,draw=black!60] coordinates {(203,Không có tên đường) (50,Thiếu đa giác phường cũ) (39,Đường ngoài phường mới) (38,Không có hình học đường) (27,Khác) (11,Đường chạm {$\geq 4$} phường) (9,Phường mới thiếu đa giác)};
 \end{axis}
 \end{tikzpicture}
-\caption{Phân rã 875 dòng của tập dự trữ theo kết cục của hệ chính. Hai nhóm lỗi là câu đơn sai (28) và tập không chứa đáp án (6); nhóm thiếu bằng chứng lớn nhất là dòng không có tên đường (203).}
+\caption{Phân rã 875 dòng của tập dự trữ. Năm thanh đầu (đậm) là kết cục có thông tin của hệ chính, cộng lại 498 dòng; bảy thanh sau (nhạt) là nguyên nhân từ chối, cộng lại 377 dòng. Hai nhóm lỗi là câu đơn sai (28) và tập không chứa đáp án (6); nhóm thiếu bằng chứng lớn nhất là dòng không có tên đường (203).}
 \label{fig:reserve}
 \end{figure}
 % nguồn: docs/sprints/sprint_05/22_weakness_analysis.md mục 3 (nguồn gốc R4-72)
@@ -591,19 +652,20 @@ yticklabel style={font=\footnotesize},every node near coord/.append style={font=
 \subsection{Giới hạn}
 
 \begin{itemize}
-  \item \textbf{Cùng loại nguồn.} Cả ba tập ngoài cuối và tập BIDV đều là phụ lục địa chỉ của ngân hàng. Ngân hàng có thể tự ánh xạ theo đích mặc định, nên đáp án phản ánh quy ước của loại nguồn này; hiệu quả với nguồn khác chưa được kiểm.
+  \item \textbf{Cùng loại nguồn.} Cả ba tập ngoài cuối và tập BIDV đều là phụ lục địa chỉ của ngân hàng. Ngân hàng có thể tự ánh xạ theo một quy ước riêng, nên đáp án phản ánh quy ước của loại nguồn này, dù luật mặc định chỉ đúng 0,40--0,49 trên các tập đó nên đáp án không trùng với luật này; hiệu quả với nguồn khác chưa được kiểm. Tập dự trữ lấy từ các trang còn lại của đúng hai phụ lục đã cho NH-2 (dùng để phát triển), nên chỉ độc lập với NH-2 theo trang, sau khi lọc trùng địa điểm, chứ không độc lập về tài liệu nguồn.
   \item \textbf{Đô thị.} Địa chỉ chủ yếu ở đô thị; tầng xã chiếm 30,8\% ở Vietcombank, và riêng một ngân hàng chiếm 74,36\% ở S3. Hiệu quả ở nông thôn chưa được xác nhận (độ phủ tầng xã thấp, 0,357 và 0,443).
-  \item \textbf{Kiểm mù sơ bộ.} Ở tập dự trữ, Vietcombank và S3, gói kiểm đáp án được chủ dự án xác nhận sơ bộ chứ không tích từng dòng; sai chép chưa phát hiện vẫn có thể có. Hai tập ngân hàng trước đó được tích từng dòng; tập BIDV chỉ qua kiểm tự động, chưa có kiểm mù của người.
+  \item \textbf{Sai lệch giao thức ở khâu duyệt đáp án.} Khai báo trước của S3 (và cách làm ở hai tập ngân hàng đầu) yêu cầu chủ dự án tích từng dòng. Ở tập dự trữ, Vietcombank và S3, chủ dự án chỉ xem sơ bộ và duyệt cả gói, còn điều phối viên ghi kết quả từng dòng (600/600, 670/670, 337/337) theo quyết định duyệt gói; thay đổi ở S3 được ghi thành Sửa đổi 2 ngày 21/11/2026 trước khi chấm, nhưng vẫn là lệch so với giao thức, nên không thể coi đây là kiểm mù độc lập từng dòng. Sai chép chưa phát hiện vẫn có thể làm sai đáp án. Tập BIDV chỉ qua kiểm tự động, chưa có người duyệt.
   \item \textbf{Công suất thống kê.} Với 199 câu đơn, sai số chuẩn của độ chính xác là 0,024, và công suất để phân biệt 0,87 với 0,90 chỉ khoảng 0,35; để phân biệt như vậy cần khoảng 670 câu đơn với một mẫu và khoảng 1.400 mỗi nhóm với hai mẫu độc lập. Vì thế sự khác nhau giữa 0,904, 0,909 và 0,869 không nên diễn giải thành xu hướng giảm; kiểm không kém hơn với biên 0,05 cần khoảng 283 câu đơn, và S3 có 199, với cận dưới 0,822. Đây là ước lượng xấp xỉ chuẩn, chưa xác nhận bằng mô phỏng.
   \item \textbf{Tập phát triển đã dùng nhiều lần.} Sau mỗi lần chấm, tập ngoài trở thành tập phát triển; các lựa chọn hệ về sau chịu rủi ro chọn hậu nghiệm, như trường hợp lớp đa giác theo nghị quyết được chọn lại sau khi xem kết quả tập phát triển ở \Cref{sec:eval-negative}.
-  \item \textbf{T0 và T1 trên tập nhỏ.} Test T0 chỉ có 100 mẫu và 446 span; T1 có 64 mẫu và lớp lai chỉ 5 mẫu. Lớp lai trong test, benchmark 06 và tập stress đều sinh từ cùng bộ sinh, nên kết quả trên chúng không chứng minh được tổng quát sang địa chỉ lai do người viết. Đa seed chỉ có ba seed. Corpus test được gán theo quy trình có hỗ trợ và rà soát của người; đã đo đồng thuận người -- mô hình (\Cref{sec:meth-ann2}) nhưng chưa đo độ đồng thuận giữa hai người.
+  \item \textbf{T0 và T1 trên tập nhỏ.} Test T0 chỉ có 100 mẫu và 446 span; T1 có 64 mẫu và lớp lai chỉ 5 mẫu. Lớp lai trong test, benchmark 06 và tập stress đều sinh từ cùng bộ sinh, nên kết quả trên chúng không chứng minh được tổng quát sang địa chỉ lai do người viết. Đa seed chỉ có ba seed. Nhãn của corpus test là nhãn bán tự động: một mô hình ngôn ngữ lớn soạn gợi ý rồi chủ dự án duyệt và sửa, nên có nguy cơ neo; tập test lấy từ cùng các bộ sinh với tập huấn luyện, nên F1 0,984 là kết quả trong miền, chưa kiểm trên địa chỉ người dùng thật. Đã đo đồng thuận người -- mô hình trên các mẫu gán lặp (\Cref{sec:meth-ann2}), mà người gán thứ hai là một mô hình ngôn ngữ lớn, nhưng chưa đo độ đồng thuận giữa hai người.
+  \item \textbf{Chưa có ablation từng lớp và hệ đối chứng theo diện tích.} \Cref{tab:layer-contrib} chỉ cho số câu do từng lớp trả ra; chưa gỡ từng lớp khỏi luồng để chấm lại trên tập ngoài cuối, và chưa chạy hệ ``trả $k$ phường cũ lớn nhất theo diện tích hoặc dân số'' để so với độ chứa 0,967 của tập 2--3 phường.
   \item \textbf{Chưa so được với hệ ngoài.} Không có hệ công khai nào giải bài toán T2 mới $\rightarrow$ cũ cho cuộc cải cách 2025 trên cùng dữ liệu, nên so sánh chủ yếu là giữa các phiên bản của hệ đề tài và với luật mặc định. Deepparse là hệ ngoài duy nhất được chạy, ở chế độ không huấn luyện lại. Các con số công bố cho nước khác không so được vì khác ngôn ngữ và khác tập.
 \end{itemize}
 % nguồn: docs/sprints/sprint_05/08_s3_results.md mục So mô tả và giới hạn; docs/sprints/sprint_05/10c_research_calibration.md mục 5.1; docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 1; docs/sprints/sprint_04/79_c1_vcb_external_results.md mục 1; docs/sprints/sprint_04/34_sprint4_summary_for_slides.md; docs/sprints/sprint_05/10d_research_parsing_t1_t3.md
 
 \subsection{So sánh trung thực}
 
-Ba so sánh dưới đây thể hiện điều đề tài đo được và điều chưa đo được. (i) T0: PhoBERT-CRF hơn luật và CRF thủ công rõ rệt, nhưng đề xuất của đề tài (thêm đầu T1 và ràng buộc giải mã) không cho lợi ích đo được. (ii) T1: luật dùng gazetteer tốt hơn mô hình học, và chưa có phương pháp nào phục hồi lớp lai trên dữ liệu thật; kết luận này trên 64 mẫu và 5 mẫu lai nên chỉ mang tính chỉ báo. (iii) T2 mới $\rightarrow$ cũ: hệ chính nâng đáng kể so với luật mặc định (độ chính xác câu đơn khoảng 0,87--0,91; luật mặc định đúng 0,40--0,46 trên toàn bộ dòng), nhưng hai con số không cùng mẫu số: luật mặc định luôn trả lời, còn hệ chính trả lời một phường cho khoảng 33--43\% số dòng và phần còn lại là tập hoặc từ chối. Cận trên hiện nay do dữ liệu quyết định: thiếu điểm neo số nhà, địa chỉ nông thôn thiếu tên đường, hình học đa giác phường cũ chưa đầy đủ ở các tỉnh còn lại. Để vượt các cận này cần nguồn dữ liệu mới, không chỉ đổi luật trên cùng bằng chứng.
+Ba so sánh dưới đây thể hiện điều đề tài đo được và điều chưa đo được. (i) T0: PhoBERT-CRF hơn luật và CRF thủ công rõ rệt, nhưng đề xuất của đề tài (thêm đầu T1 và ràng buộc giải mã) không cho lợi ích đo được. (ii) T1: luật dùng gazetteer tốt hơn mô hình học, và chưa có phương pháp nào phục hồi lớp lai trên dữ liệu thật; kết luận này trên 64 mẫu và 5 mẫu lai nên chỉ mang tính chỉ báo. (iii) T2 mới $\rightarrow$ cũ: hệ chính giảm mạnh lỗi im lặng so với luật mặc định (độ chính xác câu đơn khoảng 0,87--0,91 trên phần được trả lời; luật mặc định đúng 0,40--0,49 trên toàn bộ dòng), nhưng hai con số không cùng mẫu số: luật mặc định luôn trả lời, còn hệ chính trả lời một phường cho khoảng 33--43\% số dòng và phần còn lại là tập hoặc từ chối. Trên cùng mẫu số (\Cref{tab:default-compare}), số câu đơn đúng của hệ chính chiếm 0,30--0,37 số dòng, thấp hơn luật mặc định; lợi ích nằm ở chỗ không im lặng sai. Cận trên hiện nay do dữ liệu quyết định: thiếu điểm neo số nhà, địa chỉ nông thôn thiếu tên đường, hình học đa giác phường cũ chưa đầy đủ ở các tỉnh còn lại. Để vượt các cận này cần nguồn dữ liệu mới, không chỉ đổi luật trên cùng bằng chứng.
 
 Cách trình bày tập hai đến ba phường và từ chối phù hợp với khung phân loại có từ chối (selective classification)~\cite{geifman2017selective} và với dự đoán conformal theo tập~\cite{angelopoulos2021gentle,tibshirani2019conformal}; ở đề tài này chúng được dùng như tên gọi đầu ra, chưa có bảo đảm phủ lý thuyết, vì giả thiết hoán đổi được giữa nguồn không được đáp ứng khi dịch chuyển giữa các ngân hàng. Khi cần cận trên của tỷ lệ lỗi theo mẫu nhỏ, khoảng nhị thức Clopper--Pearson~\cite{clopper1934use} là lựa chọn được đề xuất cho các gói tiếp theo.
 % nguồn: docs/sprints/sprint_05/10c_research_calibration.md (mục bảng phương pháp và tài liệu [2], [3], [4'], [11]); docs/sprints/sprint_05/10_project_review_and_improvement_plan.md mục 51--55
@@ -619,7 +681,7 @@ Phần này đánh giá đề tài từ góc độ ứng dụng. Chúng tôi ch�
 \paragraph{Giá trị của câu trả lời có từ chối.} Công cụ chọn một đích mặc định luôn trả lời nên không bao giờ báo mình không chắc. Ở chiều mới $\rightarrow$ cũ, luật mặc định để lại 554 lỗi im lặng trên 600 cặp của benchmark 07, và trên tập BIDV nó sai 92 trong 181 dòng. Trong khi đó chế độ mặc định của hệ chính trên cùng tập BIDV chỉ có 3 lỗi im lặng, với giá là từ chối hoặc trả tập ở phần còn lại (độ phủ thông tin 0,580). Với nghiệp vụ mà một địa chỉ sai gây hậu quả (giao nhầm, đối chiếu hồ sơ sai), dòng bị từ chối chuyển sang rà soát bằng tay là chi phí chấp nhận được hơn một câu sai không cảnh báo; tiện ích ròng $U$ ở \Cref{eq:eval-util} mã hóa chính lựa chọn này. Ngược lại, việc từ chối khoảng 42\% đến 45\% dòng nghĩa là công cụ chưa thay thế được người rà soát, và các công cụ hiện có hơn đề tài về độ phủ.
 % nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md (554/600); docs/sprints/sprint_05/46_s4_bidv_results.md (92 lỗi; 3 lỗi; 0,580); docs/sprints/sprint_05/11_research_existing_tools.md; 42--45\% suy ra từ 1 - độ phủ (0,580; 0,569; 0,551)
 
-\paragraph{Chi phí vận hành.} Các hệ luật không cần GPU: demo chạy trên CPU; chế độ dòng lệnh không dùng mô hình nơ-ron, còn giao diện web mặc định chạy PhoBERT-CRF đã đóng băng trên CPU (nạp một lần khoảng 97--105 giây, mỗi yêu cầu khoảng 22--30 ms), các hệ T2 là luật trên bảng, chỉ mục OpenStreetMap và đa giác. Dựng lớp bằng chứng hình học cho tập 875 dòng mất khoảng 223,50 giây ở phiên bản nhanh. Huấn luyện PhoBERT-CRF dùng một GPU phổ thông (Kaggle T4). Thời gian chạy trên CPU được đo trên một máy xách tay (Intel i7-12700H, WSL2, 6 luồng, không GPU) với 300 địa chỉ của tập phát triển, mỗi phép đo ba lần (\Cref{tab:eval-runtime}). Suy luận PhoBERT-CRF mất khoảng 22 ms mỗi địa chỉ (p95 27 ms), đạt khoảng 64 địa chỉ mỗi giây khi xử lý theo lô và dùng khoảng 1,4 GB RAM; thời gian nạp mô hình khoảng 97 giây là chi phí một lần. T1-PIPE và demo không nơ-ron đều dưới 1 ms mỗi địa chỉ. Hệ T2 mới $\rightarrow$ cũ ở chế độ M2 hiện chạy theo lô: 181 dòng BIDV mất khoảng 200 giây (khoảng 1,1 giây mỗi dòng), trong đó khoảng 185 giây là dựng lớp hình học; vì bộ đệm hình học chưa được lưu ra đĩa, độ trễ của một yêu cầu đơn lẻ khi bộ đệm đã sẵn chưa đo được. Tầng mô hình ngôn ngữ 7 tỷ tham số cục bộ tốn khoảng 10 giây mỗi lượt trên máy xách tay có GPU 4 GB và không được chọn làm mặc định vì độ chính xác phần thêm chỉ 0,778. Không thành phần nào cần API trả phí.
+\paragraph{Chi phí vận hành.} Các hệ luật không cần GPU: demo chạy trên CPU; chế độ dòng lệnh không dùng mô hình nơ-ron, còn giao diện web mặc định chạy PhoBERT-CRF đã đóng băng trên CPU (nạp một lần khoảng 97--105 giây, mỗi yêu cầu khoảng 22--30 ms), các hệ T2 là luật trên bảng, chỉ mục OpenStreetMap và đa giác. Dựng lớp bằng chứng hình học cho tập 875 dòng mất khoảng 223,50 giây ở phiên bản nhanh. Huấn luyện PhoBERT-CRF dùng một GPU phổ thông (Kaggle T4). Thời gian chạy trên CPU được đo trên một máy xách tay (Intel i7-12700H, WSL2, 6 luồng, không GPU) với 296 địa chỉ của tập phát triển, mỗi phép đo ba lần (\Cref{tab:eval-runtime}). Suy luận PhoBERT-CRF mất khoảng 22 ms mỗi địa chỉ (p95 27 ms), đạt khoảng 64 địa chỉ mỗi giây khi xử lý theo lô và dùng khoảng 1,4 GB RAM; thời gian nạp mô hình khoảng 97 giây là chi phí một lần. T1-PIPE và demo không nơ-ron đều dưới 1 ms mỗi địa chỉ. Hệ T2 mới $\rightarrow$ cũ ở chế độ M2 hiện chạy theo lô: 181 dòng BIDV mất khoảng 200 giây (khoảng 1,1 giây mỗi dòng), trong đó khoảng 185 giây là dựng lớp hình học; vì bộ đệm hình học chưa được lưu ra đĩa, độ trễ của một yêu cầu đơn lẻ khi bộ đệm đã sẵn chưa đo được. Tầng mô hình ngôn ngữ 7 tỷ tham số cục bộ tốn khoảng 10 giây mỗi lượt trên máy xách tay có GPU 4 GB và không được chọn làm mặc định vì độ chính xác phần thêm chỉ 0,778. Không thành phần nào cần API trả phí.
 % nguồn: docs/sprints/sprint_04/22_demo_readme.md (CPU, không neural; mục ``Giao diện web'' cho 97--105 s và 22--30 ms); docs/sprints/sprint_05/12_a3_geometry_speedup.md (223,50 s); docs/sprints/sprint_05/47_runtime_measurement.md (bảng thời gian chạy); docs/sprints/sprint_05/30_llm0_runtime.md (khoảng 10 giây mỗi lượt); docs/sprints/sprint_05/32_llm1_results.md (0,778)
 
 \begin{table}[htbp]
@@ -644,7 +706,7 @@ T2 M2 (lô 181 dòng) & -- & -- & -- & 0,9 & 436 \\
 \paragraph{Giới hạn khi triển khai thật.} Thứ nhất, dữ liệu nông thôn: xã cũ chỉ chiếm 16 trong 181 dòng của tập BIDV với độ phủ 0,125, nên chưa có bằng chứng cho vùng nông thôn. Thứ hai, cập nhật ranh giới: nguồn đa giác công khai duy nhất ở cấp xã (GADM) lệch mốc so với 30/06/2025, và các điều chỉnh nghị quyết sau này đòi hỏi cập nhật gazetteer và đa giác. Thứ ba, bảo mật: toàn bộ đánh giá dùng dữ liệu công khai; một ngân hàng muốn áp dụng phải chạy hệ cục bộ trên địa chỉ khách hàng, điều mà thiết kế không phụ thuộc dịch vụ ngoài cho phép nhưng chưa được kiểm trong môi trường thật. Thứ tư, hệ hiện có demo dòng lệnh và giao diện web cục bộ (chỉ localhost), chưa có API dịch vụ hay đóng gói triển khai, và hệ T2 mới $\rightarrow$ cũ chưa lưu bộ đệm hình học nên chế độ M2 chưa phục vụ được từng yêu cầu với độ trễ thấp; giao diện web chỉ tra bảng hai chiều.
 % nguồn: docs/sprints/sprint_05/46_s4_bidv_results.md; docs/sprints/sprint_05/10_project_review_and_improvement_plan.md (W1, W4, W8); docs/sprints/sprint_04/22_demo_readme.md
 
-\paragraph{Bằng chứng trên dữ liệu của doanh nghiệp.} Tập BIDV là địa chỉ chi nhánh do một doanh nghiệp công bố, gần với một tình huống sử dụng thật hơn các tập tổng hợp nhưng vẫn cùng loại nguồn ngân hàng. Kết quả (độ chính xác câu đơn 0,949 trên 56/59, độ phủ 0,580) không thấp hơn các tập ngân hàng trước, nhưng chênh lệch nằm trong khoảng tin cậy rộng của tập này; cỡ mẫu nhỏ, đáp án chưa qua kiểm mù và nguồn cùng loại, nên chỉ kết luận được rằng hệ không sụp đổ trên một nguồn doanh nghiệp mới; chưa kết luận được về hiệu quả trên hồ sơ khách hàng.
+\paragraph{Bằng chứng trên dữ liệu của doanh nghiệp.} Tập BIDV là địa chỉ chi nhánh do một doanh nghiệp công bố, gần với một tình huống sử dụng thật hơn các tập tổng hợp nhưng vẫn cùng loại nguồn ngân hàng. Kết quả (độ chính xác câu đơn 0,949 trên 56/59, độ phủ 0,580) không thấp hơn các tập ngân hàng trước, nhưng chênh lệch nằm trong khoảng tin cậy rộng của tập này; cỡ mẫu nhỏ, đáp án chưa có người duyệt và nguồn cùng loại, nên chỉ kết luận được rằng hệ không sụp đổ trên một nguồn doanh nghiệp mới; chưa kết luận được về hiệu quả trên hồ sơ khách hàng.
 % nguồn: docs/sprints/sprint_05/46_s4_bidv_results.md
 
 \paragraph{Phân tích lỗi trên tập BIDV.} Sau khi chấm, BIDV trở thành tập phát triển nên được dùng để phân tích lỗi, không dùng để chỉnh hệ. Cả 3 lỗi im lặng đều do lớp bằng chứng tên đường, ở phường mới gộp trọn nhiều phường cũ: hai dòng có đường chạy sát ranh giới, nơi đa giác phường cũ lệch so với thực tế; một dòng có đường trùng tên hoặc chỉ có một đoạn trong OpenStreetMap. Trong 6 tập trả lời không chứa đáp án, 3 dòng có đáp án nằm xa đường và 2 dòng có đáp án chỉ chạm một đoạn đường ngắn nên bị loại ở bước thu hẹp tập. Trong 76 dòng từ chối, lý do lớn nhất là tên đường không có trong OpenStreetMap (27 dòng), tên đường chỉ xuất hiện ở nơi khác (18), địa chỉ không có tên đường (15) và thiếu đa giác phường cũ (10). Ở 16 dòng xã cũ, không dòng nào có tên đường tìm thấy trong OpenStreetMap. Các nhóm lỗi này chủ yếu là giới hạn của dữ liệu mở; các hướng như khử trùng tên đường theo ngữ cảnh hay ngưỡng thu hẹp tương đối chỉ là giả thuyết và cần kiểm trên một tập ngoài khác. Phần chẩn đoán hình học là xấp xỉ, không dựng lại đúng lớp bằng chứng đã đóng băng.
@@ -653,7 +715,7 @@ T2 M2 (lô 181 dòng) & -- & -- & -- & 0,9 & 436 \\
 \section{Tiểu kết chương}
 \label{sec:eval-summary}
 
-Chương này cho thấy ba điều. Thứ nhất, ở T0 và T1, kết quả tốt nhất đến từ PhoBERT-CRF và từ luật gazetteer; đề xuất thêm đầu T1 và ràng buộc giải mã không cho lợi ích đo được. Thứ hai, ở T2 mới $\rightarrow$ cũ, hệ chính biết từ chối và trả tập nâng độ chính xác câu đơn từ 0,077 lên khoảng 0,87 đến 0,91 trên các tập ngoài, và 0,949 trên tập BIDV ở lần chấm mô tả cuối, với độ phủ thông tin khoảng 0,55 đến 0,68; tập hai đến ba phường chứa đáp án 0,87 đến 0,97 tùy tập, chưa ổn định ở ngưỡng 0,95. Thứ ba, mọi kết quả được đo theo giao thức khai báo trước, đóng băng và chấm một lần, kể cả khi trượt tiêu chí.
+Chương này cho thấy ba điều. Thứ nhất, ở T0 và T1, kết quả tốt nhất đến từ PhoBERT-CRF (trong miền) và từ luật gazetteer (hệ T1 dùng span của mô hình, 0,969, được chọn sau khi xem test); đề xuất thêm đầu T1 và ràng buộc giải mã không cho lợi ích đo được. Thứ hai, ở T2 mới $\rightarrow$ cũ, hệ chính biết từ chối và trả tập đạt độ chính xác câu đơn khoảng 0,87 đến 0,91 trên các tập ngoài (0,949 trên tập BIDV ở lần chấm mô tả cuối) cho khoảng 33--43\% số dòng, với độ phủ thông tin khoảng 0,55 đến 0,68; trên cùng tập, luật mặc định luôn trả lời và đúng 0,40--0,49 số dòng (0,077 chỉ là số trên benchmark 07); hệ chính giảm lỗi im lặng nhưng không đúng nhiều dòng hơn nếu chỉ đếm câu đơn. Tập hai đến ba phường chứa đáp án 0,87 đến 0,97 tùy tập, chưa ổn định ở ngưỡng 0,95. Thứ ba, mọi kết quả được đo theo giao thức khai báo trước, đóng băng và chấm một lần, kể cả khi trượt tiêu chí.
 
-Các giới hạn cũng rõ: các tập ngoài cùng loại nguồn ngân hàng và nghiêng về đô thị, cỡ mẫu các tập riêng lẻ chưa đủ công suất, kiểm mù còn sơ bộ, và dữ liệu mở đã chạm trần nên muốn tăng độ phủ cần nguồn mới. \Cref{chap:conclusion} tổng kết, rút bài học và đề xuất kế hoạch cho đồ án tốt nghiệp.
+Các giới hạn cũng rõ: các tập ngoài cùng loại nguồn ngân hàng và nghiêng về đô thị, cỡ mẫu các tập riêng lẻ chưa đủ công suất, việc duyệt đáp án ở ba tập cuối chỉ ở mức sơ bộ (lệch so với khai báo), nhãn test T0/T1 là nhãn bán tự động và kết quả T0 là trong miền, và dữ liệu mở đã chạm trần nên muốn tăng độ phủ cần nguồn mới. \Cref{chap:conclusion} tổng kết, rút bài học và đề xuất kế hoạch cho đồ án tốt nghiệp.
 % nguồn: các mục của chương này; docs/sprints/sprint_05/46_s4_bidv_results.md (tập chứa đáp án 0,870)

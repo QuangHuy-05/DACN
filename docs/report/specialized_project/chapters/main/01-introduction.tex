@@ -13,16 +13,16 @@ Chương này trình bày bối cảnh của đợt sắp xếp đơn vị hành
 Từ ngày 01/07/2025, Việt Nam sắp xếp lại đơn vị hành chính trên diện rộng: số tỉnh, thành giảm từ 63 xuống 34, cấp huyện bị bỏ, và nhiều xã, phường được gộp thành một đơn vị mới. Hệ quả là trong nhiều năm tới, dữ liệu địa chỉ sẽ tồn tại đồng thời ở hai hệ quy chiếu hành chính; một chuỗi địa chỉ còn có thể trộn cả hai.
 % nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.1
 
-Chiều ánh xạ từ địa chỉ cũ sang địa chỉ mới phần lớn là tất định, vì mỗi phường cũ thường thuộc trọn một phường mới. Chiều ngược lại khó hơn nhiều: một phường mới gộp từ nhiều phường cũ, nên từ địa chỉ mới không suy ra ngay được phường cũ. Trên bảng sáp nhập chuẩn, 95,3\% khoá cũ có đúng một đích, trong khi chỉ 4,1\% khoá mới có đúng một nguồn.
+Chiều ánh xạ từ địa chỉ cũ sang địa chỉ mới phần lớn là tất định, vì mỗi phường cũ thường thuộc trọn một phường mới. Chiều ngược lại khó hơn nhiều: một phường mới gộp từ nhiều phường cũ, nên từ địa chỉ mới không suy ra ngay được phường cũ. Trên bảng sáp nhập chuẩn, 95,3\% khóa cũ có đúng một đích, trong khi chỉ 4,1\% khóa mới có đúng một nguồn.
 % nguồn: docs/sprints/sprint_04/14_group1_summary.md (T2 baseline); docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md, mục 3
-Nhu cầu tra ngược lại rất thực tế: hồ sơ đất đai, hộ tịch, sổ sách lưu trữ và cơ sở dữ liệu khách hàng đều ghi theo hệ cũ. Các công cụ hiện có cho tiếng Việt chỉ dựa trên tra bảng và chọn đích mặc định khi một đơn vị có nhiều đích, nên dễ trả về kết quả sai mà không có dấu hiệu cảnh báo (lỗi im lặng).
+Nhu cầu tra ngược lại rất thực tế: hồ sơ đất đai, hộ tịch, sổ sách lưu trữ và cơ sở dữ liệu khách hàng đều ghi theo hệ cũ. Phần lớn công cụ mở tìm thấy trong khảo sát của nhóm (\Cref{sec:bg-tools}) dựa trên tra bảng và chọn đích mặc định khi một đơn vị có nhiều đích, nên dễ trả về kết quả sai mà không có dấu hiệu cảnh báo (lỗi im lặng); một số công cụ khác có yêu cầu thêm tọa độ hoặc có độ tin cậy, nhưng tài liệu của chúng không công bố số đo trên một tập độc lập.
 
 \section{Phát biểu bài toán}
 \label{sec:problem}
 
 \textbf{Đầu vào} là một chuỗi địa chỉ tiếng Việt tự do, có thể thiếu trường, viết tắt, sai chính tả, mô tả bằng mốc, và viết theo hệ cũ, hệ mới hoặc lai. Đồ án đặt ra bốn bài toán:
 \begin{itemize}
-  \item \textbf{T0 -- Tách thành phần:} gán nhãn các đoạn (span) của chuỗi theo lược đồ 11 nhãn: số nhà, tên đường, ngõ/hẻm, toà nhà/căn hộ, phường/xã, quận/huyện (chỉ hệ cũ), tỉnh/thành, mốc định vị, hướng đi, ghi chú, khác.
+  \item \textbf{T0 -- Tách thành phần:} gán nhãn các đoạn (span) của chuỗi theo lược đồ 11 nhãn: số nhà, tên đường, ngõ/hẻm, tòa nhà/căn hộ, phường/xã, quận/huyện (chỉ hệ cũ), tỉnh/thành, mốc định vị, hướng đi, ghi chú, khác.
   \item \textbf{T1 -- Nhận biết hệ quy chiếu:} phân loại chuỗi vào một trong ba lớp \{cũ, mới, lai\}.
   \item \textbf{T2 -- Ánh xạ hai chiều:} trả về đơn vị hành chính ở hệ đích, theo cả chiều cũ $\to$ mới và mới $\to$ cũ.
   \item \textbf{T3 -- Đối sánh qua thời gian:} cho hai bản ghi địa chỉ viết theo hai hệ khác nhau, xác định chúng có cùng một địa điểm hay không. Trong đồ án chuyên ngành, T3 có đặc tả và một hệ cơ sở bằng luật.
@@ -47,7 +47,7 @@ Bốn tình huống mơ hồ cốt lõi được tóm tắt ở \Cref{tab:situat
 \end{table}
 % nguồn: docs/proposal/de-cuong-dacn-dia-chi-tieng-viet.pdf, mục 1.2
 
-Ví dụ: địa chỉ ``12C Hàng Cót, phường Hoàn Kiếm, Thành phố Hà Nội'' (lấy từ dữ liệu OpenStreetMap công khai) sau ngày 01/07/2025 không còn cấp quận. Để khôi phục địa chỉ cũ, hệ thống phải xác định địa chỉ này thuộc phường cũ nào trong các phường đã gộp vào phường Hoàn Kiếm mới (ở đây là phường Hàng Mã), rồi khôi phục quận Hoàn Kiếm.
+Ví dụ giả định (không phải địa chỉ thật): địa chỉ mới ``Số 10, đường Mẫu, phường Ví Dụ, Thành phố Thử Nghiệm'' không còn cấp quận. Để khôi phục địa chỉ cũ, hệ thống phải xác định địa chỉ này thuộc phường cũ nào trong các phường đã gộp vào phường Ví Dụ mới, rồi khôi phục quận của phường cũ đó.
 
 \section{Thiết kế lời giải, hệ cơ sở và giao thức đánh giá}
 \label{sec:solution-design}
@@ -73,16 +73,16 @@ Trọng tâm của lời giải là chiều T2 mới $\to$ cũ. Từ phường m
 Một kết quả chỉ có nghĩa khi so được với một lời giải đơn giản hơn. Với mỗi bài toán, đồ án dựng sẵn một hệ cơ sở và giữ nguyên nó làm điểm so sánh:
 \begin{itemize}
   \item \textbf{T0:} hệ luật cộng gazetteer (HEUR-JW, F1 0,9112), CRF tuyến tính (0,9076) và thư viện tách địa chỉ đa quốc gia Deepparse chạy không huấn luyện lại (0,3051). Hệ đề xuất được so với các hệ này.
-  \item \textbf{T1:} luật tra bảng gazetteer, độ chính xác 0,9219 trên 64 mẫu hợp lệ.
-  \item \textbf{T2 mới $\to$ cũ:} luật tra bảng với đích mặc định, luôn trả lời và chỉ đúng 0,077 trên tập ánh xạ hai chiều. Con số này là điểm so sánh chính cho hệ biết từ chối.
+  \item \textbf{T1:} luật tra bảng gazetteer, độ chính xác 0,9219 trên 64 mẫu hợp lệ; đây là hệ cơ sở khai báo trước. Hệ dùng span của mô hình T0 cộng luật gazetteer (0,969) được chọn sau khi tập test đã được quan sát, nên chỉ là số hậu nghiệm.
+  \item \textbf{T2 mới $\to$ cũ:} luật mặc định (luôn trả một đích theo thứ tự ưu tiên hình thức sáp nhập, định nghĩa ở \Cref{sec:meth-default}), luôn trả lời. Luật này chỉ đúng 0,077 trên các cặp nhiều--một và nhiều--nhiều của benchmark 07, và đúng 0,40--0,49 trên các tập ngoài. Mốc so sánh cho hệ biết từ chối là số trên cùng tập ngoài; con số 0,077 chỉ minh họa tính bất đối xứng trên benchmark 07.
   \item \textbf{T3:} bản luật chiếu hai địa chỉ về cùng hệ rồi so khớp.
 \end{itemize}
-% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (0,9112; 0,9076; 0,9219); docs/sprints/sprint_04/35_deepparse_zs_results.md (0,3051); docs/sprints/sprint_04/14_group1_summary.md (0,077); docs/sprints/sprint_05/43_a5c_results.md (T3 bản luật)
+% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (0,9112; 0,9076; 0,9219); docs/sprints/sprint_05/19_a4_results.md (0,969, hậu nghiệm); docs/sprints/sprint_05/08_s3_results.md (0,4038), docs/sprints/sprint_04/79_c1_vcb_external_results.md (0,462), docs/sprints/sprint_05/46_s4_bidv_results.md (0,4917); docs/sprints/sprint_04/35_deepparse_zs_results.md (0,3051); docs/sprints/sprint_04/14_group1_summary.md (0,077); docs/sprints/sprint_05/43_a5c_results.md (T3 bản luật)
 
 \subsection{Giao thức đánh giá}
 \label{sec:eval-protocol-intro}
 
-Yêu cầu tối thiểu thứ hai là một giao thức đánh giá có thể kiểm chứng lại. Dữ liệu của đề tài nhỏ và người phát triển hệ cũng là người chọn tập chấm, nên nguy cơ chọn tham số trên chính tập chấm là có thật. Đồ án dùng một giao thức cố định gồm: khai báo tiêu chí trước khi chạy, đóng băng câu trả lời kèm mã băm trước khi đọc đáp án, người kiểm mù đáp án, chấm mỗi tập ngoài đúng một lần, và khoảng tin cậy bootstrap theo cụm. Đáp án của các tập ngoài lấy từ văn bản công bố địa chỉ cũ và mới của cùng một địa điểm, độc lập với OpenStreetMap. Chi tiết ở \Cref{sec:meth-protocol} và kết quả ở \Cref{chap:evaluation}.
+Yêu cầu tối thiểu thứ hai là một giao thức đánh giá có thể kiểm chứng lại. Dữ liệu của đề tài nhỏ và người phát triển hệ cũng là người chọn tập chấm, nên nguy cơ chọn tham số trên chính tập chấm là có thật. Đồ án dùng một giao thức cố định gồm: khai báo tiêu chí trước khi chạy, đóng băng câu trả lời kèm mã băm trước khi đọc đáp án, người duyệt đáp án khi chưa biết hệ nào trả lời gì, chấm mỗi tập ngoài đúng một lần, và khoảng tin cậy bootstrap theo cụm. Việc duyệt đáp án ở ba tập ngoài cuối chỉ là xác nhận sơ bộ cả gói chứ không tích từng dòng như khai báo; sai lệch này được nêu ở \Cref{sec:meth-external} và phần giới hạn. Đáp án của các tập ngoài lấy từ văn bản công bố địa chỉ cũ và mới của cùng một địa điểm, độc lập với OpenStreetMap. Chi tiết ở \Cref{sec:meth-protocol} và kết quả ở \Cref{chap:evaluation}.
 
 \subsection{Hai yêu cầu tối thiểu của một nghiên cứu khoa học}
 \label{sec:min-requirements}
@@ -98,7 +98,7 @@ Yêu cầu tối thiểu thứ hai là một giao thức đánh giá có thể k
     \textbf{Yêu cầu} & \textbf{Cách đáp ứng} & \textbf{Nơi trình bày} \\
     \midrule
     (i) Có hệ cơ sở để so sánh & Hệ cơ sở cho T0, T1, T2 và T3 (\Cref{sec:baselines}); giữ nguyên làm đối chứng khi thêm hệ mới & \Cref{sec:meth-t0,sec:meth-t1,sec:meth-baselines-t2} \\
-    (ii) Có giao thức đánh giá và thực nghiệm kiểm chứng & Khai báo trước, đóng băng mã băm, kiểm mù, chấm một lần, bootstrap theo cụm; sáu bộ đánh giá ngoài & \Cref{sec:meth-protocol} và \Cref{chap:evaluation} \\
+    (ii) Có giao thức đánh giá và thực nghiệm kiểm chứng & Khai báo trước, đóng băng mã băm, duyệt đáp án, chấm một lần, bootstrap theo cụm; bảy bộ đánh giá ngoài & \Cref{sec:meth-protocol} và \Cref{chap:evaluation} \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -125,12 +125,12 @@ Yêu cầu tối thiểu thứ hai là một giao thức đánh giá có thể k
 \label{sec:contributions}
 
 \begin{enumerate}
-  \item \textbf{Đo lần đầu bài toán ánh xạ mới $\to$ cũ} bằng giao thức kiểm tra ngoài: khai báo tiêu chí trước, đóng băng câu trả lời kèm mã băm, kiểm mù đáp án, chấm một lần, khoảng tin cậy bootstrap theo cụm. Luật mặc định chỉ đúng 0,077 trên tập ánh xạ hai chiều; hệ đề xuất đạt độ chính xác câu đơn 0,904 và 0,909 trên hai tập kiểm tra ngoài, với độ phủ thông tin 0,569 và 0,551.
-  % nguồn: docs/sprints/sprint_04/14_group1_summary.md; 66_a24_final_reserve_results.md; 79_c1_vcb_external_results.md
-  \item \textbf{Hệ ánh xạ biết từ chối và trả lời dạng tập:} khi bằng chứng không đủ, hệ trả về tập 2--3 phường cũ hoặc từ chối thay vì đoán. Tập trả lời chứa đáp án trong 93--97\% trường hợp trên các tập ngoài.
-  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md
-  \item \textbf{Dữ liệu và gazetteer:} bảng ánh xạ nguyên tử phân loại cạnh theo bậc (1--1, 1--N, N--1, M--N); đa giác phường cũ mốc 2025 dựng từ GADM và các nghị quyết của Uỷ ban Thường vụ Quốc hội; sáu bộ kiểm tra ngoài có đáp án độc lập với OpenStreetMap.
-  \item \textbf{Hệ cơ sở cho T0 và T1:} PhoBERT-CRF đạt F1 0,9843 trên tập test T0; luật tra bảng gazetteer đạt độ chính xác 0,9219 cho T1.
+  \item \textbf{Đo bài toán ánh xạ mới $\to$ cũ bằng giao thức kiểm tra ngoài.} Theo khảo sát của nhóm, chưa thấy công bố nào đo bài toán này cho đợt sắp xếp năm 2025. Giao thức gồm khai báo tiêu chí trước, đóng băng câu trả lời kèm mã băm, người duyệt đáp án, chấm một lần và khoảng tin cậy bootstrap theo cụm. Trên cùng các tập ngoài, luật mặc định (luôn trả lời) đúng 0,404 (S3), 0,462 (Vietcombank) và 0,492 (BIDV). Hệ đề xuất chỉ trả lời một phường cho khoảng 33--43\% số dòng, với độ chính xác trên phần được trả lời là 0,904 (tập dự trữ), 0,909 (Vietcombank), 0,869 (S3) và 0,949 (BIDV, mô tả), độ phủ thông tin lần lượt 0,569, 0,551, 0,6774 và 0,580. Hai nhóm số không cùng mẫu số nên không đọc thành mức cải thiện trực tiếp. Con số 0,077 của luật mặc định chỉ là số trên benchmark 07, dùng để minh họa tính bất đối xứng.
+  % nguồn: docs/sprints/sprint_04/14_group1_summary.md (0,077); 66_a24_final_reserve_results.md (0,904; 0,569); 79_c1_vcb_external_results.md (0,909; 0,551; 0,462); docs/sprints/sprint_05/08_s3_results.md (0,869; 0,6774; 0,4038); 46_s4_bidv_results.md (0,949; 0,580; 0,4917); tỷ lệ câu đơn 292/875, 187/546, 199/468, 59/181 = 33--43\%
+  \item \textbf{Hệ ánh xạ biết từ chối và trả lời dạng tập:} khi bằng chứng không đủ, hệ trả về tập 2--3 phường cũ hoặc từ chối thay vì đoán. Tập trả lời chứa đáp án trong 0,87--0,97 trường hợp tùy tập ngoài (0,967; 0,932; 0,935; BIDV 0,870), chưa ổn định ở ngưỡng 0,95 khai báo trước; hệ đạt 5/5, 4/5 và 3/5 tiêu chí ở ba tập cuối.
+  % nguồn: docs/sprints/sprint_04/66; 79; docs/sprints/sprint_05/08_s3_results.md (0,9346; C2, C4 trượt); 46_s4_bidv_results.md (40/46 = 0,870)
+  \item \textbf{Dữ liệu và gazetteer:} bảng ánh xạ nguyên tử phân loại cạnh theo bậc (1--1, 1--N, N--1, M--N); đa giác phường cũ mốc 2025 dựng từ GADM và các nghị quyết của Ủy ban Thường vụ Quốc hội; bảy bộ đánh giá ngoài có đáp án độc lập với OpenStreetMap (sáu bộ chấm theo giao thức khai báo trước, một bộ BIDV chấm mô tả).
+  \item \textbf{Hệ cơ sở cho T0 và T1:} PhoBERT-CRF đạt F1 0,9843 trên tập test T0 (kết quả trong miền: test cùng bộ sinh với train, nhãn bán tự động có người duyệt); luật tra bảng gazetteer đạt độ chính xác 0,9219 cho T1 (hệ cơ sở khai báo trước; hệ dùng span của mô hình đạt 0,969, chọn sau khi quan sát test, chưa phân biệt được với luật, $p=0{,}25$).
   % nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md
   \item \textbf{Báo cáo trung thực các kết quả âm,} giúp khoanh vùng giới hạn hiện nay chủ yếu nằm ở dữ liệu chứ không ở việc tinh chỉnh luật.
 \end{enumerate}

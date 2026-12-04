@@ -27,12 +27,13 @@
 % Hàng 3: từ chối và chế độ M2
 \node[rej] (rej) at (14.8,-4.9) {chưa có thông tin\\(từ chối ở hệ chính)};
 \draw[arr] (l4.east) -- ++(0.6,0) |- (rej.east);
-\node[m2] (h1) at (11.1,-4.9) {\textbf{H1}\\PhoBERT-CRF tách tên đường rồi chạy lại luồng STREET};
-\node[m2] (h2) at (7.4,-4.9)  {\textbf{H2}\\tập bằng chứng cỡ 4--5 phường};
+\node[m2] (h1) at (11.1,-4.9) {\textbf{Bước M2-a}\\PhoBERT-CRF tách tên đường rồi chạy lại luồng STREET};
+\node[m2] (h2) at (7.4,-4.9)  {\textbf{Bước M2-b}\\tập bằng chứng cỡ 4--5 phường};
 \node[rej] (fin) at (3.7,-4.9) {từ chối còn lại};
 \draw[arr] (rej) -- (h1);
-\draw[arr] (h1) -- node[above, lab]{vẫn rỗng} (h2);
-\draw[arr] (h2) -- node[above, lab]{vẫn rỗng} (fin);
+% Mũi tên ngang ở hàng 3: dòng vẫn chưa có thông tin sau bước trước (nêu trong chú thích hình)
+\draw[arr] (h1) -- (h2);
+\draw[arr] (h2) -- (fin);
 \node[outb] (oh1) at (11.1,-7.0) {câu đơn hoặc tập 2--3};
 \node[outb] (oh2) at (7.4,-7.0)  {tập 4--5 phường};
 \draw[arr] (h1) -- (oh1);
