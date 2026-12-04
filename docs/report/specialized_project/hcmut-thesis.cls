@@ -163,8 +163,8 @@
 \hypersetup{
   colorlinks=true,
   linkcolor=black,
-  citecolor=red,
-  urlcolor=blue
+  citecolor=black,
+  urlcolor=black
 }
 
 % Header / footer (theo mẫu khoa: logo + tên trường/khoa, chân trang có "Trang x/N")
