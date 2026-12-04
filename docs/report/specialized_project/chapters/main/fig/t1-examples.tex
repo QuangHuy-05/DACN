@@ -1,0 +1,64 @@
+% Ba ví dụ giả định cho luật T1 (nhúng bằng \input trong 03-methodology.tex)
+% Tên đơn vị là giả định: "phường An Bình", "quận Mẫu" chỉ có ở hệ cũ; "phường Ví Dụ" chỉ có ở hệ mới;
+% "TP Thử Nghiệm" có ở cả hai hệ nên không thêm hệ nào vào S.
+\definecolor{tOld}{HTML}{F5CFCF}
+\definecolor{tNew}{HTML}{D3EDD1}
+\begin{tikzpicture}[
+  tok/.style={font=\footnotesize, inner xsep=2.5pt, inner ysep=3pt, minimum height=0.62cm, anchor=west},
+  old/.style={tok, fill=tOld, draw=black!60},
+  new/.style={tok, fill=tNew, draw=black!60, double, double distance=0.6pt},
+  both/.style={tok, draw=black!50, dashed},
+  tag/.style={font=\footnotesize\itshape, anchor=north, inner sep=1pt},
+  res/.style={draw, rounded corners, font=\footnotesize, align=center, text width=3.3cm, minimum height=1.0cm, anchor=west},
+  arr/.style={-{Stealth[length=2.4mm]}, thick},
+  rowl/.style={font=\footnotesize\bfseries, anchor=west}
+]
+% ---- Hàng 1: cũ
+\begin{scope}[yshift=0cm]
+  \node[rowl] at (0,0.75) {(1) Có quận/huyện, phường cũ; không có đơn vị chỉ thuộc hệ mới};
+  \node[tok] (a0) at (0,0) {12 đường Mẫu,~};
+  \node[old] (a1) at (a0.east) {phường An Bình};
+  \node[tok] (a2) at (a1.east) {,~};
+  \node[old] (a3) at (a2.east) {quận Mẫu};
+  \node[tok] (a4) at (a3.east) {,~};
+  \node[both] (a5) at (a4.east) {TP Thử Nghiệm};
+  \node[tag] at ([yshift=-2pt]a1.south) {hệ cũ};
+  \node[tag] at ([yshift=-2pt]a3.south) {hệ cũ};
+  \node[tag] at ([yshift=-2pt]a5.south) {cả hai hệ};
+  \node[res] (ra) at (11.6,-0.15) {$\mathcal{S}=\{\texttt{cu}\}$\\nhãn: \textbf{cũ}};
+  \draw[arr] ([xshift=3pt]a5.east) -- (ra.west |- a5.east);
+\end{scope}
+% ---- Hàng 2: mới
+\begin{scope}[yshift=-2.3cm]
+  \node[rowl] at (0,0.75) {(2) Phường mới và tỉnh, không có quận/huyện};
+  \node[tok] (b0) at (0,0) {12 đường Mẫu,~};
+  \node[new] (b1) at (b0.east) {phường Ví Dụ};
+  \node[tok] (b2) at (b1.east) {,~};
+  \node[both] (b3) at (b2.east) {TP Thử Nghiệm};
+  \node[tag] at ([yshift=-2pt]b1.south) {hệ mới};
+  \node[tag] at ([yshift=-2pt]b3.south) {cả hai hệ};
+  \node[res] (rb) at (11.6,-0.15) {$\mathcal{S}=\{\texttt{moi}\}$\\nhãn: \textbf{mới}};
+  \draw[arr] ([xshift=3pt]b3.east) -- (rb.west |- b3.east);
+\end{scope}
+% ---- Hàng 3: lai
+\begin{scope}[yshift=-4.6cm]
+  \node[rowl] at (0,0.75) {(3) Phường mới đi cùng quận cũ: các thành phần mâu thuẫn về hệ};
+  \node[tok] (c0) at (0,0) {12 đường Mẫu,~};
+  \node[new] (c1) at (c0.east) {phường Ví Dụ};
+  \node[tok] (c2) at (c1.east) {,~};
+  \node[old] (c3) at (c2.east) {quận Mẫu};
+  \node[tok] (c4) at (c3.east) {,~};
+  \node[both] (c5) at (c4.east) {TP Thử Nghiệm};
+  \node[tag] at ([yshift=-2pt]c1.south) {hệ mới};
+  \node[tag] at ([yshift=-2pt]c3.south) {hệ cũ};
+  \node[tag] at ([yshift=-2pt]c5.south) {cả hai hệ};
+  \node[res] (rc) at (11.6,-0.15) {$\mathcal{S}=\{\texttt{cu},\texttt{moi}\}$\\nhãn: \textbf{lai}};
+  \draw[arr] ([xshift=3pt]c5.east) -- (rc.west |- c5.east);
+\end{scope}
+% Chú giải
+\begin{scope}[yshift=-6.25cm]
+  \node[old] (l1) at (0,0) {\phantom{x}}; \node[tok] (l1t) at (l1.east) {chỉ có ở hệ cũ};
+  \node[new] (l2) at ([xshift=0.6cm]l1t.east) {\phantom{x}}; \node[tok] (l2t) at (l2.east) {chỉ có ở hệ mới};
+  \node[both] (l3) at ([xshift=0.6cm]l2t.east) {\phantom{x}}; \node[tok, text width=6.2cm] at (l3.east) {có ở cả hai hệ: không thêm hệ nào vào $\mathcal{S}$};
+\end{scope}
+\end{tikzpicture}

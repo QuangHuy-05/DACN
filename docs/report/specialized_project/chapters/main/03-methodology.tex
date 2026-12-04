@@ -156,6 +156,15 @@ Tập BIDV & Chín tệp HTML của một ngân hàng thứ sáu, 199 cặp; đ�
 
 T0 là bài toán gán nhãn chuỗi trên 11 nhãn; đầu ra là danh sách $[\text{start}, \text{end}, \text{nhãn}]$ theo ký tự của chuỗi gốc, và một span được tính đúng chỉ khi khớp tuyệt đối cả ba thành phần; điểm tổng hợp là $F_1$ micro (\Cref{eq:bg-f1}). Chúng tôi so sánh bốn hệ trên cùng đầu vào chỉ gồm văn bản.
 
+\Cref{fig:meth-t0-spans} minh họa đầu ra của T0 trên một chuỗi giả định: mỗi span được tô một màu và ghi nhãn bên dưới (phần a); các mô hình học máy không dự đoán span trực tiếp mà dự đoán thẻ BIO cho từng token, rồi ghép các token liên tiếp có cùng nhãn thành span (phần b).
+
+\begin{figure}[htbp]
+\centering
+\input{chapters/main/fig/t0-spans}
+\caption[Ví dụ T0: span theo nhãn và thẻ BIO]{Ví dụ T0 trên một chuỗi giả định (tên đơn vị không có thật). (a) Sáu span và nhãn tương ứng trong lược đồ 11 nhãn; dấu phẩy không thuộc span nào. (b) Thẻ BIO của chín token đầu: \texttt{B-} mở một span, \texttt{I-} nối tiếp span đang mở, \texttt{O} nằm ngoài mọi span. Token vẽ theo âm tiết để dễ đọc.}
+\label{fig:meth-t0-spans}
+\end{figure}
+
 \paragraph{HEUR-JW (luật và gazetteer).} Hệ không huấn luyện: trích span đơn vị hành chính (tỉnh, quận/huyện, phường/xã) và dấu hiệu bề mặt (số nhà, tên đường, ngõ/hẻm), xếp hạng ứng viên trong gazetteer đã audit và bí danh bằng độ tương tự Jaro--Winkler (một số trong $[0,1]$, bằng $1$ khi hai chuỗi trùng nhau và được cộng điểm khi hai chuỗi có tiền tố chung), và đối chiếu hiệu lực theo mốc 01/07/2025 để suy ra hệ quy chiếu. Hệ từ chối khi độ tin cậy thấp hoặc khi có nhiều ứng viên không phân giải được. HEUR-JW chỉ hỗ trợ sáu nhãn nên nhãn ngoài phạm vi vẫn tính là bỏ sót.
 
 \paragraph{CRF độc lập.} Mô hình CRF tuyến tính trên đặc trưng bề mặt của từ và ngữ cảnh lân cận dự đoán nhãn BIO trên toàn bộ 11 nhãn, huấn luyện trên 240 mẫu và chọn tham số trên tập phát triển.
@@ -194,7 +203,14 @@ T1 gán chuỗi vào một trong ba lớp \texttt{cu}, \texttt{moi}, \texttt{Lai
   \end{cases}
   \label{eq:meth-t1-rule}
 \end{equation}
-Trong đó mỗi span hành chính (phường/xã, quận/huyện, tỉnh) đóng góp vào $\mathcal{S}$ hệ mà nó thuộc về sau khi tra gazetteer; một span có tên tồn tại ở cả hai hệ không thêm hệ nào. Ví dụ phường mới đi cùng quận cũ cho $\mathcal{S}=\{\texttt{cu},\texttt{moi}\}$, tức chuỗi lai. Trực giác: chuỗi chỉ được gọi là lai khi chính các thành phần của nó mâu thuẫn về hệ. Đây là hệ tốt nhất trên tập kiểm tra giai đoạn một: accuracy 0,9219 trên 64 mẫu hợp lệ.
+Trong đó mỗi span hành chính (phường/xã, quận/huyện, tỉnh) đóng góp vào $\mathcal{S}$ hệ mà nó thuộc về sau khi tra gazetteer; một span có tên tồn tại ở cả hai hệ không thêm hệ nào. Ví dụ phường mới đi cùng quận cũ cho $\mathcal{S}=\{\texttt{cu},\texttt{moi}\}$, tức chuỗi lai. Trực giác: chuỗi chỉ được gọi là lai khi chính các thành phần của nó mâu thuẫn về hệ. \Cref{fig:meth-t1-examples} áp dụng luật này cho ba chuỗi giả định. Đây là hệ tốt nhất trên tập kiểm tra giai đoạn một: accuracy 0,9219 trên 64 mẫu hợp lệ.
+
+\begin{figure}[htbp]
+\centering
+\input{chapters/main/fig/t1-examples}
+\caption[Ba ví dụ giả định cho luật T1 (cũ, mới, lai)]{Ba ví dụ giả định cho luật T1 ở \Cref{eq:meth-t1-rule} (tên đơn vị không có thật). Mỗi span hành chính được tra gazetteer: ``phường An Bình'' và ``quận Mẫu'' chỉ có ở hệ cũ, ``phường Ví Dụ'' chỉ có ở hệ mới, còn ``TP Thử Nghiệm'' có ở cả hai hệ nên không đóng góp vào $\mathcal{S}$. (1) Có quận/huyện cũ, không có đơn vị riêng của hệ mới: cũ. (2) Phường mới và tỉnh, không có quận: mới. (3) Phường mới đi cùng quận cũ: lai.}
+\label{fig:meth-t1-examples}
+\end{figure}
 
 \paragraph{T1-PIPE: span của mô hình cộng luật gazetteer.} Chuỗi đi qua T0 trước, các span hành chính do mô hình dự đoán rồi mới được tra gazetteer theo luật trên. Cách này tách việc nhận diện ranh giới khỏi việc suy hệ. Khi dùng span của PhoBERT-CRF, accuracy là 0,969 [0,906; 1,000] trên cùng 64 mẫu, cao hơn HEUR (0,922), nhưng khoảng tin cậy rộng vì chỉ có 64 mẫu và lớp \texttt{Lai} chỉ có 5 mẫu.
 
@@ -274,6 +290,15 @@ Khi đúng một ứng viên thắng phiếu theo ngưỡng đã đóng băng, h
 \end{equation}
 Trong đó $\ell$ là hình học của đường (đoạn thẳng nhiều khúc) trong hệ tọa độ chiếu, $P_c$ là đa giác của phường cũ $c$, và $\operatorname{len}(\cdot)$ là chiều dài; $\ell\cap P_c$ là phần đường nằm trong phường $c$. Tỷ lệ $r_c\in[0,1]$ không có đơn vị và $\sum_{c\in C}r_c=1$ do đã chuẩn hóa theo tổng. $\tau\in[0,1]$ là ngưỡng đóng băng ($\tau=0{,}15$ ở lần chạy cuối), và $S\subseteq C$ là tập thu hẹp. Trực giác: một phường cũ chỉ được giữ lại nếu con đường đi qua nó đủ dài (ít nhất $15\%$ tổng chiều dài trong các ứng viên); phường chỉ bị đường chạm sơ qua thì bị loại. Nếu $2\le|S|\le 3$ hệ trả tập; nếu $|S|\ge 4$ hệ từ chối (đây là dòng ``đường chạm từ 4 phường cũ trở lên sau lọc'' ở \Cref{tab:meth-abstain}); nếu $|S|=1$ trả tập một phường; ứng viên được xếp theo $r_c$ giảm dần. $\tau$ là giá trị lớn nhất cho tỷ lệ tập chứa đáp án không dưới 0,95 trên tập phát triển.
 % nguồn: docs/sprints/sprint_04/80_primary_review_gemini.md, mục 1 (Lớp 4); 65_a24_final_reserve_declaration.md, mục 2; docs/sprints/sprint_05/04_s1_declaration.md, mục 1 (tau = 0,15)
+
+\Cref{fig:meth-t2-blocks} tóm tắt ba dạng đầu ra bằng một sơ đồ khối giả định: phường mới Ví Dụ là hợp của bốn phường cũ. Khi đường của địa chỉ cắt qua hai phường cũ và mỗi phường giữ đủ phần đường, hệ trả tập hai phường; khi đường nằm trọn trong một phường cũ, hệ trả câu đơn; khi địa chỉ không có tên đường và các lớp còn lại cũng không tìm được bằng chứng, hệ từ chối.
+
+\begin{figure}[htbp]
+\centering
+\input{chapters/main/fig/t2-blocks}
+\caption[Sơ đồ minh họa ba dạng đầu ra của T2 mới $\to$ cũ]{Sơ đồ minh họa ba dạng đầu ra của T2 mới $\to$ cũ (vẽ tay, không theo tỷ lệ, không dùng hình học thật; tên phường là giả định). Phường mới Ví Dụ (biên đứt nét) gộp từ bốn phường cũ. (a) Đường cắt qua hai phường cũ, mỗi phần có tỷ lệ độ dài $r_c\ge\tau$ (\Cref{eq:meth-shrink}): tập hai phường. (b) Đường nằm trọn trong một phường cũ: câu đơn. (c) Không có tên đường và không lớp bằng chứng nào chọn được ứng viên: từ chối.}
+\label{fig:meth-t2-blocks}
+\end{figure}
 
 \subsection{Thước đo của hệ trả lời có từ chối}
 \label{sec:meth-metrics}

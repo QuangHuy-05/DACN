@@ -1,0 +1,21 @@
+% Biểu đồ cột F1 T0 trên tập test (nhúng bằng \input trong 05-evaluation.tex)
+% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md, bảng đầu (Test T0 F1: HEUR-JW 91.12%, CRF-INDEP 90.76%, PHOBERT-CRF 98.43%, PROPOSED-DYN 98.21%);
+%        docs/sprints/sprint_04/11_reliability_results.md (0,9112; 0,9076; 0,9843; 0,9821; CI bootstrap theo mẫu); Bảng tab:t0test
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.6cm,
+  xbar, bar width=0.5cm, bar shift=0pt,
+  xmin=0, xmax=1.13, xtick={0,0.2,0.4,0.6,0.8,1.0},
+  xticklabel style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=1},
+  xlabel={$F_1$ theo span khớp chính xác (100 mẫu, 446 span)}, xlabel style={font=\footnotesize},
+  symbolic y coords={PROPOSED-DYN,PHOBERT-CRF,CRF-INDEP,HEUR-JW},
+  ytick={PROPOSED-DYN,PHOBERT-CRF,CRF-INDEP,HEUR-JW}, y dir=reverse, enlarge y limits=0.18,
+  tick label style={font=\footnotesize},
+  nodes near coords, nodes near coords align={horizontal},
+  every node near coord/.append style={font=\footnotesize, /pgf/number format/.cd, use comma, fixed, fixed zerofill, precision=4},
+  xmajorgrids, grid style={black!12}, axis lines*=left,
+]
+\addplot[fill=black!12, draw=black!70] coordinates {(0.9112,HEUR-JW) (0.9076,CRF-INDEP)};
+\addplot[fill=black!50, draw=black!85] coordinates {(0.9843,PHOBERT-CRF) (0.9821,PROPOSED-DYN)};
+\end{axis}
+\end{tikzpicture}

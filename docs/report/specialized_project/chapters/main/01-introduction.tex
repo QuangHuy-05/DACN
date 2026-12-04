@@ -15,6 +15,15 @@ Từ ngày 01/07/2025, Việt Nam sắp xếp lại đơn vị hành chính trê
 
 Chiều ánh xạ từ địa chỉ cũ sang địa chỉ mới phần lớn là tất định, vì mỗi phường cũ thường thuộc trọn một phường mới. Chiều ngược lại khó hơn nhiều: một phường mới gộp từ nhiều phường cũ, nên từ địa chỉ mới không suy ra ngay được phường cũ. Trên bảng sáp nhập chuẩn, 95,3\% khóa cũ có đúng một đích, trong khi chỉ 4,1\% khóa mới có đúng một nguồn.
 % nguồn: docs/sprints/sprint_04/14_group1_summary.md (T2 baseline); docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md, mục 3
+\Cref{fig:intro-old-new} minh họa sự bất đối xứng này trên một địa chỉ giả định: theo chiều cũ $\to$ mới, phường An Bình chỉ có một đích; theo chiều mới $\to$ cũ, phường Ví Dụ có bốn phường cũ ứng viên và chuỗi địa chỉ mới không cho biết ứng viên nào đúng.
+
+\begin{figure}[htbp]
+  \centering
+  \input{chapters/main/fig/old-new-example}
+  \caption[Một địa chỉ giả định theo hệ cũ và hệ mới; ánh xạ hai chiều]{Một địa chỉ giả định viết theo hệ cũ và hệ mới (mọi tên đơn vị trong hình là giả định, không phải đơn vị thật). Chiều cũ $\to$ mới có một đích nên tra bảng là đủ; chiều mới $\to$ cũ có bốn ứng viên vì phường mới gộp từ bốn phường cũ, nên cần thêm bằng chứng hoặc phải từ chối.}
+  \label{fig:intro-old-new}
+\end{figure}
+
 Nhu cầu tra ngược lại rất thực tế: hồ sơ đất đai, hộ tịch, sổ sách lưu trữ và cơ sở dữ liệu khách hàng đều ghi theo hệ cũ. Phần lớn công cụ mở tìm thấy trong khảo sát của nhóm (\Cref{sec:bg-tools}) dựa trên tra bảng và chọn đích mặc định khi một đơn vị có nhiều đích, nên dễ trả về kết quả sai mà không có dấu hiệu cảnh báo (lỗi im lặng); một số công cụ khác có yêu cầu thêm tọa độ hoặc có độ tin cậy, nhưng tài liệu của chúng không công bố số đo trên một tập độc lập.
 
 \section{Phát biểu bài toán}

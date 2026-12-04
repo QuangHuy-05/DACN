@@ -1,0 +1,38 @@
+% Ví dụ giả định một địa chỉ viết theo hệ cũ và hệ mới; ánh xạ hai chiều (nhúng bằng \input trong 01-introduction.tex)
+% Mọi tên trong hình là giả định, không phải đơn vị hành chính thật.
+\begin{tikzpicture}[
+  addr/.style={draw, rounded corners, align=left, text width=5.0cm, inner sep=6pt, font=\footnotesize},
+  hdr/.style={font=\footnotesize\bfseries, align=center},
+  cand/.style={draw, rounded corners=2pt, font=\footnotesize, inner sep=3pt, minimum width=1.75cm, align=center},
+  note/.style={font=\footnotesize, align=left},
+  arr/.style={-{Stealth[length=2.6mm]}, thick}
+]
+% Hai địa chỉ
+\node[addr, fill=black!4] (old) at (0,0) {%
+  Số nhà: \textbf{10}\\
+  Đường: \textbf{đường Mẫu}\\
+  Phường: \textbf{phường An Bình}\\
+  Quận: \textbf{quận Mẫu}\\
+  Tỉnh/thành: \textbf{TP Thử Nghiệm}};
+\node[addr, fill=black!12] (new) at (9.6,0) {%
+  Số nhà: \textbf{10}\\
+  Đường: \textbf{đường Mẫu}\\
+  Phường: \textbf{phường Ví Dụ}\\
+  \textcolor{black!55}{(không còn cấp quận)}\\
+  Tỉnh/thành: \textbf{TP Thử Nghiệm}};
+\node[hdr, above=2pt of old] {Hệ cũ (trước 01/07/2025)};
+\node[hdr, above=2pt of new] {Hệ mới (từ 01/07/2025)};
+% Chiều cũ -> mới: một đích
+\draw[arr] ([yshift=0.55cm]old.east) -- node[above, font=\footnotesize, align=center] {cũ $\to$ mới: \textbf{một đích}}
+  node[below, font=\footnotesize, align=center] {An Bình $\to$ Ví Dụ} ([yshift=0.55cm]new.west);
+% Chiều mới -> cũ: nhiều ứng viên
+\draw[arr] ([yshift=-0.75cm]new.west) -- node[above, font=\footnotesize, align=center] {mới $\to$ cũ: \textbf{4 ứng viên}}
+  node[below, font=\footnotesize, align=center] {phường nào?} ([yshift=-0.75cm]old.east);
+% Bốn ứng viên của phường Ví Dụ
+\node[note, anchor=west] (lbl) at (-2.8,-2.4) {Phường Ví Dụ (mới) gộp từ bốn phường cũ:};
+\node[cand, fill=black!4, anchor=west] (c1) at (-2.8,-3.05) {An Bình};
+\node[cand, right=0.25cm of c1] (c2) {An Phú};
+\node[cand, right=0.25cm of c2] (c3) {An Lạc};
+\node[cand, right=0.25cm of c3] (c4) {An Hòa};
+\node[note, text width=6.6cm, anchor=west] at ([xshift=0.45cm]c4.east) (why) {Chỉ từ ``phường Ví Dụ'' không biết số 10 đường Mẫu thuộc phường cũ nào (và vì thế thuộc quận cũ nào). Cần thêm bằng chứng như tên đường, vị trí; thiếu bằng chứng thì nên từ chối thay vì chọn bừa.};
+\end{tikzpicture}

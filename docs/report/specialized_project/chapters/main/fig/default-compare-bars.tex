@@ -1,0 +1,31 @@
+% Biểu đồ cột nhóm: luật mặc định và hệ chính trên ba tập ngoài (nhúng bằng \input trong 05-evaluation.tex)
+% nguồn: Bảng tab:default-compare trong 05-evaluation.tex;
+%   docs/sprints/sprint_04/79_c1_vcb_external_results.md (Vietcombank: DEFAULT-MAIN 546/252/294 -> 0,462; PRIMARY 187/170/17 -> 0,909; 170/546 = 0,311)
+%   docs/sprints/sprint_05/08_s3_results.md (S3: DEFAULT-MAIN 468/189/279 -> 0,404; PRIMARY-v3 199/173/26 -> 0,869; 173/468 = 0,370)
+%   docs/sprints/sprint_05/46_s4_bidv_results.md (BIDV: DEFAULT-MAIN 181/89/92 -> 0,492; M2 59/56/3 -> 0,949; 56/181 = 0,309)
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.95\textwidth, height=7.0cm,
+  ybar=4pt, bar width=0.85cm, enlarge x limits=0.22,
+  ymin=0, ymax=1.12, ytick={0,0.2,0.4,0.6,0.8,1.0},
+  yticklabel style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=1},
+  ylabel={Tỷ lệ}, ylabel style={font=\footnotesize},
+  symbolic x coords={Vietcombank,S3,BIDV},
+  xtick=data, xticklabel style={font=\footnotesize},
+  tick label style={font=\footnotesize},
+  nodes near coords,
+  every node near coord/.append style={font=\footnotesize, /pgf/number format/.cd, use comma, fixed, fixed zerofill, precision=3},
+  legend style={font=\footnotesize, at={(0.5,-0.13)}, anchor=north, legend columns=1, draw=black!30, cells={anchor=west}},
+  ymajorgrids, grid style={black!12},
+  axis lines*=left,
+  area legend,
+  legend image code/.code={\draw[#1] (0cm,-0.12cm) rectangle (0.45cm,0.16cm);},
+]
+\addplot[fill=black!10, draw=black!70] coordinates {(Vietcombank,0.462) (S3,0.404) (BIDV,0.492)};
+\addplot[fill=black!45, draw=black!80] coordinates {(Vietcombank,0.311) (S3,0.370) (BIDV,0.309)};
+\addplot[fill=white, draw=black!80, pattern=north east lines, pattern color=black!60] coordinates {(Vietcombank,0.909) (S3,0.869) (BIDV,0.949)};
+\legend{Luật mặc định: số dòng đúng / toàn bộ dòng,
+        Hệ chính: số câu đơn đúng / toàn bộ dòng,
+        Hệ chính: độ chính xác câu đơn (câu đơn đúng / số câu đơn)}
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,43 @@
+% Ví dụ giả định cho T0: span theo nhãn và thẻ BIO (nhúng bằng \input trong 03-methodology.tex)
+% Chuỗi và tên đơn vị là giả định. Màu dịu; nhãn được ghi bằng chữ nên in đen trắng vẫn đọc được.
+\definecolor{spSoNha}{HTML}{F6D7A7}
+\definecolor{spNgo}{HTML}{E8D5F0}
+\definecolor{spDuong}{HTML}{CFE3F2}
+\definecolor{spPhuong}{HTML}{D3EDD1}
+\definecolor{spQuan}{HTML}{F5CFCF}
+\definecolor{spTinh}{HTML}{E3E3E3}
+\begin{tikzpicture}[
+  tok/.style={font=\footnotesize, inner xsep=2.5pt, inner ysep=3pt, minimum height=0.62cm, anchor=west},
+  lab/.style={font=\footnotesize\itshape, anchor=north},
+  bio/.style={draw=black!40, text=black, font=\footnotesize, align=center, minimum width=1.6cm, minimum height=0.95cm, inner sep=1pt},
+  btok/.style={font=\footnotesize\bfseries, minimum width=1.6cm, align=center}
+]
+% (a) Chuỗi với span tô màu và nhãn ghi bên dưới
+\node[font=\footnotesize\bfseries, anchor=west] at (0,1.05) {(a) Span theo nhãn};
+\node[tok, fill=spSoNha, draw=black!40, minimum width=1.1cm] (s1) at (0,0) {12};
+\node[tok] (sp1) at (s1.east) {~};
+\node[tok, fill=spNgo, draw=black!40, minimum width=1.3cm] (s2) at (sp1.east) {hẻm 3};
+\node[tok] (sp2) at (s2.east) {~};
+\node[tok, fill=spDuong, draw=black!40] (s3) at (sp2.east) {đường Mẫu};
+\node[tok] (sp3) at (s3.east) {,~};
+\node[tok, fill=spPhuong, draw=black!40] (s4) at (sp3.east) {phường An Bình};
+\node[tok] (sp4) at (s4.east) {,~};
+\node[tok, fill=spQuan, draw=black!40] (s5) at (sp4.east) {quận Mẫu};
+\node[tok] (sp5) at (s5.east) {,~};
+\node[tok, fill=spTinh, draw=black!40] (s6) at (sp5.east) {TP Thử Nghiệm};
+\node[lab] at ([yshift=-2pt]s1.south) {SoNha};
+\node[lab] at ([yshift=-2pt]s2.south) {Ngo/Hem};
+\node[lab] at ([yshift=-2pt]s3.south) {TenDuong};
+\node[lab] at ([yshift=-2pt]s4.south) {PhuongXa};
+\node[lab] at ([yshift=-2pt]s5.south) {QuanHuyen};
+\node[lab] at ([yshift=-2pt]s6.south) {TinhThanh};
+% (b) Thẻ BIO cho chín token đầu
+\node[font=\footnotesize\bfseries, anchor=west] at (0,-1.55) {(b) Thẻ BIO của chín token đầu (B: bắt đầu span, I: bên trong span, O: ngoài mọi span)};
+\foreach \t/\pre/\lbl/\c [count=\i from 0] in {
+    12/B-/SoNha/spSoNha, hẻm/B-/Ngo\slash Hem/spNgo, 3/I-/Ngo\slash Hem/spNgo,
+    đường/B-/TenDuong/spDuong, Mẫu/I-/TenDuong/spDuong, {,}/O/{}/white,
+    phường/B-/PhuongXa/spPhuong, An/I-/PhuongXa/spPhuong, Bình/I-/PhuongXa/spPhuong} {
+  \node[btok] at (0.85+\i*1.72,-2.25) {\t};
+  \node[bio, fill=\c] at (0.85+\i*1.72,-3.05) {\pre\\\lbl};
+}
+\end{tikzpicture}

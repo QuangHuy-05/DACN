@@ -174,6 +174,16 @@ Deepparse không huấn luyện lại & 0,2984 & 0,00 \\
 \end{table}
 % nguồn: docs/report/chapter_results.tex bảng t0test; docs/sprints/sprint_03/49_sprint3_final_results.md; docs/sprints/sprint_04/35_deepparse_zs_results.md (F1 11 nhãn 0,2984; không mẫu nào đúng trọn); docs/sprints/sprint_04/11_reliability_results.md
 
+\Cref{fig:eval-t0-f1} vẽ lại cột F1 của bốn hệ trong \Cref{tab:t0test} trên trục bắt đầu từ 0, để thấy khoảng cách giữa hai hệ thần kinh và hai hệ cơ sở so với khoảng cách rất nhỏ giữa hai hệ thần kinh.
+
+\begin{figure}[htbp]
+\centering
+\input{chapters/main/fig/t0-f1-bars}
+\caption[F1 T0 trên tập test của bốn hệ]{F1 T0 trên tập test (100 mẫu, 446 span; checkpoint huấn luyện trên GPU, một seed). Cột nhạt: hai hệ cơ sở; cột đậm: hai mô hình thần kinh. Chênh giữa \sysname{PHOBERT-CRF} và \sysname{PROPOSED-DYN} nằm trong khoảng không phân biệt được. Deepparse không huấn luyện lại (F1 0,2984 trên 11 nhãn, \Cref{tab:t0test}) không vẽ cùng trục vì đo qua một ánh xạ nhãn cố định từ nhãn gốc của Deepparse sang lược đồ 11 nhãn, nên không cùng thước đo với bốn hệ dự đoán trực tiếp nhãn của đề tài.}
+\label{fig:eval-t0-f1}
+\end{figure}
+% nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (91.12%, 90.76%, 98.43%, 98.21%); docs/sprints/sprint_04/11_reliability_results.md; docs/sprints/sprint_04/35_deepparse_zs_results.md (0,2984, mapping dp_native_literal_v1)
+
 \textbf{Mô hình thần kinh hơn rõ hai hệ cơ sở.} \sysname{PHOBERT-CRF} hơn \sysname{CRF-INDEP} +0,0767 F1 (CI ghép cặp [+0,0425; +0,1154]) và hơn \sysname{HEUR-JW} +0,0731 ([+0,0429; +0,1066]). Chênh lớn nhất ở lát nhiễu tổng hợp: F1 của \sysname{HEUR-JW} 0,717, của \sysname{CRF-INDEP} 0,655, còn \sysname{PHOBERT-CRF} đạt 0,966. Hai hệ cơ sở không phân biệt được trên F1 (hiệu $-$0,0036, CI [$-$0,0294; +0,0206]) nhưng \sysname{CRF-INDEP} có exact-match cao hơn; hai thước đo trả lời hai câu hỏi khác nhau nên không gộp.
 
 \textbf{Mô hình đề xuất không phân biệt được với PhoBERT-CRF.} Hiệu \sysname{PHOBERT-CRF} $-$ \sysname{PROPOSED-DYN} là +0,0022, CI ghép cặp [$-$0,0091; +0,0137]. Với 100 mẫu và 446 span, hiệu nhỏ hơn khoảng $\pm$0,011 F1 không phân biệt được; đây không phải bằng chứng hai hệ tương đương. Ràng buộc giải mã cấm \texttt{QuanHuyen} cũng không tạo khác biệt đo được, vì ở tập sạch không có mẫu nào cho phép ràng buộc sửa (dư địa bằng 0 trên 25 mẫu hệ mới).
@@ -392,7 +402,15 @@ Bộ S3 & Không có đường & 15 / 12 & 0,8000 & 0,2540 \\
 
 Hai quy luật lặp lại ở cả hai tập. Địa chỉ không có tên đường (tầng không đường) có độ phủ thấp (0,228 và 0,254) vì hệ thiếu điểm neo. Tầng xã có độ chính xác câu đơn rất cao nhưng độ phủ thấp (0,357 và 0,443), tức hệ trả lời ít hơn ở địa chỉ nông thôn. Ở tập dự trữ, 23,20\% dòng không có tên đường, và hai thành phố lớn chiếm 316 dòng nhưng 21 trong 28 lỗi câu đơn.
 
-So với luật mặc định cần đọc hai mẫu số cùng lúc. Luật mặc định luôn trả lời một phường, nên số dòng đúng của nó được tính trên toàn bộ dòng; hệ chính chỉ trả lời một phường cho một phần dòng, và phần còn lại là tập hoặc từ chối. \Cref{tab:default-compare} đặt hai nhóm số cạnh nhau trên cùng tập.
+So với luật mặc định cần đọc hai mẫu số cùng lúc. Luật mặc định luôn trả lời một phường, nên số dòng đúng của nó được tính trên toàn bộ dòng; hệ chính chỉ trả lời một phường cho một phần dòng, và phần còn lại là tập hoặc từ chối. \Cref{tab:default-compare} đặt hai nhóm số cạnh nhau trên cùng tập, và \Cref{fig:eval-default-bars} vẽ lại các cột chính của bảng cho ba tập ngoài có số luật mặc định.
+
+\begin{figure}[htbp]
+\centering
+\input{chapters/main/fig/default-compare-bars}
+\caption[Luật mặc định và hệ chính trên ba tập ngoài]{Luật mặc định và hệ chính trên ba tập ngoài (số lấy từ \Cref{tab:default-compare}). Hai cột đầu của mỗi nhóm có cùng mẫu số là toàn bộ dòng của tập: luật mặc định trả lời mọi dòng nên đúng nhiều dòng hơn số câu đơn đúng của hệ chính. Cột gạch chéo dùng mẫu số khác, là số câu đơn mà hệ chính trả lời; nó cho biết khi hệ chính chọn một phường thì đúng bao nhiêu phần. Câu đơn của BIDV theo cách đếm mở rộng (\Cref{sec:meth-metrics}). Tập dự trữ không vẽ vì không có số luật mặc định trên toàn tập.}
+\label{fig:eval-default-bars}
+\end{figure}
+% nguồn: như Bảng tab:default-compare; docs/sprints/sprint_04/79_c1_vcb_external_results.md (252/546 = 0,462; 170/187 = 0,909; 170/546 = 0,311); docs/sprints/sprint_05/08_s3_results.md (189/468 = 0,404; 173/199 = 0,869; 173/468 = 0,370); docs/sprints/sprint_05/46_s4_bidv_results.md (89/181 = 0,492; 56/59 = 0,949; 56/181 = 0,309)
 
 \begin{table}[htbp]
 \centering
