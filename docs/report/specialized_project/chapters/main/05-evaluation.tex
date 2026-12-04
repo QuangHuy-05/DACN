@@ -129,7 +129,7 @@ Hệ & Bài toán & Mô tả \\
 \midrule
 \sysname{HEUR-JW} & T0, T1 & Luật dựa trên độ tương tự Jaro--Winkler với gazetteer hai thời điểm; không học. \\
 \sysname{CRF-INDEP} & T0 & CRF tuyến tính trên đặc trưng thủ công (vị trí, ngữ cảnh lân cận). \\
-\sysname{PHOBERT-CRF} & T0 & Bộ mã hóa PhoBERT và CRF theo nhãn BIO, không có đầu T1. \\
+\sysname{PhoBERT-CRF} & T0 & Bộ mã hóa PhoBERT và CRF theo nhãn BIO, không có đầu T1. \\
 \sysname{PROPOSED-DYN} (DYN) & T0, T1 & PhoBERT, CRF và đầu T1 ba lớp có ngưỡng cố định; cấm nhãn \texttt{QuanHuyen} khi giải mã nếu T1 dự đoán hệ mới. \\
 Deepparse không huấn luyện lại & T0 & Mô hình phân tích địa chỉ đa quốc gia dùng nguyên trọng số công bố, ánh xạ nhãn cố định~\cite{beauchemin2023deepparse,yassine2021zeroshot}. \\
 \sysname{T1-PIPE} & T1 & Span hành chính của một mô hình T0, rồi tra gazetteer theo luật của \sysname{HEUR-JW}. \\
@@ -166,7 +166,7 @@ Hệ & F1 [CI 95\%] & Exact-match [CI 95\%] \\
 \midrule
 \sysname{HEUR-JW} & 0,9112 [0,8773; 0,9415] & 0,63 [0,54; 0,72] \\
 \sysname{CRF-INDEP} & 0,9076 [0,8675; 0,9436] & 0,77 [0,68; 0,85] \\
-\sysname{PHOBERT-CRF} & 0,9843 [0,9720; 0,9936] & 0,93 [0,88; 0,97] \\
+\sysname{PhoBERT-CRF} & 0,9843 [0,9720; 0,9936] & 0,93 [0,88; 0,97] \\
 \sysname{PROPOSED-DYN} & 0,9821 [0,9691; 0,9933] & 0,92 [0,86; 0,97] \\
 Deepparse không huấn luyện lại & 0,2984 & 0,00 \\
 \bottomrule
@@ -179,14 +179,14 @@ Deepparse không huấn luyện lại & 0,2984 & 0,00 \\
 \begin{figure}[htbp]
 \centering
 \input{chapters/main/fig/t0-f1-bars}
-\caption[F1 T0 trên tập test của bốn hệ]{F1 T0 trên tập test (100 mẫu, 446 span; checkpoint huấn luyện trên GPU, một seed). Cột nhạt: hai hệ cơ sở; cột đậm: hai mô hình thần kinh. Chênh giữa \sysname{PHOBERT-CRF} và \sysname{PROPOSED-DYN} nằm trong khoảng không phân biệt được. Deepparse không huấn luyện lại (F1 0,2984 trên 11 nhãn, \Cref{tab:t0test}) không vẽ cùng trục vì đo qua một ánh xạ nhãn cố định từ nhãn gốc của Deepparse sang lược đồ 11 nhãn, nên không cùng thước đo với bốn hệ dự đoán trực tiếp nhãn của đề tài.}
+\caption[F1 T0 trên tập test của bốn hệ]{F1 T0 trên tập test (100 mẫu, 446 span; checkpoint huấn luyện trên GPU, một seed). Cột nhạt: hai hệ cơ sở; cột đậm: hai mô hình thần kinh. Chênh giữa \sysname{PhoBERT-CRF} và \sysname{PROPOSED-DYN} nằm trong khoảng không phân biệt được. Deepparse không huấn luyện lại (F1 0,2984 trên 11 nhãn, \Cref{tab:t0test}) không vẽ cùng trục vì đo qua một ánh xạ nhãn cố định từ nhãn gốc của Deepparse sang lược đồ 11 nhãn, nên không cùng thước đo với bốn hệ dự đoán trực tiếp nhãn của đề tài.}
 \label{fig:eval-t0-f1}
 \end{figure}
 % nguồn: docs/sprints/sprint_03/49_sprint3_final_results.md (91.12%, 90.76%, 98.43%, 98.21%); docs/sprints/sprint_04/11_reliability_results.md; docs/sprints/sprint_04/35_deepparse_zs_results.md (0,2984, mapping dp_native_literal_v1)
 
-\textbf{Mô hình thần kinh hơn rõ hai hệ cơ sở.} \sysname{PHOBERT-CRF} hơn \sysname{CRF-INDEP} +0,0767 F1 (CI ghép cặp [+0,0425; +0,1154]) và hơn \sysname{HEUR-JW} +0,0731 ([+0,0429; +0,1066]). Chênh lớn nhất ở lát nhiễu tổng hợp: F1 của \sysname{HEUR-JW} 0,717, của \sysname{CRF-INDEP} 0,655, còn \sysname{PHOBERT-CRF} đạt 0,966. Hai hệ cơ sở không phân biệt được trên F1 (hiệu $-$0,0036, CI [$-$0,0294; +0,0206]) nhưng \sysname{CRF-INDEP} có exact-match cao hơn; hai thước đo trả lời hai câu hỏi khác nhau nên không gộp.
+\textbf{Mô hình thần kinh hơn rõ hai hệ cơ sở.} \sysname{PhoBERT-CRF} hơn \sysname{CRF-INDEP} +0,0767 F1 (CI ghép cặp [+0,0425; +0,1154]) và hơn \sysname{HEUR-JW} +0,0731 ([+0,0429; +0,1066]). Chênh lớn nhất ở lát nhiễu tổng hợp: F1 của \sysname{HEUR-JW} 0,717, của \sysname{CRF-INDEP} 0,655, còn \sysname{PhoBERT-CRF} đạt 0,966. Hai hệ cơ sở không phân biệt được trên F1 (hiệu $-$0,0036, CI [$-$0,0294; +0,0206]) nhưng \sysname{CRF-INDEP} có exact-match cao hơn; hai thước đo trả lời hai câu hỏi khác nhau nên không gộp.
 
-\textbf{Mô hình đề xuất không phân biệt được với PhoBERT-CRF.} Hiệu \sysname{PHOBERT-CRF} $-$ \sysname{PROPOSED-DYN} là +0,0022, CI ghép cặp [$-$0,0091; +0,0137]. Với 100 mẫu và 446 span, hiệu nhỏ hơn khoảng $\pm$0,011 F1 không phân biệt được; đây không phải bằng chứng hai hệ tương đương. Ràng buộc giải mã cấm \texttt{QuanHuyen} cũng không tạo khác biệt đo được, vì ở tập sạch không có mẫu nào cho phép ràng buộc sửa (dư địa bằng 0 trên 25 mẫu hệ mới).
+\textbf{Mô hình đề xuất không phân biệt được với PhoBERT-CRF.} Hiệu \sysname{PhoBERT-CRF} $-$ \sysname{PROPOSED-DYN} là +0,0022, CI ghép cặp [$-$0,0091; +0,0137]. Với 100 mẫu và 446 span, hiệu nhỏ hơn khoảng $\pm$0,011 F1 không phân biệt được; đây không phải bằng chứng hai hệ tương đương. Ràng buộc giải mã cấm \texttt{QuanHuyen} cũng không tạo khác biệt đo được, vì ở tập sạch không có mẫu nào cho phép ràng buộc sửa (dư địa bằng 0 trên 25 mẫu hệ mới).
 
 \textbf{Đa seed.} \Cref{tab:t0seed} dùng sáu lần huấn luyện lại trên CPU cục bộ. Hiệu giữa hai hệ đổi dấu theo seed: DYN đạt $0{,}9783 \pm 0{,}0111$ và PhoBERT-CRF $0{,}9787 \pm 0{,}0030$ (trung bình $\pm$ độ lệch chuẩn, $n = 3$, chỉ để mô tả). Độ lệch chuẩn giữa seed của PhoBERT-CRF nhỏ hơn, nhưng với ba seed đó là ước lượng rất thô. Kết luận giữ nguyên: không phân biệt được.
 
@@ -199,7 +199,7 @@ Deepparse không huấn luyện lại & 0,2984 & 0,00 \\
 \toprule
 Hệ & Seed 42 & Seed 1337 & Seed 2025 & F1 trung bình $\pm$ std \\
 \midrule
-\sysname{PHOBERT-CRF} & 0,9764 & 0,9775 & 0,9821 & 0,9787 $\pm$ 0,0030 \\
+\sysname{PhoBERT-CRF} & 0,9764 & 0,9775 & 0,9821 & 0,9787 $\pm$ 0,0030 \\
 \sysname{PROPOSED-DYN} & 0,9708 & 0,9910 & 0,9730 & 0,9783 $\pm$ 0,0111 \\
 \bottomrule
 \end{tabular}
@@ -209,7 +209,7 @@ Hệ & Seed 42 & Seed 1337 & Seed 2025 & F1 trung bình $\pm$ std \\
 \textbf{Deepparse không huấn luyện lại.} Mô hình này chỉ đạt F1 0,3051 trên 5 nhãn hỗ trợ và 0,2984 trên 11 nhãn, không mẫu nào đúng trọn địa chỉ, thấp hơn rõ cả ba hệ cơ sở. Đây là phép đo của cấu hình dùng nguyên trọng số đa quốc gia cộng một ánh xạ nhãn cố định, không phải đánh giá Deepparse nói chung: riêng nhãn \texttt{TinhThanh}, 67 trên 99 span gold không bắt đầu bằng từ ``tỉnh'' nên ánh xạ không thể cho đúng. Cấu hình tinh chỉnh Deepparse trên dữ liệu của đề tài chưa được chạy.
 % nguồn: docs/sprints/sprint_04/35_deepparse_zs_results.md (tóm tắt, kết luận); docs/sprints/sprint_03/49_sprint3_final_results.md (DP-FT-FT bị chặn)
 
-\textbf{Độ bền với nhiễu đầu vào.} Hai thí nghiệm hậu nghiệm trên tập test đo mức suy giảm F1 khi dựng lại chuỗi. Đảo thứ tự các trường làm \sysname{CRF-INDEP} giảm từ 0,9329 xuống 0,2171, \sysname{HEUR-JW} giảm vừa phải, và hai mô hình thần kinh giảm trung bình 0,455 (\sysname{PHOBERT-CRF}) và 0,382 (DYN), với CI loại không ở mọi cặp checkpoint: giả thuyết H3 được ủng hộ cho cả bốn hệ. Bỏ dấu phẩy làm \sysname{CRF-INDEP} mất 0,317 F1 và \sysname{HEUR-JW} mất 0,134; riêng với mô hình thần kinh, hạ chữ hoa còn làm mất thêm khoảng 0,06 F1 (gấp khoảng ba lần \sysname{CRF-INDEP}). Vì vậy khuyến nghị ``hạ chữ đầu vào là an toàn'' chỉ đúng cho CRF và luật.
+\textbf{Độ bền với nhiễu đầu vào.} Hai thí nghiệm hậu nghiệm trên tập test đo mức suy giảm F1 khi dựng lại chuỗi. Đảo thứ tự các trường làm \sysname{CRF-INDEP} giảm từ 0,9329 xuống 0,2171, \sysname{HEUR-JW} giảm vừa phải, và hai mô hình thần kinh giảm trung bình 0,455 (\sysname{PhoBERT-CRF}) và 0,382 (DYN), với CI loại không ở mọi cặp checkpoint: giả thuyết H3 được ủng hộ cho cả bốn hệ. Bỏ dấu phẩy làm \sysname{CRF-INDEP} mất 0,317 F1 và \sysname{HEUR-JW} mất 0,134; riêng với mô hình thần kinh, hạ chữ hoa còn làm mất thêm khoảng 0,06 F1 (gấp khoảng ba lần \sysname{CRF-INDEP}). Vì vậy khuyến nghị ``hạ chữ đầu vào là an toàn'' chỉ đúng cho CRF và luật.
 % nguồn: docs/sprints/sprint_04/12_cpu_hypothesis_results.md; docs/sprints/sprint_04/32_tier2_h3_e1_results.md; docs/report/chapter_results.tex bảng h3, e1
 
 \section{Kết quả bài toán T1}
@@ -321,7 +321,7 @@ Các tập ngoài đáp ứng ba điều kiện: đáp án lấy từ tài liệ
 
 \subsection{Tập dự trữ}
 
-Tập dự trữ gồm 972 dòng chép từ phụ lục của hai ngân hàng, giảm còn bộ chính 875 dòng ở 533 phường mới sau bộ lọc. Gói duyệt gồm 600 dòng (580 dòng có câu trả lời của ít nhất một hệ và 20 dòng ngẫu nhiên), được ghi là 600/600 đúng; chủ dự án xem sơ bộ cả gói rồi duyệt, việc ghi theo từng dòng do điều phối viên thực hiện, không phải tích từng dòng. Hệ chính trả lời 292 câu đơn (264 đúng, 28 lỗi), độ chính xác 0,904 [0,869; 0,936]; tập hai phường trở lên chứa đáp án ở 175/181 dòng (0,967 [0,938; 0,990]); độ phủ thông tin 0,569. So với hệ đối chiếu, hệ chính có thêm 128 dòng có thông tin ($p < 0{,}0001$), thêm 48 câu đúng và thêm 4 lỗi. Cả năm tiêu chí đều đạt.
+Tập dự trữ gồm 972 dòng chép từ phụ lục của hai ngân hàng, giảm còn bộ chính 875 dòng ở 533 phường mới sau bộ lọc. Gói duyệt gồm 600 dòng (580 dòng có câu trả lời của ít nhất một hệ và 20 dòng ngẫu nhiên), được ghi là 600/600 đúng; chủ dự án xem sơ bộ cả gói rồi duyệt, kết quả từng dòng được ghi đồng loạt theo quyết định đó, không phải tích từng dòng. Hệ chính trả lời 292 câu đơn (264 đúng, 28 lỗi), độ chính xác 0,904 [0,869; 0,936]; tập hai phường trở lên chứa đáp án ở 175/181 dòng (0,967 [0,938; 0,990]); độ phủ thông tin 0,569. So với hệ đối chiếu, hệ chính có thêm 128 dòng có thông tin ($p < 0{,}0001$), thêm 48 câu đúng và thêm 4 lỗi. Cả năm tiêu chí đều đạt.
 % nguồn: docs/sprints/sprint_04/66_a24_final_reserve_results.md mục 1--4
 
 \subsection{Tập Vietcombank}
@@ -656,7 +656,8 @@ Về nơi hệ còn yếu, \Cref{fig:reserve} phân rã 875 dòng của tập d�
 \begin{tikzpicture}
 \begin{axis}[xbar,width=0.62\textwidth,height=8.5cm,xlabel={Số dòng},xmin=0,xmax=300,
 symbolic y coords={Câu đơn đúng,Câu đơn sai,Tập {$\geq 2$} chứa đáp án,Tập {$\geq 2$} không chứa đáp án,Tập 1 phường,Không có tên đường,Thiếu đa giác phường cũ,Đường ngoài phường mới,Không có hình học đường,Khác,Đường chạm {$\geq 4$} phường,Phường mới thiếu đa giác},
-ytick=data,y dir=reverse,bar width=7pt,nodes near coords,nodes near coords align={horizontal},
+ytick={Câu đơn đúng,Câu đơn sai,Tập {$\geq 2$} chứa đáp án,Tập {$\geq 2$} không chứa đáp án,Tập 1 phường,Không có tên đường,Thiếu đa giác phường cũ,Đường ngoài phường mới,Không có hình học đường,Khác,Đường chạm {$\geq 4$} phường,Phường mới thiếu đa giác},
+y dir=reverse,bar width=7pt,bar shift=0pt,enlarge y limits=0.05,nodes near coords,nodes near coords align={horizontal},
 yticklabel style={font=\footnotesize},every node near coord/.append style={font=\footnotesize}]
 \addplot[fill=black!75,draw=none] coordinates {(264,Câu đơn đúng) (28,Câu đơn sai) (175,Tập {$\geq 2$} chứa đáp án) (6,Tập {$\geq 2$} không chứa đáp án) (25,Tập 1 phường)};
 \addplot[fill=black!25,draw=black!60] coordinates {(203,Không có tên đường) (50,Thiếu đa giác phường cũ) (39,Đường ngoài phường mới) (38,Không có hình học đường) (27,Khác) (11,Đường chạm {$\geq 4$} phường) (9,Phường mới thiếu đa giác)};
@@ -672,7 +673,7 @@ yticklabel style={font=\footnotesize},every node near coord/.append style={font=
 \begin{itemize}
   \item \textbf{Cùng loại nguồn.} Cả ba tập ngoài cuối và tập BIDV đều là phụ lục địa chỉ của ngân hàng. Ngân hàng có thể tự ánh xạ theo một quy ước riêng, nên đáp án phản ánh quy ước của loại nguồn này, dù luật mặc định chỉ đúng 0,40--0,49 trên các tập đó nên đáp án không trùng với luật này; hiệu quả với nguồn khác chưa được kiểm. Tập dự trữ lấy từ các trang còn lại của đúng hai phụ lục đã cho NH-2 (dùng để phát triển), nên chỉ độc lập với NH-2 theo trang, sau khi lọc trùng địa điểm, chứ không độc lập về tài liệu nguồn.
   \item \textbf{Đô thị.} Địa chỉ chủ yếu ở đô thị; tầng xã chiếm 30,8\% ở Vietcombank, và riêng một ngân hàng chiếm 74,36\% ở S3. Hiệu quả ở nông thôn chưa được xác nhận (độ phủ tầng xã thấp, 0,357 và 0,443).
-  \item \textbf{Sai lệch giao thức ở khâu duyệt đáp án.} Khai báo trước của S3 (và cách làm ở hai tập ngân hàng đầu) yêu cầu chủ dự án tích từng dòng. Ở tập dự trữ, Vietcombank và S3, chủ dự án chỉ xem sơ bộ và duyệt cả gói, còn điều phối viên ghi kết quả từng dòng (600/600, 670/670, 337/337) theo quyết định duyệt gói; thay đổi ở S3 được ghi thành Sửa đổi 2 ngày 21/11/2026 trước khi chấm, nhưng vẫn là lệch so với giao thức, nên không thể coi đây là kiểm mù độc lập từng dòng. Sai chép chưa phát hiện vẫn có thể làm sai đáp án. Tập BIDV chỉ qua kiểm tự động, chưa có người duyệt.
+  \item \textbf{Sai lệch giao thức ở khâu duyệt đáp án.} Khai báo trước của S3 (và cách làm ở hai tập ngân hàng đầu) yêu cầu chủ dự án tích từng dòng. Ở tập dự trữ, Vietcombank và S3, chủ dự án chỉ xem sơ bộ và duyệt cả gói, còn kết quả từng dòng được ghi đồng loạt (600/600, 670/670, 337/337) theo quyết định duyệt gói; thay đổi ở S3 được ghi thành Sửa đổi 2 ngày 21/11/2026 trước khi chấm, nhưng vẫn là lệch so với giao thức, nên không thể coi đây là kiểm mù độc lập từng dòng. Sai chép chưa phát hiện vẫn có thể làm sai đáp án. Tập BIDV chỉ qua kiểm tự động, chưa có người duyệt.
   \item \textbf{Công suất thống kê.} Với 199 câu đơn, sai số chuẩn của độ chính xác là 0,024, và công suất để phân biệt 0,87 với 0,90 chỉ khoảng 0,35; để phân biệt như vậy cần khoảng 670 câu đơn với một mẫu và khoảng 1.400 mỗi nhóm với hai mẫu độc lập. Vì thế sự khác nhau giữa 0,904, 0,909 và 0,869 không nên diễn giải thành xu hướng giảm; kiểm không kém hơn với biên 0,05 cần khoảng 283 câu đơn, và S3 có 199, với cận dưới 0,822. Đây là ước lượng xấp xỉ chuẩn, chưa xác nhận bằng mô phỏng.
   \item \textbf{Tập phát triển đã dùng nhiều lần.} Sau mỗi lần chấm, tập ngoài trở thành tập phát triển; các lựa chọn hệ về sau chịu rủi ro chọn hậu nghiệm, như trường hợp lớp đa giác theo nghị quyết được chọn lại sau khi xem kết quả tập phát triển ở \Cref{sec:eval-negative}.
   \item \textbf{T0 và T1 trên tập nhỏ.} Test T0 chỉ có 100 mẫu và 446 span; T1 có 64 mẫu và lớp lai chỉ 5 mẫu. Lớp lai trong test, benchmark 06 và tập stress đều sinh từ cùng bộ sinh, nên kết quả trên chúng không chứng minh được tổng quát sang địa chỉ lai do người viết. Đa seed chỉ có ba seed. Nhãn của corpus test là nhãn bán tự động: một mô hình ngôn ngữ lớn soạn gợi ý rồi chủ dự án duyệt và sửa, nên có nguy cơ neo; tập test lấy từ cùng các bộ sinh với tập huấn luyện, nên F1 0,984 là kết quả trong miền, chưa kiểm trên địa chỉ người dùng thật. Đã đo đồng thuận người -- mô hình trên các mẫu gán lặp (\Cref{sec:meth-ann2}), mà người gán thứ hai là một mô hình ngôn ngữ lớn, nhưng chưa đo độ đồng thuận giữa hai người.

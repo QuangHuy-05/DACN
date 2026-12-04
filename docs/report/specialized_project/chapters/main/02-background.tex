@@ -432,10 +432,10 @@ Mã & Khoảng trống & Cách đồ án tiếp cận \\
 \midrule
 G1 & Thiếu dữ liệu: không có công trình học thuật hay benchmark chuẩn cho phân tích, chuẩn hóa địa chỉ tiếng Việt & Xây bộ benchmark có nguồn truy xuất được, lược đồ 11 nhãn, nhãn hệ quy chiếu \\
 G2 & Gazetteer adapter và type adapter của GTBERT-Pointer chưa được kiểm chứng trên tiếng Việt & Mô hình đề xuất có mặt nạ T0/T1; kết quả không phân biệt được với PhoBERT-CRF ở T0 và âm ở T1 \\
-G3 & Kiểu lỗi chưa đo: đơn vị ánh xạ tới nhiều đơn vị ở hệ kia được giải bằng heuristic mặc định, chưa ai đo tỷ lệ lỗi im lặng & Đo bất đối xứng hai chiều và lỗi im lặng; đề xuất đầu ra đơn/tập/từ chối cho chiều mới $\rightarrow$ cũ \\
+G3 & Kiểu lỗi chưa đo: đơn vị ánh xạ tới nhiều đơn vị ở hệ kia được giải bằng heuristic mặc định, chúng tôi chưa tìm thấy công trình đo tỷ lệ lỗi im lặng & Đo bất đối xứng hai chiều và lỗi im lặng; đề xuất đầu ra đơn/tập/từ chối cho chiều mới $\rightarrow$ cũ \\
 G4 & Hiệu năng trên mốc định vị và đường sá yếu hơn đơn vị hành chính, số mẫu đánh giá ít hơn & Báo cáo theo tầng nhãn; hạn chế nêu rõ ở chương đánh giá \\
 G5 & Hai nhánh gazetteer thời gian và liên kết bản ghi không giao nhau: một bên có mô hình dữ liệu không có phương pháp học, bên kia có phương pháp học nhưng giả định thay đổi liên tục & Gazetteer đa phiên bản với ánh xạ tất định tại mốc gián đoạn, kết hợp phân loại hệ quy chiếu \\
-G6 & Đánh giá ngoài: bảo đảm conformal/rủi ro giả định hoán đổi, dịch chuyển giữa nguồn chưa đo; tập nhỏ khó kiểm mục tiêu & Giao thức mù, chấm một lần, CI theo cụm, báo cáo theo nguồn; hiệu chuẩn LTT là hướng tiếp \\
+G6 & Đánh giá ngoài: bảo đảm conformal/rủi ro giả định hoán đổi, dịch chuyển giữa nguồn chưa đo; tập nhỏ khó kiểm mục tiêu & Khai báo trước, đóng băng câu trả lời, chấm một lần, CI theo cụm, báo cáo theo nguồn; hiệu chuẩn LTT là hướng tiếp \\
 \bottomrule
 \end{tabularx}
 \end{table}
