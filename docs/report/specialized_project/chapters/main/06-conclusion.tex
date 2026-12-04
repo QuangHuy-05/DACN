@@ -60,7 +60,7 @@ Chương này tổng kết kết quả của đồ án chuyên ngành. Chúng t�
   \item \textbf{Phủ các bài toán liên quan:} tách thành phần 11 nhãn (T0), nhận biết hệ cũ/mới/lai (T1) có đo, và đặc tả cùng hệ cơ sở bằng luật cho đối sánh qua thời gian (T3: precision 1,000, recall 0,369).
 \end{enumerate}
 
-Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được nêu rõ. Chúng trả kết quả cho mọi địa chỉ, trong khi hệ của đồ án không đưa ra phường hay tập ứng viên cho khoảng 42--45\% số dòng. Chúng phủ toàn quốc ở chiều cũ $\to$ mới cấp xã, có giao diện, API sản phẩm, xử lý hàng loạt, và cập nhật liên tục theo nghị quyết. Một số có kho dữ liệu địa điểm lớn hơn nhiều so với chỉ mục OpenStreetMap mà đồ án dùng; ví dụ Bưu điện Việt Nam nêu cơ sở dữ liệu hơn 23 triệu địa chỉ. Đồ án hiện mới có bản demo dòng lệnh.
+Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được nêu rõ. Chúng trả kết quả cho mọi địa chỉ, trong khi hệ của đồ án không đưa ra phường hay tập ứng viên cho khoảng 42--45\% số dòng. Chúng phủ toàn quốc ở chiều cũ $\to$ mới cấp xã, có giao diện, API sản phẩm, xử lý hàng loạt, và cập nhật liên tục theo nghị quyết. Một số có kho dữ liệu địa điểm lớn hơn nhiều so với chỉ mục OpenStreetMap mà đồ án dùng; ví dụ Bưu điện Việt Nam nêu cơ sở dữ liệu hơn 23 triệu địa chỉ. Đồ án hiện có demo dòng lệnh và giao diện web cục bộ, chưa có API hay đóng gói triển khai.
 
 \subsection{Đồ án tốt nghiệp sẽ khác đồ án chuyên ngành ở đâu}
 
@@ -82,7 +82,7 @@ Các công cụ hiện có hơn đồ án ở nhiều mặt, và cần được 
     Tầng hai & Thử nghiệm sơ bộ LLM 7B cục bộ: chưa đạt (RAG đóng đúng 0,778; tri thức mô hình 0,32--0,38) & Phân giải dùng ngữ cảnh: mô hình ngôn ngữ lớn với danh sách ứng viên từ gazetteer và chuỗi geocoder, đo lại trên cùng tập \\
     T3 & Đặc tả và hệ cơ sở bằng luật (precision 1,000, recall 0,369) & Hiện thực: bản luật dựa trên gazetteer làm hệ cơ sở, rồi mô hình học; xây bộ cặp địa chỉ theo thời gian \\
     Dữ liệu nhãn & Một người gán; độ ổn định một người (F1 0,835) và đồng thuận người -- mô hình (F1 0,923, Kappa T1 0,937); bổ sung ba quy tắc hướng dẫn & Người gán thứ hai, đo độ đồng thuận giữa hai người; phát hành gold \\
-    Hệ thống & Demo dòng lệnh & API và đóng gói triển khai; giữ khác biệt cốt lõi là trả tập ứng viên kèm lý do \\
+    Hệ thống & Demo dòng lệnh và giao diện web cục bộ (PhoBERT-CRF đã đóng băng, tự lùi về luật) & API và đóng gói triển khai; giữ khác biệt cốt lõi là trả tập ứng viên kèm lý do \\
     So sánh & Định vị qua tài liệu công khai & Chạy thử một số công cụ hiện có trên tập phát triển để so sánh định lượng (khi được phép) \\
     \bottomrule
   \end{tabularx}
@@ -108,7 +108,7 @@ Quá trình thực hiện để lại một số bài học vượt ra ngoài t�
   % nguồn: docs/sprints/sprint_05/13_a1_honest_evaluation.md
   \item \textbf{Đồng thuận với mô hình không phải độ đồng thuận giữa người.} Nhãn T0 do một người gán với hỗ trợ của công cụ; đồng thuận người -- mô hình cao (F1 0,923) nhưng không thay được độ đồng thuận giữa hai người.
   % nguồn: docs/sprints/sprint_05/40_ann2_agreement.md; 10d_research_parsing_t1_t3.md
-  \item \textbf{Hạ tầng cũng là một phần của độ tin cậy.} Bốn môi trường không chung được thư viện, xuống dòng CRLF/LF và lỗi mã hóa tiếng Việt từng làm hỏng tệp hoặc làm lệch trạng thái kho. Các biện pháp rẻ như kiểm băm SHA-256, từ chối ghi đè và kiểm số tự động ngăn được nhiều sai sót hơn việc cố giữ một môi trường thống nhất.
+  \item \textbf{Hạ tầng cũng là một phần của độ tin cậy.} Bốn môi trường không chung được thư viện, xuống dòng CRLF/LF (đã làm lệch mã băm của dữ liệu đóng băng trên Windows cho đến khi dữ liệu được giữ nguyên từng byte) và lỗi mã hóa tiếng Việt từng làm hỏng tệp hoặc làm lệch trạng thái kho. Các biện pháp rẻ như kiểm băm SHA-256, từ chối ghi đè và kiểm số tự động ngăn được nhiều sai sót hơn việc cố giữ một môi trường thống nhất.
   % nguồn: AGENTS.md mục 9; docs/sprints/sprint_05/10_project_review_and_improvement_plan.md (W8)
 \end{enumerate}
 

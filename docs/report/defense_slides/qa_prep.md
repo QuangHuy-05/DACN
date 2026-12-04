@@ -30,7 +30,7 @@ GADM 4.1 cấm phát hành lại. Đa giác phường cũ dẫn xuất chỉ lư
 T3 mới là hệ cơ sở bằng luật, bảo thủ: precision 1,000, recall 0,330 (luật), 0,369 (kết hợp PhoBERT-CRF và ánh xạ số nhà); 62,6% cặp dương "không xác định" do thiếu số nhà hoặc tên đường. Cặp âm dựng tổng hợp, chưa có cặp khó thật. Mô hình học cho T3 thuộc ĐATN. (báo cáo 21, 38, 43)
 
 **10. Thời gian chạy và khả năng triển khai?**
-CPU i7-12700H, không GPU: T0 22,1 ms/địa chỉ (p95 26,9), nạp 97 giây một lần, 1,36 GB; T1-PIPE 0,038 ms; demo không nơ-ron 0,148 ms. T2 mới sang cũ M2 chạy theo lô 181 dòng khoảng 200 giây (1,1 giây/dòng), khoảng 185 giây là dựng hình học; chưa lưu bộ đệm nên chưa đo độ trễ từng yêu cầu. Chưa có API/giao diện, chỉ demo dòng lệnh. (báo cáo 47)
+CPU i7-12700H, không GPU: T0 22,1 ms/địa chỉ (p95 26,9), nạp 97 giây một lần, 1,36 GB; T1-PIPE 0,038 ms; demo không nơ-ron 0,148 ms. T2 mới sang cũ M2 chạy theo lô 181 dòng khoảng 200 giây (1,1 giây/dòng), khoảng 185 giây là dựng hình học; chưa lưu bộ đệm nên chưa đo độ trễ từng yêu cầu. Có demo dòng lệnh và giao diện web cục bộ; chưa có API. Giao diện web: nạp PhoBERT-CRF một lần khoảng 97--105 giây, mỗi yêu cầu khoảng 22--30 ms. (báo cáo 47; 22_demo_readme, mục Giao diện web)
 
 **11. Vì sao chọn M2 làm mặc định?**
 Luật khai báo trước (chọn theo độ phủ gộp) sẽ chọn M3 (0,668), nhưng phần thêm của M3 chỉ đúng 0,784 và U giảm 134 xuống 32. M2: độ phủ 0,633, độ chính xác 0,914, 83 lỗi, U 134; M1 (an toàn) U 142 nhưng độ phủ 0,601. Chủ dự án chọn M2 và ghi lại sự lệch khỏi luật. Số này là bằng chứng phát triển; BIDV là lần chấm ngoài đầu tiên của M2. (báo cáo 36)
@@ -58,3 +58,7 @@ Mỗi tập khoảng 200--300 câu đơn; phân biệt 0,87 với 0,90 cần kho
 
 **19. Địa chỉ không có tên đường xử lý ra sao?**
 Là điểm yếu chính: độ phủ 0,23--0,25 so với 0,70--0,74 khi có tên đường; 203/875 dòng (23,2%) của tập dự trữ. Các nỗ lực (mốc ngõ 0,836, tên thôn, khôi phục tên đường, định vị đối tượng ẩn) đều trượt cổng khai báo. Hướng tiếp theo cần nguồn dữ liệu mới. (ch5 kết quả âm, phân tích lỗi)
+
+
+**20. Demo có dùng mô hình đã huấn luyện không?**
+Có, ở giao diện web cục bộ. T0 mặc định dùng PhoBERT-CRF đã đóng băng, chạy trong một tiến trình con bền ở môi trường nơ-ron: nạp một lần khoảng 97--105 giây, sau đó mỗi yêu cầu khoảng 22--30 ms; có công tắc đổi sang luật HEUR-JW để so sánh. T1 là T1-PIPE trên span của bộ tách đã chọn; T2 tra bảng hai chiều (câu đơn, tập hoặc từ chối). Khi mô hình chưa nạp hoặc lỗi, demo tự lùi về luật và báo rõ. Demo dòng lệnh vẫn không dùng mô hình nơ-ron. Chế độ M2 đầy đủ (lớp hình học) chưa phục vụ từng yêu cầu. Span qua web trùng 5/5 với script đóng băng trên 5 chuỗi giả định. Máy chủ chỉ localhost, không ghi địa chỉ ra đĩa. (22_demo_readme, mục Giao diện web; src/demo/web_server.py)

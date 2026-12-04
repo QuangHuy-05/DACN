@@ -816,7 +816,7 @@
         \item Chạy trên CPU phổ thông; T0 khoảng 22 ms mỗi địa chỉ; không cần API trả phí; hệ cục bộ phù hợp dữ liệu nhạy cảm (chưa kiểm trong môi trường thật).
         \item Dữ liệu nông thôn chưa được xác nhận (BIDV: xã cũ 14/16 bị từ chối).
         \item Ranh giới cập nhật theo nghị quyết; đa giác GADM lệch mốc 30/06/2025.
-        \item Hiện chỉ có demo dòng lệnh; T2 mới \ra{} cũ chạy theo lô, chưa có giao diện hay API.
+        \item Có demo dòng lệnh và giao diện web cục bộ (PhoBERT-CRF đã đóng băng); T2 mới \ra{} cũ chế độ M2 chạy theo lô; chưa có API.
       \end{itemize}}
     \end{column}
   \end{columns}
@@ -903,7 +903,7 @@
     T0, T1 & Hệ cơ sở đầy đủ; T1-PIPE 0,969; đầu học yếu ở lớp lai & Làm sạch nhãn lai, thêm mẫu lai thật; mô hình đề xuất với adapter gazetteer\\
     T2 mới \ra{} cũ & Hệ luật trên bằng chứng; đơn, tập, từ chối; kiểm tra trên các tập ngân hàng & Tập trả lời có đảm bảo (hiệu chuẩn conformal theo tầng); đối chiếu đa giác cũ với đa giác 3.321 đơn vị mới; tập ngoài có địa chỉ nông thôn\\
     T3 và tầng hai & Đặc tả và hệ cơ sở bằng luật (recall 0,369) & Mô hình học cho T3; phân giải dùng ngữ cảnh với danh sách ứng viên từ gazetteer\\
-    Nhãn và hệ thống & Một người gán; demo dòng lệnh & Người gán thứ hai, đo đồng thuận hai người; API; so sánh định lượng với công cụ hiện có\\
+    Nhãn và hệ thống & Một người gán; demo dòng lệnh và giao diện web cục bộ & Người gán thứ hai, đo đồng thuận hai người; API; so sánh định lượng với công cụ hiện có\\
   \end{tabularx}}
   \vspace{0.1cm}
   {\fontsize{7.6pt}{9.5pt}\selectfont

@@ -126,7 +126,7 @@ Vì vậy chủ dự án chọn chế độ cân bằng làm mặc định, dù 
 
 "Về T3, nhóm đo một bản luật dựa trên gazetteer trên 2.944 cặp dương và 2.944 cặp âm dựng tổng hợp. Luật bảo thủ nên precision đạt 1,000, còn recall chỉ 0,330 vì 62,6 phần trăm cặp dương rơi vào trạng thái không xác định, chủ yếu do thiếu số nhà hoặc tên đường. Kết hợp PhoBERT-CRF và luật ánh xạ số nhà nâng recall lên 0,369. Đây mới là hệ cơ sở.
 
-Về thời gian chạy, đo trên CPU máy xách tay không có GPU: PhoBERT-CRF mất khoảng 22 mili giây mỗi địa chỉ, nạp mô hình một lần khoảng 97 giây, dùng khoảng 1,4 gigabyte bộ nhớ. T1-PIPE và bản demo không nơ-ron đều dưới 1 mili giây. T2 mới về cũ chế độ M2 hiện chạy theo lô, khoảng 1,1 giây mỗi dòng, phần lớn là dựng lớp hình học."
+Về thời gian chạy, đo trên CPU máy xách tay không có GPU: PhoBERT-CRF mất khoảng 22 mili giây mỗi địa chỉ, nạp mô hình một lần khoảng 97 giây, dùng khoảng 1,4 gigabyte bộ nhớ. T1-PIPE và bản demo dòng lệnh không nơ-ron đều dưới 1 mili giây. Giao diện web chạy PhoBERT-CRF trong một tiến trình riêng, nạp một lần khoảng 97 đến 105 giây, sau đó mỗi yêu cầu khoảng 22 đến 30 mili giây. T2 mới về cũ chế độ M2 hiện chạy theo lô, khoảng 1,1 giây mỗi dòng, phần lớn là dựng lớp hình học."
 
 ## Slide 18. Phân tích lỗi
 
@@ -142,7 +142,7 @@ Bên phải là phân tích lỗi trên BIDV, chỉ để chẩn đoán. Cả 3 
 
 "Nhóm chưa khảo sát người dùng hay triển khai thử, nên nhu cầu thực tế được suy ra từ tài liệu và nguồn dữ liệu; chính các tập kiểm tra ngoài là phụ lục đổi địa chỉ do ngân hàng công bố. Giá trị của hệ nằm ở chỗ biết báo không chắc. Luật mặc định để lại 554 lỗi im lặng trên 600 cặp, và sai 92 trên 181 dòng của BIDV; chế độ mặc định của hệ chỉ có 3 lỗi im lặng trên cùng tập.
 
-Cái giá phải trả là khoảng 42 đến 45 phần trăm số dòng bị từ chối và chuyển sang rà soát tay, nên công cụ chưa thay thế được người rà soát. Về triển khai, hệ chạy trên CPU phổ thông, không cần API trả phí; nhưng hiện chỉ có demo dòng lệnh, T2 mới về cũ chạy theo lô, và chưa có bằng chứng cho vùng nông thôn."
+Cái giá phải trả là khoảng 42 đến 45 phần trăm số dòng bị từ chối và chuyển sang rà soát tay, nên công cụ chưa thay thế được người rà soát. Về triển khai, hệ chạy trên CPU phổ thông, không cần API trả phí; nhưng hiện chỉ có demo dòng lệnh và giao diện web cục bộ, chưa có API; T2 mới về cũ chế độ M2 chạy theo lô; và chưa có bằng chứng cho vùng nông thôn."
 
 ## Slide 21. Kết quả âm và giới hạn
 

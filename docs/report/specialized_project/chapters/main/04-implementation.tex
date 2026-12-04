@@ -20,7 +20,7 @@ Hệ thống phải hỗ trợ trọn vẹn chuỗi công việc đã phát bi�
   \item \textbf{T2, ánh xạ đơn vị hành chính hai chiều.} Chiều cũ $\to$ mới tra bảng cạnh hành chính; chiều mới $\to$ cũ trả về một đơn vị, một tập ứng viên hoặc từ chối, theo bốn lớp bằng chứng của \Cref{chap:methodology}. Hệ không được chọn im lặng khi khóa có nhiều đích.
   \item \textbf{Sinh và kiểm tra bộ benchmark.} Sinh các tập dữ liệu có nguồn truy xuất được từ OpenStreetMap, bảng sáp nhập chuẩn năm 2025 và dữ liệu tổng hợp có nhãn, kèm thống kê độ phủ.
   \item \textbf{Đánh giá.} Chấm điểm T0, T1, T2 bằng các bộ chấm cố định, ước lượng khoảng tin cậy bootstrap theo mẫu hoặc theo cụm và so sánh ghép cặp.
-  \item \textbf{Demo dòng lệnh.} Nhận một chuỗi địa chỉ và in span T0, hệ quy chiếu T1, tình huống A--D và kết quả T2 dưới dạng văn bản hoặc JSON.
+  \item \textbf{Demo dòng lệnh và giao diện web cục bộ.} Nhận một chuỗi địa chỉ và trả span T0, hệ quy chiếu T1, tình huống A--D và kết quả T2, dưới dạng văn bản, JSON hoặc trang web chạy trên máy cục bộ.
   \item \textbf{Tái lập.} Mọi kết quả trong báo cáo có thể được tái tạo từ mã, cấu hình và dữ liệu đã khóa bằng một lệnh, hoặc ít nhất kiểm tra lại được bằng băm SHA-256.
 \end{enumerate}
 
@@ -247,23 +247,27 @@ Các lượt đánh giá ngoài của hệ T2 mới $\to$ cũ được hiện th
 
 % nguồn: scripts/100_prepare_bank_gold_check.py; scripts/110_run_t2_a24_final_reserve.py (docstring, giai đoạn 3 và 4); docs/sprints/sprint_05/08_s3_results.md mục ``Dữ liệu, bộ lọc và kiểm mù''; docs/sprints/sprint_05/46_s4_bidv_results.md (199/199, 181/181, chưa có kiểm mù)
 
-\subsection{Demo dòng lệnh}
+\subsection{Demo dòng lệnh và giao diện web}
 \label{sec:impl-demo}
 
-\sloppy Demo tối thiểu nằm ở \texttt{src/\allowbreak demo/\allowbreak pipeline.py} và điểm vào \texttt{scripts/\allowbreak 77\_\allowbreak demo\_\allowbreak address.py}, chạy trên CPU và không dùng mô hình nơ-ron. Lệnh nhận một chuỗi địa chỉ (tối đa 400 ký tự) và các tùy chọn \texttt{--t0 heur|crf}, \texttt{--default}, \texttt{--json}. Quy trình: T0 (HEUR-JW hoặc CRF-INDEP) $\to$ T1 theo cách T1-PIPE $\to$ thẻ tình huống A--D $\to$ T2 theo hệ T1: hệ cũ tra chiều cũ $\to$ mới; hệ mới tra chiều mới $\to$ cũ; chuỗi lai được đọc theo cả hai cách vì không biết chiều; hệ \textit{không rõ} không chạy T2.
+\sloppy Demo tối thiểu nằm ở \texttt{src/\allowbreak demo/\allowbreak pipeline.py} và điểm vào \texttt{scripts/\allowbreak 77\_\allowbreak demo\_\allowbreak address.py}, chạy trên CPU và không dùng mô hình nơ-ron ở chế độ dòng lệnh. Lệnh nhận một chuỗi địa chỉ (tối đa 400 ký tự) và các tùy chọn \texttt{--t0 heur|crf}, \texttt{--default}, \texttt{--json}. Quy trình: T0 (HEUR-JW hoặc CRF-INDEP) $\to$ T1 theo cách T1-PIPE $\to$ thẻ tình huống A--D $\to$ T2 theo hệ T1: hệ cũ tra chiều cũ $\to$ mới; hệ mới tra chiều mới $\to$ cũ; chuỗi lai được đọc theo cả hai cách vì không biết chiều; hệ \textit{không rõ} không chạy T2.
 
 Nguyên tắc thiết kế quan trọng nhất là \emph{không chọn im lặng}: một khóa có nhiều ứng viên được trả về dưới dạng danh sách gắn cờ \texttt{AMBIGUOUS} kèm cảnh báo, chỉ khi người dùng bật \texttt{--default} mới in thêm một gợi ý mặc định, có nhãn chưa xác minh. Lý do là phép đo ở Nhóm~1: luật mặc định chiều mới $\to$ cũ chỉ đạt 0,077 với 554/600 lỗi im lặng, vì 95,3\% khóa cũ giải tất định nhưng chỉ 4,1\% khóa mới. Chế độ CRF chạy thành tiến trình con trong môi trường CRF; khi thiếu môi trường hoặc băm điểm kiểm lệch, lệnh thoát với mã lỗi riêng (3, 4, 5 hoặc 6) và \emph{không} tự chuyển sang HEUR-JW. Mã gazetteer chưa xác minh không được in. Tính tương đương T1-PIPE trên span của HEUR-JW so với T1 đã khóa được kiểm trên 1.800 chuỗi (0 chuỗi khác) và được giữ lại thành một bài kiểm thử.
 
 % nguồn: docs/sprints/sprint_04/22_demo_readme.md mục 1--3; src/demo/pipeline.py và scripts/77_demo_address.py (docstring)
 
+Bên cạnh dòng lệnh, đồ án có giao diện web cục bộ (\texttt{scripts/\allowbreak 144\_\allowbreak demo\_\allowbreak web.py}, \texttt{src/\allowbreak demo/\allowbreak web\_server.py}). Máy chủ chỉ dùng thư viện chuẩn \texttt{http.server}, chỉ lắng nghe ở \texttt{127.0.0.1}, không tải tài nguyên ngoài và không ghi địa chỉ nhập ra đĩa. Ở chế độ này T0 mặc định dùng PhoBERT-CRF đã đóng băng. Mô hình chạy trong một tiến trình con bền ở môi trường nơ-ron (\texttt{scripts/\allowbreak 144a\_\allowbreak demo\_\allowbreak neural\_\allowbreak worker.py}, \texttt{src/\allowbreak demo/\allowbreak neural\_\allowbreak worker.py}); mô hình được nạp một lần, khoảng 97--105 giây, rồi mỗi yêu cầu mất khoảng 22--30 ms. Giao diện có công tắc đổi sang luật HEUR-JW để so sánh. T1 là T1-PIPE trên span của bộ tách đã chọn. T2 tra bảng hai chiều theo tên đơn vị và trả câu đơn, tập ứng viên hoặc từ chối. Khi mô hình chưa nạp xong hoặc gặp lỗi, giao diện tự lùi về luật và ghi rõ điều đó. Chế độ M2 đầy đủ (có lớp hình học) vẫn chạy theo lô, chưa phục vụ từng yêu cầu. Trên năm chuỗi giả định, span qua giao diện web trùng 5/5 với script đã đóng băng; bộ kiểm thử demo có 31 bài đạt.
+
+% nguồn: docs/sprints/sprint_04/22_demo_readme.md mục ``Giao diện web''; scripts/144_demo_web.py; scripts/144a_demo_neural_worker.py; src/demo/web_server.py; src/demo/neural_worker.py; git log 04dc757, b6b4c52
+
 \subsection{Kiểm thử}
 \label{sec:impl-tests}
 
-Kiểm thử hồi quy dùng \texttt{unittest} (\texttt{python -m unittest discover -s tests}). Bộ kiểm thử hiện có khoảng 1.210 bài, gồm các nhóm: pipeline dữ liệu (làm sạch tag OSM, xử lý nút bị xóa, tái lập của dữ liệu nhiễu tổng hợp, phân loại 1-N/N-1/M-N, alias có vết, quy tắc không suy đoán đích khi chia tách), bộ chấm span T0, giao thức đánh giá và manifest, các gói T1/T2, các ví dụ đặc tả T3 và demo. Các bài kiểm tra bảo vệ giao thức còn bao gồm các trường hợp từ chối, ví dụ từ chối khi băm lệch hoặc khi thư mục kết quả đã tồn tại.
+Kiểm thử hồi quy dùng \texttt{unittest} (\texttt{python -m unittest discover -s tests}). Bộ kiểm thử hiện có 1.330 bài, gồm các nhóm: pipeline dữ liệu (làm sạch tag OSM, xử lý nút bị xóa, tái lập của dữ liệu nhiễu tổng hợp, phân loại 1-N/N-1/M-N, alias có vết, quy tắc không suy đoán đích khi chia tách), bộ chấm span T0, giao thức đánh giá và manifest, các gói T1/T2, các ví dụ đặc tả T3 và demo. Các bài kiểm tra bảo vệ giao thức còn bao gồm các trường hợp từ chối, ví dụ từ chối khi băm lệch hoặc khi thư mục kết quả đã tồn tại.
 
-Ở lần chạy toàn bộ gần nhất (ghi nhận ngày 22/11/2026, trước các gói T3 mở rộng và tập BIDV, vốn chỉ chạy bài kiểm riêng), kết quả là 5 bài thất bại, 14 bài lỗi và 9 bài bỏ qua; 19 tên thất bại/lỗi trùng với log mốc trước đó và là lỗi môi trường đã biết (thiếu thư viện trong từng môi trường tách biệt), không có lỗi mới ở các bài kiểm của gói gần nhất. Chúng tôi nêu rõ rằng bộ kiểm thử toàn kho \emph{chưa xanh} hoàn toàn; bài kiểm của từng gói chạy trong môi trường phù hợp thì đạt.
+Ở lần chạy toàn bộ gần nhất (ngày 04/12/2026), có 1.330 bài chạy, 10 bài bỏ qua và 5 bài lỗi. Năm bài lỗi này do thiếu các tệp dự đoán nằm trong danh sách bỏ qua của Git (gitignore), vốn chỉ có ở bản checkout chính; chúng không phản ánh lỗi logic. Trước đó, lần chạy ngày 22/11/2026 ghi nhận 1.210 bài với 5 bài thất bại, 14 bài lỗi và 9 bài bỏ qua, phần lớn là lỗi môi trường đã biết (thiếu thư viện trong từng môi trường tách biệt). Chúng tôi nêu rõ rằng bộ kiểm thử toàn kho \emph{chưa xanh} hoàn toàn; bài kiểm của từng gói chạy trong môi trường phù hợp thì đạt.
 
-% nguồn: docs/sprints/sprint_05/19_a4_results.md (1.210 bài, 5 thất bại, 14 lỗi, 9 bỏ qua); docs/sprints/sprint_05/08_s3_results.md (19 tên trùng log mốc); AGENTS.md mục 8
+% nguồn: docs/sprints/sprint_05/50_test_run_20261204.md (1.330 bài, 10 bỏ qua, 5 lỗi); docs/sprints/sprint_05/19_a4_results.md (1.210 bài, 5 thất bại, 14 lỗi, 9 bỏ qua); docs/sprints/sprint_05/08_s3_results.md (19 tên trùng log mốc); AGENTS.md mục 8
 
 \subsection{Kiểm số báo cáo tự động}
 \label{sec:impl-numcheck}
@@ -312,6 +316,9 @@ Excel làm mất số 0 đầu & mã phường thành số & đọc CSV bằng \
 
 \paragraph{Khác biệt xuống dòng CRLF/LF.} Trong WSL không đặt \texttt{core.autocrlf}, nên các lệnh \texttt{git status} và \texttt{git diff} báo khoảng 90 tệp ``bị sửa'' chỉ do khác ký tự xuống dòng. Chúng tôi dùng Git của Windows cho thao tác phiên bản, và kiểm các tệp được bảo vệ (dữ liệu thô, nhãn vàng, phân chia, bằng chứng) bằng mã băm SHA-256 theo manifest thay vì dựa vào trạng thái Git.
 
+\paragraph{Dữ liệu đóng băng phải giữ nguyên từng byte.} Git trên Windows có thể chuẩn hóa ký tự xuống dòng khi checkout, làm mã băm SHA-256 của dữ liệu đóng băng lệch dù nội dung không đổi. Chúng tôi thêm luật \texttt{-text} trong \texttt{.gitattributes} cho \texttt{data/\allowbreak processed} và \texttt{data/\allowbreak reference}, rồi khôi phục đúng byte gốc cho 171 tệp bằng cách đối chiếu bản gốc hoặc mã băm đã ghi. Nội dung dữ liệu không thay đổi.
+% nguồn: git log 044fbc5 (fix(data): store frozen data byte-exact)
+
 \paragraph{Nhiều môi trường chạy.} Như ở \Cref{tab:impl-runtimes}, không môi trường nào đủ thư viện. Mỗi bước phải được gán đúng môi trường, và bước cần CRF hoặc nơ-ron chạy thành tiến trình riêng. Với suy luận nơ-ron trên CPU, số luồng được đặt cố định (\texttt{OMP\_\allowbreak NUM\_\allowbreak THREADS}, \texttt{MKL\_\allowbreak NUM\_\allowbreak THREADS}) và tắt bộ đệm bytecode để kết quả và tệp sinh ra ổn định giữa các lần chạy. Mã dùng chung nạp thư viện nặng trong hàm thay vì ở mức module.
 
 \paragraph{Excel làm mất số 0 đầu.} Mã phường--xã có số 0 ở đầu; mở các CSV nguồn hành chính (bảng tham chiếu, \texttt{edges.csv}, CSV ứng viên) bằng Excel biến mã thành số và làm mất các số 0 này, dẫn tới khớp khóa sai. Chúng tôi chỉ đọc các tệp này bằng \texttt{pandas} với \texttt{dtype=str} hoặc bằng trình soạn văn bản, và cũng khuyến nghị như vậy cho người dùng bộ benchmark.
@@ -323,5 +330,5 @@ Excel làm mất số 0 đầu & mã phường thành số & đọc CSV bằng \
 
 Chương này đã chuyển các phương pháp của \Cref{chap:methodology} thành một hệ thống chạy được trên một máy đơn. Dữ liệu đi một chiều từ nguồn thô qua lớp trung gian đến lớp đầu ra; các script đánh số theo thứ tự quy trình; mỗi lượt chạy chính thức để lại manifest với mã băm và từ chối ghi đè kết quả cũ. Quy trình chấm một lần (\Cref{fig:impl-protocol}) là phần được hiện thực chặt nhất, vì nó bảo vệ tính hợp lệ của mọi kết quả ngoài ở chương sau.
 
-Các khó khăn kỹ thuật phần lớn mang tính vận hành chứ không phải thuật toán: bốn môi trường không chung được thư viện, hình học chậm, dữ liệu lớn, lỗi mã hóa và xuống dòng. Chúng được xử lý bằng cách tách tiến trình, nạp trễ thư viện nặng, lưu đệm hình học và kiểm bằng mã băm. Hai giới hạn còn lại cần nêu: bộ kiểm thử toàn kho chưa xanh hoàn toàn do lỗi môi trường đã biết, và demo mới ở mức dòng lệnh chứ chưa là dịch vụ. \Cref{chap:evaluation} dùng chính hệ thống này để đo ba bài toán và các tập kiểm tra ngoài.
+Các khó khăn kỹ thuật phần lớn mang tính vận hành chứ không phải thuật toán: bốn môi trường không chung được thư viện, hình học chậm, dữ liệu lớn, lỗi mã hóa và xuống dòng. Chúng được xử lý bằng cách tách tiến trình, nạp trễ thư viện nặng, lưu đệm hình học và kiểm bằng mã băm. Hai giới hạn còn lại cần nêu: bộ kiểm thử toàn kho chưa xanh hoàn toàn do lỗi môi trường đã biết, và demo mới ở mức giao diện cục bộ chứ chưa là dịch vụ triển khai. \Cref{chap:evaluation} dùng chính hệ thống này để đo ba bài toán và các tập kiểm tra ngoài.
 % nguồn: AGENTS.md mục 4, 8, 9; docs/sprints/sprint_05/08_s3_results.md (kiểm thử); docs/sprints/sprint_04/22_demo_readme.md
