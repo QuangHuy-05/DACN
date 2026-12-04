@@ -75,58 +75,58 @@ Phụ lục này trình bày lộ trình các Sprint của đồ án theo thời
   Sprint 1 (không ghi ngày) &
     Trích snapshot OSM cũ và các cặp thay đổi từ OSM lịch sử; sinh các tập benchmark 01--07 từ bảng sáp nhập hành chính chuẩn &
     \texttt{scripts/01}--\texttt{04}; \texttt{data\_quality.md} &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Rà soát dữ liệu OSM và bảng sáp nhập; kiểm mẫu tập benchmark sinh ra & Trích OSM lịch sử, viết bộ sinh benchmark 01--07 \\ \hline
   17/09 -- 21/09 (Sprint 2) &
     Rà soát kế hoạch đánh giá baseline (17/09); đóng băng run \texttt{baseline\_v2} (19/09); kiểm toán baseline (19--20/09); tổng hợp slide Sprint~2 (21/09) &
     Hồ sơ \texttt{sprint\_02}: báo cáo baseline, dashboard &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Rà soát số liệu baseline, chuẩn bị slide Sprint~2 & Chạy, đóng băng và kiểm toán baseline v2 \\ \hline
   25/09 -- 01/10 (Sprint 3) &
     Kiểm toán baseline v2/v3 và lập ma trận mô hình (25/09); hướng dẫn gán nhãn span 11 nhãn và pilot gold v1 (29/09); rà soát corpus và gazetteer (30/09); gán lại 68/232 mẫu từ nguồn (01/10) &
     Pilot gold v1 phát hành 29/09; hướng dẫn gán nhãn (\texttt{sprint\_03}) &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Viết hướng dẫn gán nhãn 11 nhãn, gán pilot gold v1, gán lại 68 mẫu từ nguồn & Kiểm toán baseline v2/v3, lập ma trận mô hình, rà soát gazetteer \\ \hline
   02/10 -- 03/10 &
     QA, phân xử và phát hành tập train/dev 240/60; khóa protocol huấn luyện (02/10); tích hợp tokenizer thật, xác minh danh mục hành chính cũ/mới, baseline nhẹ (03/10) &
     Corpus train/dev v1; gazetteer thời gian một phần &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    QA và phân xử nhãn, phát hành train/dev 240/60 & Khóa protocol huấn luyện, tích hợp tokenizer, xác minh danh mục hành chính, baseline nhẹ \\ \hline
   04/10 -- 05/10 &
     Chuẩn bị tập test 100 mẫu có duyệt thủ công; quy trình huấn luyện riêng trên Kaggle; chạy và chấm cuối; chốt Sprint~3 (05/10) &
     T0 F1: PhoBERT-CRF 0,9843, PROPOSED-DYN 0,9821, HEUR-JW 0,9112 (\texttt{sprint\_03/49}) &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Duyệt thủ công tập test 100 mẫu & Huấn luyện trên Kaggle, chạy và chấm cuối T0/T1 \\ \hline
   13/10 -- 15/10 (Sprint 4) &
     Nhóm 1 (bảy gói công việc): chống rò rỉ, T2 hai chiều, T1, khoảng tin cậy, ba seed, giả thuyết H1--H5, ablation ràng buộc, tổng hợp &
     \texttt{sprint\_04/09}--\texttt{14}; H5 không được ủng hộ, H1 không kiểm được &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Rà soát dữ liệu cho các gói chống rò rỉ và T2 & Bảy gói công việc Nhóm 1: T2 hai chiều, T1, khoảng tin cậy, ba seed, giả thuyết H1--H5 \\ \hline
   15/10 -- 21/10 &
     Kế hoạch Nhóm 2--3; chương kết quả LaTeX đầu tiên (từ 18/10); pilot 19 mẫu (gán 20/10); vòng 1 gán lặp 30 mẫu; ba gói cải thiện đầu tiên của hệ T2 &
     Pool 562 mẫu (track 516, gán lặp 30); \path{docs/report/chapter_results.tex} &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Nguồn văn bản hành chính, tập ứng viên, pool 562 mẫu, pilot 19 mẫu, vòng 1 gán lặp & Chương kết quả LaTeX đầu tiên, ba gói cải thiện hệ T2 \\ \hline
   02/11 -- 03/11 &
     Deepparse zero-shot (02/11); đa giác phường mới từ OSM; vòng 2 gán lặp; T1-PIPE có từ chối; tải GADM 4.1 và hệ T2 mới $\rightarrow$ cũ dùng đa giác phường cũ (03/11) &
     Deepparse F1 0,3051 (5 nhãn); độ ổn định một người F1 0,835, Kappa T1 0,891 &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Vòng 2 gán lặp 30 mẫu, đo độ ổn định một người & Deepparse zero-shot, T1-PIPE có từ chối, hệ T2 mới $\rightarrow$ cũ dùng đa giác \\ \hline
   04/11 -- 12/11 &
     Các gói T2 mới $\rightarrow$ cũ: chỉ mục địa chỉ, hình học đường, trục đường; tập ngoài văn bản hành chính (04/11) và ba tập ngân hàng (04--10/11); lớp đa giác theo nghị quyết (10/11); chấm một lần tập dự trữ (12/11) &
     Tập dự trữ: 292 câu đơn, 264 đúng, 28 lỗi (\texttt{sprint\_04/66}); tracker T2 &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Chép và kiểm tập văn bản hành chính và ba tập ngân hàng & Các gói T2 mới $\rightarrow$ cũ (chỉ mục địa chỉ, hình học đường), chấm một lần tập dự trữ \\ \hline
   15/11 -- 21/11 &
     Thiết kế vòng sau (mô hình xác suất hiệu chỉnh, mốc ngõ/hẻm); tập ngoài Vietcombank; bốn gói cải thiện không cần nguồn mới đều cho kết quả âm; đóng các gói T2 của Sprint~4 (21/11) &
     Vietcombank: 187/170/17, độ phủ thông tin 0,551; \texttt{sprint\_04/79}, \texttt{82} &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Chép và kiểm tập Vietcombank, gán track địa chỉ cơ quan & Thiết kế vòng sau, bốn gói cải thiện (kết quả âm), chấm Vietcombank \\ \hline
   18/11 -- 21/11 (Sprint 5) &
     Kế hoạch Sprint~5 (18/11); trích 187 điều khoản nghị quyết cho lớp đa giác; tập kiểm tra ngoài S3 từ ba ngân hàng, chép 565 dòng, đóng băng câu trả lời, chấm một lần; dọn dẹp kho (21/11) &
     Lớp đa giác theo nghị quyết: kết quả âm theo khai báo; S3 đạt tiêu chí C1, C3, C5, trượt C2 và C4 (\texttt{sprint\_05/05}, \texttt{08}) &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Trích 187 điều khoản nghị quyết, chép 565 dòng S3 & Lớp đa giác theo nghị quyết, đóng băng và chấm S3, dọn dẹp kho \\ \hline
   22/11 -- 25/11 &
     Rà soát dự án và nghiên cứu bổ sung; phân tích điểm yếu; các cổng không nhãn; chọn chế độ cân bằng làm mặc định (24/11); đồng thuận người -- mô hình, chọn T1-PIPE làm hệ T1 chính (25/11, sau khi tập test đã được quan sát từ 05/10); bản nháp báo cáo &
     Kappa T1 người -- mô hình 0,937 gộp, 0,891 ở vòng 2 (\texttt{sprint\_05/40}); bản nháp \path{docs/report/specialized_project} &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Phân tích bất đồng người -- mô hình, phụ lục hướng dẫn gán nhãn & Phân tích điểm yếu, cổng không nhãn, chọn chế độ cân bằng, chọn T1-PIPE \\ \hline
   27/11 -- 30/11 &
     Luật ánh xạ số nhà cho T3; gói gán nhãn cho người gán thứ hai; hình minh họa và kiểm số báo cáo; tập BIDV chấm mô tả (30/11) &
     T3: precision 1,000, recall 0,369, F1 0,539; M2 trên BIDV 56/59 (\texttt{sprint\_05/43}, \texttt{46}) &
-    \placeholder{[điền]} & \placeholder{[điền]} \\ \hline
+    Chép và kiểm tập BIDV, gói gán nhãn cho người gán thứ hai & Luật số nhà cho T3, hình minh họa và kiểm số báo cáo, chấm BIDV \\ \hline
   Tháng 12/2026 &
     Hoàn thiện báo cáo đồ án chuyên ngành: trình bày theo mẫu khoa, danh mục, phụ lục &
     Báo cáo này &
-    \placeholder{[điền]} & \placeholder{[điền]} \\
+    Cùng viết và đọc soát báo cáo; danh mục, phụ lục & Cùng viết và đọc soát báo cáo; demo web, slide bảo vệ \\
 \end{longtable}
 }
