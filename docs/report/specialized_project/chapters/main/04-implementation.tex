@@ -195,7 +195,7 @@ Phần hiện thực mô hình nằm trong \texttt{src/\allowbreak modeling/\all
   \item \textbf{Kiểm toán (34).} Chỉ đọc: kiểm bản chuẩn bị, checkpoint, dự đoán và băm đóng băng, không bao giờ chấm lại hay sửa artifact.
 \end{itemize}
 
-Huấn luyện chính thức của Sprint~3 chạy trên Kaggle (GPU T4) theo quy trình ở script 50 (dựng, tải lên và gửi công việc riêng tư, luôn chạy thử nhỏ trước, không bao giờ chạm tập test hay huấn luyện đầy đủ ngầm), với seed 42; checkpoint và dự đoán được tải về, kiểm băm theo từng phiên bản và từng tệp, tải bằng luồng 1~MiB thay vì nạp cả tệp vào bộ nhớ. Để đo độ ổn định, script 70 huấn luyện lại PhoBERT-CRF và mô hình đề xuất bằng CPU cục bộ với ba seed (42, 1337, 2025). Mỗi worker chạy thành tiến trình riêng vì thư viện tách từ \texttt{py-vncorenlp} có thể tạo một JVM cho mỗi tiến trình Python; seed được đặt trên bản sao trong bộ nhớ của cấu hình đã khóa nên không tệp cấu hình nào bị sửa; dự đoán test được đóng băng và ghi băm \emph{trước} khi đọc đáp án. Các hàng huấn luyện lại trên CPU được báo cáo riêng, không trộn với hàng Kaggle.
+Huấn luyện chính thức của Sprint~2 chạy trên Kaggle (GPU T4) theo quy trình ở script 50 (dựng, tải lên và gửi công việc riêng tư, luôn chạy thử nhỏ trước, không bao giờ chạm tập test hay huấn luyện đầy đủ ngầm), với seed 42; checkpoint và dự đoán được tải về, kiểm băm theo từng phiên bản và từng tệp, tải bằng luồng 1~MiB thay vì nạp cả tệp vào bộ nhớ. Để đo độ ổn định, script 70 huấn luyện lại PhoBERT-CRF và mô hình đề xuất bằng CPU cục bộ với ba seed (42, 1337, 2025). Mỗi worker chạy thành tiến trình riêng vì thư viện tách từ \texttt{py-vncorenlp} có thể tạo một JVM cho mỗi tiến trình Python; seed được đặt trên bản sao trong bộ nhớ của cấu hình đã khóa nên không tệp cấu hình nào bị sửa; dự đoán test được đóng băng và ghi băm \emph{trước} khi đọc đáp án. Các hàng huấn luyện lại trên CPU được báo cáo riêng, không trộn với hàng Kaggle.
 
 Mô hình T1 baseline (HEUR-JW) là luật tra gazetteer với ngưỡng Jaro--Winkler đã khóa, không có tham số học; các cấu hình khác của T1 (T1-PIPE, T1-FEAT) tái dùng span của mô hình T0 rồi tra gazetteer (\texttt{src/\allowbreak evaluation/\allowbreak t1\_\allowbreak pipeline.py}).
 
@@ -217,7 +217,7 @@ Hệ T2 chiều mới $\to$ cũ dùng ba nguồn hình học, đều xử lý b�
 \subsection{Hệ T2 mới \texorpdfstring{$\to$}{->} cũ và quy trình chấm một lần}
 \label{sec:impl-t2-system}
 
-Các lượt đánh giá ngoài của hệ T2 mới $\to$ cũ được hiện thực bằng một nhóm script cùng khuôn: script 110 (tập dự trữ), script 118 (tập Vietcombank), script 121 (tập ba ngân hàng của Sprint~5) và script 141 (tập BIDV, chạy ở chế độ cân bằng). Chúng thực hiện theo các giai đoạn đã khai báo trước, được kích hoạt bằng cờ dòng lệnh. Quy trình, dưới dạng mã giả, như sau.
+Các lượt đánh giá ngoài của hệ T2 mới $\to$ cũ được hiện thực bằng một nhóm script cùng khuôn: script 110 (tập dự trữ), script 118 (tập Vietcombank), script 121 (tập ba ngân hàng của Sprint~6) và script 141 (tập BIDV, chạy ở chế độ cân bằng). Chúng thực hiện theo các giai đoạn đã khai báo trước, được kích hoạt bằng cờ dòng lệnh. Quy trình, dưới dạng mã giả, như sau.
 
 \begin{enumerate}
   \item \texttt{--prepare}: dựng danh sách ứng viên từ phiên chép của nguồn; chỉ cột văn bản địa chỉ mới đi tiếp, kiểm băm của phiên chép.

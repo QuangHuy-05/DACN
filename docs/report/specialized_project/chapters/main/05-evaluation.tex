@@ -21,7 +21,7 @@ Bốn nguyên tắc chi phối mọi số trong chương.
 \end{itemize}
 % nguồn: docs/sprints/sprint_04/14_group1_summary.md; docs/sprints/sprint_05/08_s3_results.md (mục Tiêu chí); docs/report/chapter_results.tex mục "Nguyên tắc chung"
 
-Tập test của T0 và T1 (100 mẫu, 446 span) đã được quan sát ở Sprint 3. Các kết quả hệ cơ sở Sprint 3 là kết quả trên tập đã chốt lúc đó; những hệ, seed hoặc ngưỡng được chọn sau khi xem test, đặc biệt T1-PIPE, chỉ có giá trị hậu nghiệm. Nhãn test là nhãn bán tự động có người duyệt và test lấy cùng các bộ sinh với train, nên F1 là kết quả trong miền (\Cref{sec:meth-annotation}). Đáp án các tập ngoài T2 độc lập với OpenStreetMap, nhưng mức duyệt khác nhau: ba tập đầu được duyệt từng dòng, ba tập tiếp theo chỉ được duyệt sơ bộ cả gói, còn BIDV chỉ qua kiểm tự động (Mục~\ref{sec:eval-external}).
+Tập test của T0 và T1 (100 mẫu, 446 span) đã được quan sát ở Sprint 2. Các kết quả hệ cơ sở Sprint 2 là kết quả trên tập đã chốt lúc đó; những hệ, seed hoặc ngưỡng được chọn sau khi xem test, đặc biệt T1-PIPE, chỉ có giá trị hậu nghiệm. Nhãn test là nhãn bán tự động có người duyệt và test lấy cùng các bộ sinh với train, nên F1 là kết quả trong miền (\Cref{sec:meth-annotation}). Đáp án các tập ngoài T2 độc lập với OpenStreetMap, nhưng mức duyệt khác nhau: ba tập đầu được duyệt từng dòng, ba tập tiếp theo chỉ được duyệt sơ bộ cả gói, còn BIDV chỉ qua kiểm tự động (Mục~\ref{sec:eval-external}).
 
 \subsection{Tập dữ liệu}
 
@@ -42,11 +42,11 @@ Benchmark 03 (địa chỉ hệ cũ) & 1.500 & Nguồn sinh T0, T1 \\
 Benchmark 04 (thiếu trường) & 800 & Giả thuyết H2 \\
 Benchmark 06 (địa chỉ lai) & 600 & T1 lớp lai, T2 \\
 Benchmark 07 (cặp cũ--mới quan sát từ OSM) & 600 & T2 hai chiều, điều kiện phân đoạn đúng \\
-Test T0/T1 (corpus phát hành, Sprint 3) & 100 mẫu, 446 span & T0; 64 mẫu đủ điều kiện chấm T1 \\
+Test T0/T1 (corpus phát hành, Sprint 2) & 100 mẫu, 446 span & T0; 64 mẫu đủ điều kiện chấm T1 \\
 Tập ngoài sớm (TB729, NH-1, NH-2) & 188; 331; 536 & Phát triển và kiểm tra T2 mới $\rightarrow$ cũ \\
-Tập dự trữ (cùng hai phụ lục với NH-2) & 875 & Kiểm tra ngoài cuối của Sprint 4 \\
+Tập dự trữ (cùng hai phụ lục với NH-2) & 875 & Kiểm tra ngoài cuối của Sprint 6 \\
 Tập Vietcombank (VCB) & 546 & Kiểm tra ngoài, có tầng xã \\
-Bộ ba ngân hàng (S3) & 468 & Kiểm tra ngoài của Sprint 5 \\
+Bộ ba ngân hàng (S3) & 468 & Kiểm tra ngoài của Sprint 6 \\
 Tập BIDV & 181 & Chấm mô tả, chế độ cân bằng; đáp án chỉ kiểm tự động \\
 \bottomrule
 \end{tabularx}
@@ -141,13 +141,13 @@ Hệ chính (PRIMARY) & T2 mới $\rightarrow$ cũ & Tập ứng viên theo bả
 \end{tabularx}
 \end{table}
 
-\paragraph{Tên gọi các hệ T2 mới $\rightarrow$ cũ.} Báo cáo dùng các tên sau xuyên suốt. \emph{Hệ chính} (PRIMARY) là hệ bốn lớp bằng chứng với tham số đóng băng, chấm trên tập dự trữ và Vietcombank. \emph{Hệ chính phiên bản ba} (PRIMARY-v3) thêm lớp đa giác theo nghị quyết (chỉ giữ câu đơn mới), chấm trên S3. \emph{Hệ đối chứng} (REF-A18) là phiên bản đời trước. \emph{Hệ nền} là hệ chính cộng việc quy tập một phường thành câu đơn (PRIMARY+S1), dùng làm mốc cho M2 trên BIDV. \emph{Chế độ M2} (chế độ cân bằng, mặc định) là hệ nền cộng hai bước M2-a và M2-b. \emph{Luật mặc định} là \textsc{default-main}. Báo cáo cũng dùng ``tập test'' cho tập kiểm tra T0/T1 của Sprint 3, và ``tập kiểm tra ngoài'' cho các tập T2.
+\paragraph{Tên gọi các hệ T2 mới $\rightarrow$ cũ.} Báo cáo dùng các tên sau xuyên suốt. \emph{Hệ chính} (PRIMARY) là hệ bốn lớp bằng chứng với tham số đóng băng, chấm trên tập dự trữ và Vietcombank. \emph{Hệ chính phiên bản ba} (PRIMARY-v3) thêm lớp đa giác theo nghị quyết (chỉ giữ câu đơn mới), chấm trên S3. \emph{Hệ đối chứng} (REF-A18) là phiên bản đời trước. \emph{Hệ nền} là hệ chính cộng việc quy tập một phường thành câu đơn (PRIMARY+S1), dùng làm mốc cho M2 trên BIDV. \emph{Chế độ M2} (chế độ cân bằng, mặc định) là hệ nền cộng hai bước M2-a và M2-b. \emph{Luật mặc định} là \textsc{default-main}. Báo cáo cũng dùng ``tập test'' cho tập kiểm tra T0/T1 của Sprint 2, và ``tập kiểm tra ngoài'' cho các tập T2.
 % nguồn: docs/sprints/sprint_04/79_c1_vcb_external_results.md (PRIMARY+S1 chuyển tập một phường thành câu đơn); docs/sprints/sprint_05/08_s3_results.md; 46_s4_bidv_results.md; 36_modes_results.md
 % nguồn: docs/report/chapter_results.tex bảng systems; docs/sprints/sprint_04/83_sprint4_final_summary_for_slides.md mục 3 (luồng T2 mới cũ); docs/sprints/sprint_04/35_deepparse_zs_results.md
 
 \subsection{Môi trường}
 
-Mã nguồn bằng Python chạy trong môi trường ảo trên WSL (Windows), dữ liệu ở dạng CSV UTF-8-sig, Parquet và tệp lịch sử OpenStreetMap. Checkpoint thần kinh của Sprint 3 được huấn luyện trên GPU T4 (Kaggle); các lần huấn luyện lại ba seed (42, 1337, 2025) dùng CPU cục bộ và được ghi nhãn riêng, không trộn với hàng GPU. Do không runtime nào có đủ thư viện, các bước cần CRF hoặc mô hình thần kinh được chạy như tiến trình riêng; chi tiết ở Chương~\ref{chap:implementation}. Số liệu trong chương được đọc từ các tệp kết quả đã lưu kèm mã băm và các báo cáo Sprint 3--5, và được kiểm tự động so với bảng nguồn số.
+Mã nguồn bằng Python chạy trong môi trường ảo trên WSL (Windows), dữ liệu ở dạng CSV UTF-8-sig, Parquet và tệp lịch sử OpenStreetMap. Checkpoint thần kinh của Sprint 2 được huấn luyện trên GPU T4 (Kaggle); các lần huấn luyện lại ba seed (42, 1337, 2025) dùng CPU cục bộ và được ghi nhãn riêng, không trộn với hàng GPU. Do không runtime nào có đủ thư viện, các bước cần CRF hoặc mô hình thần kinh được chạy như tiến trình riêng; chi tiết ở Chương~\ref{chap:implementation}. Số liệu trong chương được đọc từ các tệp kết quả đã lưu kèm mã băm và các báo cáo Sprint 2--7, và được kiểm tự động so với bảng nguồn số.
 % nguồn: AGENTS.md mục 2, 9; docs/sprints/sprint_04/11_reliability_results.md; docs/report/number_sources.csv
 
 \section{Kết quả bài toán T0}
