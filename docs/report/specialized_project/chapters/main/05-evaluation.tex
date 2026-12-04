@@ -347,7 +347,7 @@ Tập & Dòng & Câu đơn: trả lời / đúng / lỗi & Độ chính xác [CI
 \midrule
 Tập dự trữ & 875 & 292 / 264 / 28 & 0,904 [0,869; 0,936] & 0,569 \\
 Vietcombank & 546 & 187 / 170 / 17 & 0,909 [0,864; 0,949] & 0,551 \\
-Bộ S3 (phiên bản ba) & 468 & 199 / 173 / 26 & 0,8693 [0,8220; 0,9149] & 0,6774 \\
+Bộ S3 (phiên bản ba) & 468 & 199 / 173 / 26 & 0,869 [0,822; 0,915] & 0,677 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -391,10 +391,10 @@ Vietcombank & Xã & 42 / 42 & 1,000 & 0,357 \\
 Vietcombank & Phường & 142 / 125 & 0,880 & 0,635 \\
 Vietcombank & Có đường & 153 / 139 & 0,908 & 0,699 \\
 Vietcombank & Không có đường & 34 / 31 & 0,912 & 0,228 \\
-Bộ S3 & Phường mới & 178 / 153 & 0,8596 & 0,7172 \\
-Bộ S3 & Xã mới & 19 / 18 & 0,9474 & 0,4429 \\
-Bộ S3 & Có đường & 184 / 161 & 0,8750 & 0,7432 \\
-Bộ S3 & Không có đường & 15 / 12 & 0,8000 & 0,2540 \\
+Bộ S3 & Phường mới & 178 / 153 & 0,860 & 0,717 \\
+Bộ S3 & Xã mới & 19 / 18 & 0,947 & 0,443 \\
+Bộ S3 & Có đường & 184 / 161 & 0,875 & 0,743 \\
+Bộ S3 & Không có đường & 15 / 12 & 0,800 & 0,254 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -549,9 +549,9 @@ Chế độ cân bằng (M2) sau đó được chấm một lần trên tập BI
 \toprule
 Hệ & Câu đơn: trả lời / đúng / lỗi & Độ chính xác [CI] & Độ phủ [CI] & Tập $\ge 2$ chứa / tổng \\
 \midrule
-M2 (chế độ cân bằng) & 59 / 56 / 3 & 0,9492 [0,8727; 1,0000] & 0,5801 [0,5000; 0,6548] & 40 / 46 \\
-Hệ nền & 54 / 51 / 3 & 0,9444 [0,8600; 1,0000] & 0,4807 [0,3875; 0,5674] & 29 / 33 \\
-\sysname{DEFAULT-MAIN} & 181 / 89 / 92 & 0,4917 [0,4000; 0,5926] & 1,0000 & 0 / 0 \\
+M2 (chế độ cân bằng) & 59 / 56 / 3 & 0,949 [0,873; 1,000] & 0,580 [0,500; 0,655] & 40 / 46 \\
+Hệ nền & 54 / 51 / 3 & 0,944 [0,860; 1,000] & 0,481 [0,388; 0,567] & 29 / 33 \\
+\sysname{DEFAULT-MAIN} & 181 / 89 / 92 & 0,492 [0,400; 0,593] & 1,000 & 0 / 0 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -698,7 +698,7 @@ Phần này đánh giá đề tài từ góc độ ứng dụng. Chúng tôi ch�
 % nguồn: docs/sprints/sprint_05/11_research_existing_tools.md (GHN, VNPost); README.md mục "Trạng thái nguồn hiện tại" (10.602; 10.040; 3.321; 137; 3; 9.432; 1.030); docs/sprints/sprint_04/09_t2_baseline_results.md (95,3\%; 4,1\%)
 
 \paragraph{Giá trị của câu trả lời có từ chối.} Công cụ chọn một đích mặc định luôn trả lời nên không bao giờ báo mình không chắc. Ở chiều mới $\rightarrow$ cũ, luật mặc định để lại 554 lỗi im lặng trên 600 cặp của benchmark 07, và trên tập BIDV nó sai 92 trong 181 dòng. Trong khi đó chế độ mặc định của hệ chính trên cùng tập BIDV chỉ có 3 lỗi im lặng, với giá là từ chối hoặc trả tập ở phần còn lại (độ phủ thông tin 0,580). Với nghiệp vụ mà một địa chỉ sai gây hậu quả (giao nhầm, đối chiếu hồ sơ sai), dòng bị từ chối chuyển sang rà soát bằng tay là chi phí chấp nhận được hơn một câu sai không cảnh báo; tiện ích ròng $U$ ở \Cref{eq:eval-util} mã hóa chính lựa chọn này. Ngược lại, việc từ chối khoảng 42\% đến 45\% dòng nghĩa là công cụ chưa thay thế được người rà soát, và các công cụ hiện có hơn đề tài về độ phủ.
-% nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md (554/600); docs/sprints/sprint_05/46_s4_bidv_results.md (92 lỗi; 3 lỗi; 0,580); docs/sprints/sprint_05/11_research_existing_tools.md; 42--45\% suy ra từ 1 - độ phủ (0,580; 0,569; 0,551)
+% nguồn: docs/sprints/sprint_04/09_t2_baseline_results.md (554/600); docs/sprints/sprint_05/46_s4_bidv_results.md (92 lỗi; 3 lỗi; 0,580); docs/sprints/sprint_05/11_research_existing_tools.md; 32--45\% suy ra từ 1 - độ phủ (0,580; 0,569; 0,551; 0,677)
 
 \paragraph{Chi phí vận hành.} Các hệ luật không cần GPU: demo chạy trên CPU; chế độ dòng lệnh không dùng mô hình nơ-ron, còn giao diện web mặc định chạy PhoBERT-CRF đã đóng băng trên CPU (nạp một lần khoảng 97--105 giây, mỗi yêu cầu khoảng 22--30 ms), các hệ T2 là luật trên bảng, chỉ mục OpenStreetMap và đa giác. Dựng lớp bằng chứng hình học cho tập 875 dòng mất khoảng 223,50 giây ở phiên bản nhanh. Huấn luyện PhoBERT-CRF dùng một GPU phổ thông (Kaggle T4). Thời gian chạy trên CPU được đo trên một máy xách tay (Intel i7-12700H, WSL2, 6 luồng, không GPU) với 296 địa chỉ của tập phát triển, mỗi phép đo ba lần (\Cref{tab:eval-runtime}). Suy luận PhoBERT-CRF mất khoảng 22 ms mỗi địa chỉ (p95 27 ms), đạt khoảng 64 địa chỉ mỗi giây khi xử lý theo lô và dùng khoảng 1,4 GB RAM; thời gian nạp mô hình khoảng 97 giây là chi phí một lần. T1-PIPE và demo không nơ-ron đều dưới 1 ms mỗi địa chỉ. Hệ T2 mới $\rightarrow$ cũ ở chế độ M2 hiện chạy theo lô: 181 dòng BIDV mất khoảng 200 giây (khoảng 1,1 giây mỗi dòng), trong đó khoảng 185 giây là dựng lớp hình học; vì bộ đệm hình học chưa được lưu ra đĩa, độ trễ của một yêu cầu đơn lẻ khi bộ đệm đã sẵn chưa đo được. Tầng mô hình ngôn ngữ 7 tỷ tham số cục bộ tốn khoảng 10 giây mỗi lượt trên máy xách tay có GPU 4 GB và không được chọn làm mặc định vì độ chính xác phần thêm chỉ 0,778. Không thành phần nào cần API trả phí.
 % nguồn: docs/sprints/sprint_04/22_demo_readme.md (CPU, không neural; mục ``Giao diện web'' cho 97--105 s và 22--30 ms); docs/sprints/sprint_05/12_a3_geometry_speedup.md (223,50 s); docs/sprints/sprint_05/47_runtime_measurement.md (bảng thời gian chạy); docs/sprints/sprint_05/30_llm0_runtime.md (khoảng 10 giây mỗi lượt); docs/sprints/sprint_05/32_llm1_results.md (0,778)

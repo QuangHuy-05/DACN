@@ -232,3 +232,9 @@ Tóm tắt tràn 2 dòng sang tr.6; trang cuối chương gần trống (tr.28, 
 ## Kết luận
 
 **Chưa sẵn sàng nộp** — chỉ vì bốn mục "Phải sửa", đều là sửa nhỏ (một hình, một bố cục phụ lục, hai câu); ước tính dưới một giờ kể cả biên dịch lại. Các điểm Nghiêm trọng của REVIEW_20261204 đã được sửa nhất quán ở tóm tắt, Chương 1, 3, 5, 6; số liệu chủ chốt khớp giữa các chương và với tệp nguồn; không còn chữ giữ chỗ, tham chiếu lỗi hay câu nhắc dùng AI. Sau khi sửa P1–P4 và biên dịch lại (kiểm tr.102, 124–125), báo cáo có thể nộp; các mục "Nên sửa" nên làm nếu còn thời gian, ưu tiên 1–6.
+
+## Đã xử lý 04/12/2026 (sau review)
+
+- 4 mục Phải sửa: đã sửa (Hình 5.4, Phụ lục A.3, câu T3 ở 6.3.1, "Giao thức mù" ở Bảng 2.8).
+- Nên sửa đã xử lý: tên PhoBERT-CRF thống nhất; "Chương A" thành "Phụ lục A"; "chưa ai đo" bỏ khẳng định tuyệt đối; bỏ "điều phối viên", định nghĩa "chủ dự án"; gộp ba cặp tài liệu trùng (còn 61 mục); câu 55--57% và 42--45% sửa thành 55--68% và 32--45% (tính cả S3); làm tròn ba chữ số ở các bảng trộn (S3, BIDV); mục LLM nêu đủ vai trò; Bảng C.2 Sprint 2 ghi nhãn bán tự động.
+- Biên dịch: 132 trang, 0 lỗi, 0 tham chiếu thiếu, 0 overfull > 3pt.

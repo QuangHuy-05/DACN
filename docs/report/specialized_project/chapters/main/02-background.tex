@@ -367,9 +367,9 @@ Sau ngày 01/07/2025, nhiều cơ quan, doanh nghiệp và cộng đồng mã ng
     VietMap Migrate API~\cite{tool_vietmap_migrate} & API & Hai chiều & Trả một kết quả; chiều mới $\to$ cũ bắt buộc kèm toạ độ gần & Không \\
     TrackAsia Convert API~\cite{tool_trackasia_convert} & API & Hai chiều & Trả mảng kết quả, không có điểm tin cậy; toạ độ tuỳ chọn & Một ca doanh nghiệp ẩn danh \\
     Giao Hàng Nhanh~\cite{tool_ghn} & Đặt đơn & Nhận cả hai hệ & Không nêu & Không \\
-    vietnamadminunits~\cite{tool_vietnamadminunits} & Thư viện & Cũ $\to$ mới & Chọn một đích mặc định; nếu có toạ độ thì lấy đa giác chứa điểm & Không \\
-    underthesea~\cite{tool_underthesea_address} & Thư viện & Cũ $\to$ mới & 1.033 bản ghi bị tách: chọn một xã mặc định; tài liệu tự ghi cần geocoding & 13 kiểm thử đơn vị \\
-    vn-address-normalizer~\cite{tool_qox_normalizer} & Mô hình & Chuẩn hóa về hệ mới & Có trường tin cậy, từ chối khi chưa chắc & ``Phủ 79,3\% biến thể'' \\
+    vietnamadminunits~\cite{vietnamadminunits} & Thư viện & Cũ $\to$ mới & Chọn một đích mặc định; nếu có toạ độ thì lấy đa giác chứa điểm & Không \\
+    underthesea~\cite{undertheseanlp2025address} & Thư viện & Cũ $\to$ mới & 1.033 bản ghi bị tách: chọn một xã mặc định; tài liệu tự ghi cần geocoding & 13 kiểm thử đơn vị \\
+    vn-address-normalizer~\cite{qox2025vnaddress} & Mô hình & Chuẩn hóa về hệ mới & Có trường tin cậy, từ chối khi chưa chắc & ``Phủ 79,3\% biến thể'' \\
     viet-address-v2~\cite{tool_vietaddress_v2} & Mô hình tách & Không áp dụng & Không áp dụng & Macro F1 0,766 \\
     Vietmap Live~\cite{tool_vietmap_live} & App bản đồ & Hiển thị hai bản đồ & Không nêu & Không \\
     \bottomrule
@@ -411,7 +411,7 @@ Sau ngày 01/07/2025, nhiều cơ quan, doanh nghiệp và cộng đồng mã ng
 \end{table}
 % nguồn: docs/sprints/sprint_05/11_research_existing_tools.md, mục 1--3
 
-\paragraph{Những chỗ công cụ hiện có hơn đồ án.} Về độ phủ và tốc độ, các API thương mại trả kết quả cho mọi địa chỉ, còn đồ án chỉ trả lời được khoảng 55--57\% số dòng ở chiều mới $\to$ cũ và từ chối phần còn lại. Chiều cũ $\to$ mới ở cấp xã đã có bảng tra phủ toàn quốc (ví dụ 10.602 bản ghi của underthesea), còn đồ án tập trung vào chiều ngược lại. Các công cụ này có giao diện, xử lý Excel hàng loạt và API sản phẩm, trong khi đồ án mới có bản trình diễn dòng lệnh và giao diện web cục bộ. Dữ liệu địa điểm của bưu chính và của các nhà cung cấp bản đồ rộng hơn chỉ mục OpenStreetMap của đồ án; bộ dữ liệu cộng đồng cũng cập nhật liên tục còn gazetteer của đồ án đóng băng theo từng bản.
+\paragraph{Những chỗ công cụ hiện có hơn đồ án.} Về độ phủ và tốc độ, các API thương mại trả kết quả cho mọi địa chỉ, còn đồ án chỉ trả lời được khoảng 55--68\% số dòng ở chiều mới $\to$ cũ (tùy tập ngoài) và từ chối phần còn lại. Chiều cũ $\to$ mới ở cấp xã đã có bảng tra phủ toàn quốc (ví dụ 10.602 bản ghi của underthesea), còn đồ án tập trung vào chiều ngược lại. Các công cụ này có giao diện, xử lý Excel hàng loạt và API sản phẩm, trong khi đồ án mới có bản trình diễn dòng lệnh và giao diện web cục bộ. Dữ liệu địa điểm của bưu chính và của các nhà cung cấp bản đồ rộng hơn chỉ mục OpenStreetMap của đồ án; bộ dữ liệu cộng đồng cũng cập nhật liên tục còn gazetteer của đồ án đóng băng theo từng bản.
 % nguồn: docs/sprints/sprint_05/11_research_existing_tools.md, mục 3 (chỗ công cụ hiện có hơn đồ án)
 
 Kết luận của khảo sát dùng để định vị đồ án, không để so sánh định lượng: chúng tôi chưa chạy các công cụ trên cùng tập kiểm tra của đồ án, nên không tuyên bố đồ án ``hơn'' các công cụ thương mại. Điểm khác biệt và định hướng tiếp theo được trình bày ở \Cref{sec:dacn-datn}.
