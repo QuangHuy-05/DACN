@@ -180,7 +180,9 @@
     {\fontsize{8}{10}\selectfont\bfseries Khoa Khoa Học \& Kỹ Thuật Máy Tính}
   \end{tabular}}
 \newcommand{\hcm@footleft}{\fontsize{8}{10}\selectfont Báo cáo Đồ án chuyên ngành - HK1 2026 - 2027}
-\newcommand{\hcm@footright}{\fontsize{8}{10}\selectfont Trang \thepage/\pageref{LastPage}}
+% Phần mở đầu (số La Mã) chỉ ghi "Trang i"; phần chính ghi "Trang x/N"
+\newcommand{\hcm@footright}{\fontsize{8}{10}\selectfont
+  \if@mainmatter Trang \thepage/\pageref{LastPage}\else Trang \thepage\fi}
 
 \pagestyle{fancy}
 \fancyhf{}
